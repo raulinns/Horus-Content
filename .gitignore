@@ -66,3 +66,6 @@ build/
 /Semester-4/IF2224_Teori-Bahasa-Formal-dan-Otomata/Tugas-Besar/
 /Semester-4/IF2230_Jaringan-Komputer/Tugas-Besar/
 /Semester-4/IF2240_Basis-Data/Tugas-Besar/
+
+# CI workflow (must come after the dot-directory rule)
+!/.github/
