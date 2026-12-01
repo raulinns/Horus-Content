@@ -14,7 +14,7 @@ title: Panduan IF3110
 
 ## Ringkasan
 
-Catatan ini mengidentifikasi konsep pengembangan aplikasi web yang dituntut Milestone 2 tugas besar IF3110 dan menunjukkan letak implementasinya pada aplikasi Tocatdz. Tocatdz adalah modular monolith berbahasa Go dengan server API, worker, dan frontend SPA React dalam satu binary. Tiga gagasan mengikat desainnya: negara disimpan di database, keberhasilan tidak sama dengan kebenaran, dan kegagalan harus dapat dibuktikan. Setelah membaca catatan ini, pembaca dapat menjelaskan setiap konsep beserta bukti kodenya saat demo.
+Catatan ini mengidentifikasi konsep pengembangan aplikasi web yang dituntut Milestone 2 tugas besar IF3110 dan menunjukkan letak implementasinya pada aplikasi Tocatdz. Tocatdz adalah modular monolith berbahasa Go dengan server API, worker, dan frontend SPA React dalam satu binary. Tiga gagasan mengikat desainnya: negara disimpan di database, keberhasilan tidak sama dengan kebenaran, dan kegagalan harus dapat dibuktikan. Konsep pada bagian yang dikerjakan penulis, yaitu database, queue dan worker, integrator, serta metrik dan observability, dibahas lengkap: penjelasan konsep, alur dari main sampai worker, potongan kode algoritma, dan alternatif yang tidak dipilih. Konsep pada bagian anggota lain dibahas sampai konsepnya saja. Setelah membaca catatan ini, pembaca dapat menjelaskan setiap konsep beserta bukti kodenya saat demo.
 
 ## Outline
 
