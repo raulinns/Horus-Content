@@ -1,0 +1,12 @@
+cd /work
+echo "== append run1"; sling run -r el/x_append.yaml 2>&1 | grep -E "inserted|Completed"
+psql "$POSTGRES_OLTP" -c "UPDATE orders SET status='CANCELLED', updated_at=TIMESTAMP '2026-01-02 08:00:00' WHERE order_id=2;"
+echo "== append run2"; sling run -r el/x_append.yaml 2>&1 | grep -E "inserted|Completed"
+duckdb "$DWH_DUCKDB_FILE" -c "SELECT count(*), count(DISTINCT (order_id,order_date)) FROM raw.orders_append; SELECT order_id,status FROM raw.orders_append WHERE order_id=2;"
+echo "== inc after order 2 change"; sling run -r el/praprak_inc.yaml 2>&1 | grep -E "inserted|Completed"
+duckdb "$DWH_DUCKDB_FILE" -c "SELECT count(*) FROM raw.orders; SELECT order_id,status FROM raw.orders WHERE order_id=2;"
+echo "== star"; sling run -r el/x_all.yaml 2>&1 | grep -E "inserted|Completed"
+duckdb "$DWH_DUCKDB_FILE" -c ".read transform/x_star.sql"
+duckdb "$DWH_DUCKDB_FILE" -c "SELECT count(*) FROM mart.fct_sales; SELECT count(*) FROM mart.dim_date; SELECT p.category, sum(f.net_amount) rev FROM mart.fct_sales f JOIN mart.dim_product p USING(product_id) GROUP BY 1 ORDER BY 2 DESC;"
+duckdb "$DWH_DUCKDB_FILE" -c "SELECT d.month, count(DISTINCT f.order_id) FROM mart.fct_sales f JOIN mart.dim_date d ON d.date_key=f.order_date GROUP BY 1 ORDER BY 1 LIMIT 3;"
+echo "== delete test"; psql "$POSTGRES_OLTP" -c "DELETE FROM payments WHERE payment_id=3;"; sling run -r el/x_all.yaml --streams public.payments 2>&1 | grep -E "inserted|Completed"; duckdb "$DWH_DUCKDB_FILE" -c "SELECT count(*) FROM raw.payments WHERE payment_id=3;"

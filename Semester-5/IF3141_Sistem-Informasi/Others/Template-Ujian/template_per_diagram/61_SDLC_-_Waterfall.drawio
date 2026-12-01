@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device"><diagram id="single-61" name="61 SDLC - Waterfall"><mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2" value="61 SDLC - Waterfall" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="25" width="1320" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="Sumber: Bab 4.1-4.2, hal. 41-43 | Ganti teks [dalam kurung] sesuai kasus." style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontStyle=0;fontColor=#667085;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="72" width="1320" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="Tahap linear. Isi deliverable dan syarat selesai tiap tahap. Dalam contoh nyata, perubahan harus dikelola melalui change control; panah mundur dapat ditambahkan jika diperlukan." style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;fontSize=13;fontStyle=0;fontColor=#475467;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="1090" width="1320" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="Feasibility study&#10;[Business case / keputusan]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#e8f0fe;spacing=10;" parent="1" vertex="1">
+          <mxGeometry x="110" y="150" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="Requirements engineering&#10;[Requirement yang disetujui]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#e8f5e9;spacing=10;" parent="1" vertex="1">
+          <mxGeometry x="250" y="275" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="Design&#10;[Desain sistem]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#fff3e0;spacing=10;" parent="1" vertex="1">
+          <mxGeometry x="390" y="400" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="Development&#10;[Komponen dibuat / dikonfigurasi]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#f3e5f5;spacing=10;" parent="1" vertex="1">
+          <mxGeometry x="530" y="525" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" value="Testing&#10;[Hasil uji]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#e0f7fa;spacing=10;" parent="1" vertex="1">
+          <mxGeometry x="670" y="650" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" value="Implementation&#10;[Sistem live / migrasi]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#fce4ec;spacing=10;" parent="1" vertex="1">
+          <mxGeometry x="810" y="775" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" value="Maintenance&#10;[Monitoring / perbaikan]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#e8f0fe;spacing=10;" parent="1" vertex="1">
+          <mxGeometry x="950" y="900" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" value="" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=12;" edge="1" parent="1" source="c5" target="c6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" value="" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=12;" edge="1" parent="1" source="c6" target="c7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" value="" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=12;" edge="1" parent="1" source="c7" target="c8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" value="" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=12;" edge="1" parent="1" source="c8" target="c9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" value="" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=12;" edge="1" parent="1" source="c9" target="c10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" value="" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=12;" edge="1" parent="1" source="c10" target="c11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram></mxfile>

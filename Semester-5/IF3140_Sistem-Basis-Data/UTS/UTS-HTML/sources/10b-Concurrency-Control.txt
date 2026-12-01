@@ -1,0 +1,185 @@
+
+=== HALAMAN 1 ===
+IF3140 – Sistem Basis Data
+Concurrency Control:
+•
+Graph-based protocols
+•
+Multiple granularity
+SEMESTER I TAHUN AJARAN 2020/2021
+
+
+=== HALAMAN 2 ===
+Implementation of Locking
+• A lock manager can be implemented as a separate process 
+• Transactions can send lock and unlock requests as messages
+• The lock manager replies to a lock request by sending a lock 
+grant messages (or a message asking the transaction to roll 
+back, in case of  a deadlock)
+• The requesting transaction waits until its request is answered
+• The lock manager maintains an in-memory data-structure 
+called a lock table to record granted locks and pending 
+requests
+2
+©Silberschatz et.al. (2019)                   
+[modified by Tim Pengajar IF3140 Semester 1 2024/2025]
+
+
+=== HALAMAN 3 ===
+Lock Table
+• Dark rectangles indicate granted 
+locks, light colored ones indicate 
+waiting requests
+• Lock table also records the type 
+of lock granted or requested
+• New request is added to the end 
+of the queue of requests for the 
+data item, and granted if it is 
+compatible with all earlier locks
+• Unlock requests result in the 
+request being deleted, and later 
+requests are checked to see if 
+they can now be granted
+• If transaction aborts, all waiting or 
+granted requests of the 
+transaction are deleted 
+•
+lock manager may keep a list of 
+locks held by each transaction, to 
+implement this efficiently
+©Silberschatz et.al. (2019)                   
+[modified by Tim Pengajar IF3140 Semester 1 2024/2025]
+3
+
+
+=== HALAMAN 4 ===
+Graph-Based Protocols
+• Graph-based protocols are an alternative to two-phase 
+locking
+• Impose a partial ordering → on the set D = {d1, d2 ,..., dh} of 
+all data items.
+• If di → dj then any transaction accessing both di and dj must 
+access di before accessing dj.
+• Implies that the set D may now be viewed as a directed acyclic 
+graph, called a database graph.
+• The tree-protocol is a simple kind of graph protocol. 
+4
+©Silberschatz et.al. (2019)                   
+[modified by Tim Pengajar IF3140 Semester 1 2024/2025]
+
+
+=== HALAMAN 5 ===
+Tree Protocol
+• Only exclusive locks are allowed.
+• The first lock by Ti may be on any 
+data item. Subsequently, a data 
+Q can be locked by Ti only if the 
+parent of Q is currently locked by 
+Ti.
+• Data items may be unlocked at 
+any time.
+• A data item that has been 
+locked and unlocked by Ti  
+cannot subsequently be 
+relocked by Ti 
+5
+©Silberschatz et.al. (2019)                   
+[modified by Tim Pengajar IF3140 Semester 1 2024/2025]
+
+
+=== HALAMAN 6 ===
+Graph-Based Protocols (Cont.)
+• The tree protocol ensures conflict serializability as well as freedom 
+from deadlock.
+• Unlocking may occur earlier in the tree-locking protocol than in the 
+two-phase locking protocol.
+• Shorter waiting times, and increase in concurrency
+• Protocol is deadlock-free, no rollbacks are required
+• Drawbacks
+• Protocol does not guarantee recoverability or cascade freedom
+• Need to introduce commit dependencies to ensure recoverability 
+• Transactions may have to lock data items that they do not access.
+• increased locking overhead, and additional waiting time
+• potential decrease in concurrency
+• Schedules not possible under two-phase locking are possible under 
+the tree protocol, and vice versa.
+6
+©Silberschatz et.al. (2019)                   
+[modified by Tim Pengajar IF3140 Semester 1 2024/2025]
+
+
+=== HALAMAN 7 ===
+Multiple Granularity
+• Allow data items to be of various sizes and define a hierarchy of 
+data granularities, where the small granularities are nested within 
+larger ones
+• Can be represented graphically as a tree (but don't confuse with 
+tree-locking protocol)
+• When a transaction locks a node in the tree explicitly, it implicitly 
+locks all the node's descendants in the same mode.
+• Granularity of locking (level in tree where locking is done):
+• Fine granularity (lower in tree): high concurrency, high locking overhead
+• Coarse granularity (higher in tree): low locking overhead, low concurrency
+7
+©Silberschatz et.al. (2019)                   
+[modified by Tim Pengajar IF3140 Semester 1 2024/2025]
+
+
+=== HALAMAN 8 ===
+Example of Granularity Hierarchy
+The levels, starting from the coarsest (top) level are
+• database
+• area 
+• file
+• record 
+8
+©Silberschatz et.al. (2019)                   
+[modified by Tim Pengajar IF3140 Semester 1 2024/2025]
+
+
+=== HALAMAN 9 ===
+Intention Lock Modes
+• In addition to S and X lock modes, there are three additional 
+lock modes with multiple granularity:
+• intention-shared (IS): indicates explicit locking at a lower level of the 
+tree but only with shared locks.
+• intention-exclusive (IX): indicates explicit locking at a lower level with 
+exclusive or shared locks
+• shared and intention-exclusive (SIX): the subtree rooted by that node is 
+locked explicitly in shared mode and explicit locking is being done at a 
+lower level with exclusive-mode locks.
+• Intention locks allow a higher level node to be locked in S or X 
+mode without having to check all descendent nodes.
+9
+©Silberschatz et.al. (2019)                   
+[modified by Tim Pengajar IF3140 Semester 1 2024/2025]
+
+
+=== HALAMAN 10 ===
+Compatibility Matrix with Intention Lock Modes
+• The compatibility matrix for all lock modes is: 
+10
+©Silberschatz et.al. (2019)                   
+[modified by Tim Pengajar IF3140 Semester 1 2024/2025]
+
+
+=== HALAMAN 11 ===
+Multiple Granularity Locking Scheme
+• Transaction Ti can lock a node Q, using the following rules:
+1. The lock compatibility matrix must be observed.
+2. The root of the tree must be locked first, and may be locked in any mode.
+3. A node Q can be locked by Ti in S or IS mode only if the parent of Q is 
+currently locked by Ti in either IX or IS mode.
+4. A node Q can be locked by Ti in X, SIX, or IX mode only if the parent of Q is 
+currently locked by Ti in either IX or SIX mode.
+5. Ti can lock a node only if it has not previously unlocked any node (that  is, Ti is 
+two-phase).
+6. Ti can unlock a node Q only if none of the children of Q are currently locked 
+by Ti.
+• Observe that locks are acquired in root-to-leaf order, whereas they 
+are released in leaf-to-root order.
+• Lock granularity escalation: in case there are too many locks at a 
+particular level, switch to higher granularity S or X lock
+11
+©Silberschatz et.al. (2019)                   
+[modified by Tim Pengajar IF3140 Semester 1 2024/2025]

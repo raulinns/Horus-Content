@@ -1,0 +1,67 @@
+# Horus-Content allowlist: ignore everything, then un-ignore the published set.
+/*
+!/.gitignore
+!/scripts/
+!/_template/
+!/Extracurricular/
+!/Semester-[1-8]/
+
+# Semester-N: only Course directories (files and symlinks stay ignored)
+/Semester-[1-8]/*
+!/Semester-[1-8]/*/
+
+# Course: folder.json and the published folders only
+/Semester-[1-8]/*/*
+!/Semester-[1-8]/*/folder.json
+!/Semester-[1-8]/*/Materi/
+!/Semester-[1-8]/*/UTS/
+!/Semester-[1-8]/*/UAS/
+!/Semester-[1-8]/*/Others/
+!/Semester-[1-8]/*/Praktikum/
+!/Semester-[1-8]/*/Tugas-Besar/
+
+# Praktikum and Tugas-Besar: only Catatan/ is published
+/Semester-[1-8]/*/Praktikum/*
+!/Semester-[1-8]/*/Praktikum/Catatan/
+/Semester-[1-8]/*/Tugas-Besar/*
+!/Semester-[1-8]/*/Tugas-Besar/Catatan/
+
+# Always excluded, at any depth (later rules win)
+.*/
+Praktikum-*/
+Tubes/
+Tubes-*/
+Tugas-Besar-*/
+Tugas-Kecil/
+PR/
+node_modules/
+__pycache__/
+target/
+dist/
+build/
+.DS_Store
+*.aux
+*.lof
+*.log
+*.lot
+*.fls
+*.fdb_latexmk
+*.out
+*.toc
+*.fmt
+*.fot
+*.cb
+*.cb2
+*.mtc
+*.mtc0
+*.maf
+*.bbl
+*.blg
+*.synctex.gz
+.*.lb
+
+# Working repositories of semesters not migrated yet (old layout). Remove a line when its semester is migrated.
+/Semester-3/IF2150_Rekayasa-Perangkat-Lunak/Tugas-Besar/
+/Semester-4/IF2224_Teori-Bahasa-Formal-dan-Otomata/Tugas-Besar/
+/Semester-4/IF2230_Jaringan-Komputer/Tugas-Besar/
+/Semester-4/IF2240_Basis-Data/Tugas-Besar/

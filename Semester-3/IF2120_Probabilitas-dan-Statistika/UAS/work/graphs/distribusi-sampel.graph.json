@@ -1,0 +1,463 @@
+{
+ "schema_version": "learning-graph/v1",
+ "entry_concept_id": "populasi-sampel-statistik",
+ "groups": [
+  {
+   "id": "fondasi",
+   "title": "Fondasi sampel dan statistik"
+  },
+  {
+   "id": "rataan",
+   "title": "Distribusi sampel rataan"
+  },
+  {
+   "id": "variansi",
+   "title": "Distribusi turunan dari variansi sampel"
+  },
+  {
+   "id": "sintesis",
+   "title": "Sintesis pemilihan tabel"
+  }
+ ],
+ "concepts": [
+  {
+   "id": "populasi-sampel-statistik",
+   "title": "Populasi, sampel acak, dan statistik",
+   "group_id": "fondasi",
+   "parent": null,
+   "prerequisites": [],
+   "heading_id": "populasi-sampel-statistik",
+   "source_refs": [
+    "slide-07b",
+    "walpole-9e"
+   ],
+   "outcome": "Membedakan parameter populasi dari statistik sampel dan menjelaskan mengapa statistik adalah variabel random."
+  },
+  {
+   "id": "statistik-deskriptif-sampel",
+   "title": "Statistik lokasi dan sebaran sampel",
+   "group_id": "fondasi",
+   "parent": null,
+   "prerequisites": [
+    "populasi-sampel-statistik"
+   ],
+   "heading_id": "statistik-deskriptif-sampel",
+   "source_refs": [
+    "slide-07b",
+    "walpole-9e"
+   ],
+   "outcome": "Menghitung rataan, median, modus, jangkauan, variansi sampel (termasuk rumus cepat), simpangan baku, kuartil, dan nilai z. Mengenali skewness dan kurtosis sebagai ukuran bentuk (sebatas definisi slide)."
+  },
+  {
+   "id": "distribusi-sampling",
+   "title": "Distribusi sampling",
+   "group_id": "fondasi",
+   "parent": null,
+   "prerequisites": [
+    "populasi-sampel-statistik"
+   ],
+   "heading_id": "distribusi-sampling",
+   "source_refs": [
+    "slide-07b",
+    "walpole-9e"
+   ],
+   "outcome": "Menjelaskan distribusi sampling sebagai distribusi peluang suatu statistik pada pengambilan sampel berulang berukuran n."
+  },
+  {
+   "id": "tabel-normal-baku",
+   "title": "Membaca Tabel A.3 (normal baku)",
+   "group_id": "fondasi",
+   "parent": null,
+   "prerequisites": [
+    "distribusi-sampling"
+   ],
+   "heading_id": "tabel-normal-baku",
+   "source_refs": [
+    "walpole-9e"
+   ],
+   "outcome": "Membaca luas kiri P(Z < z) dari Tabel A.3, menurunkan luas kanan dan luas di antara dua nilai, serta mencari z dari luas yang diketahui."
+  },
+  {
+   "id": "distribusi-rataan-sampel",
+   "title": "Distribusi sampel rataan",
+   "group_id": "rataan",
+   "parent": null,
+   "prerequisites": [
+    "distribusi-sampling",
+    "tabel-normal-baku"
+   ],
+   "heading_id": "distribusi-rataan-sampel",
+   "source_refs": [
+    "slide-07b",
+    "walpole-9e"
+   ],
+   "outcome": "Menentukan rataan dan galat baku X-bar serta menghitung peluang rataan sampel dengan standardisasi z bila sigma diketahui."
+  },
+  {
+   "id": "teorema-limit-pusat",
+   "title": "Teorema Limit Pusat",
+   "group_id": "rataan",
+   "parent": null,
+   "prerequisites": [
+    "distribusi-rataan-sampel"
+   ],
+   "heading_id": "teorema-limit-pusat",
+   "source_refs": [
+    "slide-07b",
+    "walpole-9e"
+   ],
+   "outcome": "Menyatakan syarat dan isi Teorema Limit Pusat serta memutuskan kapan pendekatan normal untuk X-bar layak dipakai."
+  },
+  {
+   "id": "selisih-dua-rataan-sampel",
+   "title": "Distribusi sampel selisih dua rataan",
+   "group_id": "rataan",
+   "parent": null,
+   "prerequisites": [
+    "teorema-limit-pusat"
+   ],
+   "heading_id": "selisih-dua-rataan-sampel",
+   "source_refs": [
+    "slide-07b",
+    "walpole-9e"
+   ],
+   "outcome": "Menghitung peluang untuk selisih dua rataan sampel bebas dengan rataan mu1 - mu2 dan variansi sigma1^2/n1 + sigma2^2/n2."
+  },
+  {
+   "id": "distribusi-khi-kuadrat",
+   "title": "Distribusi sampel variansi (khi-kuadrat, Tabel A.5)",
+   "group_id": "variansi",
+   "parent": null,
+   "prerequisites": [
+    "distribusi-sampling",
+    "statistik-deskriptif-sampel"
+   ],
+   "heading_id": "distribusi-khi-kuadrat",
+   "source_refs": [
+    "slide-07b",
+    "walpole-9e"
+   ],
+   "outcome": "Mengubah S^2 menjadi statistik khi-kuadrat dengan v = n - 1 dan membaca nilai kritis ekor kanan dari Tabel A.5 untuk menghitung atau membatasi peluang."
+  },
+  {
+   "id": "distribusi-t",
+   "title": "Distribusi t (Tabel A.4)",
+   "group_id": "variansi",
+   "parent": null,
+   "prerequisites": [
+    "distribusi-rataan-sampel",
+    "distribusi-khi-kuadrat"
+   ],
+   "heading_id": "distribusi-t",
+   "source_refs": [
+    "slide-07b",
+    "walpole-9e"
+   ],
+   "outcome": "Menggunakan T = (X-bar - mu)/(S/sqrt(n)) dengan v = n - 1, sifat simetri t(1-alpha) = -t(alpha), dan Tabel A.4 untuk peluang dan nilai kritis."
+  },
+  {
+   "id": "distribusi-f",
+   "title": "Distribusi F (Tabel A.6)",
+   "group_id": "variansi",
+   "parent": null,
+   "prerequisites": [
+    "distribusi-khi-kuadrat"
+   ],
+   "heading_id": "distribusi-f",
+   "source_refs": [
+    "slide-07b",
+    "walpole-9e"
+   ],
+   "outcome": "Membentuk F dari dua variansi sampel bebas, membaca f(alpha)(v1, v2) dengan urutan derajat bebas yang benar, dan memakai f(1-alpha)(v1, v2) = 1/f(alpha)(v2, v1)."
+  },
+  {
+   "id": "peta-pemilihan-tabel",
+   "title": "Peta pemilihan statistik dan tabel",
+   "group_id": "sintesis",
+   "parent": null,
+   "prerequisites": [
+    "selisih-dua-rataan-sampel",
+    "distribusi-t",
+    "distribusi-f"
+   ],
+   "heading_id": "peta-pemilihan-tabel",
+   "source_refs": [
+    "walpole-9e"
+   ],
+   "outcome": "Memilih statistik uji, distribusi, derajat bebas, dan tabel yang tepat dari deskripsi soal."
+  }
+ ],
+ "propositions": [
+  {
+   "id": "p-statistik-random",
+   "text": "Karena nilai statistik hanya bergantung pada sampel acak yang terambil, statistik adalah variabel random dan memiliki distribusi peluang.",
+   "concept_id": "populasi-sampel-statistik",
+   "source_refs": [
+    "walpole-9e"
+   ]
+  },
+  {
+   "id": "p-def-sampling",
+   "text": "Distribusi peluang suatu statistik disebut distribusi sampling; bentuknya bergantung pada distribusi populasi, ukuran sampel, dan cara pengambilan sampel.",
+   "concept_id": "distribusi-sampling",
+   "source_refs": [
+    "walpole-9e",
+    "slide-07b"
+   ]
+  },
+  {
+   "id": "p-populasi-normal",
+   "text": "Sampel acak berukuran n diambil dari populasi normal dengan rataan mu dan variansi sigma^2.",
+   "concept_id": "distribusi-rataan-sampel",
+   "source_refs": [
+    "walpole-9e"
+   ]
+  },
+  {
+   "id": "p-reproduktif",
+   "text": "Kombinasi linear variabel normal yang saling bebas berdistribusi normal (sifat reproduktif, Teorema 7.11).",
+   "concept_id": "distribusi-rataan-sampel",
+   "source_refs": [
+    "walpole-9e"
+   ]
+  },
+  {
+   "id": "p-xbar-normal-eksak",
+   "text": "X-bar berdistribusi normal tepat dengan rataan mu dan variansi sigma^2/n untuk sembarang n.",
+   "concept_id": "distribusi-rataan-sampel",
+   "source_refs": [
+    "walpole-9e"
+   ]
+  },
+  {
+   "id": "p-variansi-hingga",
+   "text": "Populasi memiliki rataan mu dan variansi sigma^2 yang berhingga, dengan bentuk distribusi sembarang.",
+   "concept_id": "teorema-limit-pusat",
+   "source_refs": [
+    "walpole-9e"
+   ]
+  },
+  {
+   "id": "p-n-besar",
+   "text": "Ukuran sampel n cukup besar (pedoman buku: n >= 30 bila populasi tidak terlalu miring).",
+   "concept_id": "teorema-limit-pusat",
+   "source_refs": [
+    "walpole-9e"
+   ]
+  },
+  {
+   "id": "p-tlp",
+   "text": "Z = (X-bar - mu)/(sigma/sqrt(n)) berdistribusi hampir normal baku.",
+   "concept_id": "teorema-limit-pusat",
+   "source_refs": [
+    "walpole-9e",
+    "slide-07b"
+   ]
+  },
+  {
+   "id": "p-dua-sampel-bebas",
+   "text": "Dua sampel berukuran n1 dan n2 diambil secara bebas dari dua populasi dengan rataan mu1, mu2 dan variansi sigma1^2, sigma2^2.",
+   "concept_id": "selisih-dua-rataan-sampel",
+   "source_refs": [
+    "walpole-9e"
+   ]
+  },
+  {
+   "id": "p-selisih-normal",
+   "text": "X-bar1 - X-bar2 berdistribusi hampir normal dengan rataan mu1 - mu2 dan variansi sigma1^2/n1 + sigma2^2/n2.",
+   "concept_id": "selisih-dua-rataan-sampel",
+   "source_refs": [
+    "walpole-9e",
+    "slide-07b"
+   ]
+  },
+  {
+   "id": "p-s2-chi",
+   "text": "Jika S^2 adalah variansi sampel acak berukuran n dari populasi normal dengan variansi sigma^2, maka (n-1)S^2/sigma^2 berdistribusi khi-kuadrat dengan v = n - 1.",
+   "concept_id": "distribusi-khi-kuadrat",
+   "source_refs": [
+    "walpole-9e",
+    "slide-07b"
+   ]
+  },
+  {
+   "id": "p-z-v-bebas",
+   "text": "Z normal baku dan V khi-kuadrat dengan v derajat bebas saling bebas.",
+   "concept_id": "distribusi-t",
+   "source_refs": [
+    "walpole-9e"
+   ]
+  },
+  {
+   "id": "p-def-t",
+   "text": "T = Z/sqrt(V/v) berdistribusi t dengan v derajat bebas.",
+   "concept_id": "distribusi-t",
+   "source_refs": [
+    "walpole-9e",
+    "slide-07b"
+   ]
+  },
+  {
+   "id": "p-xbar-s2-bebas",
+   "text": "Pada sampel dari populasi normal, X-bar dan S^2 saling bebas.",
+   "concept_id": "distribusi-t",
+   "source_refs": [
+    "walpole-9e"
+   ]
+  },
+  {
+   "id": "p-t-rataan",
+   "text": "T = (X-bar - mu)/(S/sqrt(n)) berdistribusi t dengan v = n - 1 bila sampel berasal dari populasi normal.",
+   "concept_id": "distribusi-t",
+   "source_refs": [
+    "walpole-9e"
+   ]
+  },
+  {
+   "id": "p-u-v-bebas",
+   "text": "U dan V adalah variabel khi-kuadrat yang saling bebas dengan derajat bebas v1 dan v2.",
+   "concept_id": "distribusi-f",
+   "source_refs": [
+    "walpole-9e"
+   ]
+  },
+  {
+   "id": "p-def-f",
+   "text": "F = (U/v1)/(V/v2) berdistribusi F dengan derajat bebas (v1, v2).",
+   "concept_id": "distribusi-f",
+   "source_refs": [
+    "walpole-9e",
+    "slide-07b"
+   ]
+  },
+  {
+   "id": "p-dua-variansi-f",
+   "text": "Untuk dua sampel bebas dari populasi normal, F = (S1^2/sigma1^2)/(S2^2/sigma2^2) berdistribusi F dengan v1 = n1 - 1 dan v2 = n2 - 1.",
+   "concept_id": "distribusi-f",
+   "source_refs": [
+    "walpole-9e",
+    "slide-07b"
+   ]
+  },
+  {
+   "id": "p-f-resiprokal",
+   "text": "f(1-alpha)(v1, v2) = 1/f(alpha)(v2, v1), sehingga nilai ekor kiri F diperoleh dari Tabel A.6 dengan menukar derajat bebas.",
+   "concept_id": "distribusi-f",
+   "source_refs": [
+    "walpole-9e",
+    "slide-07b"
+   ]
+  },
+  {
+   "id": "p-tabel-a3-kiri",
+   "text": "Tabel A.3 memberikan luas di sebelah kiri z, yaitu P(Z < z).",
+   "concept_id": "tabel-normal-baku",
+   "source_refs": [
+    "walpole-9e"
+   ]
+  },
+  {
+   "id": "p-tabel-kanan",
+   "text": "Tabel A.4, A.5, dan A.6 memberikan nilai kritis yang meninggalkan luas alpha di sebelah KANAN.",
+   "concept_id": "peta-pemilihan-tabel",
+   "source_refs": [
+    "walpole-9e"
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "id": "c-xbar-normal",
+   "premises": [
+    "p-populasi-normal",
+    "p-reproduktif"
+   ],
+   "conclusion": "p-xbar-normal-eksak",
+   "source_refs": [
+    "walpole-9e"
+   ]
+  },
+  {
+   "id": "c-tlp",
+   "premises": [
+    "p-variansi-hingga",
+    "p-n-besar"
+   ],
+   "conclusion": "p-tlp",
+   "source_refs": [
+    "walpole-9e"
+   ]
+  },
+  {
+   "id": "c-selisih",
+   "premises": [
+    "p-dua-sampel-bebas",
+    "p-tlp",
+    "p-reproduktif"
+   ],
+   "conclusion": "p-selisih-normal",
+   "source_refs": [
+    "walpole-9e"
+   ]
+  },
+  {
+   "id": "c-t-dari-z-chi",
+   "premises": [
+    "p-z-v-bebas"
+   ],
+   "conclusion": "p-def-t",
+   "source_refs": [
+    "walpole-9e"
+   ]
+  },
+  {
+   "id": "c-t-rataan",
+   "premises": [
+    "p-populasi-normal",
+    "p-xbar-normal-eksak",
+    "p-s2-chi",
+    "p-xbar-s2-bebas",
+    "p-def-t"
+   ],
+   "conclusion": "p-t-rataan",
+   "source_refs": [
+    "walpole-9e"
+   ]
+  },
+  {
+   "id": "c-f-dari-chi",
+   "premises": [
+    "p-u-v-bebas"
+   ],
+   "conclusion": "p-def-f",
+   "source_refs": [
+    "walpole-9e"
+   ]
+  },
+  {
+   "id": "c-f-variansi",
+   "premises": [
+    "p-s2-chi",
+    "p-dua-sampel-bebas",
+    "p-def-f"
+   ],
+   "conclusion": "p-dua-variansi-f",
+   "source_refs": [
+    "walpole-9e"
+   ]
+  }
+ ],
+ "outline": [
+  "populasi-sampel-statistik",
+  "statistik-deskriptif-sampel",
+  "distribusi-sampling",
+  "tabel-normal-baku",
+  "distribusi-rataan-sampel",
+  "teorema-limit-pusat",
+  "selisih-dua-rataan-sampel",
+  "distribusi-khi-kuadrat",
+  "distribusi-t",
+  "distribusi-f",
+  "peta-pemilihan-tabel"
+ ]
+}

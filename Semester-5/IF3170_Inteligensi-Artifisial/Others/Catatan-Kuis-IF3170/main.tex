@@ -1,0 +1,61 @@
+% arara: pdflatex
+% arara: pdflatex
+\documentclass[11pt,a4paper]{article}
+\input{preamble.sty}
+
+\title{\vspace{-1.5cm}\textbf{\LARGE Catatan Kuis}\\[0.3em]
+  \Large IF3170 Inteligensi Artifisial\\[0.3em]
+  \normalsize Semester I Tahun Akademik 2026/2027}
+\author{Narendra Dharma Wistara M.\\13524044\\[1em]
+  Program Studi Teknik Informatika\\Institut Teknologi Bandung}
+\date{}
+
+\begin{document}
+\pagenumbering{gobble}
+\maketitle
+\vfill
+\begin{cmt}{Cara Menggunakan Catatan}
+Fokuskan belajar pada teks hijau dan rangkuman algoritma. Teks berlatar kuning
+merupakan pelengkap yang tetap berada dalam cakupan slide. Kerjakan contoh
+secara manual, terutama PEAS, hill-climbing, minimax--alpha-beta, dan CSP.
+\end{cmt}
+\vfill
+\clearpage
+
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\section{Informasi Kuis}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|L{0.3\textwidth}|Y|}\hline
+\textbf{Jenis evaluasi} & Kuis \\ \hline
+\textbf{Mata kuliah} & IF3170 Inteligensi Artifisial \\ \hline
+\textbf{Tanggal} & Belum diberikan \\ \hline
+\textbf{CPMK/CLO} & Belum diberikan \\ \hline
+\end{tabularx}
+\end{table}
+
+\section{Peta Materi}
+\begin{enumerate}
+  \item Pengantar Inteligensi Artifisial
+  \item Intelligent Agent
+  \item Beyond Classical Search
+  \item Adversarial Search
+  \item Constraint Satisfaction Problem
+\end{enumerate}
+
+\input{section/01-introduction-to-ai.tex}
+\clearpage
+\input{section/02-intelligent-agent.tex}
+\clearpage
+\input{section/03-beyond-classical-search.tex}
+\clearpage
+\input{section/04-adversarial-search.tex}
+\clearpage
+\input{section/05-constraint-satisfaction-problem.tex}
+
+\end{document}
+

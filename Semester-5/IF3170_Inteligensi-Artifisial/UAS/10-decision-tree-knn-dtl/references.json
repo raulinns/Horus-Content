@@ -1,0 +1,8 @@
+{
+  "schema_version": "learning-references/v1",
+  "sources": [
+    {"id":"slides-tree","type":"slides","title":"10a-Decision-Tree.pdf","authors":[],"year":2026,"url":null,"source_path":null,"content_hash":"sha256:31837eea83c44353ada490ebc4e61fecb26f0192af31803bf4d8e5cce2f34595","accessed_at":"2026-11-06","inspected_locations":["PDF pages 1-32, text extraction"],"notes":"IF3170 semester I 2026/2027; extraction does not fully recover graphical formulas."},
+    {"id":"slides-knn","type":"slides","title":"10b-k-Nearest-Neighbor.pdf","authors":[],"year":2026,"url":null,"source_path":null,"content_hash":"sha256:4b09dd16fb8ba8414fdfecd67144bcd6f8e9457f9884e22e3e1330dc93eab902","accessed_at":"2026-11-06","inspected_locations":["PDF pages 1-15, text extraction"],"notes":"IF3170 semester I 2026/2027; visual elements not all independently inspected."},
+    {"id":"slides-issues","type":"slides","title":"10c-Issues-in-Decision-Tree.pdf","authors":[],"year":2026,"url":null,"source_path":null,"content_hash":"sha256:15882552f79f57df0d441aa3ca3c8862086112f267b988fad5a1d50df7cea5f8","accessed_at":"2026-11-06","inspected_locations":["PDF pages 1-34, text extraction"],"notes":"IF3170 semester I 2026/2027; exercise solution and some graphical material not verified."}
+  ]
+}

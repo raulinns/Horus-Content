@@ -1,0 +1,673 @@
+{
+  "schema_version": "learning-graph/v1",
+  "entry_concept_id": "penaksiran-titik-interval",
+  "groups": [
+    {
+      "id": "konsep",
+      "title": "Konsep penaksiran"
+    },
+    {
+      "id": "satu-rataan",
+      "title": "Satu populasi: rataan dan pengamatan baru"
+    },
+    {
+      "id": "dua-rataan",
+      "title": "Dua populasi: selisih rataan"
+    },
+    {
+      "id": "proporsi",
+      "title": "Proporsi"
+    },
+    {
+      "id": "variansi",
+      "title": "Variansi dan rasio variansi"
+    },
+    {
+      "id": "sintesis",
+      "title": "Sintesis pemilihan rumus dan tabel"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "penaksiran-titik-interval",
+      "title": "Taksiran titik dan taksiran interval",
+      "group_id": "konsep",
+      "parent": null,
+      "prerequisites": [],
+      "heading_id": "penaksiran-titik-interval",
+      "source_refs": [
+        "slide-08",
+        "walpole-9e"
+      ],
+      "outcome": "Membedakan penaksir, taksiran titik, dan taksiran interval serta memasangkan parameter dengan penaksir alaminya."
+    },
+    {
+      "id": "sifat-penaksir",
+      "title": "Penaksir tak bias dan paling efisien",
+      "group_id": "konsep",
+      "parent": null,
+      "prerequisites": [
+        "penaksiran-titik-interval"
+      ],
+      "heading_id": "sifat-penaksir",
+      "source_refs": [
+        "slide-08",
+        "walpole-9e"
+      ],
+      "outcome": "Memeriksa ketakbiasan dengan E(penaksir) = parameter, menurunkan E(S^2) = sigma^2, dan membandingkan efisiensi melalui variansi."
+    },
+    {
+      "id": "selang-kepercayaan",
+      "title": "Selang kepercayaan dan tafsirannya",
+      "group_id": "konsep",
+      "parent": null,
+      "prerequisites": [
+        "penaksiran-titik-interval"
+      ],
+      "heading_id": "selang-kepercayaan",
+      "source_refs": [
+        "slide-08",
+        "walpole-9e"
+      ],
+      "outcome": "Menafsirkan 100(1 - alpha)% selang kepercayaan secara benar dan menerjemahkan tingkat kepercayaan menjadi alpha/2 untuk pembacaan tabel."
+    },
+    {
+      "id": "rataan-sigma-diketahui",
+      "title": "Rataan satu populasi, sigma diketahui",
+      "group_id": "satu-rataan",
+      "parent": null,
+      "prerequisites": [
+        "selang-kepercayaan"
+      ],
+      "heading_id": "rataan-sigma-diketahui",
+      "source_refs": [
+        "slide-08",
+        "walpole-9e"
+      ],
+      "outcome": "Menghitung selang z untuk mu, batas galat, ukuran sampel minimum (dibulatkan ke atas), dan batas satu sisi."
+    },
+    {
+      "id": "rataan-sigma-tidak-diketahui",
+      "title": "Rataan satu populasi, sigma tidak diketahui",
+      "group_id": "satu-rataan",
+      "parent": null,
+      "prerequisites": [
+        "rataan-sigma-diketahui"
+      ],
+      "heading_id": "rataan-sigma-tidak-diketahui",
+      "source_refs": [
+        "slide-08",
+        "walpole-9e"
+      ],
+      "outcome": "Menghitung selang t dengan v = n - 1, memahami selang sampel besar dan galat baku."
+    },
+    {
+      "id": "interval-prediksi",
+      "title": "Interval prediksi pengamatan baru",
+      "group_id": "satu-rataan",
+      "parent": null,
+      "prerequisites": [
+        "rataan-sigma-tidak-diketahui"
+      ],
+      "heading_id": "interval-prediksi",
+      "source_refs": [
+        "slide-08",
+        "walpole-9e"
+      ],
+      "outcome": "Menghitung interval prediksi untuk satu pengamatan baru dengan faktor sqrt(1 + 1/n) dan memakainya untuk deteksi pencilan."
+    },
+    {
+      "id": "limit-toleransi",
+      "title": "Limit toleransi (Tabel A.7)",
+      "group_id": "satu-rataan",
+      "parent": null,
+      "prerequisites": [
+        "interval-prediksi"
+      ],
+      "heading_id": "limit-toleransi",
+      "source_refs": [
+        "slide-08",
+        "walpole-9e"
+      ],
+      "outcome": "Membaca faktor k dari Tabel A.7, menghitung x-bar +/- ks, dan membedakan selang kepercayaan, prediksi, dan toleransi."
+    },
+    {
+      "id": "selisih-rataan",
+      "title": "Selisih dua rataan (sampel bebas)",
+      "group_id": "dua-rataan",
+      "parent": null,
+      "prerequisites": [
+        "rataan-sigma-tidak-diketahui"
+      ],
+      "heading_id": "selisih-rataan",
+      "source_refs": [
+        "slide-08",
+        "walpole-9e"
+      ],
+      "outcome": "Memilih dan menghitung selang untuk mu1 - mu2 pada tiga kasus: variansi diketahui, tidak diketahui tetapi sama (pooled), dan tidak diketahui serta tidak sama (Satterthwaite)."
+    },
+    {
+      "id": "observasi-berpasangan",
+      "title": "Observasi berpasangan",
+      "group_id": "dua-rataan",
+      "parent": null,
+      "prerequisites": [
+        "selisih-rataan"
+      ],
+      "heading_id": "observasi-berpasangan",
+      "source_refs": [
+        "slide-08",
+        "walpole-9e"
+      ],
+      "outcome": "Mengenali data berpasangan dan menghitung selang t untuk mu_D dari selisih d_i dengan v = n - 1."
+    },
+    {
+      "id": "proporsi-tunggal",
+      "title": "Proporsi satu populasi",
+      "group_id": "proporsi",
+      "parent": null,
+      "prerequisites": [
+        "rataan-sigma-diketahui"
+      ],
+      "heading_id": "proporsi-tunggal",
+      "source_refs": [
+        "slide-08",
+        "walpole-9e"
+      ],
+      "outcome": "Menghitung selang p dengan metode 1 (dan mengenali metode 2), batas galat, serta ukuran sampel dengan atau tanpa taksiran awal p."
+    },
+    {
+      "id": "selisih-proporsi",
+      "title": "Selisih dua proporsi",
+      "group_id": "proporsi",
+      "parent": null,
+      "prerequisites": [
+        "proporsi-tunggal"
+      ],
+      "heading_id": "selisih-proporsi",
+      "source_refs": [
+        "slide-08",
+        "walpole-9e"
+      ],
+      "outcome": "Menghitung selang untuk p1 - p2 dan menafsirkan apakah selang memuat nol."
+    },
+    {
+      "id": "variansi-tunggal",
+      "title": "Variansi satu populasi (Tabel A.5)",
+      "group_id": "variansi",
+      "parent": null,
+      "prerequisites": [
+        "selang-kepercayaan"
+      ],
+      "heading_id": "variansi-tunggal",
+      "source_refs": [
+        "slide-08",
+        "walpole-9e"
+      ],
+      "outcome": "Menghitung selang sigma^2 dan sigma dengan dua nilai khi-kuadrat yang tidak simetris dan memasangkannya pada batas yang benar."
+    },
+    {
+      "id": "rasio-variansi",
+      "title": "Rasio dua variansi (Tabel A.6)",
+      "group_id": "variansi",
+      "parent": null,
+      "prerequisites": [
+        "variansi-tunggal"
+      ],
+      "heading_id": "rasio-variansi",
+      "source_refs": [
+        "slide-08",
+        "walpole-9e"
+      ],
+      "outcome": "Menghitung selang sigma1^2/sigma2^2 dengan f(alpha/2)(v1, v2) dan f(alpha/2)(v2, v1), termasuk interpolasi tabel dan tafsiran terhadap angka 1."
+    },
+    {
+      "id": "peta-pemilihan-selang",
+      "title": "Peta pemilihan rumus dan tabel",
+      "group_id": "sintesis",
+      "parent": null,
+      "prerequisites": [
+        "limit-toleransi",
+        "observasi-berpasangan",
+        "selisih-proporsi",
+        "rasio-variansi",
+        "sifat-penaksir"
+      ],
+      "heading_id": "peta-pemilihan-selang",
+      "source_refs": [
+        "slide-08",
+        "walpole-9e"
+      ],
+      "outcome": "Dari deskripsi soal, menentukan parameter, kondisi, rumus, derajat bebas, dan tabel yang tepat."
+    }
+  ],
+  "propositions": [
+    {
+      "id": "e-def-tak-bias",
+      "text": "Statistik Theta-hat adalah penaksir tak bias bagi theta jika E(Theta-hat) = theta.",
+      "concept_id": "sifat-penaksir",
+      "source_refs": [
+        "walpole-9e",
+        "slide-08"
+      ]
+    },
+    {
+      "id": "e-identitas-jk",
+      "text": "Jumlah kuadrat (Xi - X-bar)^2 sama dengan jumlah kuadrat (Xi - mu)^2 dikurangi n(X-bar - mu)^2.",
+      "concept_id": "sifat-penaksir",
+      "source_refs": [
+        "walpole-9e"
+      ]
+    },
+    {
+      "id": "e-var-xi-xbar",
+      "text": "Var(Xi) = sigma^2 dan Var(X-bar) = sigma^2/n.",
+      "concept_id": "sifat-penaksir",
+      "source_refs": [
+        "walpole-9e"
+      ]
+    },
+    {
+      "id": "e-s2-tak-bias",
+      "text": "E(S^2) = sigma^2, sehingga S^2 dengan pembagi n - 1 adalah penaksir tak bias bagi sigma^2.",
+      "concept_id": "sifat-penaksir",
+      "source_refs": [
+        "walpole-9e",
+        "slide-08"
+      ]
+    },
+    {
+      "id": "e-pivot-z",
+      "text": "Dengan populasi normal atau n besar, Z = (X-bar - mu)/(sigma/sqrt(n)) berdistribusi (hampir) normal baku dan P(-z(alpha/2) < Z < z(alpha/2)) = 1 - alpha.",
+      "concept_id": "rataan-sigma-diketahui",
+      "source_refs": [
+        "walpole-9e"
+      ]
+    },
+    {
+      "id": "e-ci-z",
+      "text": "x-bar - z(alpha/2) sigma/sqrt(n) < mu < x-bar + z(alpha/2) sigma/sqrt(n) adalah 100(1 - alpha)% selang kepercayaan bagi mu bila sigma diketahui.",
+      "concept_id": "rataan-sigma-diketahui",
+      "source_refs": [
+        "walpole-9e",
+        "slide-08"
+      ]
+    },
+    {
+      "id": "e-pivot-t",
+      "text": "Untuk sampel dari populasi normal, T = (X-bar - mu)/(S/sqrt(n)) berdistribusi t dengan v = n - 1.",
+      "concept_id": "rataan-sigma-tidak-diketahui",
+      "source_refs": [
+        "walpole-9e"
+      ]
+    },
+    {
+      "id": "e-ci-t",
+      "text": "x-bar +/- t(alpha/2) s/sqrt(n) dengan v = n - 1 adalah 100(1 - alpha)% selang kepercayaan bagi mu bila sigma tidak diketahui.",
+      "concept_id": "rataan-sigma-tidak-diketahui",
+      "source_refs": [
+        "walpole-9e",
+        "slide-08"
+      ]
+    },
+    {
+      "id": "e-x0-bebas",
+      "text": "Pengamatan baru x0 bebas dari x-bar, sehingga Var(x0 - x-bar) = sigma^2 + sigma^2/n = sigma^2(1 + 1/n).",
+      "concept_id": "interval-prediksi",
+      "source_refs": [
+        "walpole-9e"
+      ]
+    },
+    {
+      "id": "e-pooled-sama",
+      "text": "Bila sigma1^2 = sigma2^2 tidak diketahui dan populasi normal, (X-bar1 - X-bar2 - (mu1 - mu2))/(Sp sqrt(1/n1 + 1/n2)) berdistribusi t dengan v = n1 + n2 - 2.",
+      "concept_id": "selisih-rataan",
+      "source_refs": [
+        "walpole-9e"
+      ]
+    },
+    {
+      "id": "e-pivot-chi",
+      "text": "Untuk sampel dari populasi normal, (n - 1)S^2/sigma^2 berdistribusi khi-kuadrat dengan v = n - 1 dan P(chi2(1-alpha/2) < X^2 < chi2(alpha/2)) = 1 - alpha.",
+      "concept_id": "variansi-tunggal",
+      "source_refs": [
+        "walpole-9e"
+      ]
+    },
+    {
+      "id": "e-ci-var",
+      "text": "(n - 1)s^2/chi2(alpha/2) < sigma^2 < (n - 1)s^2/chi2(1-alpha/2) adalah 100(1 - alpha)% selang kepercayaan bagi sigma^2.",
+      "concept_id": "variansi-tunggal",
+      "source_refs": [
+        "walpole-9e",
+        "slide-08"
+      ]
+    },
+    {
+      "id": "e-pivot-f",
+      "text": "Untuk dua sampel bebas dari populasi normal, F = (sigma2^2 S1^2)/(sigma1^2 S2^2) berdistribusi F dengan (v1, v2) = (n1 - 1, n2 - 1).",
+      "concept_id": "rasio-variansi",
+      "source_refs": [
+        "walpole-9e"
+      ]
+    },
+    {
+      "id": "e-f-resiprokal",
+      "text": "f(1-alpha/2)(v1, v2) = 1/f(alpha/2)(v2, v1).",
+      "concept_id": "rasio-variansi",
+      "source_refs": [
+        "walpole-9e",
+        "slide-08"
+      ]
+    },
+    {
+      "id": "e-ci-rasio",
+      "text": "(s1^2/s2^2)/f(alpha/2)(v1, v2) < sigma1^2/sigma2^2 < (s1^2/s2^2) f(alpha/2)(v2, v1) adalah 100(1 - alpha)% selang kepercayaan bagi rasio variansi.",
+      "concept_id": "rasio-variansi",
+      "source_refs": [
+        "walpole-9e",
+        "slide-08"
+      ]
+    },
+    {
+      "id": "e-p-tlp",
+      "text": "Untuk n besar, P-hat = X/n berdistribusi hampir normal dengan rataan p dan variansi pq/n.",
+      "concept_id": "proporsi-tunggal",
+      "source_refs": [
+        "walpole-9e"
+      ]
+    },
+    {
+      "id": "e-p-syarat",
+      "text": "n p-hat >= 5 dan n q-hat >= 5 sehingga p-hat dapat menggantikan p di bawah tanda akar dengan galat kecil.",
+      "concept_id": "proporsi-tunggal",
+      "source_refs": [
+        "walpole-9e"
+      ]
+    },
+    {
+      "id": "e-ci-p",
+      "text": "p-hat +/- z(alpha/2) sqrt(p-hat q-hat / n) adalah selang kepercayaan hampiran 100(1 - alpha)% bagi p (metode 1).",
+      "concept_id": "proporsi-tunggal",
+      "source_refs": [
+        "walpole-9e",
+        "slide-08"
+      ]
+    },
+    {
+      "id": "e-x0-normal",
+      "text": "Pengamatan baru x0 berasal dari populasi NORMAL yang sama dengan sampel (Teorema Limit Pusat tidak menolong untuk satu pengamatan).",
+      "concept_id": "interval-prediksi",
+      "source_refs": [
+        "walpole-9e"
+      ]
+    },
+    {
+      "id": "e-pi-z",
+      "text": "Bila sigma diketahui, x-bar +/- z(alpha/2) sigma sqrt(1 + 1/n) adalah 100(1 - alpha)% interval prediksi bagi x0.",
+      "concept_id": "interval-prediksi",
+      "source_refs": [
+        "walpole-9e",
+        "slide-08"
+      ]
+    },
+    {
+      "id": "e-pi-t",
+      "text": "Bila sigma tidak diketahui, x-bar +/- t(alpha/2) s sqrt(1 + 1/n) dengan v = n - 1 adalah 100(1 - alpha)% interval prediksi bagi x0.",
+      "concept_id": "interval-prediksi",
+      "source_refs": [
+        "walpole-9e",
+        "slide-08"
+      ]
+    },
+    {
+      "id": "e-tafsir-ci",
+      "text": "Pada pengambilan sampel berulang, 100(1 - alpha)% dari selang yang dibangun dengan prosedur yang sama memuat parameter; satu selang terhitung bukan pernyataan bahwa 100(1 - alpha)% data berada di dalamnya.",
+      "concept_id": "selang-kepercayaan",
+      "source_refs": [
+        "walpole-9e"
+      ]
+    },
+    {
+      "id": "e-alpha-tabel",
+      "text": "Selang dua sisi 100(1 - alpha)% memakai nilai kritis yang meninggalkan luas alpha/2 di kanan, misalnya 95% memakai z(0.025) = 1.96.",
+      "concept_id": "selang-kepercayaan",
+      "source_refs": [
+        "walpole-9e"
+      ]
+    },
+    {
+      "id": "e-tol",
+      "text": "Limit toleransi x-bar +/- ks, dengan k dari Tabel A.7 menurut n, gamma, dan 1 - alpha, memuat sedikitnya proporsi 1 - alpha populasi normal dengan kepercayaan 100(1 - gamma)%.",
+      "concept_id": "limit-toleransi",
+      "source_refs": [
+        "walpole-9e",
+        "slide-08"
+      ]
+    },
+    {
+      "id": "e-ci-dua-z",
+      "text": "Bila sigma1^2 dan sigma2^2 diketahui, (x-bar1 - x-bar2) +/- z(alpha/2) sqrt(sigma1^2/n1 + sigma2^2/n2) adalah 100(1 - alpha)% selang bagi mu1 - mu2.",
+      "concept_id": "selisih-rataan",
+      "source_refs": [
+        "walpole-9e",
+        "slide-08"
+      ]
+    },
+    {
+      "id": "e-ci-pooled",
+      "text": "Bila variansi tidak diketahui tetapi sama dan populasi normal, (x-bar1 - x-bar2) +/- t(alpha/2) s_p sqrt(1/n1 + 1/n2) dengan s_p^2 = ((n1-1)s1^2 + (n2-1)s2^2)/(n1 + n2 - 2) dan v = n1 + n2 - 2 adalah 100(1 - alpha)% selang bagi mu1 - mu2.",
+      "concept_id": "selisih-rataan",
+      "source_refs": [
+        "walpole-9e",
+        "slide-08"
+      ]
+    },
+    {
+      "id": "e-satt",
+      "text": "Bila variansi tidak diketahui dan tidak sama dan populasi normal, T' = (X-bar1 - X-bar2 - (mu1 - mu2))/sqrt(S1^2/n1 + S2^2/n2) berdistribusi hampir t dengan v Satterthwaite yang dibulatkan ke bawah.",
+      "concept_id": "selisih-rataan",
+      "source_refs": [
+        "walpole-9e"
+      ]
+    },
+    {
+      "id": "e-ci-satt",
+      "text": "(x-bar1 - x-bar2) +/- t(alpha/2) sqrt(s1^2/n1 + s2^2/n2) dengan v Satterthwaite dibulatkan ke bawah adalah selang hampiran 100(1 - alpha)% bagi mu1 - mu2.",
+      "concept_id": "selisih-rataan",
+      "source_refs": [
+        "walpole-9e",
+        "slide-08"
+      ]
+    },
+    {
+      "id": "e-pasang-d",
+      "text": "Pada observasi berpasangan, selisih d_i = x1i - x2i adalah sampel acak dari populasi normal selisih dengan rataan mu_D = mu1 - mu2.",
+      "concept_id": "observasi-berpasangan",
+      "source_refs": [
+        "walpole-9e"
+      ]
+    },
+    {
+      "id": "e-ci-pasang",
+      "text": "d-bar +/- t(alpha/2) s_d/sqrt(n) dengan v = n - 1 (n = banyak pasangan) adalah 100(1 - alpha)% selang bagi mu_D.",
+      "concept_id": "observasi-berpasangan",
+      "source_refs": [
+        "walpole-9e",
+        "slide-08"
+      ]
+    },
+    {
+      "id": "e-p12-syarat",
+      "text": "Dua sampel bebas dengan n1 p-hat1, n1 q-hat1, n2 p-hat2, n2 q-hat2 semuanya >= 5.",
+      "concept_id": "selisih-proporsi",
+      "source_refs": [
+        "walpole-9e"
+      ]
+    },
+    {
+      "id": "e-ci-p12",
+      "text": "(p-hat1 - p-hat2) +/- z(alpha/2) sqrt(p-hat1 q-hat1/n1 + p-hat2 q-hat2/n2) adalah selang hampiran 100(1 - alpha)% bagi p1 - p2.",
+      "concept_id": "selisih-proporsi",
+      "source_refs": [
+        "walpole-9e",
+        "slide-08"
+      ]
+    },
+    {
+      "id": "e-peta",
+      "text": "Pemilihan selang ditentukan oleh parameter yang ditaksir dan kondisi yang diketahui; tiap pasangan parameter-kondisi menentukan satu statistik pivot dan satu tabel (A.3, A.4, A.5, A.6, atau A.7).",
+      "concept_id": "peta-pemilihan-selang",
+      "source_refs": [
+        "walpole-9e"
+      ]
+    }
+  ],
+  "chains": [
+    {
+      "id": "ec-s2-tak-bias",
+      "premises": [
+        "e-def-tak-bias",
+        "e-identitas-jk",
+        "e-var-xi-xbar"
+      ],
+      "conclusion": "e-s2-tak-bias",
+      "source_refs": [
+        "walpole-9e"
+      ]
+    },
+    {
+      "id": "ec-ci-z",
+      "premises": [
+        "e-pivot-z"
+      ],
+      "conclusion": "e-ci-z",
+      "source_refs": [
+        "walpole-9e"
+      ]
+    },
+    {
+      "id": "ec-ci-t",
+      "premises": [
+        "e-pivot-t"
+      ],
+      "conclusion": "e-ci-t",
+      "source_refs": [
+        "walpole-9e"
+      ]
+    },
+    {
+      "id": "ec-ci-var",
+      "premises": [
+        "e-pivot-chi"
+      ],
+      "conclusion": "e-ci-var",
+      "source_refs": [
+        "walpole-9e"
+      ]
+    },
+    {
+      "id": "ec-ci-rasio",
+      "premises": [
+        "e-pivot-f",
+        "e-f-resiprokal"
+      ],
+      "conclusion": "e-ci-rasio",
+      "source_refs": [
+        "walpole-9e"
+      ]
+    },
+    {
+      "id": "ec-ci-p",
+      "premises": [
+        "e-p-tlp",
+        "e-p-syarat"
+      ],
+      "conclusion": "e-ci-p",
+      "source_refs": [
+        "walpole-9e"
+      ]
+    },
+    {
+      "id": "ec-pi-z",
+      "premises": [
+        "e-x0-bebas",
+        "e-x0-normal"
+      ],
+      "conclusion": "e-pi-z",
+      "source_refs": [
+        "walpole-9e"
+      ]
+    },
+    {
+      "id": "ec-pi-t",
+      "premises": [
+        "e-x0-bebas",
+        "e-x0-normal",
+        "e-pivot-t"
+      ],
+      "conclusion": "e-pi-t",
+      "source_refs": [
+        "walpole-9e"
+      ]
+    },
+    {
+      "id": "ec-ci-pooled",
+      "premises": [
+        "e-pooled-sama"
+      ],
+      "conclusion": "e-ci-pooled",
+      "source_refs": [
+        "walpole-9e"
+      ]
+    },
+    {
+      "id": "ec-ci-satt",
+      "premises": [
+        "e-satt"
+      ],
+      "conclusion": "e-ci-satt",
+      "source_refs": [
+        "walpole-9e"
+      ]
+    },
+    {
+      "id": "ec-ci-pasang",
+      "premises": [
+        "e-pasang-d",
+        "e-pivot-t"
+      ],
+      "conclusion": "e-ci-pasang",
+      "source_refs": [
+        "walpole-9e"
+      ]
+    },
+    {
+      "id": "ec-ci-p12",
+      "premises": [
+        "e-p12-syarat",
+        "e-p-tlp"
+      ],
+      "conclusion": "e-ci-p12",
+      "source_refs": [
+        "walpole-9e"
+      ]
+    }
+  ],
+  "outline": [
+    "penaksiran-titik-interval",
+    "sifat-penaksir",
+    "selang-kepercayaan",
+    "rataan-sigma-diketahui",
+    "rataan-sigma-tidak-diketahui",
+    "interval-prediksi",
+    "limit-toleransi",
+    "selisih-rataan",
+    "observasi-berpasangan",
+    "proporsi-tunggal",
+    "selisih-proporsi",
+    "variansi-tunggal",
+    "rasio-variansi",
+    "peta-pemilihan-selang"
+  ]
+}

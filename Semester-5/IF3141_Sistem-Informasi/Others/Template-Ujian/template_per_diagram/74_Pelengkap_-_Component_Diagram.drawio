@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device"><diagram id="single-74" name="74 Pelengkap - Component Diagram"><mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2" value="74 Pelengkap - Component Diagram" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="25" width="1320" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="Sumber: Bab 4.2, hal. 42 (disebut) | Ganti teks [dalam kurung] sesuai kasus." style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontStyle=0;fontColor=#667085;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="72" width="1320" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="Pelengkap: PDF menyebut component sebagai deliverable, tanpa contoh rinci. Kotak mewakili komponen, panah dependency menunjukkan komponen yang dibutuhkan. Isi interface bila diperlukan." style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;fontSize=13;fontStyle=0;fontColor=#475467;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="890" width="1320" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="«component»&#10;[Frontend]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#e8f0fe;spacing=10;" parent="1" vertex="1">
+          <mxGeometry x="100" y="300" width="330" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="«component»&#10;[Backend / service]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#e8f5e9;spacing=10;" parent="1" vertex="1">
+          <mxGeometry x="530" y="300" width="330" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="«component»&#10;[Storage / database]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#fff3e0;spacing=10;" parent="1" vertex="1">
+          <mxGeometry x="960" y="300" width="330" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=12;dashed=1;endArrow=open;" edge="1" parent="1" source="c5" target="c6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" value="" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=12;dashed=1;endArrow=open;" edge="1" parent="1" source="c6" target="c7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram></mxfile>

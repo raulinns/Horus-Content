@@ -1,0 +1,42 @@
+% Material ID: 01a
+% Source: ../../Materi/01a-Introduction.pdf, slides 2--9.
+
+\section{Pengantar Mata Kuliah}
+
+\subsection{Tujuan dan Cakupan}
+Mata kuliah ini membahas pembangunan aplikasi berbasis Internet dari sisi client dan
+server. Tujuannya bukan hanya membuat halaman yang dapat ditampilkan, tetapi memahami
+komunikasi, pemrosesan data, kualitas aplikasi, serta pilihan teknologi yang membentuk
+web modern. Slide pengantar mencantumkan HTTP, HTML, CSS, JavaScript, server-side,
+data access, AJAX, web service, GraphQL, keamanan, performa, pengujian, usability,
+microservice, dan cloud sebagai peta topik.
+
+\begin{table}[H]
+\centering\small
+\caption{Peta hubungan topik UTS.}
+\begin{tabular}{P{0.24\textwidth}P{0.62\textwidth}}
+\toprule
+\textbf{Lapisan} & \textbf{Peran} \\
+\midrule
+Internet App & Menjelaskan sistem terdistribusi dan komponen aplikasi. \\
+HTTP & Menentukan bentuk pertukaran request--response. \\
+HTML dan CSS & Membentuk struktur dan tampilan halaman. \\
+JavaScript dan AJAX & Menambah perilaku, event, serta komunikasi background. \\
+Server-side dan Go & Memproses request, data, dan response di server. \\
+REST API dan GraphQL & Mendesain kontrak layanan yang digunakan client. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Kualitas Aplikasi Web}
+Keputusan teknis harus mempertimbangkan keamanan, performa, usability, dan kemampuan
+berkembang. Misalnya, validasi di client dapat memberi umpan balik cepat, tetapi server
+tetap harus memvalidasi ulang karena client tidak dapat dipercaya. Caching dapat
+mengurangi latency dan beban, tetapi data yang tidak tepat diberi kebijakan cache dapat
+menjadi basi atau bocor. Jadi, fitur tidak dipilih terpisah dari konteks kualitasnya.
+
+\subsection{Aktivitas dan Batas Catatan}
+Slide pengantar menyebut aktivitas kuliah, tugas berkelanjutan, kuis, UTS, dan UAS.
+Catatan ini memfokuskan materi teknis pada seluruh PDF di folder \texttt{Materi/};
+detail jadwal, kanal komunikasi, dan kebijakan kelas tidak dijadikan bahan teknis
+karena tidak membantu menjelaskan konsep pembangunan aplikasi.

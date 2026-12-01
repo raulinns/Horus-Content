@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "order": {
+    "materials": [
+      "distribusi-sampel",
+      "estimasi-parameter-populasi",
+      "pengujian-hipotesis",
+      "simple-linear-regression",
+      "cheat-sheet-rumus"
+    ],
+    "demos": []
+  }
+}

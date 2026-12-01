@@ -1,0 +1,63 @@
+\section{Adversarial Search}
+
+\subsection{Formulasi Game Search}
+
+Adversarial search melibatkan agent dengan tujuan yang berlawanan. Materi
+memusatkan perhatian pada game deterministic, fully observable, dan turn-taking.
+Masalah game dirumuskan dengan:
+
+\begin{description}
+  \item[Initial state:] posisi awal;
+  \item[Player\((s)\):] pemain yang mendapat giliran pada state \(s\);
+  \item[Actions\((s)\):] legal moves;
+  \item[Result\((s,a)\):] state setelah action \(a\);
+  \item[Terminal-Test\((s)\):] apakah permainan berakhir;
+  \item[Utility\((s,p)\):] nilai terminal bagi pemain \(p\).
+\end{description}
+
+Game tree memiliki node berupa game state dan edge berupa move. Dalam contoh
+tic-tac-toe, utility terminal dapat berupa \(+1\) menang, \(0\) seri, dan \(-1\)
+kalah.
+
+\subsection{Minimax}
+
+MAX memilih nilai terbesar, sedangkan MIN diasumsikan memilih nilai terkecil bagi
+MAX. Nilai terminal dipropagasikan ke atas:
+\[
+V(s)=
+\begin{cases}
+\operatorname{Utility}(s), & s\text{ terminal},\\
+\max_{a\in Actions(s)}V(Result(s,a)), & Player(s)=MAX,\\
+\min_{a\in Actions(s)}V(Result(s,a)), & Player(s)=MIN.
+\end{cases}
+\]
+
+Minimax complete jika tree finite dan optimal terhadap optimal opponent. Dengan
+branching factor \(b\) dan kedalaman maksimum \(m\), time complexity
+\(O(b^m)\). Depth-first exploration membutuhkan ruang linear terhadap kedalaman
+dengan penyimpanan successor; slide merangkum space sebagai \(O(bm)\).
+
+\subsection{Alpha--Beta Pruning}
+
+Alpha--beta menghasilkan move yang sama dengan minimax, tetapi tidak mengevaluasi
+branch yang tidak mungkin memengaruhi keputusan akhir.
+
+\begin{description}
+  \item[\(\alpha\):] nilai terbaik (terbesar) yang sudah dapat dijamin MAX.
+  \item[\(\beta\):] nilai terbaik (terkecil) yang sudah dapat dijamin MIN.
+\end{description}
+
+Pada node MAX, perbarui \(\alpha\leftarrow\max(\alpha,v)\). Pada node MIN,
+perbarui \(\beta\leftarrow\min(\beta,v)\). Branch dapat dipangkas saat
+\(\alpha\ge\beta\), karena ancestor telah memiliki pilihan yang tidak lebih buruk.
+
+\begin{warningbox}{Cara Mengerjakan Tree}
+Tentukan urutan kunjungan, tulis nilai \(\alpha\) dan \(\beta\) setiap kali
+berubah, lalu tandai branch tepat ketika \(\alpha\ge\beta\). Nilai node yang
+dipangkas tidak perlu ditebak.
+\end{warningbox}
+
+Efektivitas pruning bergantung pada move ordering; mencoba move terbaik lebih
+awal menghasilkan lebih banyak cutoff. \tambahan{Multiplayer minimax} memperluas
+utility menjadi vektor untuk beberapa pemain.
+

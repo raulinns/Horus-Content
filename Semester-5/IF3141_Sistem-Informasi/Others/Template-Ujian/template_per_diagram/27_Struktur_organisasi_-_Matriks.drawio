@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device"><diagram id="single-27" name="27 Struktur organisasi - Matriks"><mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2" value="27 Struktur organisasi - Matriks" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="25" width="1320" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="Sumber: Bab 1.2 dan 6.2, hal. 9, 97 | Ganti teks [dalam kurung] sesuai kasus." style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontStyle=0;fontColor=#667085;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="72" width="1320" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="Garis penuh = pelaporan fungsional, garis putus-putus = koordinasi/pelaporan proyek. Jelaskan siapa berwenang ketika prioritas proyek dan fungsi berbeda." style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;fontSize=13;fontStyle=0;fontColor=#475467;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="890" width="1320" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="[CEO / direktur]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#e8f0fe;spacing=10;" parent="1" vertex="1">
+          <mxGeometry x="570" y="135" width="280" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="[Manajer fungsi 1]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#e8f0fe;spacing=10;" parent="1" vertex="1">
+          <mxGeometry x="430" y="280" width="245" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="[Manajer fungsi 2]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#e8f5e9;spacing=10;" parent="1" vertex="1">
+          <mxGeometry x="730" y="280" width="245" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="[Manajer fungsi 3]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#fff3e0;spacing=10;" parent="1" vertex="1">
+          <mxGeometry x="1030" y="280" width="245" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" value="" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=12;endArrow=none;" edge="1" parent="1" source="c5" target="c6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" value="" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=12;endArrow=none;" edge="1" parent="1" source="c5" target="c7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" value="" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=12;endArrow=none;" edge="1" parent="1" source="c5" target="c8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" value="[Manajer proyek 1]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#fff3e0;spacing=10;" parent="1" vertex="1">
+          <mxGeometry x="55" y="475" width="250" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" value="[Tim 1 / fungsi 1]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#ffffff;spacing=10;" parent="1" vertex="1">
+          <mxGeometry x="430" y="475" width="245" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" value="" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=12;endArrow=none;" edge="1" parent="1" source="c6" target="c13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" value="" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=12;dashed=1;endArrow=none;" edge="1" parent="1" source="c12" target="c13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" value="[Tim 1 / fungsi 2]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#ffffff;spacing=10;" parent="1" vertex="1">
+          <mxGeometry x="730" y="475" width="245" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" value="" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=12;endArrow=none;" edge="1" parent="1" source="c7" target="c16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" value="" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=12;dashed=1;endArrow=none;" edge="1" parent="1" source="c12" target="c16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" value="[Tim 1 / fungsi 3]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#ffffff;spacing=10;" parent="1" vertex="1">
+          <mxGeometry x="1030" y="475" width="245" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" value="" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=12;endArrow=none;" edge="1" parent="1" source="c8" target="c19">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" value="" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=12;dashed=1;endArrow=none;" edge="1" parent="1" source="c12" target="c19">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" value="[Manajer proyek 2]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#fff3e0;spacing=10;" parent="1" vertex="1">
+          <mxGeometry x="55" y="655" width="250" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" value="[Tim 2 / fungsi 1]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#ffffff;spacing=10;" parent="1" vertex="1">
+          <mxGeometry x="430" y="655" width="245" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" value="" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=12;endArrow=none;" edge="1" parent="1" source="c6" target="c23">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" value="" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=12;dashed=1;endArrow=none;" edge="1" parent="1" source="c22" target="c23">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" value="[Tim 2 / fungsi 2]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#ffffff;spacing=10;" parent="1" vertex="1">
+          <mxGeometry x="730" y="655" width="245" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" value="" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=12;endArrow=none;" edge="1" parent="1" source="c7" target="c26">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" value="" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=12;dashed=1;endArrow=none;" edge="1" parent="1" source="c22" target="c26">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" value="[Tim 2 / fungsi 3]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#ffffff;spacing=10;" parent="1" vertex="1">
+          <mxGeometry x="1030" y="655" width="245" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" value="" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=12;endArrow=none;" edge="1" parent="1" source="c8" target="c29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" value="" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=12;dashed=1;endArrow=none;" edge="1" parent="1" source="c22" target="c29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram></mxfile>

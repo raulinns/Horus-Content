@@ -1,0 +1,899 @@
+\section{React}
+
+React adalah pustaka JavaScript open-source yang dikembangkan oleh Meta untuk
+membangun antarmuka pengguna (UI) yang deklaratif, berbasis komponen, dan efisien.
+Subtopik ini membahas fondasi filosofi React, komponen fungsional, aliran data,
+Hooks, pola rendering, ekosistem pendukung, arsitektur modern, serta perbandingan
+dengan framework front-end lainnya. Pemahaman yang utuh terhadap React menjadi
+prasyarat untuk membahas routing, state management, dan styling pada subtopik
+berikutnya.
+
+\subsection{Outline Lengkap}
+
+\begin{enumerate}
+    \item Filosofi dan Arsitektur Inti React
+    \begin{enumerate}
+        \item R1 -- [F] Pendekatan Deklaratif (Declarative UI)
+        \item R2 -- [F] Arsitektur Berbasis Komponen (Component-Based)
+        \item R3 -- [F] JavaScript XML (JSX)
+        \item R4 -- [F] Virtual DOM dan Reconciliation (Diffing)
+        \item R5 -- [F] Unidirectional Data Flow
+    \end{enumerate}
+    \item Komponen Fungsional dan Aliran Data Dasar
+    \begin{enumerate}
+        \item R6 -- [F] Komponen Fungsional (Functional Components)
+        \item R7 -- [F] Props (Properties)
+        \item R8 -- [F] State (Status Lokal)
+        \item R9 -- [F] Event Handling (Penanganan Acara)
+        \item R10 -- [T] React Context API
+        \item R11 -- [T] Controlled vs Uncontrolled Components
+        \item R12 -- [F] Lifting State Up
+        \item R13 -- [F] Composition vs Inheritance
+    \end{enumerate}
+    \item React Hooks
+    \begin{enumerate}
+        \item R14 -- [F] Konsep Dasar dan Aturan Hooks (Rules of Hooks)
+        \item R15 -- [F] useState
+        \item R16 -- [F] useEffect
+        \item R17 -- [T] useContext
+        \item R18 -- [T] useRef
+        \item R19 -- [T] useReducer
+        \item R20 -- [T] useMemo dan useCallback
+        \item R21 -- [T] Custom Hooks
+    \end{enumerate}
+    \item Rendering dan Struktur Tampilan
+    \begin{enumerate}
+        \item R22 -- [F] Conditional Rendering
+        \item R23 -- [F] List \& Keys
+        \item R24 -- [T] React Fragment
+    \end{enumerate}
+    \item Pola Komponen Lanjut
+    \begin{enumerate}
+        \item R25 -- [T] Lifecycle Methods (Komponen Kelas)
+        \item R26 -- [T] Higher-Order Components (HOC)
+        \item R27 -- [T] Render Props
+    \end{enumerate}
+    \item Ekosistem Pendukung React
+    \begin{enumerate}
+        \item R28 -- [T] Manajemen Routing: React Router
+        \item R29 -- [T] State Management: Context API, Zustand, Jotai/Recoil, Redux Toolkit, MobX
+        \item R30 -- [T] Data Fetching: TanStack Query, SWR
+        \item R31 -- [T] Form Handling: React Hook Form, Formik
+        \item R32 -- [T] Testing: Vitest/Jest, React Testing Library, Playwright
+    \end{enumerate}
+    \item Arsitektur React Modern dan Meta-Frameworks
+    \begin{enumerate}
+        \item R33 -- [T] React 19 dan Fitur Baru: React Compiler, Actions \& Hooks Baru
+        \item R34 -- [T] React Server Components (RSC) dan Direktif `use client' / `use server'
+        \item R35 -- [T] Hydration, Error Boundaries, Suspense, Portals
+        \item R36 -- [T] Meta-Frameworks: Next.js, Remix, Astro
+        \item R37 -- [T] React Native
+    \end{enumerate}
+    \item Perbandingan dengan Framework Lain
+    \begin{enumerate}
+        \item [T] Perbandingan React dengan Framework Lain
+    \end{enumerate}
+\end{enumerate}
+
+\subsection{Outline Materi Fundamental}
+
+\begin{enumerate}
+    \item Filosofi dan Arsitektur Inti React
+    \begin{enumerate}
+        \item R1 -- [F] Pendekatan Deklaratif (Declarative UI)
+        \item R2 -- [F] Arsitektur Berbasis Komponen (Component-Based)
+        \item R3 -- [F] JavaScript XML (JSX)
+        \item R4 -- [F] Virtual DOM dan Reconciliation (Diffing)
+        \item R5 -- [F] Unidirectional Data Flow
+    \end{enumerate}
+    \item Komponen Fungsional dan Aliran Data Dasar
+    \begin{enumerate}
+        \item R6 -- [F] Komponen Fungsional (Functional Components)
+        \item R7 -- [F] Props (Properties)
+        \item R8 -- [F] State (Status Lokal)
+        \item R9 -- [F] Event Handling (Penanganan Acara)
+        \item R12 -- [F] Lifting State Up
+        \item R13 -- [F] Composition vs Inheritance
+    \end{enumerate}
+    \item React Hooks
+    \begin{enumerate}
+        \item R14 -- [F] Konsep Dasar dan Aturan Hooks (Rules of Hooks)
+        \item R15 -- [F] useState
+        \item R16 -- [F] useEffect
+    \end{enumerate}
+    \item Rendering dan Struktur Tampilan
+    \begin{enumerate}
+        \item R22 -- [F] Conditional Rendering
+        \item R23 -- [F] List \& Keys
+    \end{enumerate}
+\end{enumerate}
+
+\subsection{Outline Materi Tambahan}
+
+\begin{enumerate}
+    \item Komponen Fungsional dan Aliran Data Dasar
+    \begin{enumerate}
+        \item R10 -- [T] React Context API
+        \item R11 -- [T] Controlled vs Uncontrolled Components
+    \end{enumerate}
+    \item React Hooks
+    \begin{enumerate}
+        \item R17 -- [T] useContext
+        \item R18 -- [T] useRef
+        \item R19 -- [T] useReducer
+        \item R20 -- [T] useMemo dan useCallback
+        \item R21 -- [T] Custom Hooks
+    \end{enumerate}
+    \item Rendering dan Struktur Tampilan
+    \begin{enumerate}
+        \item R24 -- [T] React Fragment
+    \end{enumerate}
+    \item Pola Komponen Lanjut
+    \begin{enumerate}
+        \item R25 -- [T] Lifecycle Methods (Komponen Kelas)
+        \item R26 -- [T] Higher-Order Components (HOC)
+        \item R27 -- [T] Render Props
+    \end{enumerate}
+    \item Ekosistem Pendukung React
+    \begin{enumerate}
+        \item R28 -- [T] Manajemen Routing: React Router
+        \item R29 -- [T] State Management: Context API, Zustand, Jotai/Recoil, Redux Toolkit, MobX
+        \item R30 -- [T] Data Fetching: TanStack Query, SWR
+        \item R31 -- [T] Form Handling: React Hook Form, Formik
+        \item R32 -- [T] Testing: Vitest/Jest, React Testing Library, Playwright
+    \end{enumerate}
+    \item Arsitektur React Modern dan Meta-Frameworks
+    \begin{enumerate}
+        \item R33 -- [T] React 19 dan Fitur Baru: React Compiler, Actions \& Hooks Baru
+        \item R34 -- [T] React Server Components (RSC) dan Direktif `use client' / `use server'
+        \item R35 -- [T] Hydration, Error Boundaries, Suspense, Portals
+        \item R36 -- [T] Meta-Frameworks: Next.js, Remix, Astro
+        \item R37 -- [T] React Native
+    \end{enumerate}
+    \item Perbandingan dengan Framework Lain
+    \begin{enumerate}
+        \item [T] Perbandingan React dengan Framework Lain
+    \end{enumerate}
+\end{enumerate}
+
+\subsection{Tabel Prioritas Konsep}
+
+\begin{table}[H]
+\centering
+\caption{Prioritas Konsep React -- Fundamental}
+\begin{tabularx}{\textwidth}{|c|R|c|R|}
+\hline
+\textbf{Kode} & \textbf{Konsep} & \textbf{Kedalaman} & \textbf{Prasyarat} \\
+\hline
+R1 & Pendekatan Deklaratif (Declarative UI) & Detail & - \\
+R2 & Arsitektur Berbasis Komponen (Component-Based) & Detail & - \\
+R3 & JavaScript XML (JSX) & Detail & R1, R2 \\
+R4 & Virtual DOM dan Reconciliation (Diffing) & Sedang & R1, R3 \\
+R5 & Unidirectional Data Flow & Detail & R2, R6, R7 \\
+R6 & Komponen Fungsional (Functional Components) & Detail & R1, R2, R3 \\
+R7 & Props (Properties) & Detail & R6 \\
+R8 & State (Status Lokal) & Detail & R6, R7 \\
+R9 & Event Handling (Penanganan Acara) & Sedang & R6, R8 \\
+R12 & Lifting State Up & Sedang & R5, R8 \\
+R13 & Composition vs Inheritance & Sedang & R2, R7 \\
+R14 & Konsep Dasar dan Aturan Hooks (Rules of Hooks) & Sedang & R6, R8 \\
+R15 & useState & Detail & R6, R14 \\
+R16 & useEffect & Detail & R6, R14, R15 \\
+R22 & Conditional Rendering & Sedang & R3, R8 \\
+R23 & List \& Keys & Sedang & R3, R4, R7 \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Prioritas Konsep React -- Tambahan}
+\small
+\begin{tabularx}{\textwidth}{|c|R|c|R|}
+\hline
+\textbf{Kode} & \textbf{Konsep} & \textbf{Kedalaman} & \textbf{Prasyarat} \\
+\hline
+R10 & React Context API & Singkat & R5, R7, R17 \\
+R11 & Controlled vs Uncontrolled Components & Singkat & R8, R18 \\
+R17 & useContext & Singkat & R5, R10 \\
+R18 & useRef & Singkat & R6, R14 \\
+R19 & useReducer & Singkat & R8, R15 \\
+R20 & useMemo dan useCallback & Singkat & R6, R15, R16 \\
+R21 & Custom Hooks & Singkat & R14, R15, R16 \\
+R24 & React Fragment & Singkat & R3, R6 \\
+R25 & Lifecycle Methods (Komponen Kelas) & Singkat & R6 \\
+R26 & Higher-Order Components (HOC) & Singkat & R6, R7 \\
+R27 & Render Props & Singkat & R6, R7 \\
+R28 & Manajemen Routing: React Router & Singkat & R6, R36 \\
+R29 & State Management: Context API, Zustand, Jotai/Recoil, Redux Toolkit, MobX & Singkat & R5, R8, R10, R17 \\
+R30 & Data Fetching: TanStack Query, SWR & Singkat & R16, R36 \\
+R31 & Form Handling: React Hook Form, Formik & Singkat & R8, R9, R11 \\
+R32 & Testing: Vitest/Jest, React Testing Library, Playwright & Singkat & R6, R8, R15, R16 \\
+R33 & React 19 dan Fitur Baru: React Compiler, Actions \& Hooks Baru & Singkat & R6, R14, R16 \\
+R34 & React Server Components (RSC) dan Direktif `use client' / `use server' & Singkat & R3, R6, R36 \\
+R35 & Hydration, Error Boundaries, Suspense, Portals & Singkat & R4, R6, R16, R34 \\
+R36 & Meta-Frameworks: Next.js, Remix, Astro & Singkat & R1--R8, R34 \\
+R37 & React Native & Singkat & R1--R8, R14--R16 \\
+- & Perbandingan React dengan Framework Lain & Singkat & R1--R8, R33--R36 \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{[F] Pendekatan Deklaratif (Declarative UI)}
+
+\begin{jawab}[Inti Konsep.]
+Pendekatan deklaratif adalah paradigma pemrograman di mana pengembang mendeskripsikan
+``seperti apa'' antarmuka pengguna pada setiap \textit{state}, dan React yang mengurus
+``bagaimana'' cara memperbarui DOM agar sesuai dengan deskripsi tersebut.
+\end{jawab}
+
+\textbf{Definisi.} \textit{Declarative UI} adalah paradigma di mana pengembang cukup mendeskripsikan secara eksplisit bentuk antarmuka pengguna untuk setiap kemungkinan \textit{state}, tanpa perlu menuliskan instruksi langkah demi langkah untuk memanipulasi DOM. React kemudian bertanggung jawab menyinkronkan tampilan dengan data. Pendekatan ini berlawanan dengan pemrograman imperatif, di mana pengembang harus secara manual mencari elemen, membuat node, menyetel teks, dan menyisipkannya ke DOM.
+
+\textbf{Kegunaan.} Pendekatan deklaratif membuat kode lebih mudah diprediksi dan di-\textit{debug} karena tampilan selalu merupakan fungsi dari \textit{state}. Ia mengurangi kompleksitas logika visual, mencegah inkonsistensi antarmuka, dan memungkinkan pembaruan otomatis serta efisien melalui mekanisme internal React.
+
+\textbf{Cara Menggunakan.} Ubah pola pikir dari ``menginstruksikan peramban'' menjadi ``menggambarkan hasil akhir''. Deklarasikan \textit{state} di dalam komponen, tulis struktur UI sebagai fungsi dari \textit{state}, lalu perbarui \textit{state} saat terjadi interaksi. React akan secara otomatis memproses ulang komponen dan memperbarui DOM nyata.
+
+\begin{lstlisting}[language=JavaScript, caption={Contoh Declarative UI}]
+import { useState } from 'react';
+
+function UserAuthentication() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  return (
+    <div>
+      {isLoggedIn ? (
+        <p>Selamat datang, Anda telah berhasil login!</p>
+      ) : (
+        <button onClick={() => setIsLoggedIn(true)}>
+          Sign in
+        </button>
+      )}
+    </div>
+  );
+}
+\end{lstlisting}
+
+\textbf{Penjelasan Kode.} Komponen \texttt{UserAuthentication} mendeklarasikan \textit{state} \texttt{isLoggedIn}. Blok \texttt{return} secara deklaratif menyatakan bahwa jika \texttt{isLoggedIn} bernilai \texttt{true} maka tampilkan teks sapaan, dan jika \texttt{false} tampilkan tombol. Ketika tombol diklik, \texttt{setIsLoggedIn(true)} memperbarui \textit{state}; React kemudian menghapus tombol lama dan merender elemen teks baru tanpa instruksi DOM manual.
+
+\textbf{Sintaks/Template.} Pendekatan deklaratif di React sangat bergantung pada JSX dan \textit{conditional rendering}. Dua pola yang paling sering digunakan adalah operator ternary \texttt{kondisi ? <HasilBenar /> : <HasilSalah />} untuk dua cabang, dan operator logika AND \texttt{kondisi \&\& <Elemen />} untuk menampilkan elemen hanya jika syarat terpenuhi.
+
+\subsection{[F] Arsitektur Berbasis Komponen (Component-Based)}
+
+\begin{jawab}[Inti Konsep.]
+Arsitektur berbasis komponen memecah UI menjadi unit-unit kecil yang mandiri,
+dapat digunakan kembali, dan merangkum struktur serta perilakunya dalam satu
+antarmuka yang jelas.
+\end{jawab}
+
+\textbf{Definisi.} \textit{Component-Based Architecture} adalah paradigma di mana antarmuka pengguna yang besar dipecah menjadi entitas-entitas modular yang disebut komponen. Setiap komponen di React merangkum struktur (\textit{markup}), perilaku (logika dan interaksi), serta \textit{state}-nya sendiri dalam satu antarmuka yang terenkapsulasi.
+
+\textbf{Kegunaan.} Komponen memungkinkan penggunaan kembali kode (\textit{reusability}), enkapsulasi yang jelas sehingga lebih mudah di-\textit{debug}, serta komposisi di atas pewarisan (\textit{composition over inheritance}). Arsitektur ini juga mempermudah kolaborasi tim dan pembangunan sistem desain karena desainer dan pengembang memiliki kosakata bersama seperti \texttt{Button}, \texttt{Modal}, atau \texttt{CheckoutForm}.
+
+\textbf{Cara Menggunakan.} Pada React modern, komponen diimplementasikan sebagai fungsi JavaScript. Langkah-langkahnya: deklarasikan fungsi, gunakan JSX untuk mengembalikan kerangka UI, terima \textit{props} jika komponen membutuhkan input dari luar, gunakan \textit{Hooks} seperti \texttt{useState} untuk data internal yang berubah, lalu susun komponen tersebut di dalam komponen lain untuk merakit halaman.
+
+\begin{lstlisting}[language=JavaScript, caption={Contoh Komponen dengan Props dan State}]
+import { useState } from "react";
+
+type TodoItemProps = {
+  title: string;
+  isDone: boolean;
+};
+
+function TodoItem({ title, isDone }: TodoItemProps) {
+  const [done, setDone] = useState<boolean>(isDone);
+
+  return (
+    <div>
+      <input
+        type="checkbox"
+        checked={done}
+        onChange={() => setDone(!done)}
+      />
+      <span>{title}</span>
+    </div>
+  );
+}
+\end{lstlisting}
+
+\textbf{Penjelasan Kode.} Fungsi \texttt{TodoItem} adalah entitas komponen mandiri. Parameter \texttt{\{ title, isDone \}} merupakan \textit{props} yang diterima dari induk, sehingga komponen dapat digunakan berulang kali dengan data berbeda. \texttt{useState} mengelola \textit{state} internal \texttt{done} untuk melacak status \textit{checkbox}. Blok \texttt{return} menggabungkan struktur elemen, pengikatan nilai dinamis, dan \textit{event handler} dalam satu tempat yang kohesif.
+
+\textbf{Sintaks/Template.} Pola kontainmen (\textit{containment composition}) dengan \texttt{props.children} sering dipakai untuk komponen pembungkus seperti \texttt{Card}, \texttt{Sidebar}, atau \texttt{Dialog}. Komponen induk tidak perlu mengetahui isi anak secara spesifik.
+
+\begin{lstlisting}[language=JavaScript, caption={Template props.children}]
+function FancyBorder({ color, children }) {
+  return (
+    <div className={`FancyBorder FancyBorder-${color}`}>
+      {children}
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <FancyBorder color="blue">
+      <h1>Selamat Datang</h1>
+      <p>Terima kasih telah mengunjungi situs kami!</p>
+    </FancyBorder>
+  );
+}
+\end{lstlisting}
+
+\subsection{[F] JavaScript XML (JSX)}
+
+\begin{jawab}[Inti Konsep.]
+JSX adalah ekstensi sintaks JavaScript yang memungkinkan penulisan markup
+mirip HTML di dalam logika JavaScript, yang kemudian ditranspilasi menjadi
+instruksi pemanggilan fungsi seperti \texttt{React.createElement}.
+\end{jawab}
+
+\textbf{Definisi.} \textit{JavaScript XML} (JSX) adalah ekstensi sintaksis untuk JavaScript yang memungkinkan pengembang menuliskan struktur mirip HTML atau XML secara langsung di dalam logika JavaScript. JSX bukan HTML murni; pada tahap kompilasi, JSX ditranspilasi menjadi sekumpulan instruksi pemanggilan fungsi JavaScript ringan seperti \texttt{React.createElement}. Penggunaan JSX bersifat opsional, namun menjadi standar absolut dalam pengembangan React modern.
+
+\textbf{Kegunaan.} JSX meningkatkan keterbacaan dan intuisi visual dalam mendefinisikan UI. Ia juga memungkinkan ko-lokasi (pengelompokan) struktur visual dan logika pengendalinya dalam satu komponen yang terenkapsulasi, sehingga pemeliharaan kode menjadi lebih mudah.
+
+\textbf{Cara Menggunakan.} Tulis tag markup di dalam blok \texttt{return} komponen fungsional. Berkas yang mengandung JSX disarankan menggunakan ekstensi \texttt{.jsx} atau \texttt{.tsx} untuk TypeScript. Sisipkan ekspresi JavaScript ke dalam markup dengan kurung kurawal \texttt{\{\}}. Kompilator eksternal seperti Babel akan mengubah sintaks tersebut menjadi kode JavaScript yang dapat dieksekusi peramban.
+
+\begin{lstlisting}[language=JavaScript, caption={Contoh JSX}]
+import { useState } from 'react';
+
+const UserDashboard = ({ username, unreadCount }) => {
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  return (
+    <div className="dashboard-card">
+      <h2>Selamat Datang, {username}!</h2>
+
+      {unreadCount > 0 && (
+        <p>Anda memiliki {unreadCount} pesan baru.</p>
+      )}
+
+      <button onClick={() => setIsExpanded(!isExpanded)}>
+        {isExpanded ? 'Tutup Detail' : 'Lihat Detail'}
+      </button>
+
+      {isExpanded ? (
+        <ul>
+          <li>Pengaturan Akun</li>
+          <li>Log Aktivitas</li>
+        </ul>
+      ) : null}
+    </div>
+  );
+};
+\end{lstlisting}
+
+\textbf{Penjelasan Kode.} Elemen visual ditulis langsung di dalam logika JavaScript. Atribut CSS seperti \texttt{class} diubah menjadi \texttt{className} untuk menghindari bentrokan dengan kata kunci \texttt{class} di JavaScript. Nilai dinamis \texttt{username} dan \texttt{unreadCount} disisipkan dengan \texttt{\{username\}} dan \texttt{\{unreadCount\}}. Interaksi ditangkap melalui atribut \textit{event} seperti \texttt{onClick}. Pada saat kompilasi, tag \texttt{div} dan \texttt{h2} diubah menjadi pemanggilan \texttt{React.createElement}.
+
+\textbf{Sintaks/Template.} Pola umum JSX meliputi: penyisipan ekspresi dengan \texttt{\{data\}}, \textit{conditional rendering} dengan operator ternary atau logika AND, iterasi daftar dengan \texttt{.map()} yang mengharuskan atribut \texttt{key}, serta penggunaan \textit{Fragment} \texttt{<>...</>} ketika komponen harus mengembalikan lebih dari satu elemen akar.
+
+\subsection{[F] Virtual DOM dan Reconciliation (Diffing)}
+
+\begin{jawab}[Inti Konsep.]
+Virtual DOM adalah representasi objek JavaScript ringan dari DOM nyata.
+\textit{Reconciliation} adalah proses penyinkronan, sedangkan \textit{diffing}
+adalah algoritma perbandingan untuk menentukan perubahan minimal yang harus
+diterapkan.
+\end{jawab}
+
+\textbf{Definisi.} \textit{Virtual DOM} adalah representasi struktur data in-memory yang sangat ringan dari Document Object Model (DOM) nyata pada peramban. Virtual DOM pada dasarnya adalah objek JavaScript biasa yang merepresentasikan antarmuka pengguna. \textit{Reconciliation} adalah proses di mana React menyinkronkan pohon Virtual DOM dengan DOM nyata. Ketika antarmuka perlu diperbarui, React menggunakan algoritma \textit{diffing} untuk membandingkan pohon Virtual DOM terbaru dengan versi sebelumnya guna menghitung selisih minimal.
+
+\textbf{Kegunaan.} Virtual DOM mengoptimalkan performa karena manipulasi DOM nyata sangat lambat dan mahal. Dengan Virtual DOM, React dapat mengumpulkan perubahan dan hanya menerapkan perubahan pada bagian DOM yang benar-benar berubah. Mekanisme ini juga memfasilitasi pemrograman deklaratif, di mana pengembang cukup mendeskripsikan tampilan dan React yang memikirkan cara paling efisien untuk memperbarui DOM.
+
+\textbf{Cara Menggunakan.} Virtual DOM dan reconciliation adalah mesin internal React yang tidak dipanggil secara manual. Namun, agar kinerjanya optimal, pengembang harus memahami aturan diffing heuristik React: jika elemen berubah tipe, pohon lama dihancurkan dan dibangun ulang; jika tipe sama, React hanya memperbarui atribut yang berbeda; dan saat merender daftar, gunakan atribut \texttt{key} yang stabil dan unik.
+
+\textbf{Contoh/Template.}
+\begin{lstlisting}[language=JavaScript, caption={Contoh penggunaan key untuk diffing}]
+function ItemList({ items }) {
+  return (
+    <ul>
+      {items.length > 0 && items.map(item => (
+        <li key={item.id}>{item.name}</li>
+      ))}
+    </ul>
+  );
+}
+\end{lstlisting}
+
+\subsection{[F] Unidirectional Data Flow}
+
+\begin{jawab}[Inti Konsep.]
+Alur data searah adalah aturan utama React: data mengalir dari induk ke anak melalui \textit{props}, sedangkan perubahan data dipicu oleh anak melalui fungsi \textit{callback} yang dikirim dari induk. Prinsipnya sering dirumuskan sebagai ``properti mengalir ke bawah, aksi mengalir ke atas.''
+\end{jawab}
+
+\textbf{Definisi.} \textit{Unidirectional Data Flow} adalah arsitektur di mana data hanya mengalir satu arah dalam pohon komponen, dari \textit{parent} ke \textit{child} melalui \texttt{props}. Komponen anak tidak boleh memutasi data yang diterimanya; ia harus meminta pembaruan kepada induk dengan memanggil \textit{callback}.
+
+\textbf{Kegunaan.} Pola ini meningkatkan prediktabilitas dan memudahkan \textit{debugging} karena setiap data memiliki pemilik tunggal (\textit{single source of truth}). Ia juga mencegah inkonsistensi antar komponen dan menyederhanakan pelacakan perubahan pada aplikasi besar.
+
+\textbf{Cara Menggunakan.} Jika beberapa komponen anak membutuhkan data yang sama, angkat \textit{state} ke induk bersama terdekat (\textit{lifting state up}). Induk mengirimkan data sebagai \textit{props} dan fungsi pembaruan sebagai \textit{callback}; anak membaca \textit{props} serta memicu \textit{callback} saat interaksi terjadi.
+
+\begin{lstlisting}[language=JavaScript, caption={Contoh Unidirectional Data Flow}]
+import { useState } from 'react';
+
+function App() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <div>
+      <h1>Nilai: {count}</h1>
+      <Counter value={count} onIncrement={() => setCount(count + 1)} />
+    </div>
+  );
+}
+
+function Counter({ value, onIncrement }) {
+  return (
+    <div>
+      <p>Dari parent: {value}</p>
+      <button onClick={onIncrement}>Tambah</button>
+    </div>
+  );
+}
+\end{lstlisting}
+
+\textbf{Penjelasan Kode.} Komponen \texttt{App} memiliki \textit{state} \texttt{count} dan fungsi pembarunya. Ia meneruskan nilai melalui \textit{prop} \texttt{value} serta cara memperbaruinya melalui \textit{prop} \texttt{onIncrement}. Komponen \texttt{Counter} hanya membaca \texttt{value} dan memanggil \texttt{onIncrement} saat tombol diklik, tanpa menyentuh \textit{state} induk secara langsung.
+
+\textbf{Sintaks/Template.} Pola umum: \texttt{const [state, setState] = useState(initial)} di induk, lalu \texttt{<Child data=\{state\} onUpdate=\{setState\} />}. Untuk hierarki dalam, gunakan Context API atau \textit{state management} agar tidak terjadi \textit{prop drilling} yang panjang.
+
+\subsection{[F] Komponen Fungsional (Functional Components)}
+
+\begin{jawab}[Inti Konsep.]
+Komponen fungsional adalah fungsi JavaScript yang menerima \textit{props} dan mengembalikan JSX. Sejak React 16.8 dan peluncuran Hooks, komponen fungsional menjadi fondasi utama pengembangan React modern.
+\end{jawab}
+
+\textbf{Definisi.} Komponen fungsional adalah fungsi JavaScript/TypeScript yang menerima satu objek \textit{props} dan mengembalikan elemen React (JSX). Ia menggantikan komponen kelas sebagai cara utama membangun UI di React.
+
+\textbf{Kegunaan.} Komponen fungsional memudahkan pembuatan UI yang dapat digunakan kembali, mengenkapsulasi markup, logika, dan gaya dalam satu tempat, serta mengelola \textit{state} dan efek samping melalui \textit{Hooks} tanpa perlu kelas.
+
+\textbf{Cara Menggunakan.} Deklarasikan sebagai fungsi atau \textit{arrow function}, gunakan JSX di dalam \texttt{return}, terima \textit{props} melalui parameter, dan panggil \textit{Hooks} seperti \texttt{useState} untuk data internal.
+
+\begin{lstlisting}[language=JavaScript, caption={Contoh Komponen Fungsional}]
+import { useState } from 'react';
+
+function Counter({ initial = 0 }) {
+  const [count, setCount] = useState(initial);
+
+  return (
+    <div>
+      <p>Anda mengklik {count} kali</p>
+      <button onClick={() => setCount(count + 1)}>
+        Klik saya
+      </button>
+    </div>
+  );
+}
+\end{lstlisting}
+
+\textbf{Penjelasan Kode.} Fungsi \texttt{Counter} menerima \textit{prop} \texttt{initial} dan menggunakan \texttt{useState} untuk menyimpan \texttt{count}. Setiap kali \texttt{setCount} dipanggil, React akan merender ulang komponen dan memperbarui tampilan angka.
+
+\textbf{Sintaks/Template.}
+\begin{lstlisting}[language=JavaScript, caption={Template Komponen Fungsional}]
+function MyComponent({ propA, propB }) {
+  // Hooks di sini
+  return (
+    <div>
+      {propA} -- {propB}
+    </div>
+  );
+}
+\end{lstlisting}
+
+\subsection{[F] Props (Properties)}
+
+\begin{jawab}[Inti Konsep.]
+\textit{Props} adalah input baca-saja yang mengalir dari komponen induk ke anak. Ia membuat komponen dapat dikonfigurasi, dapat digunakan kembali, dan menjadi sarana utama komunikasi antar komponen dalam arah top-down.
+\end{jawab}
+
+\textbf{Definisi.} \textit{Props} (singkatan dari \textit{Properties}) adalah objek \textit{read-only} yang diteruskan dari komponen induk ke komponen anak saat komponen tersebut dipanggil di JSX. Props bersifat \textit{immutable} dari sudut pandang anak.
+
+\textbf{Kegunaan.} Props digunakan untuk mengonfigurasi tampilan komponen, meningkatkan penggunaan ulang kode, mengirimkan data antar komponen, dan menyusun UI melalui komposisi termasuk \textit{props.children}.
+
+\textbf{Cara Menggunakan.} Kirimkan props sebagai atribut JSX, terima dengan \textit{destructuring} di parameter fungsi, dan gunakan nilainya di dalam JSX. Untuk keamanan tipe, gunakan TypeScript dengan \textit{type} atau \textit{interface}.
+
+\begin{lstlisting}[language=TypeScript, caption={Contoh Props (Properties)}]
+type GreetingProps = {
+  name: string;
+  age?: number;
+};
+
+function Greeting({ name, age }: GreetingProps) {
+  return (
+    <div>
+      <h1>Halo, {name}!</h1>
+      {age && <p>Umur: {age}</p>}
+    </div>
+  );
+}
+
+function FancyBorder({ color, children }: { color: string; children: React.ReactNode }) {
+  return <div className={`FancyBorder FancyBorder-${color}`}>{children}</div>;
+}
+\end{lstlisting}
+
+\textbf{Penjelasan Kode.} \texttt{Greeting} menerima \texttt{name} wajib dan \texttt{age} opsional melalui \textit{destructuring}. \texttt{FancyBorder} menerima \texttt{children} sehingga dapat membungkus elemen apa pun, mendemonstrasikan pola komposisi.
+
+\textbf{Sintaks/Template.} Pola umum: \texttt{function Component(\{ prop1, prop2 \})} atau \texttt{const Component = (\{ prop1 \}) => ...}. Gunakan \texttt{children} untuk \textit{containment} dan props bernama seperti \texttt{renderItem} untuk pola \textit{slot}.
+
+\subsection{[F] State (Status Lokal)}
+
+\begin{jawab}[Inti Konsep.]
+\textit{State} adalah data privat yang dikelola oleh sebuah komponen dan menjadi sumber kebenaran bagi UI-nya. React mengusung prinsip ``UI adalah fungsi dari \textit{state}'': setiap perubahan \textit{state} memicu render ulang agar tampilan selalu sinkron dengan data.
+\end{jawab}
+
+\textbf{Definisi.} \textit{State} adalah data yang dapat berubah di dalam komponen dan menentukan bagaimana UI ditampilkan. Berbeda dengan \textit{props} yang datang dari luar, \textit{state} dimiliki dan dikendalikan oleh komponen itu sendiri.
+
+\textbf{Kegunaan.} State digunakan untuk membangun UI interaktif seperti form, tombol \textit{toggle}, indikator \textit{loading}, dan filter. Ia memungkinkan reaktivitas tanpa manipulasi DOM manual. Jika beberapa komponen membutuhkan \textit{state} yang sama, \textit{state} dapat diangkat ke induk bersama.
+
+\textbf{Cara Menggunakan.} Pada komponen fungsional, deklarasikan \textit{state} menggunakan \textit{Hook} \texttt{useState}. Jangan memutasi \textit{state} secara langsung; selalu gunakan fungsi pembaru yang disediakan.
+
+\begin{lstlisting}[language=JavaScript, caption={Contoh State (Status Lokal)}]
+import { useState } from 'react';
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <div>
+      <p>Nilai sekarang: {count}</p>
+      <button onClick={() => setCount(count + 1)}>Tambah</button>
+    </div>
+  );
+}
+\end{lstlisting}
+
+\textbf{Penjelasan Kode.} \texttt{useState(0)} menghasilkan pasangan nilai \texttt{count} dan fungsi pembaru \texttt{setCount}. Saat tombol diklik, \texttt{setCount} memberi tahu React bahwa \textit{state} berubah sehingga komponen dirender ulang untuk menampilkan nilai baru.
+
+\textbf{Sintaks/Template.} Pola konseptual: \texttt{UI = f(state)}. Deklarasikan \textit{state} di komponen, baca nilainya di JSX, dan panggil fungsi pembaru saat interaksi. Jangan memutasi \textit{state} secara langsung; gunakan selalu fungsi pembaru.
+
+\subsection{[F] Event Handling (Penanganan Acara)}
+
+\begin{jawab}[Inti Konsep.]
+\textit{Event handling} di React ditulis secara deklaratif melalui atribut \textit{camelCase} seperti \texttt{onClick} dan \texttt{onChange}. Fungsi yang dilewatkan akan memperbarui \textit{state}, yang kemudian memicu render ulang.
+\end{jawab}
+
+\textbf{Definisi.} \textit{Event handling} adalah mekanisme menangkap dan merespons interaksi pengguna melalui atribut JSX. React menggunakan delegasi acara terpusat meskipun handler ditulis seolah-olah melekat pada elemen.
+
+\textbf{Kegunaan.} Event handler menjadikan aplikasi interaktif, memicu pembaruan \textit{state}, dan mendukung alur data searah ketika handler dikirim dari induk ke anak melalui \textit{props}.
+
+\textbf{Cara Menggunakan.} Gunakan nama atribut \textit{camelCase} dan berikan fungsi (referensi atau \textit{arrow function}). Handler sering memanggil fungsi pembaru \textit{state} atau \textit{callback} dari induk.
+
+\textbf{Contoh/Template.}
+\begin{lstlisting}[language=JavaScript, caption={Contoh Event Handling}]
+function Toggle() {
+  const [done, setDone] = useState(false);
+
+  return (
+    <label>
+      <input
+        type="checkbox"
+        checked={done}
+        onChange={() => setDone(!done)}
+      />
+      Status: {done ? 'Selesai' : 'Belum'}
+    </label>
+  );
+}
+\end{lstlisting}
+
+\subsection{[T] React Context API}
+
+Context API adalah solusi bawaan React untuk menyebarkan data ke seluruh pohon komponen tanpa \textit{prop drilling}. Ia paling cocok untuk data yang relatif jarang berubah seperti tema, bahasa, atau status autentikasi; pembahasan lebih mendalam tentang manajemen \textit{state} akan dibahas pada subtopik berikutnya.
+
+\subsection{[T] Controlled vs Uncontrolled Components}
+
+Komponen \textit{controlled} dikendalikan sepenuhnya oleh \textit{state} React, sedangkan komponen \textit{uncontrolled} membiarkan DOM mengelola nilainya sendiri menggunakan \texttt{ref}. React umumnya merekomendasikan komponen \textit{controlled} untuk form agar nilai input selalu sinkron dengan \textit{state} aplikasi.
+
+\subsection{[F] Lifting State Up}
+
+\begin{jawab}[Inti Konsep.]
+\textit{Lifting state up} adalah pola memindahkan \textit{state} dari beberapa komponen anak ke induk bersama terdekat, sehingga satu \textit{source of truth} dapat diteruskan ke anak-anak melalui \textit{props}.
+\end{jawab}
+
+\textbf{Definisi.} Pola ini menghapus \textit{state} lokal dari komponen anak dan menempatkannya di induk bersama. Induk kemudian mengirimkan nilai serta fungsi pembaru ke anak.
+
+\textbf{Kegunaan.} Memastikan beberapa komponen selalu sinkron dan menghindari duplikasi data yang rentan menyebabkan \textit{bug}. Memperjelas alur data searah.
+
+\textbf{Cara Menggunakan.} Temukan induk bersama terdekat, pindahkan \textit{state} ke sana, teruskan nilai melalui \textit{props}, dan teruskan \textit{callback} agar anak dapat meminta perubahan.
+
+\textbf{Contoh/Template.}
+\begin{lstlisting}[language=JavaScript, caption={Contoh Lifting State Up}]
+function Parent() {
+  const [shared, setShared] = useState('');
+  return (
+    <>
+      <ChildA data={shared} />
+      <ChildB data={shared} onUpdate={setShared} />
+    </>
+  );
+}
+\end{lstlisting}
+
+\subsection{[F] Composition vs Inheritance}
+
+\begin{jawab}[Inti Konsep.]
+React sangat merekomendasikan komposisi dibandingkan pewarisan. UI dirakit dari komponen-komponen kecil yang saling mempassing data dan \textit{children}, bukan dari hierarki kelas yang saling mewarisi.
+\end{jawab}
+
+\textbf{Definisi.} Komposisi menyusun UI dengan menggabungkan komponen-komponen independen melalui \textit{props.children} atau props khusus. Pewarisan menciptakan hierarki kelas turunan yang rentan efek riak.
+
+\textbf{Kegunaan.} Komposisi menghasilkan batas yang jelas, mencegah \textit{coupling} tak disengaja, dan memudahkan penggunaan ulang logika melalui \textit{Custom Hooks} tanpa memaksa berbagi UI.
+
+\textbf{Cara Menggunakan.} Gunakan \texttt{props.children} untuk \textit{containment}, props bernama untuk \textit{slot}, dan komponen khusus yang memanggil komponen generik untuk \textit{specialization}.
+
+\textbf{Contoh/Template.}
+\begin{lstlisting}[language=JavaScript, caption={Contoh Composition vs Inheritance}]
+function Dialog({ title, children }) {
+  return (
+    <div className="dialog">
+      <h1>{title}</h1>
+      {children}
+    </div>
+  );
+}
+
+function WelcomeDialog() {
+  return (
+    <Dialog title="Selamat Datang">
+      <p>Terima kasih telah mengunjungi kami!</p>
+    </Dialog>
+  );
+}
+\end{lstlisting}
+
+\subsection{[F] Konsep Dasar dan Aturan Hooks (Rules of Hooks)}
+
+\begin{jawab}[Inti Konsep.]
+\textit{Hooks} adalah fungsi yang memungkinkan komponen fungsional menggunakan \textit{state}, efek samping, dan fitur React lainnya. Ada dua aturan penting: panggil hanya di tingkat atas komponen atau \textit{custom hook}, dan jangan panggil di dalam kondisi atau perulangan.
+\end{jawab}
+
+\textbf{Definisi.} Hooks (sejak React 16.8) adalah fungsi khusus yang ``mengaitkan'' komponen fungsional ke sistem \textit{state} dan siklus hidup React. Contohnya \texttt{useState}, \texttt{useEffect}, \texttt{useContext}, dan \texttt{useReducer}.
+
+\textbf{Kegunaan.} Hooks memungkinkan manajemen \textit{state} lokal, penanganan efek samping, berbagi data melalui \textit{context}, serta ekstraksi logika ke \textit{Custom Hooks} agar dapat digunakan kembali tanpa mengubah struktur UI.
+
+\textbf{Cara Menggunakan.} Impor \textit{Hook} dari \texttt{react}, panggil di bagian atas komponen atau \textit{custom hook}, dan ikuti dua aturan: (1) jangan dipanggil di dalam \textit{loop}, kondisi, atau fungsi bersarang; (2) hanya dipanggil dari komponen React atau \textit{custom hook}.
+
+\textbf{Contoh/Template.}
+\begin{lstlisting}[language=JavaScript, caption={Contoh Rules of Hooks}]
+import { useState, useEffect } from 'react';
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    document.title = `Klik: ${count}`;
+    return () => { document.title = 'React App'; };
+  }, [count]);
+
+  return <button onClick={() => setCount(count + 1)}>{count}</button>;
+}
+\end{lstlisting}
+
+\subsection{[F] useState}
+
+\begin{jawab}[Inti Konsep.]
+\texttt{useState} adalah \textit{Hook} untuk menambahkan \textit{state} lokal ke komponen fungsional. Ia mengembalikan pasangan nilai saat ini dan fungsi pembaru; setiap pemanggilan fungsi pembaru akan memicu render ulang.
+\end{jawab}
+
+\textbf{Definisi.} \texttt{useState(initialValue)} adalah \textit{Hook} bawaan React yang mengembalikan \textit{array} dua elemen: nilai \textit{state} saat ini dan fungsi untuk memperbaruinya.
+
+\textbf{Kegunaan.} Menyimpan data lokal yang berubah seiring interaksi pengguna, seperti nilai \textit{counter}, status \textit{toggle}, teks input, atau pesan \textit{error}.
+
+\textbf{Cara Menggunakan.} Impor dari \texttt{react}, panggil di tingkat atas komponen, destrukturisasi nilai dan fungsi pembaru, lalu panggil fungsi pembaru saat perlu memperbarui nilai.
+
+\begin{lstlisting}[language=TypeScript, caption={Contoh useState}]
+import { useState } from 'react';
+
+function Counter() {
+  const [count, setCount] = useState<number>(0);
+
+  return (
+    <div>
+      <p>Nilai sekarang: {count}</p>
+      <button onClick={() => setCount(count + 1)}>Tambah</button>
+    </div>
+  );
+}
+\end{lstlisting}
+
+\textbf{Penjelasan Kode.} \texttt{count} menyimpan nilai saat ini, \texttt{setCount} memperbaruinya. Tombol memanggil \texttt{setCount(count + 1)}, membuat React merender ulang komponen dengan nilai baru.
+
+\textbf{Sintaks/Template.}
+\begin{lstlisting}[language=TypeScript, caption={Template useState}]
+const [state, setState] = useState<Tipe>(nilaiAwal);
+const [done, setDone] = useState<boolean>(false);
+onChange={() => setDone(!done)}
+\end{lstlisting}
+
+\subsection{[F] useEffect}
+
+\begin{jawab}[Inti Konsep.]
+\texttt{useEffect} adalah \textit{Hook} untuk mengeksekusi efek samping di luar proses render, seperti mengambil data, berlangganan, atau memanipulasi DOM. Eksekusinya dikontrol oleh \textit{dependency array}.
+\end{jawab}
+
+\textbf{Definisi.} \texttt{useEffect} menerima \textit{callback} yang berjalan setelah komponen dirender dan dapat mengembalikan fungsi \textit{cleanup}. \textit{Dependency array} menentukan kapan efek dijalankan ulang.
+
+\textbf{Kegunaan.} Digunakan untuk pengambilan data, langganan \textit{event}/\textit{service}, manipulasi DOM manual, dan pengatur waktu. Ia memisahkan logika sampingan dari logika render.
+
+\textbf{Cara Menggunakan.} Panggil \texttt{useEffect} di tingkat atas komponen, tulis efek di dalam \textit{callback}, kembalikan fungsi \textit{cleanup} jika perlu, dan tentukan \textit{dependency array} sesuai kebutuhan.
+
+\begin{lstlisting}[language=JavaScript, caption={Contoh useEffect}]
+import { useState, useEffect } from 'react';
+
+function DataFetcher() {
+  const [data, setData] = useState(null);
+
+  useEffect(() => {
+    fetch('https://api.example.com/data')
+      .then((res) => res.json())
+      .then((result) => setData(result));
+
+    return () => { console.log('cleanup saat unmount'); };
+  }, []);
+
+  return <div>{data ? 'Data loaded!' : 'Loading...'}</div>;
+}
+\end{lstlisting}
+
+\textbf{Penjelasan Kode.} \texttt{useEffect} dipanggil sekali saat \textit{mount} karena \textit{dependency array} kosong. Ia mengambil data dan memperbarui \textit{state}. Fungsi yang dikembalikan berfungsi sebagai \textit{cleanup} saat komponen dilepas.
+
+\textbf{Sintaks/Template.}
+\begin{lstlisting}[language=JavaScript, caption={Template useEffect}]
+useEffect(() => {
+  // efek samping
+  return () => {
+    // cleanup
+  };
+}, [dependensi]);
+\end{lstlisting}
+
+\subsection{[T] useContext}
+
+\texttt{useContext} adalah \textit{Hook} untuk membaca nilai dari Context API tanpa \textit{prop drilling}. Ia cocok untuk data yang dibutuhkan banyak komponen secara bersamaan, seperti tema atau status autentikasi.
+
+\subsection{[T] useRef}
+
+\texttt{useRef} menyimpan nilai yang dapat berubah sepanjang siklus hidup komponen tanpa memicu \textit{re-render}. Ia umum digunakan untuk mengakses node DOM secara langsung atau menyimpan nilai instan seperti ID \textit{timer}.
+
+\subsection{[T] useReducer}
+
+\texttt{useReducer} adalah alternatif \texttt{useState} untuk \textit{state} yang kompleks dan saling terkait. Ia memusatkan logika pembaruan dalam satu fungsi \textit{reducer} yang dipicu melalui \textit{action}, mirip pola \textit{Flux} dalam skala komponen.
+
+\subsection{[T] useMemo dan useCallback}
+
+\texttt{useMemo} dan \texttt{useCallback} adalah \textit{Hook} memoization manual. \texttt{useMemo} menyimpan hasil komputasi, sedangkan \texttt{useCallback} menyimpan referensi fungsi agar stabil antar \textit{render}; gunakan hanya setelah \textit{profiling} menunjukkan \textit{bottleneck}.
+
+\subsection{[T] Custom Hooks}
+
+\textit{Custom Hook} adalah fungsi yang namanya diawali \texttt{use} dan di dalamnya memanggil \textit{Hook} React. Ia digunakan untuk mengekstrak dan menggunakan kembali logika yang membutuhkan \textit{state} atau efek samping tanpa berbagi UI.
+
+\subsection{[F] Conditional Rendering}
+
+\begin{jawab}[Inti Konsep.]
+\textit{Conditional rendering} adalah cara menampilkan UI berbeda berdasarkan kondisi \textit{state} atau \textit{props}. React mengevaluasi ekspresi JavaScript di dalam JSX dan hanya merender hasil yang sesuai.
+\end{jawab}
+
+\textbf{Definisi.} Mekanisme merender elemen UI secara dinamis berdasarkan kondisi logika. Pada paradigma deklaratif React, tampilan selalu merupakan fungsi dari \textit{state}.
+
+\textbf{Kegunaan.} Menampilkan tombol \textit{login} vs sapaan pengguna, pesan \textit{error} formulir, indikator \textit{loading}, atau konten kosong saat data belum tersedia.
+
+\textbf{Cara Menggunakan.} Gunakan operator ternary untuk dua cabang atau operator logika \texttt{\&\&} untuk menampilkan elemen hanya jika kondisi benar.
+
+\textbf{Contoh/Template.}
+\begin{lstlisting}[language=JavaScript, caption={Contoh Conditional Rendering}]
+function Greeting({ isLoggedIn }) {
+  return (
+    <div>
+      {isLoggedIn ? (
+        <p>Selamat datang!</p>
+      ) : (
+        <button>Sign in</button>
+      )}
+      {isLoggedIn && <LogoutButton />}
+    </div>
+  );
+}
+\end{lstlisting}
+
+\subsection{[F] List \& Keys}
+
+\begin{jawab}[Inti Konsep.]
+\textit{List} di-render dengan memetakan \textit{array} menjadi elemen JSX menggunakan \texttt{map}. Setiap elemen dalam daftar harus memiliki \texttt{key} yang unik dan stabil agar React dapat melacaknya selama rekonsiliasi.
+\end{jawab}
+
+\textbf{Definisi.} \textit{List} adalah kumpulan elemen UI yang dihasilkan dari \textit{array}. \textit{Key} adalah atribut \textit{string} khusus yang memberikan identitas stabil pada setiap elemen daftar.
+
+\textbf{Kegunaan.} List memudahkan menampilkan data berulang. Key membantu algoritma \textit{diffing} React mengidentifikasi elemen yang ditambahkan, dihapus, atau dipindahkan sehingga hanya perubahan minimal yang diterapkan ke DOM.
+
+\textbf{Cara Menggunakan.} Panggil \texttt{array.map()} di dalam JSX, kembalikan elemen dengan atribut \texttt{key} yang berasal dari ID unik data. Hindari indeks \textit{array} sebagai \textit{key} jika urutan dapat berubah.
+
+\textbf{Contoh/Template.}
+\begin{lstlisting}[language=JavaScript, caption={Contoh List \& Keys}]
+function ItemList({ items }) {
+  return (
+    <ul>
+      {items.map((item) => (
+        <li key={item.id}>{item.name}</li>
+      ))}
+    </ul>
+  );
+}
+\end{lstlisting}
+
+\subsection{[T] React Fragment}
+
+\textit{Fragment} memungkinkan komponen mengembalikan beberapa elemen anak tanpa menambahkan node DOM tambahan. Gunakan sintaks pendek \texttt{<>... </>} atau \texttt{<React.Fragment>} jika perlu memberi \texttt{key} pada setiap anak dalam iterasi.
+
+\subsection{[T] Lifecycle Methods (Komponen Kelas)}
+
+\textit{Lifecycle methods} adalah metode khusus pada komponen kelas yang dieksekusi di titik-titik tertentu seperti \textit{mount}, \textit{update}, dan \textit{unmount}. Dalam pengembangan modern, kebanyakan kasusnya telah digantikan oleh \texttt{useEffect} pada komponen fungsional.
+
+\subsection{[T] Higher-Order Components (HOC)}
+
+HOC adalah pola di mana fungsi menerima komponen dan mengembalikan komponen baru dengan perilaku tambahan. Sebelum Hooks populer, HOC sering digunakan untuk berbagi logika; kini \textit{custom hook} umumnya lebih disukai karena lebih sederhana.
+
+\subsection{[T] Render Props}
+
+\textit{Render props} adalah pola berbagi logika antar komponen dengan meneruskan fungsi sebagai \textit{prop} yang mengembalikan JSX. Pola ini banyak digantikan oleh \textit{custom hook} setelah React 16.8 karena mengurangi kedalaman pohon komponen.
+
+\subsection{[T] Manajemen Routing: React Router}
+
+React Router adalah pustaka perutean deklaratif untuk React SPA. React Router v7 menyatukan API React Router dengan konsep Remix, mendukung rute bersarang, \textit{data loaders}, dan \textit{framework mode} untuk aplikasi modern.
+
+\subsection{[T] State Management: Context API, Zustand, Jotai/Recoil, Redux Toolkit, MobX}
+
+Pemilihan alat manajemen \textit{state} bergantung pada skala dan frekuensi perubahan data. Context API cocok untuk data jarang berubah, Zustand/Jotai untuk \textit{client state} ringan, Redux Toolkit untuk aplikasi \textit{enterprise} besar, dan MobX untuk pendekatan reaktif berbasis OOP.
+
+\subsection{[T] Data Fetching: TanStack Query, SWR}
+
+TanStack Query dan SWR adalah pustaka untuk mengelola \textit{server state}: mengambil data, menyimpannya di \textit{cache}, menangani \textit{loading}/\textit{error}, dan melakukan \textit{background refetch}. Keduanya sering dipadukan dengan Zustand atau Jotai untuk \textit{client state}.
+
+\subsection{[T] Form Handling: React Hook Form, Formik}
+
+React Hook Form dan Formik adalah library populer untuk mengelola \textit{state} formulir, validasi, dan \textit{submission}. React 19 juga menyediakan \texttt{useActionState} dan \texttt{useFormStatus} untuk menangani formulir asinkron tanpa library tambahan.
+
+\subsection{[T] Testing: Vitest/Jest, React Testing Library, Playwright}
+
+Vitest/Jest digunakan untuk unit test, React Testing Library untuk pengujian komponen dari sudut pandang pengguna, dan Playwright untuk pengujian \textit{end-to-end} di browser nyata. Ketiganya membentuk piramida pengujian React modern.
+
+\subsection{[T] React 19 dan Fitur Baru: React Compiler, Actions \& Hooks Baru}
+
+React 19 memperkenalkan React Compiler untuk memoization otomatis saat \textit{build}, Actions untuk menangani transisi asinkron, serta \textit{hook} baru seperti \texttt{useActionState}, \texttt{useFormStatus}, \texttt{useOptimistic}, dan \texttt{use}.
+
+\subsection{[T] React Server Components (RSC) dan Direktif `use client' / `use server'}
+
+React Server Components dirender secara eksklusif di server sehingga tidak mengirim kode ke klien dan tidak memerlukan \textit{hydration}. Direktif \texttt{'use client'} menandai batas interaktivitas klien, sedangkan \texttt{'use server'} mendefinisikan \textit{Server Actions} yang dapat dipanggil dari komponen klien.
+
+\subsection{[T] Hydration, Error Boundaries, Suspense, Portals}
+
+Empat fitur ini menangani transisi dari HTML server ke aplikasi interaktif (\textit{hydration}), ketahanan terhadap error (\textit{Error Boundaries}), status \textit{loading} asinkron (\textit{Suspense}), dan rendering di luar hierarki DOM induk (\textit{Portals}). Masing-masing digunakan sesuai kebutuhan arsitektur aplikasi.
+
+\subsection{[T] Meta-Frameworks: Next.js, Remix, Astro}
+
+Meta-framework dibangun di atas React untuk menyediakan routing, SSR/SSG, konvensi data, dan alur kerja produksi. Next.js adalah pilihan utama untuk aplikasi full-stack React, Remix/React Router v7 menekankan standar web dan \textit{progressive enhancement}, sedangkan Astro unggul untuk situs konten melalui \textit{Islands Architecture}.
+
+\subsection{[T] React Native}
+
+React Native adalah framework untuk membangun aplikasi seluler asli lintas platform menggunakan prinsip React. Alih-alih elemen DOM, React Native menggunakan komponen platform seperti \texttt{View}, \texttt{Text}, dan \texttt{Pressable}; titik awal proyek baru umumnya menggunakan Expo.
+
+\subsection{[T] Perbandingan React dengan Framework Lain}
+
+React adalah pustaka UI yang fleksibel dan berbasis komponen fungsional dengan ekosistem besar. Framework lain menawarkan pendekatan berbeda dalam reaktivitas, struktur, dan opini arsitektur.
+
+\begin{table}[H]
+\centering
+\caption{Perbandingan React dengan Angular, Vue, Svelte, dan SolidJS}
+\small
+\begin{tabularx}{\textwidth}{|L{2.2cm}|R|R|L{1.8cm}|R|}
+\hline
+\textbf{Framework} & \textbf{Paradigma} & \textbf{Rendering} & \textbf{Kurva Belajar} & \textbf{Kasus Terbaik} \\
+\hline
+React & Library UI berbasis komponen fungsional, unidirectional & Virtual DOM + reconciliation & Sedang & SPA, aplikasi besar, ekosistem luas \\
+\hline
+Angular & Framework full-stack berbasis TypeScript/OOP, MVC/MVVM & Incremental DOM/Signals & Tinggi & Aplikasi enterprise besar, tim besar \\
+\hline
+Vue & Framework progresif, two-way binding, MVVM & Virtual DOM & Rendah--sedang & Proyek kecil--menengah, prototipe cepat \\
+\hline
+Svelte & Compiler-based, reaktivitas bahasa (Runes) & DOM langsung tanpa Virtual DOM & Rendah & Aplikasi performa tinggi, perangkat rendah \\
+\hline
+SolidJS & JSX + fine-grained signals, tanpa Virtual DOM & DOM langsung berbasis sinyal & Sedang & UI performa kritis, aplikasi real-time \\
+\hline
+\end{tabularx}
+\end{table}

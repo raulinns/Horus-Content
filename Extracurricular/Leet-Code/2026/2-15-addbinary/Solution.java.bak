@@ -1,0 +1,55 @@
+// https://leetcode.com/problems/add-binary/?envType=daily-question&envId=2026-02-15
+
+import java.awt.PrintJob;
+import java.util.Scanner;
+
+class Solution {
+    public String addBinary(String a, String b) {
+        int decA = BinToDec(a);
+        int decB = BinToDec(b);
+
+        int decTotal = decA + decB;
+        String binTotal = DecToBin(decTotal);
+        return binTotal;
+    }
+
+    public int BinToDec(String x) {
+        int n = x.length();
+        
+        int total = 0;
+        int i = 0;
+        while (i < n) {
+            char c = x.charAt(i);
+            int digit = Character.getNumericValue(c); 
+            int value = digit * (int) Math.pow(2, n - i - 1);
+            total += value;
+            i++;
+        }
+        return total;
+    }
+
+    public String DecToBin(int x) {
+        if (x == 0) return "0";
+
+        String binary = "";
+        while (x > 0) {
+            int remainder = x % 2;
+            binary = remainder + binary;
+            x /= 2;
+        }
+        return binary;
+    }
+
+    public static void main(String[] args) {
+        String a, b;
+        Scanner scanner = new Scanner(System.in); 
+        a = scanner.nextLine();
+        b = scanner.nextLine();
+
+        scanner.close();
+
+        Solution s = new Solution();
+        String solution = s.addBinary(a, b);
+        System.out.println(solution);
+    }
+}

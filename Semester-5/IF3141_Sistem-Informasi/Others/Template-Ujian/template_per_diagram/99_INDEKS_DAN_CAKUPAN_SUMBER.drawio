@@ -1,0 +1,266 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device"><diagram id="single-83" name="99 INDEKS DAN CAKUPAN SUMBER"><mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="2250" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2" value="99 INDEKS DAN CAKUPAN SUMBER" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="25" width="1720" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="Sumber: Seluruh PDF; pengulangan jenis diagram digabung menjadi template reusable. | Ganti teks [dalam kurung] sesuai kasus." style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontStyle=0;fontColor=#667085;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="72" width="1720" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="Bab 6.1 → 40; 6.2 → 45-49; 6.3 → 44; 6.4 → 43, 76; 6.5 → 50-52, 75, 77-82; 6.6 → 30; 6.7 → 31; 6.8 → 32; 6.9 → 20; 6.10 → 19; 6.11 → 21-22; 6.12 → 17; 6.13 → 06; 6.14 → 13; 6.15 → 18." style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;fontSize=13;fontStyle=0;fontColor=#475467;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="2140" width="1720" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="00 MULAI DI SINI  |  PDF Catatan UTS IF3141 Sistem Informasi, 120 halaman" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="145" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="01 BPMN - Alur dasar  |  Bab 2.3, hal. 25-28" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="189" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="02 BPMN - XOR keputusan  |  Bab 2.3, hal. 25-28" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="233" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="03 BPMN - AND paralel  |  Bab 2.3, hal. 25-28" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="277" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" value="04 BPMN - OR inklusif  |  Bab 2.3, hal. 25-28" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="321" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" value="05 BPMN - Pool dan lane  |  Bab 2.3 dan 5.5, hal. 27, 66-68" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="365" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" value="06 BPMN - Data boundary dan signal  |  Bab 6.13, hal. 115-117" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="409" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" value="07 BPMN - Subprocess  |  Bab 2.3, hal. 25" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="453" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" value="08 BPMN - Transaction  |  Bab 2.3, hal. 25-26" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="497" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" value="09 BPMN - Choreography  |  Bab 2.3, hal. 25 (jenis diagram disebut)" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="541" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" value="10 BPMN - Palet task dan data  |  Bab 2.3, hal. 25-26" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="585" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" value="11 BPMN - Palet event  |  Bab 2.3, hal. 26-27" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="629" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" value="12 BPMN - Gateway dan flow  |  Bab 2.3, hal. 26-27" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="673" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" value="13 BPMN - Pola message flow  |  Bab 6.14, hal. 117-118" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="717" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" value="14 BPMN - As-is katering  |  Bab 5.5 Contoh A, hal. 67" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="761" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" value="15 BPMN - As-is bengkel  |  Bab 5.5 Contoh B, hal. 68" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="805" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" value="16 BPMN - As-is klinik  |  Bab 5.5 Contoh C, hal. 68" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="849" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" value="17 Swimlane - Persetujuan invoice  |  Bab 6.12, hal. 114-115" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="893" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" value="18 BPMN - Kolaborasi 3 partisipan  |  Bab 6.15, hal. 118-120" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="937" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" value="19 Flowchart - Keputusan dan loop  |  Bab 6.10, hal. 109-112" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="981" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" value="20 ASME - Peta proses  |  Bab 6.9, hal. 108-109" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="1025" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" value="21 IDEF0 - Konteks A0  |  Bab 6.11, hal. 112-114" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="1069" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" value="22 IDEF0 - Dekomposisi A1-A4  |  Bab 6.11, hal. 112-114" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="1113" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" value="23 IGOE - Input Guide Output Enabler  |  Bab 2.2, hal. 23 (notasi disebut)" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="1157" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" value="24 Business Model Canvas  |  Bab 5.4, hal. 64-66" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="1201" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" value="25 Struktur organisasi - Fungsional  |  Bab 1.2 dan 5.3, hal. 9, 61-64" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="1245" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" value="26 Struktur organisasi - Divisional  |  Bab 1.2, hal. 9; Bab 6.2, hal. 97" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="1289" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" value="27 Struktur organisasi - Matriks  |  Bab 1.2 dan 6.2, hal. 9, 97" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="1333" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" value="28 RACI - Matriks peran  |  Bab 5.9, hal. 76-77" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="1377" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c34" value="29 Value Chain - Porter  |  Bab 3.1 dan 5.10, hal. 33, 77-81" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="1421" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c35" value="30 Value Chain - Gaya Amazon  |  Bab 6.6, hal. 102-104" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="1465" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c36" value="31 Value Chain - Industri layanan  |  Bab 6.7, hal. 104-106" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="1509" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c37" value="32 Value dan Supply Chain  |  Bab 6.8, hal. 106-107" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="1553" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c38" value="33 Extended Industry Value Chain  |  Bab 3.1, hal. 33" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="1597" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c39" value="34 SWOT - Matriks 2x2  |  Bab 5.11, hal. 81-83" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="1641" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c40" value="35 Porter - Five Forces  |  Bab 3.3 dan 5.12, hal. 35-36, 83-84" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="1685" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c41" value="36 Issue Tree - Akar penyebab  |  Bab 5.14, hal. 85-89" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="1729" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c42" value="37 Eisenhower - Prioritas PR dan PE  |  Bab 5.16, hal. 90-92" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="1773" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c43" value="38 CSF KPI - Peta pengukuran  |  Bab 5.8, hal. 75-76" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="1817" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c44" value="39 Work System Framework - Alter  |  Bab 1.5, 2.1, 5.17; hal. 15-16, 22, 93" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="1861" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c45" value="40 Checkland - Facts Capta Knowledge  |  Bab 6.1, hal. 95-96" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="1905" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c46" value="41 DIKW - Data Informasi Wisdom  |  Bab 1.4, hal. 13-14" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="1949" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c47" value="42 Level Manajemen dan Skill  |  Bab 1.3, hal. 11-12" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="1993" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c48" value="43 Management Skills Pyramid  |  Bab 6.4, hal. 99-100" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="145" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c49" value="44 Fayol - Fungsi per level  |  Bab 1.3 dan 6.3, hal. 12, 98-99" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="189" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c50" value="45 Mintzberg - Entrepreneurial  |  Bab 1.2 dan 6.2, hal. 8-9, 96-98" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="233" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c51" value="46 Mintzberg - Machine bureaucracy  |  Bab 1.2 dan 6.2, hal. 8-9, 96-98" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="277" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c52" value="47 Mintzberg - Professional bureaucracy  |  Bab 1.2 dan 6.2, hal. 8-9, 96-98" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="321" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c53" value="48 Mintzberg - Diversified form  |  Bab 1.2 dan 6.2, hal. 8-9, 96-98" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="365" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c54" value="49 Mintzberg - Adhocracy  |  Bab 1.2 dan 6.2, hal. 8-9, 96-98" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="409" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c55" value="50 Produksi - Volume dan variasi  |  Bab 6.5, hal. 101" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="453" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c56" value="51 Functional Management - Peta fungsi  |  Bab 6.5, hal. 101-102" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="497" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c57" value="52 Marketing Project - 5 tahap 10 langkah  |  Bab 6.5, hal. 101" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="541" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c58" value="53 SI - Lingkungan dan feedback  |  Bab 1.5, hal. 15" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="585" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c59" value="54 Siklus Informasi  |  Bab 1.4, hal. 14" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="629" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c60" value="55 Strategi Bisnis SI TI  |  Bab 1.5, hal. 16-17" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="673" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c61" value="56 Model Manajemen - Sistem dan fungsi  |  Bab 1.3, hal. 10-11" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="717" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c62" value="57 SI dan Sistem Kerja - 4 hubungan  |  Bab 1.5, hal. 16" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="761" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c63" value="58 SIPOC - Proses dan resource  |  Bab 2.1, hal. 22" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="805" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c64" value="59 Siklus BPM - As-is dan To-be  |  Bab 2.2, hal. 23-24" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="849" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c65" value="60 System Lifecycle  |  Bab 4.1, hal. 41" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="893" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c66" value="61 SDLC - Waterfall  |  Bab 4.1-4.2, hal. 41-43" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="937" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c67" value="62 SDLC - V-model dan extended  |  Bab 4.2, hal. 43-44" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="981" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c68" value="63 SDLC - Incremental  |  Bab 4.2, hal. 43-44" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="1025" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c69" value="64 SDLC - Iterative  |  Bab 4.2, hal. 43-44" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="1069" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c70" value="65 SDLC - Spiral  |  Bab 4.2, hal. 44" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="1113" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c71" value="66 RE - Kerangka dan traceability  |  Bab 4.3-4.6, hal. 45-51" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="1157" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c72" value="67 SDLC - Elemen dan context  |  Bab 4.2, hal. 42-43" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="1201" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c73" value="68 Pelengkap - Use Case  |  Bab 4.2 dan 4.5-4.6, hal. 42, 49, 51 (disebut)" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="1245" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c74" value="69 Pelengkap - ERD Crow Foot  |  Bab 4.2, 4.5-4.6, hal. 42, 49, 51 (disebut)" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="1289" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c75" value="70 Pelengkap - DFD Level 0  |  Bab 4.5-4.6, hal. 49, 51 (disebut)" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="1333" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c76" value="71 Pelengkap - UML Class  |  Bab 4.2, hal. 42 (disebut)" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="1377" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c77" value="72 Pelengkap - State Transition  |  Bab 4.2, hal. 42 (disebut)" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="1421" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c78" value="73 Pelengkap - Sequence Diagram  |  Bab 4.2, hal. 42 (disebut)" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="1465" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c79" value="74 Pelengkap - Component Diagram  |  Bab 4.2, hal. 42 (disebut)" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="1509" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c80" value="75 Produksi - Empat jenis dalam lingkaran  |  Bab 6.5, hal. 101" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="1553" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c81" value="76 Soft Skills Needs - Peta keterampilan  |  Bab 6.4, hal. 100" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="1597" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c82" value="77 Financial - Fungsi keuangan  |  Bab 6.5, hal. 101" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="1641" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c83" value="78 Financial - Laporan keuangan  |  Bab 6.5, hal. 101" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="1685" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c84" value="79 Marketing - Market Research  |  Bab 6.5, hal. 101" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="1729" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c85" value="80 Marketing - Kanal digital  |  Bab 6.5, hal. 101" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="1773" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c86" value="81 RnD - Elemen pengembangan  |  Bab 6.5, hal. 101" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="1817" width="855" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c87" value="82 RnD - Manfaat strategi  |  Bab 6.5, hal. 101" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="930" y="1861" width="855" height="40" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram></mxfile>

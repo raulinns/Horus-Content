@@ -1,0 +1,279 @@
+% Material ID: 05-ajax
+% Source: ../../Materi/05-AJAX.pdf, slides 2--23.
+% Modular section; traceability in OUTLINE_TRACEABILITY.md.
+
+\section{AJAX}
+
+\subsection{Konsep dan Pola AJAX}
+
+\textbf{AJAX} (Asynchronous JavaScript And XML) adalah teknik web, bukan bahasa
+pemrograman. AJAX menggabungkan JavaScript, HTML DOM, dan Web Platform API seperti
+\texttt{XMLHttpRequest} atau \texttt{fetch()} untuk bertukar data dengan server setelah
+halaman termuat. Browser kemudian memperbarui bagian DOM yang relevan tanpa memuat ulang
+seluruh halaman.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners,align=center,minimum width=3.2cm,minimum height=0.75cm},
+  arrow/.style={->,thick,>=stealth}, node distance=1.4cm
+]
+  \node[box,fill=blue!10] (user) {Pengguna / DOM};
+  \node[box,fill=green!12,right=of user] (js) {JavaScript\\XHR atau Fetch};
+  \node[box,fill=orange!15,right=of js] (server) {Web server};
+  \draw[arrow] (user) -- node[above,font=\scriptsize]{event} (js);
+  \draw[arrow] (js) -- node[above,font=\scriptsize]{HTTP request} (server);
+  \draw[arrow] (server) to[bend left=28] node[below,font=\scriptsize]{HTTP response} (js);
+  \draw[arrow] (js) to[bend left=28] node[below,font=\scriptsize]{ubah DOM} (user);
+\end{tikzpicture}
+\caption{AJAX memisahkan request background dari pembaruan bagian DOM yang diperlukan.}
+\end{figure}
+
+Keuntungan utama ialah UI lebih responsif dan transfer dapat dibatasi pada data yang
+berubah. Namun AJAX tidak menghapus kebutuhan HTTP: method, status, authentication,
+validasi server, caching, dan error tetap berlaku. Use case pada materi meliputi
+autocomplete, validasi/submission form, chat, polling, content dinamis, tab, dan tooltip.
+
+Pola penting:
+\begin{description}[style=nextline,leftmargin=3.2cm,labelindent=0cm]
+  \item[Multi-stage download] Halaman besar memuat bagian data bertahap.
+  \item[Periodic refresh] Client melakukan polling untuk memeriksa data baru.
+  \item[Predictive fetch] Client mengambil data yang kemungkinan segera dibutuhkan.
+  \item[Fallback] UI menentukan respons saat status bukan keberhasilan atau network gagal.
+  \item[Submission throttling] Data besar dikirim bertahap untuk mengurangi beban sekaligus.
+\end{description}
+
+\subsection{XMLHttpRequest}
+
+\subsubsection{Ringkasan Method XMLHttpRequest}
+Method XHR mengatur lifecycle request: menyiapkan request, mengirimkannya, membaca
+metadata response, atau membatalkan request yang masih berjalan. Method event inherited
+dicantumkan karena dipakai untuk memasang handler pada object XHR.
+
+\scriptsize
+\begin{longtable}{P{0.19\textwidth}P{0.25\textwidth}P{0.25\textwidth}P{0.25\textwidth}}
+\caption{Method utama dan inherited pada \texttt{XMLHttpRequest}.}\\
+\toprule
+\textbf{Nama Method} & \textbf{Deskripsi/Fungsi} & \textbf{Contoh Kode} & \textbf{Penjelasan Kode} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Nama Method} & \textbf{Deskripsi/Fungsi} & \textbf{Contoh Kode} & \textbf{Penjelasan Kode} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{open(method, url, async)} & Menginisialisasi request dan menentukan method, URL, serta mode asynchronous. &
+\texttt{xhr.open("GET", "/api/users", true)} & Menyiapkan GET asynchronous ke endpoint \texttt{/api/users}; request belum dikirim. \\
+\midrule
+\texttt{send(body)} & Mengirim request ke server, dengan body opsional. &
+\texttt{xhr.send()} & Mengirim GET tanpa body. Untuk POST, body dapat berupa string, JSON, atau \texttt{FormData}. \\
+\midrule
+\texttt{setRequestHeader} & Menambahkan atau mengubah request header setelah \texttt{open()} dan sebelum \texttt{send()}. &
+\texttt{xhr.setRequestHeader} & Memberi tahu server bahwa body request berbentuk JSON. \\
+\midrule
+\texttt{getResponseHeader} & Mengambil satu response header berdasarkan namanya. &
+\texttt{xhr.getResponseHeader} & Membaca tipe data yang dikirim server; hasilnya dapat \texttt{null} jika header belum ada. \\
+\midrule
+\texttt{getAllResponse}\allowbreak\texttt{Headers} & Mengambil seluruh response header sebagai string. &
+\texttt{getAllResponse}\allowbreak\texttt{Headers} & Mengembalikan daftar header response yang dipisahkan oleh baris baru. \\
+\midrule
+\texttt{abort()} & Membatalkan request yang sedang berjalan. &
+\texttt{xhr.abort()} & Menghentikan request, misalnya ketika request autocomplete lama tidak lagi relevan. \\
+\midrule
+\texttt{overrideMimeType} & Mengganti MIME type yang digunakan browser untuk menafsirkan response. &
+\texttt{xhr.overrideMimeType} & Meminta browser memperlakukan response sebagai teks biasa; gunakan hanya untuk kebutuhan khusus. \\
+\midrule
+\texttt{addEventListener} & Mendaftarkan handler event pada XHR. &
+\texttt{xhr.addEventListener} & Menjalankan handler ketika response selesai diterima. \\
+\midrule
+\texttt{removeEventListener} & Menghapus handler event yang sebelumnya didaftarkan. &
+\texttt{xhr.removeEventListener} & Menghentikan pemanggilan handler; referensi function harus sama. \\
+\midrule
+\texttt{dispatchEvent(event)} & Mengirim event secara programatik kepada listener yang terdaftar. &
+\texttt{xhr.dispatchEvent(event)} & Memicu event buatan; umumnya tidak diperlukan untuk request normal. \\
+\end{longtable}
+\normalsize
+
+\subsubsection{Ringkasan Properties XMLHttpRequest}
+Properties XHR menyimpan state request, metadata response, konfigurasi, serta handler
+event. Beberapa property hanya dapat dibaca karena nilainya dikelola browser.
+
+\scriptsize
+\begin{longtable}{P{0.19\textwidth}P{0.25\textwidth}P{0.25\textwidth}P{0.25\textwidth}}
+\caption{Properties utama dan event-handler pada \texttt{XMLHttpRequest}.}\\
+\toprule
+\textbf{Nama Properties} & \textbf{Deskripsi/Fungsi} & \textbf{Contoh Kode} & \textbf{Penjelasan Kode} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Nama Properties} & \textbf{Deskripsi/Fungsi} & \textbf{Contoh Kode} & \textbf{Penjelasan Kode} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{readyState} & Menunjukkan tahap lifecycle request dari 0 sampai 4. &
+\texttt{if (xhr.readyState === 4) \{ ... \}} & Nilai 4 berarti request selesai dan response siap diperiksa. \\
+\midrule
+\texttt{status} & Menyimpan HTTP status code response. &
+\texttt{if (xhr.status === 200) \{ ... \}} & Status 200 berarti OK; status 4xx dan 5xx tetap harus ditangani sebagai hasil HTTP. \\
+\midrule
+\texttt{statusText} & Menyimpan deskripsi teks status HTTP. &
+\texttt{xhr.statusText} & Dapat mencetak teks seperti \texttt{OK} atau \texttt{Not Found}. \\
+\midrule
+\texttt{response} & Mengembalikan body sesuai \texttt{responseType}. &
+\texttt{xhr.response} & Dapat berupa string, object JSON, \texttt{Blob}, \texttt{Document}, atau \texttt{ArrayBuffer}. \\
+\midrule
+\texttt{responseText} & Mengembalikan body response sebagai string. &
+\texttt{const text = xhr.responseText} & Cocok untuk teks; JSON dalam property ini masih perlu diproses dengan \texttt{JSON.parse()}. \\
+\midrule
+\texttt{responseType} & Menentukan format body yang diharapkan. &
+\texttt{xhr.responseType = "json"} & Setelah selesai, JSON dapat dibaca langsung melalui \texttt{xhr.response}. \\
+\midrule
+\texttt{responseURL} & Mengembalikan URL final response. &
+\texttt{xhr.responseURL} & Berguna untuk melihat URL setelah redirect. \\
+\midrule
+\texttt{responseXML} & Mengembalikan response XML sebagai object \texttt{Document}. &
+\texttt{const xml = xhr.responseXML} & Digunakan jika server mengirim XML yang valid; aplikasi modern lebih sering memakai JSON. \\
+\midrule
+\texttt{timeout} & Menentukan batas waktu request dalam milidetik. &
+\texttt{xhr.timeout = 5000} & Request akan timeout setelah 5 detik jika belum selesai. \\
+\midrule
+\texttt{withCredentials} & Menentukan apakah credentials seperti cookie boleh dikirim pada request cross-origin. &
+\texttt{xhr.withCredentials = true} & Harus sesuai dengan konfigurasi CORS server; jangan diaktifkan tanpa kebutuhan. \\
+\midrule
+\texttt{upload} & Menyediakan object untuk memantau proses upload. &
+\texttt{xhr.upload.onprogress = handleProgress} & Handler dapat menghitung persentase file yang sudah terkirim. \\
+\midrule
+\texttt{onreadystatechange} & Handler saat \texttt{readyState} berubah. &
+\texttt{xhr.onreadystatechange = handleState} & Pola klasik untuk memeriksa kapan request mencapai state 4. \\
+\midrule
+\texttt{onload} & Handler saat response selesai diterima. &
+\texttt{xhr.onload = handleLoad} & Dipakai untuk memeriksa status dan membaca response. \\
+\midrule
+\texttt{onerror} & Handler saat terjadi network error. &
+\texttt{xhr.onerror = handleError} & Menangani kegagalan jaringan; status HTTP seperti 404 perlu diperiksa melalui \texttt{status}. \\
+\midrule
+\texttt{ontimeout} & Handler saat request melebihi nilai \texttt{timeout}. &
+\texttt{xhr.ontimeout = handleTimeout} & Menampilkan fallback atau pesan bahwa server terlalu lama merespons. \\
+\midrule
+\texttt{onabort} & Handler saat request dibatalkan. &
+\texttt{xhr.onabort = handleAbort} & Menjalankan cleanup setelah \texttt{abort()} dipanggil. \\
+\midrule
+\texttt{onprogress} & Handler saat sebagian response diterima. &
+\texttt{xhr.onprogress = handleProgress} & Dapat digunakan untuk menampilkan progress download. \\
+\midrule
+\texttt{onloadend} & Handler setelah request berakhir dalam kondisi apa pun. &
+\texttt{xhr.onloadend = hideLoading} & Cocok untuk menyembunyikan indikator loading setelah sukses, gagal, timeout, atau abort. \\
+\end{longtable}
+\normalsize
+
+\subsubsection{Lifecycle dan State}
+\texttt{XMLHttpRequest} (XHR) adalah Web Platform API browser untuk request background.
+Urutan umumnya: buat object, pasang handler, panggil \texttt{open()}, lalu \texttt{send()}.
+Handler memeriksa state selesai dan status HTTP sebelum memakai response.
+
+\begin{table}[H]
+\centering\small
+\caption{State \texttt{readyState} pada XMLHttpRequest.}
+\begin{tabular}{P{0.18\textwidth}P{0.60\textwidth}}
+\toprule
+\textbf{Nilai} & \textbf{Makna} \\
+\midrule
+0 & Request belum diinisialisasi. \\
+1 & Koneksi server telah dibuka. \\
+2 & Request diterima. \\
+3 & Response sedang diproses. \\
+4 & Request selesai; response siap dibaca. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lstlisting}[caption={XHR asynchronous dengan pemeriksaan status}]
+const xhttp = new XMLHttpRequest();
+xhttp.onreadystatechange = function () {
+  if (this.readyState !== 4) return;
+  if (this.status === 200) {
+    document.getElementById("demo").textContent = this.responseText;
+  } else {
+    console.error(`HTTP ${this.status}: ${this.statusText}`);
+  }
+};
+xhttp.open("GET", "/ajax_info.txt", true);
+xhttp.send();
+\end{lstlisting}
+\texttt{responseText} memberi response sebagai string; \texttt{responseXML} memberi XML
+DOM bila response XML valid. \texttt{getResponseHeader(name)} mengambil satu header,
+sedangkan \texttt{getAllResponseHeaders()} mengambil seluruh header response. Status
+\texttt{200} berarti sukses pada contoh materi; status seperti \texttt{403} dan
+\texttt{404} tetap harus ditangani sebagai hasil HTTP, bukan dianggap sukses.
+
+\subsubsection{GET, POST, dan Synchronous Request}
+\texttt{GET} cocok untuk retrieval; parameter dapat berada pada query string. \texttt{POST}
+cocok saat data diproses atau diubah pada server. Untuk form URL-encoded, tentukan
+\texttt{Content-Type} dan kirim body:
+\begin{lstlisting}[caption={Mengirim data POST dengan XHR}]
+xhttp.open("POST", "/demo_post", true);
+xhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+xhttp.send("fname=Henry&lname=Ford");
+\end{lstlisting}
+Pemilihan method mengikuti semantik operasi, bukan hanya ukuran data. Kerahasiaan data
+memerlukan HTTPS; POST tidak membuat data otomatis rahasia.
+
+Parameter \texttt{async} pada \texttt{open()} seharusnya \texttt{true}. XHR sinkron
+menghentikan JavaScript sampai response tersedia, membuat browser tidak responsif, dan
+tidak direkomendasikan untuk aplikasi web.
+
+\subsection{Fetch API, Promise, dan Error Handling}
+
+Fetch API adalah antarmuka modern untuk mengambil resource jaringan. Ia bagian dari Web
+Platform API, bukan standar ECMAScript. \texttt{fetch()} mengembalikan Promise yang
+resolve menjadi \texttt{Response}; Promise tetap resolve untuk error HTTP seperti 404,
+sehingga client wajib memeriksa \texttt{response.ok} atau \texttt{response.status}.
+
+\begin{lstlisting}[caption={Fetch dengan pemisahan error HTTP dan network}]
+async function loadProfile(id) {
+  try {
+    const response = await fetch(`/api/profiles/${id}`);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const profile = await response.json();
+    document.getElementById("name").textContent = profile.name;
+  } catch (error) {
+    console.error("request gagal", error);
+  }
+}
+\end{lstlisting}
+\texttt{catch} menangani kegagalan jaringan atau error yang dilempar sendiri. Body
+\texttt{Response} dibaca secara asynchronous melalui method seperti \texttt{json()} atau
+\texttt{text()}. Jangan menganggap request selesai sebelum Promise pembacaan body selesai.
+
+Pola fallback harus menyampaikan kondisi bermakna kepada pengguna, misalnya retry untuk
+kegagalan sementara atau pesan akses ditolak untuk 403. Throttling atau debounce pada
+input autocomplete mengurangi request berlebihan; request lama yang sudah tidak relevan
+dapat dibatalkan dengan \texttt{AbortController} pada Fetch atau \texttt{abort()} pada
+XHR.
+
+\subsection{Same-Origin Policy dan CORS}
+
+Browser menerapkan \textbf{same-origin policy}: script pada satu origin tidak bebas
+membaca response dari origin lain. Origin terdiri dari \textbf{scheme}, \textbf{host}, dan
+\textbf{port}; perbedaan salah satunya membuat request menjadi cross-origin. Aturan ini
+melindungi data pengguna yang terikat login pada origin lain.
+
+\textbf{CORS} bukan pengabaian keamanan di client. Server target mengirim header seperti:
+\begin{lstlisting}[caption={Contoh izin CORS dari server}]
+Access-Control-Allow-Origin: https://example.com
+\end{lstlisting}
+Browser membaca header itu dan mengizinkan JavaScript origin peminta mengakses response
+hanya bila kebijakannya cocok. Server tidak boleh memakai origin luas untuk endpoint
+berkredensial tanpa pertimbangan keamanan. Untuk request tertentu, browser mengirim
+preflight \texttt{OPTIONS}; client tidak dapat ``memperbaiki'' CORS hanya dengan menambah
+header pada request karena keputusan izin berada di server.
+
+\begin{cmt}
+Inti S5: AJAX adalah pola komunikasi HTTP asynchronous. XHR dan Fetch tidak menggantikan
+HTTP atau server validation; keduanya memberi JavaScript cara meminta data, membaca
+response, menangani gagal, lalu memperbarui DOM tanpa reload penuh.
+\end{cmt}
+
+\clearpage

@@ -1,0 +1,997 @@
+
+=== HALAMAN 1 ===
+IF3140 – Sistem Basis Data
+Storage and File Structure
+SEMESTER I TAHUN AJARAN 2026/2027
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+1
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+
+
+=== HALAMAN 2 ===
+Sumber
+Silberschatz, Korth, Sudarshan: 
+“Database System 
+Concepts”, 7th Edition
+• Chapter 12: Physical 
+Storage Systems
+• Chapter 13: Data 
+Storage Structures
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+2
+
+
+=== HALAMAN 3 ===
+Objectives
+Mahasiswa mampu:
+• menjelaskan media 
+penyimpanan data secara 
+fisik 
+• menjelaskan organisasi file, 
+bagaimana record 
+disimpan dalam file, 
+• Menjelaskan tantangan 
+terhadap kinerja basis data 
+berkaitan dengan 
+bagaimana data disimpan. 
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+3
+
+
+=== HALAMAN 4 ===
+Outline
+Classification of Physical 
+Storage Media
+Performance Measures 
+of Disks
+Disk Block Access
+File Organization
+Organization of Records 
+in Files
+Data Dictionary Storage
+4
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+
+
+=== HALAMAN 5 ===
+Physical 
+Storage Systems
+5
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+
+
+=== HALAMAN 6 ===
+Classification of Physical Storage Media
+• Different types of storage:
+• volatile storage: loses contents when power is switched off
+• non-volatile storage: 
+• Contents persist even when power is switched off. 
+• Includes secondary and tertiary storage, as well as battery-backed up 
+main-memory.
+• Factors affecting choice of storage media include
+• Speed with which data can be accessed
+• Cost per unit of data
+• Reliability
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+6
+
+
+=== HALAMAN 7 ===
+Storage 
+Hierarchy
+7
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+
+
+=== HALAMAN 8 ===
+Magnetic Hard Disk Mechanism
+• Surface of platter divided 
+into circular tracks
+• Each track is divided into 
+sectors  
+• A sector is the smallest unit of 
+data that can be read or 
+written
+• Read-Write Head
+• Head-disk assemblies 
+• Cylinder i consists of i-th 
+track of all the platters
+8
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+Schematic diagram of magnetic disk drive
+
+
+=== HALAMAN 9 ===
+Disk Subsystem
+• Disk controller – interfaces between the computer system and the disk 
+drive hardware.
+• Accepts high-level commands to read or write a sector 
+• Initiates actions such as moving the disk arm to the right track and actually 
+reading or writing the data
+• Computes and attaches checksums to each sector to verify that data is read 
+back correctly
+• Performs remapping of bad sectors
+• Multiple disks connected to a computer system through a disk 
+controller
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+9
+
+
+=== HALAMAN 10 ===
+Performance Measures of Disks
+• Access time – the time it takes from when a read or write 
+request is issued to when data transfer begins, consists of: 
+• Seek time – time it takes to reposition the arm over the correct track
+• Rotational latency – time it takes for the sector to be accessed to 
+appear under the head
+• Data-transfer rate – the rate at which data can be retrieved 
+from or stored to the disk
+• Mean time to failure (MTTF) – the average time the disk is 
+expected to run continuously without any failure.
+• Typically 3 to 5 years
+• MTTF decreases as disk ages
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+10
+
+
+=== HALAMAN 11 ===
+SSD
+A solid-state drive(SSD) is a data storage 
+device that uses solid state memory to store 
+persistent data. 
+• It is flash based storage device and
+• It uses same I/O interface developed for 
+hard disk drives.
+• SSDs do not have any moving mechanical 
+components, which distinguishes them 
+from traditional magnetic disks such as 
+hard disk drives(HDDs) → thus, no seek 
+time and rotational latency required
+• SSD uses non volatile NAND Flash Memory, 
+which enables it to retain data when the 
+power is removed
+11
+In the rest of the slides we will 
+focus on HDD/disk
+https://www.ubaya.ac.id/2016/08/05/media-penyimpanan-
+data-solid-state-drive-ssd/
+
+
+=== HALAMAN 12 ===
+Disk Block Access
+• A database file is partitioned into fixed-length storage units called 
+blocks.  Blocks are units of both storage allocation and data transfer.
+• Block – a contiguous sequence of sectors from a single track 
+• data is transferred between disk and main memory in blocks 
+• sizes range from 512 bytes to several kilobytes
+• Smaller blocks: more transfers from disk
+• Larger blocks:  more space wasted due to partially filled blocks
+• Typical block sizes today range from 4 to 16 kilobytes
+• Access to data on disk is several orders of magnitude slower than 
+access to data in main memory
+• Database system seeks to minimize the number of block transfers 
+between the disk and memory
+• We can reduce the number of disk accesses by keeping as many blocks as 
+possible in main memory
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+12
+
+
+=== HALAMAN 13 ===
+Fields, Records, 
+and Files
+13
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+
+
+=== HALAMAN 14 ===
+Record Access 
+Mechanism
+14
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+1 block
+User buffer
+per record
+Block-1
+Block-2
+1 record
+I/O Buffer
+per block
+Main Memory
+(elektronis)
+Storage 
+(mekanis)
+slow
+very fast
+
+
+=== HALAMAN 15 ===
+Optimization of Disk Block Access
+• Buffering of blocks
+• Disk arm scheduling algorithms
+• File organization
+• Nonvolatile write buffers
+• Log disk
+15
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+
+
+=== HALAMAN 16 ===
+Optimization of Disk Block Access
+• Buffering of blocks in memory to satisfy future requests
+• Buffer – portion of main memory available to store copies of disk blocks.
+• Buffer manager – subsystem responsible for allocating buffer space in main 
+memory.
+• Programs call on the buffer manager when they need a block from disk.
+• If the block is already in the buffer, buffer manager returns the address of the block 
+in main memory
+• If the block is not in the buffer, the buffer manager:
+• Allocates space in the buffer for the block
+• Replacing (throwing out) some other block, if required, to make space for the new block.
+• Replaced block written back to disk only if it was modified since the most recent time 
+that it was written to/fetched from the disk.
+• Reads the block from the disk to the buffer and returns the address of the block in 
+main memory to requester
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+16
+
+
+=== HALAMAN 17 ===
+Optimization of Disk Block Access
+• File organization – optimize block access time by organizing 
+the blocks to correspond to how data will be accessed
+• E.g.  Store related information on the same or nearby cylinders.
+• Files may get fragmented over time
+• E.g. if data is inserted to/deleted from the file
+• Or free blocks on disk are scattered, and newly created file has its 
+blocks scattered over the disk
+• Sequential access to a fragmented file results in increased disk arm 
+movement
+• Some systems have utilities to defragment the file system, in order to 
+speed up file access
+17
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+
+
+=== HALAMAN 18 ===
+File 
+Organization
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+18
+
+
+=== HALAMAN 19 ===
+File Organization
+• The database is stored as a collection of files.  Each file is a 
+sequence of records.  A record is a sequence of fields.
+• We assume that records are smaller than a disk block
+• The fitting of records into blocks is referred to as blocking.
+• The blocking can be spanned or unspanned. Unspanned 
+blocking requires all records fit within blocks.
+• Blocking factor, denoted by Bfr, is the number of records 
+expected within a block
+• For unspanned fixed blocking:  Bfr = B/R   where B is the block 
+size and R is the record size
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+19
+
+
+=== HALAMAN 20 ===
+Fixed-Length Records
+• Simple approach:
+• Store record i starting from byte n * i, 
+where n is the size of each record 
+and i starts from 0.
+• Record access is simple, but records 
+may cross blocks
+• Modification: do not allow records to 
+cross block boundaries
+• Deletion of record i:  alternatives:
+• move records i + 1, …, n  to i, …, n – 1
+• move record n to i
+• do not move records, but link all free 
+records on a free list
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+20
+
+
+=== HALAMAN 21 ===
+Fixed-Length Records
+• Deletion of record i: alternative-1
+• move records i + 1, …, n  to i, …, n –1
+• Deletion of record i:  alternative-2
+• move record n  to i
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+21
+Record 3 deleted
+Record 3 deleted and replaced by record 11
+
+
+=== HALAMAN 22 ===
+Fixed-Length Records
+• Deletion of record i:  
+alternative-3:
+• do not move records, but link all 
+free records on a free list
+• At the beginning of the file, we 
+allocate a certain number of 
+bytes as a file header
+• Contains information e.g. the 
+address of the first record whose 
+contents are deleted
+• The deleted records form a 
+linked list often referred to as a 
+free list 
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+22
+
+
+=== HALAMAN 23 ===
+Variable-Length Records
+• Variable-length records arise in database systems in several ways:
+• Storage of multiple record types in a file.
+• Record types that allow variable lengths for one or more fields such as strings (varchar)
+• Record types that allow repeating fields (used in some older data models).
+• Attributes are stored in order
+• Variable length attributes represented by fixed size (offset, length), with 
+actual data stored after all fixed length attributes
+• Null values represented by null-value bitmap
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+23
+
+
+=== HALAMAN 24 ===
+Variable-Length Records: 
+Slotted Page Structure
+• Slotted page header contains:
+• number of record entries
+• end of free space in the block
+• location and size of each record
+• Records can be moved around within a page to keep them 
+contiguous with no empty space between them; entry in the 
+header must be updated.
+• Pointers should not point directly to record — instead they should 
+point to the entry for the record in header.
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+24
+
+
+=== HALAMAN 25 ===
+File Performance Parameters
+• R: The amount of storage required for a record
+• TF: The time needed to fetch an arbitrary record from the file
+• TN: The time needed to get the next record within the file
+• TI: The time required to update the file by inserting a record
+• TU: The time required to update the file by changing a record
+• TX: The time needed for exhaustive reading of the entire file
+• TY: The time needed for reorganization of the file
+9/1/2026
+Storage and File Structure (©Silberschatz, Korth and 
+Sudarshan, modified by TW)
+25
+
+
+=== HALAMAN 26 ===
+Record Size
+• Beside the data, a record may also stores descriptive and 
+access information.
+• Descriptive information is advantageous when storing 
+heterogeneous data.
+9/1/2026
+Storage and File Structure (©Silberschatz, Korth and 
+Sudarshan, modified by TW)
+26
+
+
+=== HALAMAN 27 ===
+Fetch A Record
+To be able to use data from a file, a record containing the 
+data has to be read into the memory.
+• Fetch is an associative retrieval of a data element based on a 
+key value.
+• Fetching a record consists of 2 steps:
+• Locating the position of the record
+• The actual reading
+• In general, the records of a file cannot be directly located on 
+the basis of a subscript value or record number
+• Therefore, a simple address computation cannot be performed
+9/1/2026
+Storage and File Structure (©Silberschatz, Korth and 
+Sudarshan, modified by TW)
+27
+
+
+=== HALAMAN 28 ===
+Get the Next Record
+Information is mainly generated by relating one fact with 
+another; this implies getting the next record according to some 
+criterion.
+• Get-Next is a retrieval using a structural dependency.
+• A successor record can be obtained most rapidly when 
+related data is kept together; that is, when the locality of 
+these data is strong.
+• When the records are not physically ordered according to the 
+criterion, Get-Next is time consuming.
+9/1/2026
+Storage and File Structure (©Silberschatz, Korth and 
+Sudarshan, modified by TW)
+28
+
+
+=== HALAMAN 29 ===
+Insert A Record
+Most applications require regular insertion of new data records into 
+their files to remain up to date.
+• Inserting a record comprises of:
+• Locating the block where the record will be inserted
+• Reading the block
+• Rewriting the changed block
+• When a record has to be put in a specific place within the file, 
+other records may have to be shifted or modified.
+• Insertions to the end of the file, Append, are easier to handle.
+• If the address of the last block of the file is known, the performance of this 
+operation can be improved.
+9/1/2026
+Storage and File Structure (©Silberschatz, Korth and 
+Sudarshan, modified by TW)
+29
+
+
+=== HALAMAN 30 ===
+Update A Record
+All changes of data do not require insertion of a new record.
+• When data within a stored record must be changed, the new, 
+updated record is created.
+• The old data and the changes are merged to create a new record, 
+• The new record is inserted into the position of the old record within the 
+block, and
+• The block is rewritten into the file.
+• If the record has grown in size, it may not be possible to use the old 
+position → delete the old record and insert a new one.
+• Deleting a record is not performed immediately, but instead the 
+record to be deleted is marked with an indicator that the record is 
+now invalid → the delete is now converted to an update.
+9/1/2026
+Storage and File Structure (©Silberschatz, Korth and 
+Sudarshan, modified by TW)
+30
+
+
+=== HALAMAN 31 ===
+Reorganize the File
+Reorganization removes deleted and invalidated records, 
+reclaims the space for new data, and restores clustering.
+• It is especially important for file organizations which create 
+tombstones for deletion and updates.
+• Its frequency depends on the type of file organization used 
+but varies greatly with the application.
+• It has many similarities with “garbage collection”.
+9/1/2026
+Storage and File Structure (©Silberschatz, Korth and 
+Sudarshan, modified by TW)
+31
+
+
+=== HALAMAN 32 ===
+Organization of Records in Files
+• Heap – record can be placed anywhere in the file where there is 
+space
+• Sequential – store records in sequential order, based on the value 
+of the search key of each record
+• In a multitable clustering file organization  records of several 
+different relations can be stored in the same file
+• Motivation: store related records on the same block to minimize I/O
+• B+-tree file organization
+• Ordered storage even with inserts/deletes
+• More on this in next meeting
+• Hashing – a hash function computed on search key; the result 
+specifies in which block of the file the record should be placed
+• More on this in next meeting
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+32
+
+
+=== HALAMAN 33 ===
+Heap File Organization
+• Heap files are lists of unordered 
+records of variable size.
+• Records can be placed 
+anywhere in the file where there 
+is free space
+• Records usually do not move 
+once allocated
+• Important to be able to efficiently 
+find free space within file
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+33
+
+
+=== HALAMAN 34 ===
+Heap File Organization
+• Advantages
+• efficient for bulk loading data
+• efficient for relatively small relations as indexing overheads are 
+avoided
+• efficient when retrievals involve large proportion of stored records
+• Disadvantages
+• not efficient for selective retrieval using key values, especially if large
+• sorting may be time-consuming
+• not suitable for volatile tables
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+34
+
+
+=== HALAMAN 35 ===
+Sequential File Organization
+• Suitable for applications 
+that require sequential 
+processing of the entire 
+file 
+• The records in the file are 
+ordered by a search-key
+• Need not be a primary 
+key or even a superkey
+Search-key
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+35
+
+
+=== HALAMAN 36 ===
+Sequential File Organization (Cont.)
+• Deletion – use pointer chains
+• Insertion – locate the position 
+where the record is to be 
+inserted
+• if there is free space insert there 
+• if no free space, insert the record 
+in an overflow block
+• In either case, pointer chain 
+must be updated
+• Need to reorganize the file 
+from time to time to restore 
+sequential order
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+36
+
+
+=== HALAMAN 37 ===
+Multitable Clustering File Organization
+• Store several relations in one 
+file using a multitable 
+clustering file organization
+• good for queries involving:
+• department  ⨝ instructor, and 
+• one single department and its 
+instructors
+• bad for queries involving only 
+department
+• results in variable size records
+• Can add pointer chains to link 
+records of a particular relation
+department
+instructor
+multitable 
+clustering of 
+department and 
+instructor
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+37
+
+
+=== HALAMAN 38 ===
+Data Dictionary Storage
+• The Data dictionary (also called system catalog) stores metadata; 
+that is, data about data, such as
+• Information about relations
+• names of relations
+• names, types and lengths of attributes of each relation
+• names and definitions of views
+• integrity constraints
+• User and accounting information, including passwords
+• Statistical and descriptive data
+• number of tuples in each relation
+• Physical file organization information
+• How relation is stored (sequential/hash/…)
+• Physical location of relation 
+• Information about indices (next meeting)
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+38
+
+
+=== HALAMAN 39 ===
+Relational Representation of System 
+Metadata
+• Relational representation 
+on disk
+• Specialized data structures 
+designed for efficient 
+access, in memory
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+39
+
+
+=== HALAMAN 40 ===
+Additional Materials
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+40
+
+
+=== HALAMAN 41 ===
+Storage Hierarchy
+• primary storage: Fastest media but volatile 
+(cache, main memory).
+• secondary storage: next level in hierarchy, 
+non-volatile, moderately fast access time
+• Also called on-line storage 
+• E.g. flash memory, magnetic disks
+• tertiary storage: lowest level in hierarchy, non-
+volatile, slow access time
+• also called off-line storage and used for archival 
+storage 
+• e.g., magnetic tape, optical storage
+• Magnetic tape
+•
+ Sequential access, 1 to 12 TB capacity
+•
+A few drives with many tapes
+•
+Juke boxes with petabytes (1000’s of TB) of storage
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+41
+
+
+=== HALAMAN 42 ===
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+42
+A hard disk drive with protective cover removed
+By Evan-Amos - Own work, CC BY-SA 3.0, 
+https://commons.wikimedia.org/w/index.php?curid=27
+941467
+A large tape library, with tape cartridges placed on shelves in the front, and a 
+robotic arm moving in the back. Visible height of the library is about 180 cm.
+Austin Mills from Austin, TX, USA [CC BY-SA]
+(https://creativecommons.org/licenses/by-sa/2.0)]
+
+
+=== HALAMAN 43 ===
+Magnetic Hard Disk Mechanism
+• Surface of platter divided 
+into circular tracks
+• Each track is divided into 
+sectors  
+• A sector is the smallest unit of 
+data that can be read or 
+written
+• Read-Write Head
+• Head-disk assemblies 
+• Cylinder i consists of i-th 
+track of all the platters
+43
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+Schematic diagram of magnetic disk drive
+
+
+=== HALAMAN 44 ===
+Magnetic Disks
+• Disk controller – interfaces between the computer system 
+and the disk drive hardware.
+• accepts high-level commands to read or write a sector 
+• initiates actions such as moving the disk arm to the right track and 
+actually reading or writing the data
+• Computes and attaches checksums to each sector to verify that 
+data is read back correctly
+• If data is corrupted, with very high probability stored checksum won’t 
+match recomputed checksum
+• Ensures successful writing by reading back sector after writing it
+• Performs remapping of bad sectors
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+44
+
+
+=== HALAMAN 45 ===
+Disk Subsystem
+• Multiple disks connected to a 
+computer system through a disk 
+controller
+• Controllers functionality (checksum, 
+bad sector remapping) often carried 
+out by individual disks; reduces load 
+on controller
+• Disk interface standards families
+• ATA (AT Attachment) range of 
+standards
+• SATA (Serial ATA) 
+• SCSI (Small Computer System 
+Interconnect) range of standards
+• SAS (Serial Attached SCSI)
+• Several variants of each standard 
+(different speeds and capabilities)
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+45
+
+
+=== HALAMAN 46 ===
+Performance Measures of Disks
+• Access time – the time it takes from when a read or write request is 
+issued to when data transfer begins, consists of: 
+• Seek time – time it takes to reposition the arm over the correct track
+• Average seek time is 1/2 the worst case seek time.
+• Would be 1/3 if all tracks had the same number of sectors, and we ignore the time to 
+start and stop arm movement
+• 4 to 10 milliseconds on typical disks
+• In SSD, mechanical seek time does not apply.
+• Rotational latency – time it takes for the sector to be accessed to appear under 
+the head
+• 4 to 11 milliseconds on typical disks (5400 to 15000 r.p.m.)
+• Average latency is 1/2 of the above latency.
+• Overall latency is 5 to 20 msec depending on disk model
+• Data-transfer rate – the rate at which data can be retrieved from or 
+stored to the disk
+• 25 to 200 MB per second max rate, lower for inner tracks
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+46
+
+
+=== HALAMAN 47 ===
+Performance Measures of Disks
+• Mean time to failure (MTTF) – the average time the disk is 
+expected to run continuously without any failure.
+• Typically 3 to 5 years
+• Probability of failure of new disks is quite low, corresponding to a
+“theoretical MTTF” of 500,000 to 1,200,000 hours for a new disk
+• E.g., an MTTF of 1,200,000 hours for a new disk means that given 1000 
+relatively new disks, on an average one will fail every 1200 hours, but 
+does not imply that the disks are expected to function 136 years!
+• MTTF decreases as disk ages
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+47
+
+
+=== HALAMAN 48 ===
+Optimization of Disk Block Access
+• Disk-arm-scheduling algorithms order pending accesses 
+to tracks so that disk arm movement is minimized 
+• elevator algorithm:
+R1
+R5
+R2
+R4
+R3
+R6
+Inner track
+Outer track
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+48
+
+
+=== HALAMAN 49 ===
+Optimization of Disk Block Access
+• Nonvolatile write buffers speed up disk writes by writing blocks to a non-volatile 
+RAM buffer immediately
+• Non-volatile RAM (NV-RAM):  battery backed up RAM or flash memory
+• Even if power fails, the data is safe and will be written to disk when power returns
+• Controller then writes to disk whenever the disk has no other requests or request has 
+been pending for some time
+• Database operations that require data to be safely stored before continuing can 
+continue without waiting for data to be written to disk
+• Writes can be reordered to minimize disk arm movement
+• Log disk – a disk devoted to writing a sequential log of block updates
+• Used exactly like nonvolatile RAM
+• Write to log disk is very fast since no seeks are required
+• No need for special hardware (NV-RAM)
+• File systems typically reorder writes to disk to improve performance
+• Journaling file systems write data in safe order to NV-RAM or log disk
+• Reordering without journaling: risk of corruption of file system data
+Modified from Silberschatz’s slides,
+“Database System Concepts”, 7th ed.
+49
+
+
+=== HALAMAN 50 ===
+SSD
+• A solid-state drive(SSD) is a data storage device that uses 
+solid state memory to store persistent data. It is flash based 
+storage device and
+• It uses same I/O interface developed for hard disk drives.
+• SSDs do not have any moving mechanical components, 
+which distinguishes them from traditional magnetic disks such 
+as hard disk drives(HDDs).
+• SSDs use microchips that retain data in non-volatile memory 
+chips
+• SSD uses non volatile NAND Flash Memory, which enables it to 
+retain data when the power is removed
+50
+
+
+=== HALAMAN 51 ===
+SSD Structure
+51
+HOST INTERFACE
+SATA / NVMe
+block requests
+CONTROLLER
+Moves data
+Manages addresses
+Checks errors
+Maintains flash
+NAND MEMORY
+Modified from Inside Solid State Drives, 2nd Edition — 
+Micheloni, Marelli & Eshghi
+
+
+=== HALAMAN 52 ===
+SSD Controller hides NAND Complexity
+52
+Inside Solid State Drives, 2nd Edition — Micheloni, Marelli & Eshghi
+DBMS + OS
+logical blocks
+LBA 0, 1, 2…
+SSD CONTROLLER
+FTL mapping
+ECC & bad-block handling
+Caching / scheduling
+GC & wear leveling
+FLASH NAND CHANNELS
+- Map addresses: the FTL translates the logical block address from the DBMS/OS into a physical NAND location. Logical Address stable, 
+but physical placement may change
+- Correct errors: ECC checks and corrects bit errors; bad-block handling avoids unreliable blocks.
+- Cache and schedule: the controller buffers data and coordinates work across NAND channels.
+- Reclaim and level wear: garbage collection creates reusable space, while wear leveling spreads program/erase cycles.
+LBA : Logical Block Address
+GC : Garbage Collection
+FTL : Flash Translation Layer
+
+
+=== HALAMAN 53 ===
+Record update process 
+(Example)
+• Initial block
+•
+NAND pages contain data A, B, C, 
+and D. One page is still free.
+• Update B to B′
+•
+The SSD cannot directly overwrite the 
+physical page containing B.
+•
+B′ is written into the free page.
+•
+The old B page is marked invalid.
+•
+The FTL mapping is changed so the 
+logical address now points to B′.
+• Garbage collection
+•
+Later, the SSD controller:
+•
+Selects the block containing invalid 
+B.
+•
+Copies valid pages A, C, D, and B′ 
+into another available block.
+•
+Erases the entire old NAND block.
+•
+Makes its pages free for future 
+writes.
+53
+Inside Solid State Drives, 2nd Edition — Micheloni, 
+Marelli & Eshghi
+1  Initial block
+2  Update B′
+3  Garbage collect
+A
+B
+C
+D
+free
+A
+B old
+C
+D
+B′
+A
+C
+D
+B′
+free
+valid pages copied + old block erased
+Notes : 
+- the diagram represents an update at the SSD’s 
+physical flash level, not necessarily one individual 
+database record.
+- the DBMS does not normally see these internal 
+steps. It still requests an update to a logical block; 
+the SSD controller and FTL handle the physical 
+relocation.
+
+
+=== HALAMAN 54 ===
+SSD and HDD 
+• SSDs remove mechanics from HDD, but add flash constraints
+54
+Inside Solid State Drives, 2nd Edition — Micheloni, Marelli & Eshghi
+What disappears in SSD
+•No seek arm or rotational delay
+•Random reads no longer pay a 
+mechanical positioning cost, in HDD 
+it does
+•Many flash channels can operate 
+in parallel
+What appears in SSD
+•Erase-before-rewrite behavior
+•Logical-to-physical address 
+translation
+•Background garbage collection 
+and wear management
+
+
+=== HALAMAN 55 ===
+In term of Performance Tuning..
+• Random I/O becomes much cheaper
+• On an HDD, random page reads require mechanical seeking. On an 
+SSD, there is no seek arm or rotational delay.
+• Therefore:
+• Index lookups become cheaper.
+• Nested-loop joins with indexed lookups may perform better.
+• The advantage of sequential scans over random access becomes 
+smaller.
+But random access is still not free, especially when millions of 
+pages are requested
+55
+Inside Solid State Drives, 2nd Edition — Micheloni, 
+Marelli & Eshghi
+
+
+=== HALAMAN 56 ===
+In term of Performance Tuning.. (Cont.)
+• SSDs handle random reads much better than HDDs, but large 
+sequential operations can still benefit from:
+• Higher throughput
+• Request batching
+• Controller parallelism
+• Reduced command-processing overhead
+56
+Inside Solid State Drives, 2nd Edition — Micheloni, 
+Marelli & Eshghi

@@ -1,0 +1,43 @@
+digraph MemoryModels {
+  graph [bgcolor="white", rankdir=LR, nodesep=0.38, ranksep=0.55,
+         pad=0.20, margin=0, fontname="Helvetica"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10,
+        color="#412F66", penwidth=1.2, margin="0.11,0.07"];
+  edge [fontname="Helvetica", fontsize=9, color="#5A6170", arrowsize=0.7];
+
+  subgraph cluster_shared {
+    label="SHARED-MEMORY";
+    labelloc=t;
+    fontsize=13;
+    fontname="Helvetica-Bold";
+    color="#60BBE5";
+    penwidth=1.5;
+    style="rounded";
+
+    sc0 [label="Core 0", fillcolor="#EAF7FC"];
+    sc1 [label="Core 1", fillcolor="#EAF7FC"];
+    sc2 [label="Core 2", fillcolor="#EAF7FC"];
+    smem [shape=cylinder, label="Ruang Memori\nBersama", fillcolor="#DFF4E5"];
+    sc0 -> smem [label="load/store"];
+    sc1 -> smem [label="load/store"];
+    sc2 -> smem [label="load/store"];
+  }
+
+  subgraph cluster_distributed {
+    label="DISTRIBUTED-MEMORY";
+    labelloc=t;
+    fontsize=13;
+    fontname="Helvetica-Bold";
+    color="#8C5FBF";
+    penwidth=1.5;
+    style="rounded";
+
+    n0 [label="Node 0\nCore + Memori Privat", fillcolor="#F3ECFA"];
+    n1 [label="Node 1\nCore + Memori Privat", fillcolor="#F3ECFA"];
+    lane01 [label="pesan 0 -> 1", fillcolor="#FFF4D7", shape=box];
+    lane10 [label="pesan 1 -> 0", fillcolor="#FFF4D7", shape=box];
+
+    n0 -> lane01 -> n1;
+    n1 -> lane10 -> n0 [constraint=false];
+  }
+}

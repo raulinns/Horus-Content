@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Client dan Server PHP</title>
+  </head>
+  <body>
+    <h1>Demo Client-Side dan Server-Side</h1>
+
+    <form id="greeting-form">
+      <label for="name">Nama:</label>
+      <input id="name" name="name" required />
+      <button type="submit">Kirim ke PHP</button>
+    </form>
+
+    <p id="result">Belum ada response.</p>
+
+    <script>
+      const form = document.querySelector("#greeting-form");
+      const nameInput = document.querySelector("#name");
+      const result = document.querySelector("#result");
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        result.textContent = "Mengirim request...";
+
+        try {
+          const response = await fetch("greet.php", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: new URLSearchParams({
+              name: nameInput.value
+            })
+          });
+
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+
+          const data = await response.json();
+          result.textContent = data.message;
+        } catch (error) {
+          result.textContent = `Request gagal: ${error.message}`;
+        }
+      });
+    </script>
+  </body>
+</html>

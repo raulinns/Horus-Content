@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device"><diagram id="single-34" name="34 SWOT - Matriks 2x2"><mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2" value="34 SWOT - Matriks 2x2" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="25" width="1320" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="Sumber: Bab 5.11, hal. 81-83 | Ganti teks [dalam kurung] sesuai kasus." style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontStyle=0;fontColor=#667085;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="72" width="1320" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="S/W internal; O/T eksternal. Satu poin spesifik per ID dengan bukti. Kode: ST-xx, WE-xx, OP-xx, TH-xx." style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;fontSize=13;fontStyle=0;fontColor=#475467;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="890" width="1320" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="STRENGTHS (Internal +)&#10;&#10;ST-01 [Kekuatan]&#10;ST-02 [Kekuatan]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#e8f0fe;spacing=10;align=left;verticalAlign=top;spacing=20;fontSize=18;" parent="1" vertex="1">
+          <mxGeometry x="80" y="180" width="620" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="WEAKNESSES (Internal -)&#10;&#10;WE-01 [Kelemahan]&#10;WE-02 [Kelemahan]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#e8f5e9;spacing=10;align=left;verticalAlign=top;spacing=20;fontSize=18;" parent="1" vertex="1">
+          <mxGeometry x="700" y="180" width="620" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="OPPORTUNITIES (Eksternal +)&#10;&#10;OP-01 [Peluang]&#10;OP-02 [Peluang]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#fff3e0;spacing=10;align=left;verticalAlign=top;spacing=20;fontSize=18;" parent="1" vertex="1">
+          <mxGeometry x="80" y="460" width="620" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="THREATS (Eksternal -)&#10;&#10;TH-01 [Ancaman]&#10;TH-02 [Ancaman]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#f3e5f5;spacing=10;align=left;verticalAlign=top;spacing=20;fontSize=18;" parent="1" vertex="1">
+          <mxGeometry x="700" y="460" width="620" height="280" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram></mxfile>

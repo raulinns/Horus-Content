@@ -1,0 +1,343 @@
+% arara: pdflatex
+% arara: pdflatex
+\documentclass[11pt,a4paper]{article}
+
+\input{preamble.sty}
+
+\newcommand{\ProjectExamType}{UTS}
+\newcommand{\ProjectCourseCode}{IF3110}
+\newcommand{\ProjectCourseName}{Pengembangan Aplikasi Web}
+\newcommand{\ProjectTerm}{Internet App, HTTP, HTML, CSS, JavaScript, AJAX, dan Server-Side Scripting}
+
+\title{%
+  \vspace{-2cm}
+  \textbf{\LARGE Catatan \ProjectExamType}\\[0.35em]
+  \Large \ProjectCourseCode{} --- \ProjectCourseName\\[0.25em]
+  \normalsize \ProjectTerm
+}
+\author{}
+\date{}
+
+\begin{document}
+
+\pagenumbering{gobble}
+\begin{titlepage}
+  \maketitle
+  \thispagestyle{empty}
+\end{titlepage}
+
+\clearpage
+\pagenumbering{roman}
+\tableofcontents
+
+\clearpage
+\pagenumbering{arabic}
+
+\section*{Informasi Catatan}
+\addcontentsline{toc}{section}{Informasi Catatan}
+
+\begin{notetable}{H{0.30\textwidth}P{0.60\textwidth}}
+\toprule
+\textbf{Jenis} & \ProjectExamType \\
+\textbf{Mata Kuliah} & \ProjectCourseCode{} --- \ProjectCourseName \\
+\textbf{Cakupan} & Pengantar, Internet App, HTTP, HTML, CSS, JavaScript, AJAX, dan server-side scripting \\
+\textbf{Struktur} & Formal outline yang dapat dibaca mandiri; traceability terhadap alur slide disimpan pada artefak proyek. \\
+\bottomrule
+\end{notetable}
+
+\section*{Outline Materi}
+\addcontentsline{toc}{section}{Outline Materi}
+
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{H{0.20\textwidth}P{0.51\textwidth}P{0.21\textwidth}}
+\toprule
+\textbf{Materi} & \textbf{Topik yang Dibahas} & \textbf{Sumber} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Materi} & \textbf{Topik yang Dibahas} & \textbf{Sumber} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multirow{9}{0.20\textwidth}{\materiutama{\shortstack{Pengantar dan\\Internet App}}} & Tujuan, aktivitas, dan peta topik mata kuliah &
+\multirow{9}{0.21\textwidth}{01a-Introduction, slide 2--9; 01b-Web-based-Application, slide 2--37} \\
+\cmidrule(lr){2-2}
+& Internet App vs Web App; karakteristik aplikasi Internet & \\
+\cmidrule(lr){2-2}
+& Distributed system: client-server dan peer-to-peer & \\
+\cmidrule(lr){2-2}
+& Stateless/stateful, RPC, dan N-tier & \\
+\cmidrule(lr){2-2}
+& Protokol komunikasi aplikasi vs transport & \\
+\cmidrule(lr){2-2}
+& Komponen web: browser, server, URL, HTTP, HTML, CSS & \\
+\cmidrule(lr){2-2}
+& Web programming: CGI, server-side, client-side, plug-in & \\
+\cmidrule(lr){2-2}
+& Web stack, arsitektur aplikasi, dan request context & \\
+\cmidrule(lr){2-2}
+& Aspek umum web app: autentikasi, otorisasi, sesi, caching, validasi, logging & \\
+\midrule
+\multirow{10}{0.20\textwidth}{\materiutama{HTTP Protocol}} & Struktur request--response dan sifat stateless &
+\multirow{10}{0.21\textwidth}{02-HTTP-Protocol, slide 3--51} \\
+\cmidrule(lr){2-2}
+& Anatomy HTTP/1.0: request line, header, delimiter, body & \\
+\cmidrule(lr){2-2}
+& Header HTTP dan status code 1xx--5xx & \\
+\cmidrule(lr){2-2}
+& Method: GET, POST, HEAD, PUT, DELETE, OPTIONS, TRACE, CONNECT, PATCH, QUERY & \\
+\cmidrule(lr){2-2}
+& Safe, idempotent, dan cacheable; GET vs POST & \\
+\cmidrule(lr){2-2}
+& Form processing: urlencoded, multipart/form-data, JSON & \\
+\cmidrule(lr){2-2}
+& Virtual hosting, session, cookies, Basic Auth, Bearer Auth & \\
+\cmidrule(lr){2-2}
+& HTTP caching: Cache-Control, ETag, Expires, Last-Modified & \\
+\cmidrule(lr){2-2}
+& HTTP/1.0, HTTP/1.1, HTTP/2: koneksi persisten, multiplexing, HPACK & \\
+\cmidrule(lr){2-2}
+& HTTPS, HTTP/3, QUIC, TLS 1.3, QPACK, stream dan connection migration & \\
+\midrule
+\multirow{12}{0.20\textwidth}{\materiutama{HTML dan CSS}} & Struktur dokumen HTML, elemen, tag, atribut, dan DOM &
+\multirow{12}{0.21\textwidth}{03-HTML-CSS, slide 3--68} \\
+\cmidrule(lr){2-2}
+& Elemen block dan inline, link, image, list, div, span, dan form & \\
+\cmidrule(lr){2-2}
+& CSS, DOM, ruleset, selector, property, dan cascade & \\
+\cmidrule(lr){2-2}
+& Selector element, class, ID, specificity, dan !important & \\
+\cmidrule(lr){2-2}
+& CSS combinators: descendant, child, adjacent sibling, general sibling & \\
+\cmidrule(lr){2-2}
+& Layout: normal flow, display, grid, flexbox, positioning, dan overflow & \\
+\cmidrule(lr){2-2}
+& CSS box model: content, padding, border, dan margin & \\
+\cmidrule(lr){2-2}
+& HTML5 dan semantic elements: section, article, aside, header, footer, nav & \\
+\cmidrule(lr){2-2}
+& HTML5 forms dan tipe input & \\
+\cmidrule(lr){2-2}
+& Web Storage: sessionStorage dan localStorage & \\
+\cmidrule(lr){2-2}
+& WebSocket dan event komunikasi browser--server & \\
+\cmidrule(lr){2-2}
+& Web Worker dan Service Worker untuk dukungan offline \\
+\end{longtable}
+\normalsize
+
+\clearpage
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{H{0.20\textwidth}P{0.51\textwidth}P{0.21\textwidth}}
+\toprule
+\textbf{Materi} & \textbf{Topik yang Dibahas} & \textbf{Sumber} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Materi} & \textbf{Topik yang Dibahas} & \textbf{Sumber} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multirow{13}{0.20\textwidth}{\materiutama{JavaScript}} & Karakteristik JavaScript, ECMAScript, engine, browser, dan Node.js &
+\multirow{13}{0.21\textwidth}{04-JavaScript, slide 2--56; MDN} \\
+\cmidrule(lr){2-2}
+& Penempatan script, grammar, statement, expression, variabel, binding, scope, dan hoisting & \\
+\cmidrule(lr){2-2}
+& Tipe data, coercion, operasi aritmatik, operator, precedence, dan control flow & \\
+\cmidrule(lr){2-2}
+& Exception handling, function, first-class function, closure, dan arrow function & \\
+\cmidrule(lr){2-2}
+& Array, object, prototype, property access, dan browser object & \\
+\cmidrule(lr){2-2}
+& DOM API dan event handler/listener & \\
+\cmidrule(lr){2-2}
+& Event propagation: capturing, target, dan bubbling & \\
+\cmidrule(lr){2-2}
+& Single-threaded runtime, memory management, garbage collection, dan memory leak & \\
+\cmidrule(lr){2-2}
+& Call stack, eksekusi synchronous/asynchronous, dan operasi host browser & \\
+\cmidrule(lr){2-2}
+& Callback dan Promise sebagai model kelanjutan operasi asynchronous & \\
+\cmidrule(lr){2-2}
+& Task queue, microtask queue, event loop, serta async/await & \\
+\cmidrule(lr){2-2}
+& TypeScript: static checking, annotation, inference, dan compile/transpile & \\
+\end{longtable}
+\normalsize
+
+\clearpage
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{H{0.20\textwidth}P{0.51\textwidth}P{0.21\textwidth}}
+\toprule
+\textbf{Materi} & \textbf{Topik yang Dibahas} & \textbf{Sumber} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Materi} & \textbf{Topik yang Dibahas} & \textbf{Sumber} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multirow{8}{0.20\textwidth}{\materiutama{AJAX}} & Konsep AJAX dan kombinasi XMLHttpRequest, JavaScript, serta HTML DOM &
+\multirow{8}{0.21\textwidth}{05-AJAX, slide 2--23} \\
+\cmidrule(lr){2-2}
+& XMLHttpRequest: methods, properties, readyState, status, dan response & \\
+\cmidrule(lr){2-2}
+& Same-origin policy dan CORS & \\
+\cmidrule(lr){2-2}
+& GET vs POST dan pengiriman data melalui request & \\
+\cmidrule(lr){2-2}
+& Asynchronous vs synchronous request & \\
+\cmidrule(lr){2-2}
+& responseXML, response headers, dan callback onreadystatechange & \\
+\cmidrule(lr){2-2}
+& Fetch API sebagai alternatif XMLHttpRequest & \\
+\cmidrule(lr){2-2}
+& AJAX use case dan pattern: polling, predictive fetch, fallback, throttling & \\\\
+\end{longtable}
+\normalsize
+
+\clearpage
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{H{0.18\textwidth}P{0.55\textwidth}P{0.19\textwidth}}
+\toprule
+\textbf{Materi yang Diujikan} & \textbf{Topik yang Dibahas} & \textbf{Sumber} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Materi yang Diujikan} & \textbf{Topik yang Dibahas} & \textbf{Sumber} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\parbox[t]{0.18\textwidth}{\raggedright\textbf{Pemrograman Sisi Server}} & \textbf{7.1 Tumpukan Teknologi Web} \\
+\cmidrule(lr){2-2}
+& \small 7.1.1 Lapisan Web Stack; 7.1.2 Contoh Komposisi Stack; 7.1.3 Bahasa dan Framework Server-Side & \parbox[t]{0.18\textwidth}{\raggedright 06-Server-Side-Scripting, slide 2--69; PHP Manual resmi} \\
+\cmidrule(lr){2-2}
+& \textbf{7.2 Pemrosesan Permintaan Aplikasi} \\
+\cmidrule(lr){2-2}
+& \small 7.2.1 Aspek Server-Side; 7.2.2 Request Context; 7.2.3 Siklus Permintaan & \\
+\cmidrule(lr){2-2}
+& \textbf{7.3 Routing dan URI} \\
+\cmidrule(lr){2-2}
+& \small 7.3.1 Struktur URI; 7.3.2 Pemetaan URL ke Handler & \\
+\cmidrule(lr){2-2}
+& \textbf{7.4 Template dan Rendering} \\
+\cmidrule(lr){2-2}
+& \small 7.4.1 Placeholder dan Data Dinamis; 7.4.2 Template Dasar dan Halaman & \\
+\cmidrule(lr){2-2}
+& \textbf{7.5 Pemrosesan Form} \\
+\cmidrule(lr){2-2}
+& \small 7.5.1 Pengiriman Form POST; 7.5.2 Halaman Form dan Handler; 7.5.3 Validasi Input & \\
+\cmidrule(lr){2-2}
+& \textbf{7.6 PHP sebagai Bahasa Server-Side} \\
+\cmidrule(lr){2-2}
+& \small 7.7.1 Tujuan dan Batas Eksekusi PHP; 7.7.2 Kemampuan PHP dalam Web & \\
+\cmidrule(lr){2-2}
+& \textbf{7.7 Sintaks dan Statement PHP} \\
+\cmidrule(lr){2-2}
+& \small 7.7.1 Tag PHP; 7.7.2 Komentar dan Statement; 7.7.3 Keluaran Minimal & \\
+\cmidrule(lr){2-2}
+& \textbf{7.8 Tipe, Variabel, dan Type Juggling} \\
+\cmidrule(lr){2-2}
+& \small 7.8.1 Kategori Tipe; 7.8.2 Konversi Tipe; 7.8.3 Scope dan Variabel Variabel & \\
+\cmidrule(lr){2-2}
+& \textbf{7.9 Array sebagai Ordered Map} \\
+\cmidrule(lr){2-2}
+& \small 7.9.1 Key dan Value; 7.9.2 Array Bertingkat; 7.9.3 Operasi dan Iterasi & \\
+\cmidrule(lr){2-2}
+& \textbf{7.10 Fungsi} \\
+\cmidrule(lr){2-2}
+& \small 7.10.1 Deklarasi/Parameter/Nilai Kembali; 7.10.2 Pass-by-Reference; 7.10.3 Scope/Static Lokal; 7.10.4 Argumen/Pemanggilan Dinamis & \\
+\cmidrule(lr){2-2}
+& \textbf{7.11 Object, Resource, dan NULL} \\
+\cmidrule(lr){2-2}
+& \small 7.11.1 Object dan Handle; 7.11.2 Resource; 7.11.3 NULL; 7.11.4 Pseudo-Type & \\
+\cmidrule(lr){2-2}
+& \textbf{7.12 Variabel Superglobal dan Sumber Input} \\
+\cmidrule(lr){2-2}
+& \small 7.12.1 Superglobal Request/Server; 7.12.2 Cookie/Session; 7.12.3 File/Database; 7.12.4 Pemilihan Sumber & \\
+\cmidrule(lr){2-2}
+& \textbf{7.13 Output dan Respons} \\
+\cmidrule(lr){2-2}
+& \small 7.13.1 HTML dan Data API; 7.13.2 Gambar dan File; 7.13.3 Cookie dan Session & \\
+\cmidrule(lr){2-2}
+& \textbf{7.14 Akses File} \\
+\cmidrule(lr){2-2}
+& \small 7.14.1 Siklus Buka/Baca/Tulis/Tutup; 7.14.2 Hasil dan Kegagalan & \\
+\cmidrule(lr){2-2}
+& \textbf{7.15 Akses Database} \\
+\cmidrule(lr){2-2}
+& \small 7.15.1 Siklus Database; 7.15.2 Parameterized Query & \\
+\cmidrule(lr){2-2}
+& \textbf{7.16 Model Eksekusi PHP dengan Web Server} \\
+\cmidrule(lr){2-2}
+& \small 7.17.1 Apache HTTPD; 7.17.2 Nginx/PHP-FPM; 7.17.3 CGI/FastCGI & \\
+\cmidrule(lr){2-2}
+\end{longtable}
+\normalsize
+
+\clearpage
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{H{0.18\textwidth}P{0.55\textwidth}P{0.19\textwidth}}
+\toprule
+\textbf{Materi yang Diujikan} & \textbf{Topik yang Dibahas} & \textbf{Sumber} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Materi yang Diujikan} & \textbf{Topik yang Dibahas} & \textbf{Sumber} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\parbox[t]{0.18\textwidth}{\raggedright\textbf{Pemrograman Sisi Server (lanjutan)}} & \textbf{6.17 Evolusi PHP 7 dan PHP 8} \\
+\cmidrule(lr){2-2}
+& \small 6.17.1 Sejarah Versi; 6.17.2 Strict Typing/Error; 6.17.3 Operator; 6.17.4 Klaim PHP 8 & \parbox[t]{0.18\textwidth}{\raggedright 06-Server-Side-Scripting, slide 21, 68--69; PHP Manual resmi} \\
+\end{longtable}
+\normalsize
+
+\section*{Pendahuluan}
+\addcontentsline{toc}{section}{Pendahuluan}
+
+HTTP menjelaskan pertukaran pesan antara browser dan server. HTML membentuk struktur
+serta makna isi halaman, sedangkan CSS mengatur presentasinya. Satu halaman web dapat
+dipahami sebagai rangkaian: browser meminta resource melalui HTTP, server mengirim
+response, body HTML membentuk DOM, lalu browser menerapkan CSS dan merender hasilnya.
+Pendahuluan ini memberi konteks hubungan antarmateri; pembahasan teknis dimulai pada
+bagian formal berikutnya.
+
+\clearpage
+\input{section/00-introduction.tex}
+\input{section/01b-internet-app.tex}
+\input{section/02-http-protocol.tex}
+\input{section/03-html-css.tex}
+\input{section/04-javascript.tex}
+\input{section/05-ajax.tex}
+\input{section/06-server-side-scripting.tex}
+
+\begin{thebibliography}{9}
+\bibitem{php8release} PHP Development Team. \textit{PHP 8.0 Release Announcement}. \\
+\texttt{https://www.php.net/releases/8.0/en.php}.
+\bibitem{phpfpm} PHP Manual. \textit{FastCGI Process Manager (FPM)}. \\
+\texttt{https://www.php.net/manual/en/install.fpm.php}.
+\bibitem{pdoprepared} PHP Manual. \textit{PDO Prepared Statements}. \\
+\texttt{https://www.php.net/manual/en/pdo.prepared-statements.php}.
+\bibitem{phpvariables} PHP Manual. \textit{Predefined Variables}. \\
+\texttt{https://www.php.net/manual/en/language.variables.superglobals.php}.
+\bibitem{phpoperators} PHP Manual. \textit{Comparison Operators and Null Coalescing}. \\
+\texttt{https://www.php.net/manual/en/language.operators.comparison.php}.
+\end{thebibliography}
+
+\end{document}

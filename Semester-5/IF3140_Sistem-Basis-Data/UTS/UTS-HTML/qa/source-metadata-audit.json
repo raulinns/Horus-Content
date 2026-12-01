@@ -1,0 +1,14 @@
+{
+  "status": "pass",
+  "bundle_questions": 30,
+  "google_docs_question_groups": 47,
+  "answer_widgets": 77,
+  "multiple_choice": 27,
+  "essays": 50,
+  "original_source_crops": 48,
+  "source_hashes_verified": true,
+  "selected_exam_numbers_verified": true,
+  "newest_first": true,
+  "quiz_removed": true,
+  "verified_at": "2026-10-16T01:51:39.338411+07:00"
+}

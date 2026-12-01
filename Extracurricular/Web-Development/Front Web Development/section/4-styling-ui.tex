@@ -1,0 +1,691 @@
+\section{Styling \& UI}
+
+\textit{Styling} dan \textit{UI} menentukan bagaimana aplikasi terlihat dan berinteraksi dengan pengguna. Styling yang baik memastikan tampilan konsisten, responsif, dan dapat diakses di berbagai perangkat, sementara UI yang berbasis komponen memungkinkan pengembangan yang modular dan mudah dirawat. Bagian ini membahas fondasi CSS, arsitektur utility-first dengan Tailwind CSS, sistem komponen dengan shadcn/ui, serta aspek performa dan aksesibilitas.
+
+\begin{cmt}{Keterbatasan Sumber}{}
+NotebookLM tidak dapat diakses secara otomatis karena autentikasi Google belum aktif di lingkungan ini (perintah \texttt{auth\_manager.py setup} memerlukan login manual melalui browser). Oleh karena itu, materi di bagian ini disusun dari dokumentasi resmi web (MDN, web.dev, Tailwind CSS, shadcn/ui) dan pengetahuan umum front-end modern.
+\end{cmt}
+
+\lstdefinelanguage{CSS}{
+  morekeywords={color,background,border,margin,padding,width,height,display,position,top,right,bottom,left,font,size,family,weight,style,text,align,decoration,transform,transition,animation,media,import,charset,namespace,keyframes,container,type,name,content,box,sizing,max,min,overflow,opacity,visibility,z,index,float,clear,outline,shadow,filter,backdrop,none,auto,important,inherit,initial,unset,rem,em,px,fr,repeat,minmax,grid,flex,inline,block,inline-block,hidden,absolute,relative,fixed,sticky,container-type,container-name},
+  sensitive=true,
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\subsection{Outline Lengkap}
+
+Berikut adalah outline lengkap untuk bagian \textit{Styling \& UI}, dikelompokkan secara logis dengan label \textbf{[F]} untuk materi fundamental dan \textbf{[T]} untuk materi tambahan.
+
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Fondasi CSS}
+  \begin{itemize}
+    \item [F] SU1 -- Sintaks CSS Dasar \& Metode Integrasi
+    \item [F] SU2 -- Spesifisitas dan Prioritas Selektor CSS
+    \item [F] SU3 -- Box Model \& Dasar Layout
+  \end{itemize}
+  \item \textbf{Responsif \& CSS Lanjutan}
+  \begin{itemize}
+    \item [F] SU4 -- Prinsip Desain Responsif Dasar
+    \item [T] SU5 -- CSS Nesting
+    \item [T] SU6 -- CSS Container Queries
+  \end{itemize}
+  \item \textbf{Performa Styling}
+  \begin{itemize}
+    \item [T] SU7 -- Optimasi Performa Styling \& Mencegah Layout Shift (CLS)
+  \end{itemize}
+  \item \textbf{Utility-First dengan Tailwind CSS}
+  \begin{itemize}
+    \item [F] SU8 -- Arsitektur Utility-First CSS (Pengenalan Tailwind CSS)
+    \item [F] SU9 -- Styling State \& Modifiers di Tailwind
+    \item [F] SU10 -- Implementasi Dark Mode \& Skema Warna
+  \end{itemize}
+  \item \textbf{UI Berbasis Komponen}
+  \begin{itemize}
+    \item [F] SU11 -- UI Berbasis Komponen
+    \item [F] SU12 -- Sistem Distribusi Komponen (Pengenalan shadcn/ui)
+    \item [T] SU13 -- Beautiful Defaults \& Theming shadcn/ui
+  \end{itemize}
+  \item \textbf{Aksesibilitas}
+  \begin{itemize}
+    \item [T] SU14 -- Penerapan Aksesibilitas Dasar pada Komponen (A11y)
+  \end{itemize}
+\end{enumerate}
+
+\subsection{Outline Materi Fundamental}
+
+Outline berikut hanya mencakup konsep-konsep yang ditandai sebagai \textbf{[F]} (Fundamental).
+
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Fondasi CSS}
+  \begin{itemize}
+    \item [F] SU1 -- Sintaks CSS Dasar \& Metode Integrasi
+    \item [F] SU2 -- Spesifisitas dan Prioritas Selektor CSS
+    \item [F] SU3 -- Box Model \& Dasar Layout
+  \end{itemize}
+  \item \textbf{Desain Responsif}
+  \begin{itemize}
+    \item [F] SU4 -- Prinsip Desain Responsif Dasar
+  \end{itemize}
+  \item \textbf{Tailwind CSS}
+  \begin{itemize}
+    \item [F] SU8 -- Arsitektur Utility-First CSS (Pengenalan Tailwind CSS)
+    \item [F] SU9 -- Styling State \& Modifiers di Tailwind
+    \item [F] SU10 -- Implementasi Dark Mode \& Skema Warna
+  \end{itemize}
+  \item \textbf{Komponen UI}
+  \begin{itemize}
+    \item [F] SU11 -- UI Berbasis Komponen
+    \item [F] SU12 -- Sistem Distribusi Komponen (Pengenalan shadcn/ui)
+  \end{itemize}
+\end{enumerate}
+
+\subsection{Outline Materi Tambahan}
+
+Outline berikut hanya mencakup konsep-konsep yang ditandai sebagai \textbf{[T]} (Tambahan).
+
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{CSS Lanjutan}
+  \begin{itemize}
+    \item [T] SU5 -- CSS Nesting
+    \item [T] SU6 -- CSS Container Queries
+  \end{itemize}
+  \item \textbf{Performa}
+  \begin{itemize}
+    \item [T] SU7 -- Optimasi Performa Styling \& Mencegah Layout Shift (CLS)
+  \end{itemize}
+  \item \textbf{Theming \& Aksesibilitas}
+  \begin{itemize}
+    \item [T] SU13 -- Beautiful Defaults \& Theming shadcn/ui
+    \item [T] SU14 -- Penerapan Aksesibilitas Dasar pada Komponen (A11y)
+  \end{itemize}
+\end{enumerate}
+
+\subsection{Tabel Prioritas Konsep}
+
+Tabel berikut merangkum prioritas konsep berdasarkan kategori fundamental dan tambahan. Kolom prasyarat menunjukkan kode konsep yang sebaiknya dipahami terlebih dahulu.
+
+\begin{table}[H]
+\centering
+\caption{Tabel Prioritas Konsep -- Materi Fundamental}
+\begin{tabularx}{\textwidth}{|c|X|c|c|}
+\hline
+\textbf{Kode} & \textbf{Konsep} & \textbf{Kedalaman} & \textbf{Prasyarat} \\
+\hline
+SU1 & Sintaks CSS Dasar \& Metode Integrasi & Singkat & -- \\
+\hline
+SU2 & Spesifisitas dan Prioritas Selektor CSS & Detail & SU1 \\
+\hline
+SU3 & Box Model \& Dasar Layout & Detail & SU1 \\
+\hline
+SU4 & Prinsip Desain Responsif Dasar & Detail & SU3 \\
+\hline
+SU8 & Arsitektur Utility-First CSS (Pengenalan Tailwind CSS) & Detail & SU3, SU4 \\
+\hline
+SU9 & Styling State \& Modifiers di Tailwind & Sedang & SU8 \\
+\hline
+SU10 & Implementasi Dark Mode \& Skema Warna & Sedang & SU9 \\
+\hline
+SU11 & UI Berbasis Komponen & Detail & SU8 \\
+\hline
+SU12 & Sistem Distribusi Komponen (Pengenalan shadcn/ui) & Detail & SU11 \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Tabel Prioritas Konsep -- Materi Tambahan}
+\begin{tabularx}{\textwidth}{|c|X|c|c|}
+\hline
+\textbf{Kode} & \textbf{Konsep} & \textbf{Kedalaman} & \textbf{Prasyarat} \\
+\hline
+SU5 & CSS Nesting & Sedang & SU2 \\
+\hline
+SU6 & CSS Container Queries & Detail & SU4 \\
+\hline
+SU7 & Optimasi Performa Styling \& Mencegah Layout Shift (CLS) & Sedang & SU3 \\
+\hline
+SU13 & Beautiful Defaults \& Theming shadcn/ui & Sedang & SU12 \\
+\hline
+SU14 & Penerapan Aksesibilitas Dasar pada Komponen (A11y) & Detail & SU11 \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{[F] Sintaks CSS Dasar \& Metode Integrasi}
+
+\begin{jawab}[Inti Konsep.]
+Sintaks CSS terdiri dari aturan (\textit{ruleset}) yang memasangkan selektor dengan blok deklarasi \texttt{property: value;}. CSS dapat diintegrasikan ke HTML secara \textit{inline} melalui atribut \texttt{style}, secara internal dengan elemen \texttt{<style>}, atau secara eksternal melalui file \texttt{.css} yang dihubungkan menggunakan \texttt{<link rel="stylesheet">}.
+\end{jawab}
+
+\subsection{[F] Spesifisitas dan Prioritas Selektor CSS}
+
+\begin{jawab}[Inti Konsep.]
+\textit{Specificity} adalah bobot yang digunakan browser untuk menentukan deklarasi CSS mana yang diterapkan ketika beberapa selektor menargetkan elemen yang sama. Specificity dihitung berdasarkan tiga kolom: ID, CLASS, dan TYPE.
+\end{jawab}
+
+\begin{enumerate}
+  \item \textbf{Definisi.} Spesifisitas adalah algoritme penentuan prioritas deklarasi CSS dalam \textit{cascade}. Setiap selektor diberi bobot dalam format \texttt{A-B-C}, di mana \texttt{A} = jumlah ID, \texttt{B} = jumlah kelas/atribut/pseudo-class, dan \texttt{C} = jumlah elemen/pseudo-elemen.
+
+  \item \textbf{Kegunaan.} Memahami spesifisitas mencegah penggunaan berlebihan \texttt{!important}, membantu men-debug konflik gaya, dan memastikan gaya yang dimaksud benar-benar diterapkan pada elemen.
+
+  \item \textbf{Cara Menggunakan.} Hitung bobot selektor dari kiri ke kanan. Kolom ID memiliki prioritas tertinggi; jika sama, bandingkan kolom CLASS, kemudian TYPE. Jika semua sama, deklarasi terakhir dalam sumber yang menang.
+
+  \item Contoh kode:
+  \begin{lstlisting}[language=CSS, caption={Contoh perhitungan spesifisitas.}]
+#app .button { color: red; }     /* 1-1-0 */
+.button:active { color: blue; } /* 0-2-1 */
+button { color: green; }        /* 0-0-1 */
+  \end{lstlisting}
+
+  \item \textbf{Penjelasan Kode.} Selektor \texttt{\#app .button} memiliki bobot \texttt{1-1-0} karena mengandung satu ID dan satu kelas. Selektor \texttt{.button:active} memiliki bobot \texttt{0-2-1} (dua class/pseudo-class dan satu elemen). Selektor \texttt{button} memiliki bobot \texttt{0-0-1}. Oleh karena itu, untuk elemen \texttt{<button class="button">} di dalam \texttt{\#app}, warna teks akan menjadi merah.
+
+  \item \textbf{Sintaks/Template.}
+  \begin{lstlisting}[language=CSS, caption={Template penanganan spesifisitas.}]
+/* Rendah: elemen */
+p { line-height: 1.5; }
+
+/* Sedang: kelas/pseudo-class */
+.text-lead { font-size: 1.125rem; }
+.text-lead:hover { color: blue; }
+
+/* Tinggi: ID */
+#hero-title { font-weight: 700; }
+
+/* Hindari kecuali benar-benar perlu */
+.override { color: red !important; }
+  \end{lstlisting}
+\end{enumerate}
+
+\subsection{[F] Box Model \& Dasar Layout}
+
+\begin{jawab}[Inti Konsep.]
+Setiap elemen di halaman web dibungkus oleh sebuah kotak yang terdiri dari empat lapisan: \textbf{content}, \textbf{padding}, \textbf{border}, dan \textbf{margin}. Pemahaman box model penting untuk mengontrol ukuran elemen dan jarak antar elemen.
+\end{jawab}
+
+\begin{enumerate}
+  \item \textbf{Definisi.} \textit{Box model} adalah model perhitungan ruang yang digunakan browser untuk setiap elemen. Ukuran total elemen bergantung pada apakah browser menggunakan model standar (\texttt{content-box}) atau model alternatif (\texttt{border-box}).
+
+  \item \textbf{Kegunaan.} Box model memungkinkan pengembang mengatur dimensi elemen, ruang dalam (padding), garis tepi (border), dan ruang luar (margin) secara konsisten untuk membangun layout.
+
+  \item \textbf{Cara Menggunakan.} Atur \texttt{width} dan \texttt{height} untuk content box, lalu tambahkan \texttt{padding}, \texttt{border}, dan \texttt{margin}. Untuk mempermudah, gunakan \texttt{box-sizing: border-box} agar \texttt{width}/\texttt{height} mencakup padding dan border.
+
+  \item Contoh kode:
+  \begin{lstlisting}[language=CSS, caption={Contoh penggunaan box model.}]
+html {
+  box-sizing: border-box;
+}
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+.card {
+  width: 300px;
+  padding: 24px;
+  border: 2px solid #333;
+  margin: 16px auto;
+}
+  \end{lstlisting}
+
+  \item \textbf{Penjelasan Kode.} Dengan \texttt{box-sizing: border-box}, total lebar \texttt{.card} tetap \texttt{300px} meskipun memiliki padding dan border. Tanpanya, lebar total akan menjadi \texttt{300px + 24px + 24px + 2px + 2px = 352px}.
+
+  \item \textbf{Sintaks/Template.}
+  \begin{lstlisting}[language=CSS, caption={Template box model dan layout dasar.}]
+/* Reset box-sizing */
+html { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: inherit; }
+
+/* Layout dasar dengan Flexbox */
+.container {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.item {
+  padding: 1rem;
+  border: 1px solid #ccc;
+  margin: 0.5rem;
+}
+  \end{lstlisting}
+\end{enumerate}
+
+\subsection{[F] Prinsip Desain Responsif Dasar}
+
+\begin{jawab}[Inti Konsep.]
+Desain responsif adalah strategi layout yang menyesuaikan tampilan berdasarkan ukuran viewport dan karakteristik perangkat. Prinsip ini memastikan aplikasi nyaman digunakan mulai dari ponsel hingga desktop.
+\end{jawab}
+
+\begin{enumerate}
+  \item \textbf{Definisi.} \textit{Responsive web design} adalah pendekatan desain yang membuat layout, gambar, dan tipografi beradaptasi dengan lebar viewport, orientasi, serta kemampuan perangkat pengguna.
+
+  \item \textbf{Kegunaan.} Meningkatkan pengalaman pengguna di berbagai perangkat, menghindari scroll horizontal, dan memastikan konten tetap terbaca tanpa zoom berlebihan.
+
+  \item \textbf{Cara Menggunakan.} Gunakan \textit{viewport meta tag}, unit relatif (rem, \%, fr), layout fleksibel (Flexbox/Grid), dan \textit{media queries} untuk mengubah gaya pada breakpoint tertentu.
+
+  \item Contoh kode:
+  \begin{lstlisting}[language=HTML, caption={Contoh layout responsif dengan media query.}]
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+  img { max-width: 100%; display: block; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (min-width: 1024px) {
+    .grid { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>
+  \end{lstlisting}
+
+  \item \textbf{Penjelasan Kode.} Tag meta viewport memberitahu browser untuk menyesuaikan lebar halaman dengan lebar perangkat. Gambar diberi \texttt{max-width: 100\%} agar tidak meluap. Grid dimulai satu kolom, menjadi dua kolom pada layar \texttt{>=640px}, dan empat kolom pada \texttt{>=1024px}.
+
+  \item \textbf{Sintaks/Template.}
+  \begin{lstlisting}[language=CSS, caption={Template pendekatan mobile-first.}]
+/* Base: mobile */
+.container { padding: 1rem; }
+.card { width: 100%; }
+
+/* Tablet */
+@media (min-width: 640px) {
+  .card { width: 48%; }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .card { width: 23%; }
+}
+  \end{lstlisting}
+\end{enumerate}
+
+\subsection{[T] CSS Nesting}
+
+\begin{jawab}[Inti Konsep.]
+CSS Nesting memungkinkan penulisan aturan CSS di dalam aturan lain, mirip dengan preprocessor seperti Sass, tetapi diproses langsung oleh browser modern. Fitur ini meningkatkan keterbacaan dan modularitas stylesheet.
+\end{jawab}
+
+\begin{enumerate}
+  \item \textbf{Definisi.} \textit{Nesting} adalah fitur CSS yang memungkinkan selektor anak ditulis di dalam blok deklarasi selektor induk, sehingga selektor anak secara otomatis berelasi dengan induknya.
+
+  \item \textbf{Kegunaan.} Mengurangi pengulangan selektor, membuat struktur CSS lebih mirip dengan struktur HTML, dan meningkatkan kemudahan perawatan kode.
+
+  \item \textbf{Cara Menggunakan.} Tuliskan aturan di dalam aturan induk. Gunakan \texttt{\&} untuk merujuk ke selektor induk saat diperlukan, misalnya untuk pseudo-class atau kombinator.
+
+  \item Contoh kode:
+  \begin{lstlisting}[language=CSS, caption={Contoh CSS Nesting.}]
+.card {
+  padding: 1rem;
+  border: 1px solid #ccc;
+
+  & h2 {
+    font-size: 1.25rem;
+  }
+
+  &:hover {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+}
+  \end{lstlisting}
+\end{enumerate}
+
+\subsection{[T] CSS Container Queries}
+
+\begin{jawab}[Inti Konsep.]
+Container queries memungkinkan gaya diterapkan berdasarkan ukuran kontainer elemen, bukan ukuran viewport seperti media queries. Ini sangat berguna untuk membuat komponen yang benar-benar reusable.
+\end{jawab}
+
+\begin{enumerate}
+  \item \textbf{Definisi.} \textit{Container query} adalah aturan CSS yang mengevaluasi kondisi berdasarkan dimensi kontainer elemen target, menggunakan aturan \texttt{@container} setelah kontainer ditentukan dengan \texttt{container-type}.
+
+  \item \textbf{Kegunaan.} Memungkinkan komponen seperti kartu atau sidebar menyesuaikan layout-nya sendiri tanpa peduli di mana komponen tersebut ditempatkan dalam halaman.
+
+  \item \textbf{Cara Menggunakan.} Tetapkan \texttt{container-type: inline-size} (atau \texttt{size}) pada elemen induk, beri nama dengan \texttt{container-name} jika perlu, lalu gunakan \texttt{@container} untuk menulis gaya bersyarat.
+
+  \item Contoh kode:
+  \begin{lstlisting}[language=CSS, caption={Contoh container query.}]
+.post {
+  container-type: inline-size;
+  container-name: sidebar;
+}
+
+.card h2 {
+  font-size: 1rem;
+}
+
+@container sidebar (width > 700px) {
+  .card h2 {
+    font-size: 2rem;
+  }
+}
+  \end{lstlisting}
+
+  \item \textbf{Penjelasan Kode.} Elemen \texttt{.post} ditetapkan sebagai kontainer dengan nama \texttt{sidebar}. Saat lebar kontainer lebih dari \texttt{700px}, judul kartu di dalamnya diperbesar menjadi \texttt{2rem}. Jika kartu sama ditempatkan di kontainer yang lebih sempit, gaya tersebut tidak diterapkan.
+
+  \item \textbf{Sintaks/Template.}
+  \begin{lstlisting}[language=CSS, caption={Template container query.}]
+/* Deklarasikan kontainer */
+.wrapper {
+  container: layout / inline-size;
+}
+
+/* Gaya default */
+.component {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Gaya saat kontainer lebar */
+@container layout (width >= 600px) {
+  .component {
+    flex-direction: row;
+  }
+}
+  \end{lstlisting}
+\end{enumerate}
+
+\subsection{[T] Optimasi Performa Styling \& Mencegah Layout Shift (CLS)}
+
+\begin{jawab}[Inti Konsep.]
+Cumulative Layout Shift (CLS) adalah metrik Core Web Vital yang mengukur stabilitas visual halaman. CLS yang rendah dicapai dengan menyediakan ruang untuk elemen yang dimuat secara asinkron dan menghindari perubahan layout yang tidak terduga.
+\end{jawab}
+
+\begin{enumerate}
+  \item \textbf{Definisi.} \textit{Layout shift} terjadi ketika elemen yang terlihat berubah posisi antar frame. CLS mengukur total pergeseran tak terduga selama siklus hidup halaman. Skor CLS yang baik adalah \texttt{<= 0.1}.
+
+  \item \textbf{Kegunaan.} Mencegah pengalaman pengguna yang buruk, seperti tombol yang tiba-tiba berpindah saat hendak diklik, atau teks yang bergeser saat gambar dimuat.
+
+  \item \textbf{Cara Menggunakan.} Tetapkan dimensi pada gambar dan video, hindari menyisipkan konten di atas konten yang sudah ada (kecuali setelah interaksi pengguna), gunakan \texttt{font-display: optional} atau \texttt{swap} dengan hati-hati, dan animasikan dengan \texttt{transform} bukan properti layout.
+
+  \item Contoh kode:
+  \begin{lstlisting}[language=HTML, caption={Mencegah layout shift pada gambar.}]
+<img
+  src="hero.jpg"
+  alt="Hero"
+  width="1200"
+  height="600"
+  style="max-width: 100%; height: auto;"
+/>
+  \end{lstlisting}
+\end{enumerate}
+
+\subsection{[F] Arsitektur Utility-First CSS (Pengenalan Tailwind CSS)}
+
+\begin{jawab}[Inti Konsep.]
+Tailwind CSS adalah framework CSS yang menganut pendekatan \textit{utility-first}: menyusun UI dari kelas-kelas kecil satu tujuan (utility classes) yang diterapkan langsung pada markup, alih-alih menulis CSS kustom untuk setiap komponen.
+\end{jawab}
+
+\begin{enumerate}
+  \item \textbf{Definisi.} \textit{Utility-first CSS} adalah metodologi styling di mana setiap kelas memetakan ke satu deklarasi CSS (misalnya \texttt{flex}, \texttt{pt-4}, \texttt{text-center}). Komponen kompleks dibangun dengan menggabungkan banyak utility class di dalam markup.
+
+  \item \textbf{Kegunaan.} Mempercepat prototyping, mengurangi kebutuhan menamai kelas, menghindari efek samping antar komponen, dan membuat CSS tidak tumbuh secara linear seiring bertambahnya fitur.
+
+  \item \textbf{Cara Menggunakan.} Instal Tailwind, konfigurasikan path file sumber, lalu gunakan utility class langsung di atribut \texttt{class} atau \texttt{className}. Tailwind memindai class yang digunakan dan hanya menghasilkan CSS yang diperlukan.
+
+  \item Contoh kode:
+  \begin{lstlisting}[language=HTML, caption={Contoh kartu dengan Tailwind CSS.}]
+<div class="mx-auto flex max-w-sm items-center gap-x-4 rounded-xl bg-white p-6 shadow-lg outline outline-black/5">
+  <img class="size-12 shrink-0" src="logo.svg" alt="Logo" />
+  <div>
+    <div class="text-xl font-medium text-black">ChitChat</div>
+    <p class="text-gray-500">You have a new message!</p>
+  </div>
+</div>
+  \end{lstlisting}
+
+  \item \textbf{Penjelasan Kode.} Setiap kelas memiliki satu tugas: \texttt{mx-auto} untuk memusatkan horizontal, \texttt{flex} dan \texttt{items-center} untuk layout, \texttt{gap-x-4} untuk jarak antar item, \texttt{rounded-xl} dan \texttt{bg-white} untuk penampilan, serta \texttt{shadow-lg} untuk bayangan. Kombinasi ini membangun seluruh kartu tanpa CSS kustom.
+
+  \item \textbf{Sintaks/Template.}
+  \begin{lstlisting}[language=HTML, caption={Template komponen dengan Tailwind.}]
+<button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+  Save changes
+</button>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+  <!-- items -->
+</div>
+  \end{lstlisting}
+\end{enumerate}
+
+\subsection{[F] Styling State \& Modifiers di Tailwind}
+
+\begin{jawab}[Inti Konsep.]
+Tailwind menyediakan \textit{variants} untuk mengubah gaya elemen berdasarkan state seperti \texttt{hover}, \texttt{focus}, \texttt{active}, atau berdasarkan kondisi media seperti breakpoint dan dark mode. Variants ditulis sebagai prefix pada utility class.
+\end{jawab}
+
+\begin{enumerate}
+  \item \textbf{Definisi.} \textit{Variant} di Tailwind adalah prefix yang membuat utility class hanya aktif pada kondisi tertentu, seperti pseudo-class, pseudo-element, media query, atau state ARIA.
+
+  \item \textbf{Kegunaan.} Menangani interaksi pengguna, styling responsif, dark mode, dan aksesibilitas langsung dari markup tanpa menulis media query atau pseudo-class manual.
+
+  \item \textbf{Cara Menggunakan.} Tambahkan prefix dipisahkan dengan titik dua, misalnya \texttt{hover:bg-blue-700}, \texttt{focus:outline-none}, \texttt{md:text-lg}, \texttt{dark:text-white}. Variants dapat ditumpuk: \texttt{dark:md:hover:bg-fuchsia-600}.
+
+  \item Contoh kode:
+  \begin{lstlisting}[language=HTML, caption={Contoh modifiers di Tailwind.}]
+<button class="bg-violet-500 hover:bg-violet-600 focus:outline-2 focus:outline-offset-2 focus:outline-violet-500 active:bg-violet-700 disabled:opacity-50">
+  Save changes
+</button>
+
+<ul role="list">
+  <li class="flex py-4 first:pt-0 last:pb-0 odd:bg-white even:bg-gray-50">
+    Item
+  </li>
+</ul>
+  \end{lstlisting}
+\end{enumerate}
+
+\subsection{[F] Implementasi Dark Mode \& Skema Warna}
+
+\begin{jawab}[Inti Konsep.]
+Dark mode di Tailwind diimplementasikan dengan prefix \texttt{dark:} yang mengganti gaya saat sistem pengguna mengaktifkan \texttt{prefers-color-scheme: dark}. Skema warna dapat dikelola melalui token tema dan CSS variables agar konsisten di kedua mode.
+\end{jawab}
+
+\begin{enumerate}
+  \item \textbf{Definisi.} \textit{Dark mode} adalah tema antarmuka dengan latar belakang gelap dan teks terang. Tailwind menyediakan variant \texttt{dark:} untuk menerapkan gaya khusus dark mode.
+
+  \item \textbf{Kegunaan.} Mengurangi kelelahan mata di kondisi cahaya rendah, menghemat daya pada layar OLED, dan memberikan pengalaman yang lebih nyaman sesuai preferensi pengguna.
+
+  \item \textbf{Cara Menggunakan.} Secara default Tailwind menggunakan \texttt{prefers-color-scheme}. Untuk toggle manual, override variant \texttt{dark} dengan selector seperti \texttt{.dark} atau atribut \texttt{data-theme="dark"}, lalu kelola class tersebut dengan JavaScript.
+
+  \item Contoh kode:
+  \begin{lstlisting}[language=CSS, caption={Konfigurasi dark mode manual di Tailwind.}]
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+  \end{lstlisting}
+
+  \begin{lstlisting}[language=HTML, caption={Penggunaan dark mode pada markup.}]
+<html class="dark">
+  <body>
+    <div class="bg-white dark:bg-black text-gray-900 dark:text-white">
+      Content
+    </div>
+  </body>
+</html>
+  \end{lstlisting}
+\end{enumerate}
+
+\subsection{[F] UI Berbasis Komponen}
+
+\begin{jawab}[Inti Konsep.]
+UI berbasis komponen adalah pendekatan pembangunan antarmuka di mana antarmuka dibagi menjadi unit-unit kecil yang reusable, terenkapsulasi, dan dapat dikomposisikan. Setiap komponen membawa struktur, styling, dan perilakunya sendiri.
+\end{jawab}
+
+\begin{enumerate}
+  \item \textbf{Definisi.} \textit{Component-based UI} adalah metodologi di mana aplikasi dibangun dari komponen-komponen independen yang dapat digunakan kembali. Komponen dapat berupa tombol, kartu, dialog, atau layout yang lebih besar.
+
+  \item \textbf{Kegunaan.} Meningkatkan reusability, konsistensi desain, kemudahan pengujian, dan kolaborasi tim. Perubahan pada satu komponen tidak perlu mengubah banyak file.
+
+  \item \textbf{Cara Menggunakan.} Pilih framework atau library komponen (React, Vue, Svelte), pisahkan UI menjadi komponen berdasarkan tanggung jawab tunggal, terima props untuk konfigurasi, dan komposisikan komponen kecil menjadi tampilan yang lebih besar.
+
+  \item Contoh kode:
+  \begin{lstlisting}[language=JavaScript, caption={Contoh komponen tombol di React.}]
+function Button({ variant = "primary", children, onClick }) {
+  const base = "px-4 py-2 rounded font-semibold transition";
+  const styles = {
+    primary: "bg-blue-600 text-white hover:bg-blue-700",
+    secondary: "bg-gray-200 text-gray-800 hover:bg-gray-300",
+  };
+
+  return (
+    <button className={`${base} ${styles[variant]}`} onClick={onClick}>
+      {children}
+    </button>
+  );
+}
+  \end{lstlisting}
+
+  \item \textbf{Penjelasan Kode.} Komponen \texttt{Button} menerima \texttt{variant}, \texttt{children}, dan \texttt{onClick} sebagai props. Class dasar dan class varian digabungkan sebelum diterapkan. Dengan demikian, tombol dapat digunakan di berbagai konteks hanya dengan mengubah prop \texttt{variant}.
+
+  \item \textbf{Sintaks/Template.}
+  \begin{lstlisting}[language=JavaScript, caption={Template komposisi komponen.}]
+function Card({ title, children }) {
+  return (
+    <div className="rounded-lg border p-4 shadow-sm">
+      <h2 className="text-lg font-bold">{title}</h2>
+      <div className="mt-2">{children}</div>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <Card title="Welcome">
+      <p>This is a composable component.</p>
+      <Button variant="primary">Get started</Button>
+    </Card>
+  );
+}
+  \end{lstlisting}
+\end{enumerate}
+
+\subsection{[F] Sistem Distribusi Komponen (Pengenalan shadcn/ui)}
+
+\begin{jawab}[Inti Konsep.]
+shadcn/ui adalah platform komponen UI yang menyediakan kode komponen siap pakai dengan prinsip \textit{Open Code}. Komponen diinstal langsung ke dalam proyek (bukan sebagai dependensi pustaka), sehingga dapat dimodifikasi sepenuhnya sesuai kebutuhan.
+\end{jawab}
+
+\begin{enumerate}
+  \item \textbf{Definisi.} shadcn/ui adalah kumpulan komponen yang dirancang dengan baik dan dapat diakses, disertai sistem distribusi berbasis schema flat-file dan CLI. Berbeda dengan library komponen tradisional, shadcn/ui memasukkan kode sumber komponen ke proyek pengguna.
+
+  \item \textbf{Kegunaan.} Mempercepat pengembangan dengan komponen berkualitas tinggi, memberikan kendali penuh atas kode komponen, dan memudahkan penyesuaian dengan design system tanpa perlu \textit{override} yang rumit.
+
+  \item \textbf{Cara Menggunakan.} Inisialisasi proyek dengan \texttt{npx shadcn@latest init}, lalu install komponen yang dibutuhkan menggunakan \texttt{npx shadcn@latest add <component>}. Komponen akan disalin ke folder proyek, biasanya \texttt{components/ui}.
+
+  \item Contoh kode:
+  \begin{lstlisting}[language=bash, caption={Instalasi dan penambahan komponen shadcn/ui.}]
+npx shadcn@latest init
+npx shadcn@latest add button card dialog
+  \end{lstlisting}
+
+  \item \textbf{Penjelasan Kode.} Perintah \texttt{init} mengkonfigurasi proyek dan membuat file seperti \texttt{components.json} serta \texttt{globals.css}. Perintah \texttt{add} mengunduh kode sumber komponen \texttt{Button}, \texttt{Card}, dan \texttt{Dialog} ke proyek sehingga dapat langsung diimpor dan disesuaikan.
+
+  \item \textbf{Sintaks/Template.}
+  \begin{lstlisting}[language=JavaScript, caption={Template penggunaan komponen shadcn/ui.}]
+import { Button } from "@/components/ui/button";
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+
+export default function Page() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Dashboard</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <Button>Action</Button>
+      </CardContent>
+    </Card>
+  );
+}
+  \end{lstlisting}
+\end{enumerate}
+
+\subsection{[T] Beautiful Defaults \& Theming shadcn/ui}
+
+\begin{jawab}[Inti Konsep.]
+shadcn/ui menggunakan CSS variables\allowbreak untuk mendefinisikan token tema seperti \texttt{background}, \texttt{foreground}, \texttt{primary}, dan \texttt{border}. Token ini memungkinkan perubahan tampilan keseluruhan aplikasi dengan mengedit satu set variabel, termasuk dukungan dark mode.
+\end{jawab}
+
+\begin{enumerate}
+  \item \textbf{Definisi.} \textit{Theming} di shadcn/ui berbasis token semantik yang dipetakan ke utility Tailwind seperti \texttt{bg-background}, \texttt{text-foreground}, dan \texttt{border-border}. Dark mode mengganti nilai token yang sama di dalam selector \texttt{.dark}.
+
+  \item \textbf{Kegunaan.} Menjaga konsistensi warna, radius, dan tipografi di seluruh aplikasi; memudahkan peralihan tema; dan memungkinkan kustomisasi tanpa mengubah kode komponen.
+
+  \item \textbf{Cara Menggunakan.} Atur \texttt{tailwind.cssVariables: true} di \texttt{components.json}, lalu sesuaikan nilai variabel di \texttt{globals.css}. Gunakan utility \texttt{bg-*}, \texttt{text-*}, dan \texttt{border-*} yang merujuk ke variabel tema.
+
+  \item Contoh kode:
+  \begin{lstlisting}[language=CSS, caption={Contoh token tema shadcn/ui.}]
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --border: oklch(0.922 0 0);
+  --radius: 0.625rem;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+}
+  \end{lstlisting}
+\end{enumerate}
+
+\subsection{[T] Penerapan Aksesibilitas Dasar pada Komponen (A11y)}
+
+\begin{jawab}[Inti Konsep.]
+Aksesibilitas web (a11y) memastikan aplikasi dapat digunakan oleh semua orang, termasuk pengguna dengan disabilitas. Penerapan dasar meliputi semantic HTML, kontras warna yang cukup, keyboard navigability, dan penggunaan atribut ARIA yang tepat.
+\end{jawab}
+
+\begin{enumerate}
+  \item \textbf{Definisi.} \textit{Aksesibilitas} adalah praktik membuat antarmuka dapat diakses dan dioperasikan oleh pengguna dengan berbagai kemampuan, termasuk pengguna penyandang tunanetra, tunarungu, atau gangguan motorik.
+
+  \item \textbf{Kegunaan.} Memperluas jangkauan pengguna, memenuhi standar hukum, meningkatkan SEO, dan secara umum meningkatkan kualitas pengalaman pengguna.
+
+  \item \textbf{Cara Menggunakan.} Gunakan elemen HTML semantik (\texttt{<button>}, \texttt{<nav>}, \texttt{<main>}), pastikan semua kontrol interaktif dapat diakses dengan keyboard, tambahkan teks alternatif pada gambar, gunakan atribut \texttt{aria-label}/\texttt{aria-describedby} hanya jika diperlukan, dan verifikasi kontras warna minimal 4.5:1 untuk teks normal.
+
+  \item Contoh kode:
+  \begin{lstlisting}[language=HTML, caption={Contoh praktik aksesibilitas dasar.}]
+<nav aria-label="Main navigation">
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/about">About</a></li>
+  </ul>
+</nav>
+
+<button aria-label="Close dialog" onclick="closeDialog()">
+  <svg aria-hidden="true">...</svg>
+</button>
+
+<img src="chart.png" alt="Sales increased by 20% in Q3" />
+  \end{lstlisting}
+
+  \item \textbf{Penjelasan Kode.} Elemen \texttt{<nav>} diberi \texttt{aria-label} sehingga pembaca layar dapat mengidentifikasi navigasi. Tombol dengan ikon memiliki \texttt{aria-label} karena ikonnya disembunyikan dari pembaca layar dengan \texttt{aria-hidden="true"}. Gambar memiliki teks alternatif yang menjelaskan makna visual.
+
+  \item \textbf{Sintaks/Template.}
+  \begin{lstlisting}[language=HTML, caption={Template pola aksesibel.}]
+<!-- Form dengan label yang terasosiasi -->
+<label for="email">Email</label>
+<input id="email" type="email" aria-required="true" />
+<p id="email-error" role="alert" class="sr-only"></p>
+
+<!-- Tombol yang benar-benar dapat difokuskan -->
+<button type="button" disabled={isLoading}>
+  {isLoading ? "Loading..." : "Submit"}
+</button>
+
+<!-- Skip link untuk navigasi keyboard -->
+<a href="#main" class="sr-only focus:not-sr-only">Skip to main content</a>
+<main id="main">...</main>
+  \end{lstlisting}
+\end{enumerate}

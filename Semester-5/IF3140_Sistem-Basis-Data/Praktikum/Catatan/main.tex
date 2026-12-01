@@ -1,0 +1,189 @@
+% arara: pdflatex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{graphicx}
+\input{preamble.sty}
+
+\title{%
+    \vspace{-2cm}
+    \textbf{\LARGE Catatan Praktikum} \\[0.25em]
+    \Large IF3140 Sistem Basis Data \\[0.25em]
+    \normalsize Performance Tuning dan SQL Tuning \\[0.25em]
+    \normalsize Semester 5 Tahun 2026/2027 \\[2em]
+}
+
+\author{%
+    Narendra Dharma Wistara M. \\[0.25em]
+    13524044 \\[2.5em]
+    Program Studi Teknik Informatika \\[0.25em]
+    Sekolah Teknik Elektro dan Informatika \\[0.25em]
+    Institut Teknologi Bandung \\[0.25em]
+}
+
+\begin{document}
+\pagenumbering{gobble}
+\begin{titlepage}
+    \maketitle
+    \thispagestyle{empty}
+\end{titlepage}
+
+\clearpage
+\pagenumbering{roman}
+\tableofcontents
+
+\clearpage
+\pagenumbering{arabic}
+
+\section*{Informasi Praktikum}
+\addcontentsline{toc}{section}{Informasi Praktikum}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|L{0.30\textwidth}|X|}
+\hline
+\textbf{Mata Kuliah} & IF3140 Sistem Basis Data \\
+\hline
+\textbf{Jenis Evaluasi} & Praktikum \\
+\hline
+\textbf{Materi} & Database Performance Tuning dan SQL Tuning pada PostgreSQL \\
+\hline
+\textbf{Tanggal} & Belum ditentukan \\
+\hline
+\end{tabularx}
+\caption{Informasi praktikum}
+\label{tab:informasi-praktikum}
+\end{table}
+
+\subsection*{Capaian Praktikum}
+\begin{enumerate}
+    \item Menjalankan dan menavigasi PostgreSQL melalui \texttt{psql}, termasuk administrasi database dasar, inspeksi objek, serta \textit{dump}/\textit{restore}.
+    \item Melakukan operasi DML PostgreSQL dari bentuk sederhana hingga kompleks.
+    \item Menentukan metode \textit{performance tuning} berdasarkan \textit{frequent query} dan \textit{business rule}.
+    \item Mengimplementasikan \textit{vertical splitting}, \textit{horizontal splitting}, denormalisasi, dan \textit{indexing} pada PostgreSQL.
+    \item Menginterpretasikan kinerja query melalui \texttt{EXPLAIN}, \texttt{EXPLAIN ANALYZE}, dan meta-command \texttt{\textbackslash timing} pada \texttt{psql}.
+    \item Menjelaskan tahap parsing, rewriting, planning, dan execution serta kaitannya dengan execution plan PostgreSQL.
+    \item Menentukan query pengganti yang lebih sederhana tetapi semantik hasilnya tetap ekuivalen.
+    \item Mengidentifikasi karakteristik operasi DML dan operator fisik PostgreSQL untuk optimasi query.
+\end{enumerate}
+
+\begin{cmt}{Batas Cakupan}{scope}
+Catatan difokuskan pada pemilihan dan pembuktian teknik tuning berbasis beban kerja di PostgreSQL 15. Tuning parameter server dan perangkat keras tidak menjadi bahasan utama praktikum ini.
+\end{cmt}
+
+\section*{Outline Materi}
+\addcontentsline{toc}{section}{Outline Materi}
+
+\noindent
+\pkuasai Materi utama yang harus dapat diterapkan secara mandiri.\quad
+\ppaham Materi pendukung untuk memperkuat keputusan dan interpretasi.
+
+\vspace{0.8em}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabularx}{\textwidth}{|L{0.22\textwidth}|X|L{0.27\textwidth}|}
+\hline
+\textbf{Materi yang Diujikan} & \textbf{Topik yang Dibahas} & \textbf{Sumber} \\
+\hline
+\multirow{9}{=}{Database Performance Tuning pada PostgreSQL}
+& \pkuasai Pengenalan PostgreSQL dan alur kerja \texttt{psql}: koneksi, kredensial praktikum, sintaks SQL vs meta-command, serta terminasi sesi & \multirow{9}{=}{Materi IF3140 pada folder \texttt{Materi/}: \textit{Performance Tuning}, \textit{Schema and Index Tuning}, dan \textit{Query Optimization}; dokumentasi resmi PostgreSQL 15: \texttt{psql}, Data Manipulation, SQL Commands, Backup and Restore, Indexes, Table Partitioning, dan \texttt{EXPLAIN}} \\
+\cline{2-2}
+& \pkuasai Administrasi dasar: membuat, menampilkan, mengganti, menyalin, dan menghapus database; menampilkan tabel, view, indeks, serta deskripsi tabel & \\
+\cline{2-2}
+& \pkuasai Backup dan pemulihan berbasis SQL dengan \texttt{pg\_dump} dan \texttt{psql}; konteks eksekusi di shell dan pemilihan database tujuan & \\
+\cline{2-2}
+& \pkuasai DML sederhana hingga kompleks: \texttt{INSERT}, \texttt{UPDATE}, \texttt{DELETE}, \texttt{RETURNING}, subquery, join, agregasi, dan CTE & \\
+\cline{2-2}
+& \pkuasai Analisis workload: \textit{frequent query}, frekuensi DML, atribut akses, selektivitas, target waktu, dan trade-off baca--tulis & \\
+\cline{2-2}
+& \pkuasai Siklus tuning terukur: baseline, hipotesis bottleneck, perubahan tunggal, pengukuran ulang, dan validasi hasil & \\
+\cline{2-2}
+& \pkuasai Pemilihan serta implementasi \textit{vertical splitting}, \textit{horizontal splitting}/partitioning, dan denormalisasi & \\
+\cline{2-2}
+& \pkuasai Pemilihan dan implementasi indeks PostgreSQL berdasarkan predicate, join, ordering, selektivitas, serta biaya pemeliharaan DML & \\
+\cline{2-2}
+& \pkuasai Interpretasi plan melalui \texttt{EXPLAIN} dan \texttt{EXPLAIN ANALYZE}, serta pengukuran dengan \texttt{\textbackslash timing}: node, tree, cost, estimasi vs aktual, cache, statistik, dan metodologi perbandingan adil & \\
+\hline
+\end{tabularx}
+\caption{Outline keseluruhan materi praktikum}
+\label{tab:outline-materi}
+\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabularx}{\textwidth}{|L{0.22\textwidth}|X|L{0.27\textwidth}|}
+\hline
+\textbf{Materi yang Diujikan} & \textbf{Topik yang Dibahas} & \textbf{Sumber} \\
+\hline
+\multirow{8}{=}{SQL Tuning: Query Processing dan Query Optimization}
+& \pkuasai Tahapan pemrosesan query: parsing dan translation, rewriting, planning/optimization, serta execution & \multirow{8}{=}{Materi IF3140: \textit{Query Processing} dan \textit{Query Optimization}; referensi praktikum 2025 \texttt{P02\_13523123\_13523134.pdf} sebagai sinyal pola; dokumentasi resmi PostgreSQL 15: Planner/Optimizer, Executor, \texttt{EXPLAIN}, dan statistik planner} \\
+\cline{2-2}
+& \pkuasai Model biaya, statistik katalog, selectivity, cardinality, serta perbedaan estimated cost dan elapsed time & \\
+\cline{2-2}
+& \pkuasai Interpretasi \texttt{EXPLAIN ANALYZE}: scan, join, sort, aggregate, materialize, cost, actual time, rows, loops, buffers, dan estimasi yang meleset & \\
+\cline{2-2}
+& \pkuasai Algoritma fisik: sequential/index/bitmap scan; nested loop, hash join, merge join; sorting, hashing, materialization, dan pipelining & \\
+\cline{2-2}
+& \pkuasai Transformasi query ekuivalen: push-down selection/projection, join ordering, decorrelation subquery, penyederhanaan predicate, dan eliminasi kerja berlebih & \\
+\cline{2-2}
+& \pkuasai Pemilihan query pengganti yang lebih sederhana dengan pembuktian kesetaraan hasil dan perbandingan plan & \\
+\cline{2-2}
+& \pkuasai Peran \texttt{\textbackslash timing} terhadap waktu sisi klien serta perbedaannya dari cost dan \textit{Execution Time} pada \texttt{EXPLAIN ANALYZE} & \\
+\cline{2-2}
+& \ppaham Karakteristik DML untuk optimasi: \texttt{SELECT}, \texttt{INSERT}, \texttt{UPDATE}, \texttt{DELETE}, CTE, subquery, view/materialized view, agregasi, set operation, dan dampak indeks & \\
+\hline
+\end{tabularx}
+\caption{Lanjutan outline materi: SQL Tuning}
+\label{tab:outline-sql-tuning}
+\end{table}
+
+\clearpage
+\input{section/database-performance-tuning.tex}
+\clearpage
+\input{section/sql-tuning.tex}
+
+\begin{thebibliography}{9}
+\bibitem{if3140-performance}
+Tim Pengajar IF3140,
+\textit{Performance Tuning},
+Institut Teknologi Bandung, 2026.
+
+\bibitem{if3140-schema-index}
+Tim Pengajar IF3140,
+\textit{Schema and Index Tuning},
+Institut Teknologi Bandung, 2026.
+
+\bibitem{if3140-query-optimization}
+Tim Pengajar IF3140,
+\textit{Query Optimization},
+Institut Teknologi Bandung, 2025.
+
+\bibitem{if3140-query-processing}
+Tim Pengajar IF3140,
+\textit{Query Processing},
+Institut Teknologi Bandung, 2026.
+
+\bibitem{praktikum-2025}
+Rhio Bimo Prakoso Sugiyanto dan Sebastian Enrico Nathanael,
+\textit{Naskah Soal Praktikum 2: Query Processing and Optimization},
+IF3140 Sistem Basis Data, Institut Teknologi Bandung, 2025.
+
+\bibitem{postgresql-planner}
+PostgreSQL Global Development Group,
+\textit{Planner/Optimizer --- PostgreSQL 15 Documentation},
+\url{https://www.postgresql.org/docs/15/planner-optimizer.html}.
+
+\bibitem{postgresql-explain}
+PostgreSQL Global Development Group,
+\textit{EXPLAIN --- PostgreSQL 15 Documentation},
+\url{https://www.postgresql.org/docs/15/sql-explain.html}.
+
+\bibitem{postgresql15}
+PostgreSQL Global Development Group,
+\textit{PostgreSQL 15 Documentation},
+\url{https://www.postgresql.org/docs/15/index.html}.
+\end{thebibliography}
+
+\end{document}

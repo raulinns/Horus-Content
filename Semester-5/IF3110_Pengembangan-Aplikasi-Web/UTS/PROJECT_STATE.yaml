@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "phase": "qa",
+  "previous_phase": "writing_active_material",
+  "project": {
+    "course_name": "Pengembangan Aplikasi Web",
+    "course_code": "IF3110",
+    "course_short_name": "WBD",
+    "exam_type": "UTS",
+    "entrypoint": "UTS-IF3110-WBD.tex",
+    "output_pdf": "UTS-IF3110-WBD.pdf",
+    "profile": "catatan-ujian/PROFILE.md"
+  },
+  "artifacts": {
+    "lecturer_outline": "OUTLINE_TRACEABILITY.md",
+    "formal_outline": "OUTLINE.md",
+    "traceability": "OUTLINE_TRACEABILITY.md",
+    "manifest": "MANIFEST_CAKUPAN.md"
+  },
+  "active_material": null,
+  "completed_materials": [
+    "s0-introduction",
+    "s1-internet-app",
+    "s2-http",
+    "s3-html-css",
+    "s4-javascript",
+    "s5-ajax",
+    "s6-server-side"
+  ],
+  "lecturer_outline": {
+    "path": "OUTLINE_TRACEABILITY.md",
+    "sources": [
+      "01a-Introduction.pdf",
+      "01b-Web-based-Application.pdf",
+      "02-HTTP-Protocol.pdf",
+      "03-HTML-CSS.pdf",
+      "04-JavaScript.pdf",
+      "05-AJAX.pdf",
+      "06-Server-Side-Scripting.pdf"
+    ],
+    "status": "captured"
+  },
+  "formal_outline": {
+    "path": "OUTLINE.md",
+    "material_id": "uts-if3110-web",
+    "status": "approved",
+    "sections": [
+      "S0",
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6"
+    ]
+  },
+  "outline_traceability": {
+    "path": "OUTLINE_TRACEABILITY.md",
+    "status": "complete",
+    "unresolved_rows": 0,
+    "javascript_rows": "J01-J04 reordered; JS-SUP supplemented; mapped to S4.1–S4.29",
+    "server_side_rows": "SS01-SS17 and SS-SUP01 mapped to S6.1.1-S6.17.4"
+  },
+  "outline_approval": {
+    "status": "approved",
+    "evidence": "Pengguna menyetujui outline S6 dengan pesan: Oke saya setujui",
+    "decided_at": "2026-10-11T01:23:29+07:00"
+  },
+  "practice_questions": {
+    "material_id": null,
+    "status": "pending",
+    "evidence": null,
+    "decided_at": null
+  },
+  "sources": [
+    {
+      "path": "../../Materi/01a-Introduction.pdf",
+      "sha256": "sha256:bc97670cd85f34ff4c2d9f6c7737fceb9c6febd9fe4dfe76da5db288aefc228b",
+      "size_bytes": 153233,
+      "modified_at": "2026-09-28T17:02:15.292199+00:00",
+      "media_type": "application/pdf",
+      "read_status": "read"
+    },
+    {
+      "path": "../../Materi/01b-Web-based-Application.pdf",
+      "sha256": "sha256:00fb557d458c494af694a3720807da55b3846b642dad507d35bec977ce8358b3",
+      "size_bytes": 821363,
+      "modified_at": "2026-09-28T17:02:15.294152+00:00",
+      "media_type": "application/pdf",
+      "read_status": "read"
+    },
+    {
+      "path": "../../Materi/02-HTTP-Protocol.pdf",
+      "sha256": "sha256:b9f18720db0dbab2ca1fdae435e6408f5818ac1260abcdda181e6e73ac27f688",
+      "size_bytes": 2192600,
+      "modified_at": "2026-09-28T17:02:15.297152+00:00",
+      "media_type": "application/pdf",
+      "read_status": "read"
+    },
+    {
+      "path": "../../Materi/03-HTML-CSS.pdf",
+      "sha256": "sha256:d8db0fac52027fbd3d2dbaf5efd0a6aca383044943455e4eb08f25eb79b5caf6",
+      "size_bytes": 8437813,
+      "modified_at": "2026-09-28T17:02:15.307152+00:00",
+      "media_type": "application/pdf",
+      "read_status": "read"
+    },
+    {
+      "path": "../../Materi/04-JavaScript.pdf",
+      "sha256": "sha256:6b745efc819a525695f335322ba7c891f86d2cf278a06e2ecaa6af8c757e4a5d",
+      "size_bytes": 2418177,
+      "modified_at": "2026-09-28T17:02:15.310153+00:00",
+      "media_type": "application/pdf",
+      "read_status": "read"
+    },
+    {
+      "path": "../../Materi/05-AJAX.pdf",
+      "sha256": "sha256:883d55ecf974e94622fc0692541dbe56ea7cce3dfe1b23da99b6c54741e0d230",
+      "size_bytes": 3956349,
+      "modified_at": "2026-09-28T17:02:15.314153+00:00",
+      "media_type": "application/pdf",
+      "read_status": "read"
+    },
+    {
+      "path": "../../Materi/06-Server-Side-Scripting.pdf",
+      "sha256": "sha256:05881bab474f16e0648f9ec69dfb249617b0f9915e0b841610a1f4e6b6d7c436",
+      "size_bytes": 1765924,
+      "modified_at": "2026-09-28T17:02:15.317153+00:00",
+      "media_type": "application/pdf",
+      "read_status": "read"
+    },
+    {
+      "path": "../../Materi/06-Server-Side-Scripting.pdf",
+      "sha256": "sha256:05881bab474f16e0648f9ec69dfb249617b0f9915e0b841610a1f4e6b6d7c436",
+      "size_bytes": 1765924,
+      "modified_at": "2026-09-28T17:02:15.317153+00:00",
+      "media_type": "application/pdf",
+      "read_status": "read"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "http-request-response",
+      "path": "inline:section/02-http-protocol.tex",
+      "kind": "redrawn",
+      "source_type": "deterministic",
+      "source_diagram": "section/02-http-protocol.tex",
+      "caption": "Model request–response HTTP",
+      "content_verified": true,
+      "layout_verified": true
+    },
+    {
+      "id": "http2-streams",
+      "path": "inline:section/02-http-protocol.tex",
+      "kind": "redrawn",
+      "source_type": "deterministic",
+      "source_diagram": "section/02-http-protocol.tex",
+      "caption": "Satu koneksi TCP dengan beberapa stream HTTP/2",
+      "content_verified": true,
+      "layout_verified": true
+    },
+    {
+      "id": "html-css-dom",
+      "path": "inline:section/03-html-css.tex",
+      "kind": "redrawn",
+      "source_type": "deterministic",
+      "source_diagram": "section/03-html-css.tex",
+      "caption": "Hubungan HTML, DOM, CSS, dan browser render",
+      "content_verified": true,
+      "layout_verified": true
+    },
+    {
+      "id": "css-box-model",
+      "path": "inline:section/03-html-css.tex",
+      "kind": "redrawn",
+      "source_type": "deterministic",
+      "source_diagram": "section/03-html-css.tex",
+      "caption": "CSS box model",
+      "content_verified": true,
+      "layout_verified": true
+    },
+    {
+      "id": "javascript-event-loop",
+      "path": "inline:section/04-javascript.tex",
+      "kind": "redrawn",
+      "source_type": "deterministic",
+      "source_diagram": "figures/src/javascript-event-loop.tikz",
+      "caption": "Event loop memasukkan pekerjaan ke call stack saat stack kosong dan memprioritaskan microtask setelah task aktif.",
+      "content_verified": true,
+      "layout_verified": true
+    },
+    {
+      "id": "ajax-request-flow",
+      "path": "inline:section/05-ajax.tex",
+      "kind": "redrawn",
+      "source_type": "deterministic",
+      "source_diagram": "figures/src/ajax-request-flow.tikz",
+      "caption": "AJAX memisahkan request background dari pembaruan bagian DOM yang diperlukan.",
+      "content_verified": true,
+      "layout_verified": false
+    },
+    {
+      "id": "html-css-render",
+      "path": "figures/html-css-demo.png",
+      "kind": "redrawn",
+      "source_type": "deterministic",
+      "source_diagram": "figures/src/html-css-demo.html",
+      "caption": "Hasil render aktual HTML/CSS dengan Flexbox dan box model",
+      "content_verified": true,
+      "layout_verified": true
+    },
+    {
+      "id": "php-fpm-execution-flow",
+      "path": "figures/src/php-fpm-flow.tikz",
+      "kind": "redrawn",
+      "source_type": "deterministic",
+      "source_diagram": "figures/src/php-fpm-flow.tikz",
+      "source_file": "../../Materi/06-Server-Side-Scripting.pdf",
+      "source_slide": "67",
+      "caption": "Request melewati Nginx ke PHP-FPM melalui FastCGI; data dikembalikan lewat jalur respons yang terpisah.",
+      "content_verified": true,
+      "layout_verified": true,
+      "verified_at": "2026-10-11T01:35:08+07:00"
+    }
+  ],
+  "build": {
+    "status": "success",
+    "pdf": "UTS-IF3110-WBD.pdf",
+    "log": "UTS-IF3110-WBD.log",
+    "built_at": "2026-10-10T18:34:29.077664+00:00",
+    "entrypoint_sha256": "sha256:2cf6f6e983cae22f5ac921ef01f23fad19d5670185f1fd016bb439e036300147",
+    "pdf_sha256": "sha256:2541af5f23ec5061d6546535fd3dc0c2196b61628a7e2046a46c5f3d50a22a92",
+    "warnings": {
+      "latex_errors": 0,
+      "undefined_references": 0,
+      "undefined_citations": 0,
+      "overfull_boxes": 0,
+      "underfull_boxes": 1
+    }
+  },
+  "qa": {
+    "self_containment": "passed_static_content_audit",
+    "visual": "S6_verified_full_document_pending",
+    "verified_at": "2026-10-11T01:35:08+07:00",
+    "note": "S6 ditulis ulang dari sumber, build sukses pada 54 halaman tanpa error/reference/overfull box; tabel outline dan halaman S6 40–49 diperiksa visual, diagram alur telah diganti dan terbaca. QA visual penuh materi S0–S5 tetap pending dari checkpoint sebelumnya."
+  },
+  "blockers": [],
+  "updated_at": "2026-10-11T01:35:08+07:00",
+  "supporting_sources": [
+    {
+      "title": "PHP 8.0 Release Announcement",
+      "url": "https://www.php.net/releases/8.0/en.php",
+      "used_for": "features and JIT context in S6.17",
+      "status": "read"
+    },
+    {
+      "title": "PHP-FPM Manual",
+      "url": "https://www.php.net/manual/en/install.fpm.php",
+      "used_for": "FastCGI process manager role in S6.16",
+      "status": "read"
+    },
+    {
+      "title": "PDO Prepared Statements",
+      "url": "https://www.php.net/manual/en/pdo.prepared-statements.php",
+      "used_for": "parameterized query mechanism and limits in S6.15",
+      "status": "read"
+    },
+    {
+      "title": "PHP Predefined Variables",
+      "url": "https://www.php.net/manual/en/language.variables.superglobals.php",
+      "used_for": "superglobal semantics in S6.12",
+      "status": "read"
+    },
+    {
+      "title": "PHP Comparison Operators",
+      "url": "https://www.php.net/manual/en/language.operators.comparison.php",
+      "used_for": "spaceship/null-coalescing operators in S6.17",
+      "status": "read"
+    }
+  ]
+}

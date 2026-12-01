@@ -1,0 +1,3 @@
+distribusi-sampel concepts 11 props 21 chains 7 callouts 14
+estimasi-parameter-populasi concepts 14 props 33 chains 12 callouts 20
+RESULT PASS

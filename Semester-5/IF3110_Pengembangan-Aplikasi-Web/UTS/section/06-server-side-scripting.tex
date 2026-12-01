@@ -1,0 +1,514 @@
+\section{Pemrograman Sisi Server}
+\label{sec:server-side-scripting}
+
+Pemrograman sisi server memproses request pada server dan membentuk response untuk
+klien. Browser mengirim konteks melalui HTTP; aplikasi memilih handler, membaca
+data, menjalankan logika, lalu mengirim HTML, JSON, file, atau bentuk response lain.
+Bagian ini bergerak dari arsitektur umum menuju PHP, pengelolaan data, dan model
+eksekusi. Praktik yang diperlukan untuk memahami materi tetapi tidak dirinci pada
+slide ditandai sebagai pendalaman.
+
+\subsection{Tumpukan Teknologi Web}
+
+\subsubsection{Lapisan Web Stack}
+Web stack adalah kumpulan perangkat lunak untuk mengembangkan dan menjalankan web
+app. Slide menguraikan sistem operasi, web server, bahasa pemrograman/markup,
+framework, dan database server. OS mengelola proses dan sumber daya; web server
+menerima koneksi HTTP; bahasa menyatakan aturan aplikasi; framework menyediakan
+struktur dan komponen; database menyimpan data yang bertahan di luar satu request.
+
+Stack bukan satu produk tunggal. Nama stack merangkum kombinasi teknologi; aplikasi
+dapat mengganti satu lapisan tanpa mengganti seluruh sistem.
+\begin{center}
+\begin{tabular}{p{0.20\textwidth}p{0.68\textwidth}}
+\toprule
+\textbf{Lapisan} & \textbf{Peran dalam pemrosesan web} \\
+\midrule
+Sistem operasi & Menjalankan proses serta menyediakan file system dan jaringan. \\
+Web server & Menerima request dan mengirim konten atau meneruskan kerja dinamis. \\
+Bahasa & Menyatakan logika aplikasi, markup, atau script. \\
+Framework & Mengorganisasi routing, pemrosesan request, dan komponen aplikasi. \\
+Database server & Menyimpan dan mengambil data aplikasi. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{Contoh Komposisi Stack}
+Slide memberi contoh stack sebagai mnemonic, bukan standar yang membatasi pilihan.
+MEAN/MERN/MEVN memasangkan MongoDB, ExpressJS, Angular/React/Vue, dan NodeJS.
+WINS memakai Windows Server, IIS, .NET, dan SQL Server. LAMP memasangkan Linux,
+Apache, MySQL/MariaDB, dan PHP. XAMPP adalah paket lingkungan lokal berisi Apache,
+MySQL/MariaDB, PHP, dan Perl dengan variasi distribusi. GoTTH pada slide menggabungkan
+Golang/ServeMux, Tailwind, Turso LibSQL, HTMX, dan template engine Templ.
+
+Nama stack membantu mengingat komponen; ia tidak menjamin versi, konfigurasi, atau
+topologi deployment. Identifikasi komponen aktual sebelum menyimpulkan arsitektur.
+
+\subsubsection{Bahasa dan Framework Server-Side}
+Bahasa server-side berjalan di server untuk memproses request atau menyusun response.
+Slide mencantumkan PHP (Laravel, Zend, CodeIgniter), JavaScript/TypeScript (Express,
+Nest, Hapi), Python (Flask, Django), Ruby (Rails), Java (Spring), C\# (ASP.NET),
+Scala (Play), dan Go. Framework memberi struktur untuk aspek seperti routing,
+template, form, dan akses data. Contoh tersebut menjelaskan bahwa tujuan server-side
+bisa dicapai dengan berbagai bahasa, bukan hanya PHP.
+
+\subsection{Pemrosesan Permintaan Aplikasi}
+
+\subsubsection{Aspek Server-Side}
+Empat aspek pada slide ialah routing, templating, pemrosesan form, dan akses data.
+Routing memilih handler; template menggabungkan struktur dokumen dengan data; form
+membawa masukan pengguna; akses data mengambil atau menyimpan informasi. Sebuah
+request dapat memakai beberapa aspek sekaligus atau selesai tanpa menyentuh semuanya.
+
+\subsubsection{Request Context}
+Request context adalah informasi yang menyertai satu request HTTP dan tersedia bagi
+aplikasi. Slide menyebut URL, query string, header, body, dan informasi sesi. URL
+menunjukkan target; query membawa parameter; header membawa metadata; body membawa
+payload seperti data form; sesi menghubungkan request dengan state aplikasi. Data
+klien tetap perlu diperiksa sebelum digunakan.
+
+\subsubsection{Siklus Permintaan}
+Satu siklus konseptual:
+\begin{enumerate}[leftmargin=*]
+\item Browser membentuk request HTTP berisi target dan konteks yang diperlukan.
+\item Web server menerima request, menyajikan resource statis atau meneruskan request dinamis.
+\item Aplikasi memilih handler dan membaca request context.
+\item Handler menjalankan logika; ia dapat merender template atau mengakses data.
+\item Server mengirim status, header, dan body response untuk ditafsirkan browser.
+\end{enumerate}
+Tidak semua request harus menyentuh template dan database. File statis, misalnya,
+dapat dilayani tanpa menjalankan logika aplikasi.
+
+\subsection{Routing dan URI}
+
+\subsubsection{Struktur URI}
+URI mengidentifikasi resource. Bentuk umumnya memiliki skema, authority opsional,
+path, query opsional, dan fragment opsional. Authority dapat memuat userinfo, host,
+dan port. Pada contoh \texttt{https://myweb.app/view}, skemanya \texttt{https},
+host-nya \texttt{myweb.app}, dan path-nya \texttt{/view}. Query dimulai setelah
+tanda tanya; fragment setelah tanda pagar biasanya dipakai klien untuk menunjuk
+bagian dokumen dan tidak dikirim sebagai path HTTP.
+
+\subsubsection{Pemetaan URL ke Handler}
+Routing memetakan URL/pola path ke fungsi handler. Web server tanpa routing aplikasi
+dapat mengirim file HTML yang sesuai path; aplikasi dapat memilih fungsi, membaca
+parameter, dan membentuk jenis response lain.
+\begin{lstlisting}[language=Go,caption={Pemetaan route ke handler di Go}]
+mux := http.NewServeMux()
+mux.HandleFunc("/view", func(w http.ResponseWriter, r *http.Request) {
+    fmt.Fprint(w, "Halaman dinamis")
+})
+\end{lstlisting}
+Untuk request \texttt{GET /view}, ServeMux memilih handler terdaftar, lalu handler
+menulis body. Route yang tidak cocok perlu diperlakukan sebagai tidak ditemukan;
+pencocokan path tidak otomatis memeriksa autentikasi atau validitas data.
+
+\subsection{Template dan Rendering}
+
+\subsubsection{Placeholder dan Data Dinamis}
+Template menggabungkan data statis dan placeholder. Proses render mengisi placeholder
+dengan data tertentu untuk menghasilkan dokumen final. Struktur halaman dapat
+dipakai ulang sementara nilai, seperti nama pengguna atau daftar item, berubah per
+request.
+
+\subsubsection{Template Dasar dan Halaman}
+Contoh kelas memakai template dasar dan halaman rumah. Template dasar memegang
+struktur bersama, halaman menyediakan isi/variasi. Handler memilih template dan
+menyiapkan data; template engine menggabungkan keduanya lalu hasil HTML ditulis ke
+response. Data yang dimasukkan ke HTML harus di-escape sesuai konteks agar teks
+pengguna tidak ditafsirkan sebagai markup atau script.
+
+\subsection{Pemrosesan Form}
+
+\subsubsection{Pengiriman Form POST}
+Form HTML mengirim nilai kontrol sebagai bagian request. Slide menekankan pola POST
+untuk menyerahkan nilai form ke program server. Handler membaca nilai tersebut lalu
+memutuskan tindakan, seperti memvalidasi kredensial atau menyimpan perubahan. POST
+tidak mengenkripsi atau memvalidasi nilai dengan sendirinya; transport aman
+memerlukan HTTPS dan keabsahan input perlu diperiksa aplikasi.
+
+\subsubsection{Halaman Form dan Handler}
+Contoh login memisahkan program utama, halaman form, dan program submit. Route
+menampilkan form; pengguna mengisi field; request submit diteruskan ke handler untuk
+diproses. Handler tidak boleh menganggap nilai lengkap atau benar: field dapat
+diubah atau request dikirim langsung tanpa memakai halaman form.
+
+\subsubsection{Validasi dan Kepercayaan Input}
+Validasi dilakukan di server karena server menjalankan aturan dan menerima request
+yang dapat dibuat klien mana pun. Periksa keberadaan, format, panjang, rentang, dan
+kewenangan sesuai operasi. Validasi browser memberi umpan balik, tetapi dapat
+dilewati. Ini pendalaman praktik di luar detail slide.
+
+\subsection{PHP sebagai Bahasa Server-Side}
+
+\subsubsection{Tujuan dan Batas Eksekusi PHP}
+PHP (PHP: Hypertext Preprocessor) adalah bahasa scripting general-purpose yang
+terutama digunakan untuk web dan dapat disisipkan ke HTML. Kode PHP dieksekusi
+server; hasilnya dikirim kepada klien. Browser umumnya menerima response, bukan
+source PHP yang digunakan server.
+
+\subsubsection{Kemampuan PHP dalam Web}
+Slide mencontohkan pengumpulan data form, pembuatan konten dinamis, dan pengiriman
+serta penerimaan cookie. Polanya: membaca request context, menjalankan logika,
+berinteraksi dengan data/state, lalu menulis response. PHP adalah satu pilihan
+bahasa; konsep request, routing, dan response berlaku lintas bahasa.
+
+\subsection{Sintaks dan Statement PHP}
+
+\subsubsection{Tag PHP dan Penyisipan ke HTML}
+Kode ditempatkan di dalam tag pembuka dan penutup PHP. Teks di luar tag dapat menjadi
+keluaran literal; pernyataan di dalam tag dijalankan server.
+\begin{lstlisting}[language=PHP,caption={PHP menghasilkan HTML untuk browser}]
+<p>Halo, <?php echo "Dunia"; ?></p>
+\end{lstlisting}
+Hasilnya \texttt{<p>Halo, Dunia</p>}; klien melihat HTML, bukan instruksi PHP.
+
+\subsubsection{Komentar dan Statement}
+Slide memperlihatkan komentar satu baris \texttt{//} dan \texttt{\#}, komentar
+blok \texttt{/* ... */}, serta statement yang diakhiri titik koma.
+\begin{lstlisting}[language=PHP,caption={Penugasan dan keluaran}]
+<?php
+// Nilai ini menjadi string.
+$nama = "Amir";
+echo $nama;
+?>
+\end{lstlisting}
+Outputnya \texttt{Amir}. Tanda \texttt{\$} menandai variabel PHP; menghilangkan
+titik koma pada statement yang memerlukannya menyebabkan kesalahan sintaks.
+
+\subsubsection{Keluaran Minimal}
+\texttt{echo} dan \texttt{print} menulis teks yang menjadi bagian body response.
+Saat menampilkan data tidak tepercaya di HTML, lakukan escaping konteks HTML,
+misalnya melalui \texttt{htmlspecialchars}; jika tidak, teks dapat ditafsirkan
+sebagai markup aktif.
+
+\subsection{Tipe, Variabel, dan Type Juggling}
+
+\subsubsection{Kategori Tipe PHP}
+Slide membagi tipe menjadi scalar (boolean, integer, float, string), compound
+(array, object), dan special (resource, NULL). Pseudo-type seperti \texttt{mixed},
+\texttt{number}, \texttt{callback}, atau \texttt{void} menjelaskan kelompok atau
+kontrak nilai; semuanya bukan tipe runtime yang dapat dipakai dengan cara sama.
+Dokumentasi PHP modern lazim memakai istilah \texttt{callable} untuk kontrak nilai
+yang bisa dipanggil.
+
+\subsubsection{Konversi Tipe Kontekstual}
+PHP menentukan tipe nilai variabel dari nilai yang diberikan. Dalam operasi tertentu,
+nilai dikonversi menurut konteks; perilaku ini disebut type juggling.
+\begin{lstlisting}[language=PHP,caption={Nilai dan konversi tipe pada operasi}]
+<?php
+$nilai = "12";
+$sebagaiAngka = $nilai + 3;
+var_dump($nilai, $sebagaiAngka);
+?>
+\end{lstlisting}
+Pada PHP modern, nilai pertama tetap string \texttt{"12"}; penjumlahan mengonversi
+operand numerik sehingga nilai kedua menjadi integer \texttt{15}. Jangan mengandalkan
+konversi implisit untuk input yang belum divalidasi.
+
+\subsubsection{Scope Variabel dan Variabel Variabel}
+Variabel yang dibuat dalam fungsi pada umumnya berscope lokal. Kata kunci
+\texttt{global} mengimpor binding global; variabel lokal \texttt{static}
+mempertahankan nilai antar-pemanggilan dalam eksekusi terkait. Variabel variabel
+seperti \texttt{\$\$nama} memakai nilai \texttt{\$nama} sebagai nama variabel kedua.
+Fitur itu dapat menyulitkan penelusuran program, sehingga bukan pilihan default
+untuk data dinamis.
+
+\subsection{Array sebagai Ordered Map}
+
+\subsubsection{Key dan Value}
+Array PHP adalah ordered map: setiap key dipasangkan dengan value dan urutan iterasi
+dipertahankan. Key dapat numerik maupun string. Array tanpa key eksplisit berperilaku
+seperti list; array asosiatif memakai key bermakna.
+\begin{lstlisting}[language=PHP,caption={List dan array asosiatif}]
+<?php
+$buah = ["apel", "mangga"];
+$pengguna = ["nama" => "Amir", "alamat" => "Ganesha 10"];
+echo $buah[1], " / ", $pengguna["nama"];
+?>
+\end{lstlisting}
+Outputnya \texttt{mangga / Amir}. Indeks list pada contoh dimulai dari nol; key
+asosiatif diakses melalui key, bukan posisi.
+
+\subsubsection{Array Bertingkat}
+Value dapat berupa array lain, sehingga struktur bertingkat tidak memerlukan jenis
+array terpisah. Ekspresi \texttt{\$kota["Jawa Barat"][1]} memilih elemen kedua dari
+daftar di bawah key \texttt{"Jawa Barat"}. Jika key atau tingkat yang diminta
+absen, hasil tidak berisi nilai yang diharapkan; periksa bentuk dan keberadaan key.
+
+\subsubsection{Operasi dan Iterasi}
+Gunakan \texttt{\$a[] = nilai} untuk menambah elemen, kurung siku untuk membaca atau
+menetapkan key, dan \texttt{count(\$a)} untuk menghitung elemen tingkat teratas.
+Loop indeks cocok untuk list numerik yang rapat; \texttt{foreach} langsung untuk
+pasangan key/value.
+\begin{lstlisting}[language=PHP,caption={Iterasi key dan value}]
+<?php
+$hari = ["mon" => "Monday", "tue" => "Tuesday"];
+foreach ($hari as $kode => $nama) {
+    echo $kode, ": ", $nama, "\n";
+}
+?>
+\end{lstlisting}
+Output berurutan: \texttt{mon: Monday}, lalu \texttt{tue: Tuesday}. Jangan
+mengasumsikan array asosiatif selalu memiliki indeks numerik rapat.
+
+\subsection{Fungsi}
+
+\subsubsection{Deklarasi, Parameter, dan Nilai Kembali}
+Fungsi mengemas operasi yang dapat dipanggil dengan argumen. Parameter menerima
+masukan; \texttt{return} mengirim hasil kepada pemanggil. Fungsi yang mencetak
+memiliki efek keluaran, tetapi tidak otomatis menghasilkan nilai yang dapat dipakai
+dalam ekspresi lain.
+\begin{lstlisting}[language=PHP,caption={Nilai kembali dipakai pemanggil}]
+<?php
+function tebal($teks) {
+    return "<strong>" . $teks . "</strong>";
+}
+echo tebal("Belajar PHP");
+?>
+\end{lstlisting}
+Outputnya \texttt{<strong>Belajar PHP</strong>}. Perbedaan return dan cetak
+menentukan apakah hasil dapat disusun atau diuji sebelum dikirim.
+
+\subsubsection{Pass-by-Reference}
+Awalan \texttt{\&} pada parameter membuat fungsi bekerja melalui reference ke
+variabel pemanggil. Perubahan parameter tampak pada variabel asal.
+\begin{lstlisting}[language=PHP,caption={Perubahan variabel pemanggil melalui reference}]
+<?php
+function hapusKoma(&$teks) {
+    $teks = str_replace(",", "", $teks);
+}
+$angka = "10,000";
+hapusKoma($angka);
+echo $angka;
+?>
+\end{lstlisting}
+Hasilnya \texttt{10000}. Reference berguna saat perubahan in-place memang kontrak,
+tetapi efek samping perlu dinyatakan jelas.
+
+\subsubsection{Scope dan Variabel Static Lokal}
+Variabel fungsi terpisah dari variabel global kecuali diimpor dengan
+\texttt{global}. Variabel lokal \texttt{static} mempertahankan nilai antar-panggilan.
+\begin{lstlisting}[language=PHP,caption={Nilai static bertahan antar-pemanggilan}]
+<?php
+function berikutnya() {
+    static $nomor = 0;
+    return ++$nomor;
+}
+echo berikutnya(), ", ", berikutnya();
+?>
+\end{lstlisting}
+Satu eksekusi menghasilkan \texttt{1, 2}. Static lokal bukan state global lintas
+request web; lama state bergantung siklus proses/eksekusi PHP.
+
+\subsubsection{Argumen Dinamis dan Pemanggilan Fungsi Dinamis}
+Slide mencantumkan \texttt{func\_get\_arg(i)} dan \texttt{func\_num\_args()} untuk
+membaca argumen yang diterima, serta pemanggilan fungsi lewat nama di variabel.
+Nama fungsi dari input tidak tepercaya tidak boleh dipanggil tanpa allowlist.
+\begin{lstlisting}[language=PHP,caption={Memanggil fungsi terpilih dari nama yang dikenal}]
+<?php
+function sapa($nama) { return "Halo " . $nama; }
+$aksi = "sapa";
+echo $aksi("Amir");
+?>
+\end{lstlisting}
+Outputnya \texttt{Halo Amir}; variabel berisi nama callable dan tanda kurung
+memanggil fungsi yang dirujuk.
+
+\subsection{Object, Resource, dan NULL}
+
+\subsubsection{Object dan Handle}
+Object menggabungkan keadaan dan perilaku class. Penugasan object menyalin
+handle/reference ke object yang sama, bukan seluruh keadaan object. Perubahan melalui
+salah satu handle dapat terlihat dari variabel lain yang menunjuk object tersebut.
+Gunakan cloning bila memerlukan object terpisah; clone default dapat bersifat
+shallow.
+
+\subsubsection{Resource Eksternal}
+Resource adalah nilai khusus yang menjadi pegangan ke sumber eksternal, misalnya file
+terbuka atau koneksi. Fungsi khusus membuat, menggunakan, dan melepaskannya. Tutup
+resource setelah selesai agar descriptor/koneksi tidak tertahan. Sebagian API PHP
+modern mengembalikan object khusus alih-alih resource; contoh slide adalah kategori
+konseptual, bukan jaminan semua API terkini memakai resource.
+
+\subsubsection{Nilai NULL}
+\texttt{NULL} menyatakan tidak adanya nilai. Slide menyebut variabel dapat null
+karena diberi konstanta \texttt{NULL}, belum memiliki nilai, atau telah
+di-\texttt{unset}. Null berbeda dari string kosong, nol, dan false; pemeriksaan
+\texttt{=== null} menghindari penyamaan longgar yang tak disengaja.
+
+\subsubsection{Pseudo-Type}
+\texttt{mixed} berarti kontrak dapat menerima/menghasilkan beberapa tipe;
+\texttt{number} merangkum integer atau float; \texttt{callable} menyatakan nilai
+yang dapat dipanggil; \texttt{void} menyatakan fungsi tidak memberi nilai bermakna.
+Jenis deklarasi yang didukung bergantung versi PHP.
+
+\subsection{Variabel Superglobal dan Sumber Input}
+
+\subsubsection{Superglobal Request dan Server}
+Superglobal tersedia di semua scope tanpa deklarasi \texttt{global}.
+\begin{center}
+\begin{tabular}{p{0.25\textwidth}p{0.62\textwidth}}
+\toprule
+\textbf{Variabel} & \textbf{Isi utama} \\
+\midrule
+\texttt{\$\_GET} & Parameter query atau data request GET yang diparsing PHP. \\
+\texttt{\$\_POST} & Field request POST dengan content type yang didukung. \\
+\texttt{\$\_FILES} & Metadata serta lokasi sementara upload file. \\
+\texttt{\$\_COOKIE} & Cookie yang browser kirim bersama request. \\
+\texttt{\$\_SESSION} & Data sesi setelah sesi dimulai/dimuat. \\
+\texttt{\$\_SERVER} & Informasi request dan lingkungan server dari runtime. \\
+\texttt{\$\_ENV} & Variabel lingkungan yang tersedia bagi proses. \\
+\texttt{\$\_REQUEST} & Gabungan sumber request sesuai konfigurasi; sumbernya perlu diperiksa. \\
+\bottomrule
+\end{tabular}
+\end{center}
+Nama superglobal menunjukkan asal data, bukan bukti validasi, identitas, atau
+keamanan nilai.
+
+\subsubsection{Input dari Cookie dan Session}
+Cookie adalah data yang dikirim ulang browser pada request berikutnya dan dapat
+dibaca melalui \texttt{\$\_COOKIE}. Session menyimpan state di server dan umumnya
+menghubungkan request melalui identifier yang dibawa browser. Aplikasi memulai/memuat
+sesi, lalu membaca key melalui \texttt{\$\_SESSION}. Cookie dapat diubah klien;
+data session berada di server, tetapi identifier sesi tetap harus dilindungi dan
+akses harus diotorisasi.
+
+\subsubsection{Input dari File dan Database}
+Input juga dapat berasal dari file atau database. File dibuka dan dibaca melalui
+API file; database memberi hasil setelah koneksi, query, dan fetch. Periksa error
+serta validasi isi sesuai skema sebelum menggabungkannya ke output. Slide memberi
+peta sumber data, bukan alur lengkap penanganan error.
+
+\subsubsection{Memilih Sumber Berdasarkan Semantik}
+Pilih variabel berdasarkan cara data dikirim: query dari \texttt{\$\_GET}, body POST
+dari \texttt{\$\_POST}, upload dari \texttt{\$\_FILES}, cookie dari \texttt{\$\_COOKIE},
+dan state server dari \texttt{\$\_SESSION}. Hindari \texttt{\$\_REQUEST} bila aplikasi
+perlu membedakan sumber karena konfigurasi dapat menggabungkan beberapa jenis input.
+Validasi tetap dilakukan eksplisit setelah memilih sumber.
+
+\subsection{Output dan Respons}
+
+\subsubsection{Respons HTML dan Data API}
+HTML sesuai untuk halaman yang dirender browser; JSON atau XML dapat menjadi
+representasi data untuk API/klien lain. Format body harus konsisten dengan header
+content type dan kontrak endpoint.
+
+\subsubsection{Output Gambar dan File}
+Server dapat mengirim gambar atau file. Body dapat berisi byte biner, sehingga
+response perlu memakai content type dan metadata file yang sesuai. Slide menyebut
+fungsi gambar dan operasi file sebagai ragam keluaran.
+
+\subsubsection{Output Cookie dan Session}
+Cookie diatur melalui header response agar browser menyimpan dan mengirimkannya
+sesuai atribut. Session adalah state sisi server; response mempertahankan identifier
+agar request berikut menemukan state tersebut. Mengirim header cookie setelah body
+response dimulai dapat gagal karena header HTTP sudah dikirim.
+
+\subsection{Akses File}
+
+\subsubsection{Siklus Buka, Baca/Tulis, dan Tutup}
+File access mengikuti lifecycle: buka, lakukan operasi baca/tulis, lalu tutup handle.
+\texttt{fopen}, \texttt{fread}/\texttt{fwrite}, dan \texttt{fclose} menggambarkan
+tahap tersebut. Mode buka menentukan apakah data dibaca, ditulis, atau ditambahkan;
+mode keliru dapat mengganti isi file.
+
+\subsubsection{Interpretasi Hasil dan Kegagalan}
+Path dapat tidak ada, permission dapat menolak operasi, atau file gagal dibuka.
+Periksa nilai balik/error dan jangan anggap handle selalu berhasil dibuat. Batasi
+path dari pengguna agar aplikasi tidak membaca/menulis di luar area yang diizinkan.
+
+\subsection{Akses Database}
+
+\subsubsection{Siklus Akses Database}
+Slide merangkum akses sebagai koneksi, memilih database, menjalankan query, lalu
+fetch hasil. Koneksi dapat gagal, query ditolak, dan fetch dapat menghasilkan nol
+atau banyak baris. Jangan gabungkan input langsung sebagai sintaks SQL.
+
+\subsubsection{Parameterized Query}
+Sebagai praktik modern, gunakan prepared statement untuk memisahkan template SQL dari
+nilai input. Contoh PDO:
+\begin{lstlisting}[language=PHP,caption={Parameter dipisahkan dari sintaks SQL}]
+<?php
+$stmt = $pdo->prepare(
+    "SELECT id, nama FROM pengguna WHERE email = :email"
+);
+$stmt->execute(["email" => $email]);
+$pengguna = $stmt->fetch();
+?>
+\end{lstlisting}
+Database menerima query dengan placeholder dan nilai parameter terpisah; driver
+mengikat nilai sehingga tidak ditafsirkan sebagai sintaks SQL. Placeholder mewakili
+nilai, bukan nama tabel atau fragmen sintaks. Prepared statement tidak menggantikan
+otorisasi, validasi aturan bisnis, atau escaping ketika menampilkan hasil ke HTML.
+
+\subsection{Model Eksekusi PHP dengan Web Server}
+
+\subsubsection{Apache HTTPD}
+Slide menggambarkan Apache sebagai process-driven dan menyederhanakan pendekatannya
+sebagai thread baru per request. Itu bukan aturan universal semua deployment Apache;
+modul, MPM, dan cara PHP dijalankan memengaruhi model sebenarnya. Poin stabilnya:
+web server menerima koneksi dan menyerahkan eksekusi dinamis kepada runtime PHP.
+
+\subsubsection{Nginx dan PHP-FPM}
+Nginx dapat meneruskan request PHP melalui FastCGI ke PHP-FPM. PHP-FPM mengelola
+pool worker yang menjalankan script; hasil kembali melalui FastCGI untuk diteruskan
+Nginx sebagai response HTTP.
+\begin{center}
+\input{figures/src/php-fpm-flow.tikz}
+\end{center}
+Diagram memperlihatkan batas proses: Nginx berbicara HTTP dengan browser, FastCGI
+menghubungkan Nginx dengan worker PHP, dan worker berinteraksi dengan data. PHP-FPM
+mengelola worker; ia bukan database atau pengganti web server.
+
+\subsubsection{CGI dan FastCGI}
+CGI adalah antarmuka agar web server menjalankan program untuk menangani request.
+FastCGI mempertahankan proses aplikasi agar program tidak perlu dimulai ulang pada
+setiap request seperti pola CGI klasik. PHP-FPM adalah implementasi manajer proses
+FastCGI untuk PHP. Rincian deployment berubah menurut server dan konfigurasi.
+
+\subsection{Evolusi PHP 7 dan PHP 8}
+
+\subsubsection{PHP/FI hingga PHP 8}
+Slide merangkum evolusi PHP/FI, PHP 3, perubahan besar PHP 5, PHP 6 yang tidak
+menjadi rilis produksi, lalu PHP 7 dan PHP 8. Urutan tersebut adalah konteks sejarah.
+Klaim PHP 8 “terbaru” pada slide bersifat bertanggal; versi minor terus berkembang.
+PHP 8.0 antara lain memperkenalkan named arguments, union types, match expression,
+nullsafe operator, attributes, constructor property promotion, dan JIT.
+
+\subsubsection{Strict Typing dan Penanganan Error}
+Slide menyebut strict typing opsional dan perubahan error/exception di PHP 7.
+Deklarasi \texttt{strict\_types} memengaruhi coercion tipe skalar untuk pemanggilan
+fungsi sesuai aturan PHP; ini tidak menjadikan seluruh bahasa statically typed.
+Sebagian kegagalan yang sebelumnya berupa warning dapat menjadi objek Error,
+TypeError, atau ValueError bergantung operasi dan versi.
+
+\subsubsection{Operator Spaceship dan Null-Coalescing}
+Operator spaceship \texttt{<=>} membandingkan dua nilai dan menghasilkan bilangan
+negatif, nol, atau positif. Null-coalescing \texttt{??} memilih operand kanan bila
+operand kiri tidak tersedia atau null.
+\begin{lstlisting}[language=PHP,caption={Perbandingan dan fallback null}]
+<?php
+$urutan = 7 <=> 10;
+$nama = $_GET["nama"] ?? "Tamu";
+echo $urutan, " / ", $nama;
+?>
+\end{lstlisting}
+Jika parameter nama tidak ada, hasilnya \texttt{-1 / Tamu}; jika ada, nilainya
+terpilih. Operator fallback tidak membuktikan nilai valid atau aman untuk ditampilkan.
+
+\subsubsection{Klaim PHP 8 pada Slide}
+Slide mengaitkan PHP 8 dengan peningkatan performa, sintaks baru, return types, dan
+dukungan asynchronous. Rilis PHP 8.0 memang membawa fitur bahasa dan JIT, tetapi
+performa aplikasi tidak naik dengan angka tetap pada setiap beban. Asynchronous
+programming bukan satu fitur bahasa yang membuat semua kode PHP otomatis nonblocking;
+diperlukan pustaka/runtime dengan model tersebut. Klaim slide dipertahankan sebagai
+konteks historis dan batasnya dijelaskan dari dokumentasi resmi.
+
+\subsection*{Rangkuman}
+Pemrosesan server menghubungkan request HTTP ke handler, data, dan response. Web
+stack menyusun lapisan aplikasi; routing memilih handler, template membentuk dokumen,
+dan form membawa input yang harus divalidasi server. PHP adalah salah satu pilihan
+bahasa server-side. Array, fungsi, object, superglobal, file, database, cookie, dan
+session membantu mengolah data serta state. Web server dan PHP-FPM memiliki tanggung
+jawab berbeda; response akhir dikirim melalui server HTTP kepada klien.

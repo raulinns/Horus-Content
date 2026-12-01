@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device"><diagram id="single-31" name="31 Value Chain - Industri layanan"><mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2" value="31 Value Chain - Industri layanan" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="25" width="1320" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="Sumber: Bab 6.7, hal. 104-106 | Ganti teks [dalam kurung] sesuai kasus." style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontStyle=0;fontColor=#667085;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="72" width="1320" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="Urutan customer journey layanan. Innovation sebelum acquisition, lalu retention. Kolom interaksi menjelaskan pengalaman pelanggan dan fungsi pendukung; batas kelompok mengikuti contoh catatan." style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;fontSize=13;fontStyle=0;fontColor=#475467;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="1090" width="1320" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="Kelompok" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#dbeafe;spacing=10;align=left;verticalAlign=middle;fontSize=13;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="50" y="160" width="210" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="Tahap layanan" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#dbeafe;spacing=10;align=left;verticalAlign=middle;fontSize=13;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="260" y="160" width="400" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="Interaksi pelanggan / fungsi pendukung" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#dbeafe;spacing=10;align=left;verticalAlign=middle;fontSize=13;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="660" y="160" width="680" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="Innovation" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#ffffff;spacing=10;align=left;verticalAlign=middle;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="50" y="265" width="210" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" value="0. Desain penawaran" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#ffffff;spacing=10;align=left;verticalAlign=middle;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="260" y="265" width="400" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" value="[Kebutuhan / rancangan produk]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#ffffff;spacing=10;align=left;verticalAlign=middle;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="660" y="265" width="680" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" value="Acquisition" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#f8fafc;spacing=10;align=left;verticalAlign=middle;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="50" y="370" width="210" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" value="1. Lead generation / pre-sales" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#f8fafc;spacing=10;align=left;verticalAlign=middle;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="260" y="370" width="400" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" value="[Interaksi utama]&#10;[Informasi / teknologi pendukung]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#f8fafc;spacing=10;align=left;verticalAlign=middle;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="660" y="370" width="680" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" value="Acquisition" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#ffffff;spacing=10;align=left;verticalAlign=middle;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="50" y="475" width="210" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" value="2. Dukungan saat pembelian" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#ffffff;spacing=10;align=left;verticalAlign=middle;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="260" y="475" width="400" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" value="[Interaksi utama]&#10;[Informasi / teknologi pendukung]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#ffffff;spacing=10;align=left;verticalAlign=middle;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="660" y="475" width="680" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" value="Acquisition" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#f8fafc;spacing=10;align=left;verticalAlign=middle;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="50" y="580" width="210" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" value="3. Delivery / activation" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#f8fafc;spacing=10;align=left;verticalAlign=middle;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="260" y="580" width="400" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" value="[Interaksi utama]&#10;[Informasi / teknologi pendukung]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#f8fafc;spacing=10;align=left;verticalAlign=middle;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="660" y="580" width="680" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" value="Retention" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#ffffff;spacing=10;align=left;verticalAlign=middle;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="50" y="685" width="210" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" value="4. Support / account management" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#ffffff;spacing=10;align=left;verticalAlign=middle;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="260" y="685" width="400" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" value="[Interaksi utama]&#10;[Informasi / teknologi pendukung]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#ffffff;spacing=10;align=left;verticalAlign=middle;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="660" y="685" width="680" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" value="Retention" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#f8fafc;spacing=10;align=left;verticalAlign=middle;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="50" y="790" width="210" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" value="5. Billing / collection" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#f8fafc;spacing=10;align=left;verticalAlign=middle;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="260" y="790" width="400" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" value="[Interaksi utama]&#10;[Informasi / teknologi pendukung]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#f8fafc;spacing=10;align=left;verticalAlign=middle;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="660" y="790" width="680" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" value="Retention" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#ffffff;spacing=10;align=left;verticalAlign=middle;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="50" y="895" width="210" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" value="6. Tracking / follow-up" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#ffffff;spacing=10;align=left;verticalAlign=middle;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="260" y="895" width="400" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" value="[Interaksi utama]&#10;[Informasi / teknologi pendukung]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#ffffff;spacing=10;align=left;verticalAlign=middle;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="660" y="895" width="680" height="105" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram></mxfile>

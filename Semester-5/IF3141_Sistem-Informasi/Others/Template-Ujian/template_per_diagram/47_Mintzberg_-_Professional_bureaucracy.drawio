@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device"><diagram id="single-47" name="47 Mintzberg - Professional bureaucracy"><mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2" value="47 Mintzberg - Professional bureaucracy" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="25" width="1320" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="Sumber: Bab 1.2 dan 6.2, hal. 8-9, 96-98 | Ganti teks [dalam kurung] sesuai kasus." style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontStyle=0;fontColor=#667085;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="72" width="1320" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="Bentuk konseptual editable; ukuran bagian menggambarkan pengaruh relatif, bukan jumlah pegawai pasti. Bagian menonjol: Operating core. Koordinasi: Standardization of skills." style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;fontSize=13;fontStyle=0;fontColor=#475467;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="890" width="1320" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="Strategic apex&#10;[Pimpinan]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;shape=ellipse;fillColor=#f1f5f9;" parent="1" vertex="1">
+          <mxGeometry x="555" y="180" width="290" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="Middle line&#10;[Manajer]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#f1f5f9;spacing=10;" parent="1" vertex="1">
+          <mxGeometry x="575" y="330" width="250" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="Operating core&#10;[Pelaksana produk / layanan]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;shape=ellipse;fillColor=#e8f5e9;" parent="1" vertex="1">
+          <mxGeometry x="220" y="630" width="960" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="Technostructure&#10;[Analis / standar]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;shape=ellipse;fillColor=#f1f5f9;" parent="1" vertex="1">
+          <mxGeometry x="250" y="350" width="230" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" value="Support staff&#10;[Unit pendukung]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;shape=ellipse;fillColor=#f3e5f5;" parent="1" vertex="1">
+          <mxGeometry x="900" y="350" width="330" height="230" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram></mxfile>

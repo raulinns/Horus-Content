@@ -1,0 +1,7 @@
+{
+  "profile": "horus-bundled-folder",
+  "errors": [],
+  "unverified": [
+    "pemeriksa ini hanya mekanis: mutu isi, fidelitas sumber, rendering browser, dan keamanan demo tidak diperiksa"
+  ]
+}

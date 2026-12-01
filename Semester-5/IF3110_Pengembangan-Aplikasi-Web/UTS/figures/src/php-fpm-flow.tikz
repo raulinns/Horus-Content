@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=2.7cm,y=1cm,>=stealth,
+  actor/.style={draw,rounded corners,align=center,minimum width=2.15cm,minimum height=0.7cm},
+  msg/.style={draw=none,fill=white,inner sep=2pt,font=\small}]
+  \node[actor] (browser) at (0,0) {Browser};
+  \node[actor] (nginx) at (1,0) {Nginx};
+  \node[actor] (fpm) at (2,0) {PHP-FPM worker};
+  \node[actor] (data) at (3,0) {File / DB};
+  \draw[densely dotted] (browser.south) -- (0,-3.2);
+  \draw[densely dotted] (nginx.south) -- (1,-3.2);
+  \draw[densely dotted] (fpm.south) -- (2,-3.2);
+  \draw[densely dotted] (data.south) -- (3,-3.2);
+  \draw[->] (0,-0.9) -- node[msg,above]{1. HTTP request} (1,-0.9);
+  \draw[->] (1,-1.35) -- node[msg,above]{2. FastCGI request} (2,-1.35);
+  \draw[->] (2,-1.8) -- node[msg,above]{3. akses data} (3,-1.8);
+  \draw[->] (3,-2.25) -- node[msg,above]{4. hasil data} (2,-2.25);
+  \draw[->] (2,-2.7) -- node[msg,above]{5. hasil FastCGI} (1,-2.7);
+  \draw[->] (1,-3.15) -- node[msg,above]{6. HTTP response} (0,-3.15);
+\end{tikzpicture}

@@ -1,0 +1,466 @@
+[
+  {
+    "id": "M1",
+    "title": "Introduction to Database System",
+    "decks": [
+      "01"
+    ],
+    "concepts": [
+      {
+        "id": "M1.1",
+        "title": "Sistem Basis Data dan DBMS",
+        "scope": "Data terkait, DBMS, environment, pembeda database dengan file biasa"
+      },
+      {
+        "id": "M1.2",
+        "title": "Storage Manager",
+        "scope": "Buffer manager, file manager, authorization/integrity, transaction manager, data dictionary"
+      },
+      {
+        "id": "M1.3",
+        "title": "Query Processor",
+        "scope": "DDL interpreter, DML compiler, optimizer, evaluation engine; perjalanan SQL menuju data"
+      },
+      {
+        "id": "M1.4",
+        "title": "Transaction Management",
+        "scope": "Peran recovery dan concurrency dalam konsistensi"
+      },
+      {
+        "id": "M1.5",
+        "title": "Arsitektur Aplikasi",
+        "scope": "Centralized, client-server, parallel, distributed; two-tier dan three-tier sesuai slide"
+      },
+      {
+        "id": "M1.6",
+        "title": "Pengguna dan DBA",
+        "scope": "Peran pengguna, otorisasi, skema, pemeliharaan dan backup"
+      }
+    ]
+  },
+  {
+    "id": "M2",
+    "title": "Storage and File Structure; Indexing",
+    "decks": [
+      "03",
+      "04"
+    ],
+    "concepts": [
+      {
+        "id": "M2.1",
+        "title": "Hierarki Media Penyimpanan",
+        "scope": "Volatile/nonvolatile, HDD, SSD, latency, random/sequential I/O"
+      },
+      {
+        "id": "M2.2",
+        "title": "Blok, Buffer, dan Akses Record",
+        "scope": "Unit transfer, buffering, read-ahead, record identifier"
+      },
+      {
+        "id": "M2.3",
+        "title": "Fixed-Length Record",
+        "scope": "Alamat record, penghapusan, free list"
+      },
+      {
+        "id": "M2.4",
+        "title": "Variable-Length Record dan Slotted Page",
+        "scope": "Slot directory, pointer, pemindahan record tanpa mengubah identitas slot"
+      },
+      {
+        "id": "M2.5",
+        "title": "Organisasi Heap",
+        "scope": "Insert, scan, trade-off pencarian"
+      },
+      {
+        "id": "M2.6",
+        "title": "Organisasi Sequential",
+        "scope": "Data terurut, range, overflow dan reorganisasi"
+      },
+      {
+        "id": "M2.7",
+        "title": "Multitable Clustering",
+        "scope": "Locality untuk join dan trade-off operasi lain"
+      },
+      {
+        "id": "M2.8",
+        "title": "Data Dictionary",
+        "scope": "Metadata schema, file, indeks dan statistik"
+      },
+      {
+        "id": "M2.9",
+        "title": "Search Key dan Metrik Indeks",
+        "scope": "Search key bukan selalu primary key; biaya akses, update dan ruang"
+      },
+      {
+        "id": "M2.10",
+        "title": "Clustering dan Secondary Index",
+        "scope": "Urutan fisik, pointer, batas penggunaan sparse index"
+      },
+      {
+        "id": "M2.11",
+        "title": "Dense dan Sparse Index",
+        "scope": "Entri setiap search-key versus sebagian; pencarian dan maintenance"
+      },
+      {
+        "id": "M2.12",
+        "title": "Multilevel Index",
+        "scope": "Indeks atas indeks untuk mengurangi akses"
+      },
+      {
+        "id": "M2.13",
+        "title": "Struktur dan Pencarian B+-Tree",
+        "scope": "Fanout, occupancy, root exception, linked leaves, point dan range search"
+      },
+      {
+        "id": "M2.14",
+        "title": "Penyisipan B+-Tree",
+        "scope": "Overflow leaf, copy separator, split internal dan perubahan root"
+      },
+      {
+        "id": "M2.15",
+        "title": "Penghapusan B+-Tree",
+        "scope": "Underflow, redistribute, merge, perubahan separator dan root"
+      },
+      {
+        "id": "M2.16",
+        "title": "B+-Tree File Organization",
+        "scope": "Perbedaan leaf berisi record dengan leaf berisi pointer"
+      },
+      {
+        "id": "M2.17",
+        "title": "Hash Index dan Hash File",
+        "scope": "Bucket, collision, overflow, equality versus range"
+      },
+      {
+        "id": "M2.18",
+        "title": "Bitmap Index",
+        "scope": "Operasi AND/OR bit, cardinality dan trade-off update"
+      },
+      {
+        "id": "M2.19",
+        "title": "Definisi Indeks SQL",
+        "scope": "CREATE INDEX, unique dan indeks komposit sesuai konteks slide"
+      }
+    ]
+  },
+  {
+    "id": "M3",
+    "title": "Database Performance Tuning",
+    "decks": [
+      "02",
+      "05"
+    ],
+    "concepts": [
+      {
+        "id": "M3.1",
+        "title": "Workload dan Bottleneck",
+        "scope": "Frekuensi, ukuran, selectivity, read/write, latency dan throughput"
+      },
+      {
+        "id": "M3.2",
+        "title": "Level Tuning",
+        "scope": "Schema/index/query/transaction, parameter DBMS, hardware"
+      },
+      {
+        "id": "M3.3",
+        "title": "Hardware dan Buffering",
+        "scope": "Mengurangi I/O, five-minute/one-minute rule sebagai aturan ekonomi historis"
+      },
+      {
+        "id": "M3.4",
+        "title": "RAID 0, 1, 5, dan 10",
+        "scope": "Striping, mirroring, parity, kapasitas efektif, toleransi failure dan write penalty"
+      },
+      {
+        "id": "M3.5",
+        "title": "Simulation dan Benchmark",
+        "scope": "OLTP/OLAP, TPC, throughput/response time dan batas perbandingan"
+      },
+      {
+        "id": "M3.6",
+        "title": "Horizontal Splitting",
+        "scope": "Subset baris aktif/historis, rekonstruksi dan pemindahan atomik"
+      },
+      {
+        "id": "M3.7",
+        "title": "Vertical Splitting",
+        "scope": "Subset atribut panas/dingin, key penghubung dan rekonstruksi join"
+      },
+      {
+        "id": "M3.8",
+        "title": "Denormalisasi",
+        "scope": "Redundant/derived columns, collapsing/duplicating tables dan anomali"
+      },
+      {
+        "id": "M3.9",
+        "title": "Materialized View",
+        "scope": "Join/agregasi tersimpan, refresh dan incremental maintenance"
+      },
+      {
+        "id": "M3.10",
+        "title": "Pemilihan dan Pemeliharaan Indeks",
+        "scope": "Equality/range/join/order, composite key, update overhead, statistik dan ukur hasil"
+      },
+      {
+        "id": "M3.11",
+        "title": "Transaction Tuning",
+        "scope": "Durasi lock, minibatch, batas atomicity dan konsistensi"
+      }
+    ]
+  },
+  {
+    "id": "M4",
+    "title": "Query Processing, Optimization, dan SQL Tuning",
+    "decks": [
+      "06",
+      "07",
+      "08"
+    ],
+    "concepts": [
+      {
+        "id": "M4.1",
+        "title": "Tahapan Query Processing",
+        "scope": "Parsing, translation, optimization, execution; logical versus physical plan"
+      },
+      {
+        "id": "M4.2",
+        "title": "Algoritme Selection",
+        "scope": "Scan, index scan, equality/range, AND/OR dan selectivity"
+      },
+      {
+        "id": "M4.3",
+        "title": "External Sort-Merge",
+        "scope": "Run generation dan merge passes, buffer dan blocking; tanpa hitung cost"
+      },
+      {
+        "id": "M4.4",
+        "title": "Nested-Loop Join",
+        "scope": "Tuple dan block nested loop; outer/inner dan buffer secara kualitatif"
+      },
+      {
+        "id": "M4.5",
+        "title": "Indexed Nested-Loop Join",
+        "scope": "Probe indeks inner untuk setiap tuple outer"
+      },
+      {
+        "id": "M4.6",
+        "title": "Merge Join",
+        "scope": "Input terurut, equality, duplicate groups"
+      },
+      {
+        "id": "M4.7",
+        "title": "Hash Join",
+        "scope": "Partition/build/probe, equality, skew dan overflow"
+      },
+      {
+        "id": "M4.8",
+        "title": "Operasi Relasional Lain",
+        "scope": "Projection, distinct, aggregation, set operations dan outer join"
+      },
+      {
+        "id": "M4.9",
+        "title": "Materialization",
+        "scope": "Hasil antara tersimpan dan kapan perlu"
+      },
+      {
+        "id": "M4.10",
+        "title": "Pipelining",
+        "scope": "Iterator demand-driven, producer-driven dan operator blocking"
+      },
+      {
+        "id": "M4.11",
+        "title": "Equivalence Rules",
+        "scope": "Selection/projection pushdown, join associativity/commutativity dan counterexample"
+      },
+      {
+        "id": "M4.12",
+        "title": "Pemilihan Join Order",
+        "scope": "Ukuran hasil antara, left-deep/bushy dan interesting order"
+      },
+      {
+        "id": "M4.13",
+        "title": "Statistik dan Cardinality",
+        "scope": "Histogram, uniformity, distinct values, selectivity; terpisah dari cost I/O"
+      },
+      {
+        "id": "M4.14",
+        "title": "Cost-Based dan Heuristic Optimization",
+        "scope": "Enumerasi, dynamic programming dan estimasi secara konseptual"
+      },
+      {
+        "id": "M4.15",
+        "title": "Nested Subquery dan Decorrelation",
+        "scope": "Semantics, duplicate dan NULL"
+      },
+      {
+        "id": "M4.16",
+        "title": "Optimasi Tambahan dalam Slide",
+        "scope": "View maintenance/selection, top-k, Halloween, join minimization, multiquery, parametric dan plan stability"
+      },
+      {
+        "id": "M4.17",
+        "title": "Sargability",
+        "scope": "Fungsi pada kolom, range tanggal, leading wildcard dan jenis indeks"
+      },
+      {
+        "id": "M4.18",
+        "title": "Formulasi SQL dan Kesetaraan Hasil",
+        "scope": "Projection eksplisit, join predicate, subquery/CTE, OR/UNION dan NULL/duplicate"
+      },
+      {
+        "id": "M4.19",
+        "title": "EXPLAIN dan Optimizer Hints",
+        "scope": "Baca access path dan join; verifikasi klaim tuning yang bergantung DBMS"
+      }
+    ]
+  },
+  {
+    "id": "M5",
+    "title": "Transaction",
+    "decks": [
+      "09"
+    ],
+    "concepts": [
+      {
+        "id": "M5.1",
+        "title": "Transaksi dan ACID",
+        "scope": "Contoh nonperbankan, invariant dan pembagian tanggung jawab DBMS/aplikasi"
+      },
+      {
+        "id": "M5.2",
+        "title": "State Transaksi",
+        "scope": "Active, partially committed, committed, failed, aborted dan restart"
+      },
+      {
+        "id": "M5.3",
+        "title": "Schedule Serial dan Konkuren",
+        "scope": "Urutan internal transaksi, interleaving dan anomali"
+      },
+      {
+        "id": "M5.4",
+        "title": "Konflik dan Conflict Equivalence",
+        "scope": "RW, WR, WW lintas transaksi pada item sama; RR bukan konflik"
+      },
+      {
+        "id": "M5.5",
+        "title": "Conflict Serializability",
+        "scope": "Precedence graph, cycle, topological order dan serial ekuivalen"
+      },
+      {
+        "id": "M5.6",
+        "title": "View Serializability",
+        "scope": "Initial read, reads-from, final writer dan blind write"
+      },
+      {
+        "id": "M5.7",
+        "title": "Recoverability",
+        "scope": "Reads-from dan urutan commit"
+      },
+      {
+        "id": "M5.8",
+        "title": "Cascadeless Schedule",
+        "scope": "Commit penulis sebelum read pembaca; cascading rollback"
+      },
+      {
+        "id": "M5.9",
+        "title": "Isolation Level dan Read Phenomena",
+        "scope": "Dirty/nonrepeatable/phantom reads dan SQL-92"
+      },
+      {
+        "id": "M5.10",
+        "title": "Definisi Transaksi SQL",
+        "scope": "BEGIN, COMMIT, ROLLBACK, isolation dan implementasi sesuai slide"
+      }
+    ]
+  },
+  {
+    "id": "M6",
+    "title": "Concurrency Control: Lock-Based Protocol",
+    "decks": [
+      "10a",
+      "10b"
+    ],
+    "concepts": [
+      {
+        "id": "M6.1",
+        "title": "Shared dan Exclusive Lock",
+        "scope": "Kompatibilitas, grant, wait dan aturan akses"
+      },
+      {
+        "id": "M6.2",
+        "title": "Basic Two-Phase Locking",
+        "scope": "Growing, lock point, shrinking; jaminan dan batasan"
+      },
+      {
+        "id": "M6.3",
+        "title": "Strict dan Rigorous 2PL",
+        "scope": "Tahan X versus semua lock hingga commit/abort"
+      },
+      {
+        "id": "M6.4",
+        "title": "Lock Conversion",
+        "scope": "Upgrade saat growing, downgrade saat shrinking"
+      },
+      {
+        "id": "M6.5",
+        "title": "Automatic Lock Acquisition",
+        "scope": "Read S, write X/upgrade, operasi blocked diantrikan dan prioritas resume"
+      },
+      {
+        "id": "M6.6",
+        "title": "Deadlock dan Starvation",
+        "scope": "Wait-for graph berbeda dari precedence graph"
+      },
+      {
+        "id": "M6.7",
+        "title": "Deadlock Detection dan Recovery",
+        "scope": "Cycle, pemilihan victim, rollback dan pencegahan starvation"
+      },
+      {
+        "id": "M6.8",
+        "title": "Pre-Declaration dan Lock Ordering",
+        "scope": "Memutus hold-and-wait/circular-wait dengan trade-off"
+      },
+      {
+        "id": "M6.9",
+        "title": "Wait-Die",
+        "scope": "Peminta tua menunggu; peminta muda abort; timestamp dipertahankan"
+      },
+      {
+        "id": "M6.10",
+        "title": "Wound-Wait",
+        "scope": "Peminta tua abort holder muda; peminta muda menunggu; restart"
+      },
+      {
+        "id": "M6.11",
+        "title": "Timeout",
+        "scope": "Sederhana tetapi dapat abort tanpa deadlock"
+      },
+      {
+        "id": "M6.12",
+        "title": "Lock Manager dan Lock Table",
+        "scope": "Granted/requested locks, antrean dan pelepasan saat abort"
+      },
+      {
+        "id": "M6.13",
+        "title": "Tree Protocol",
+        "scope": "First lock bebas, parent terkunci, unlock bebas, larangan relock dan batas recoverability"
+      },
+      {
+        "id": "M6.14",
+        "title": "Multiple Granularity",
+        "scope": "Hierarki, fine/coarse dan implicit descendant locks"
+      },
+      {
+        "id": "M6.15",
+        "title": "Intention Locks",
+        "scope": "IS, IX, SIX, compatibility matrix dan contoh konflik"
+      },
+      {
+        "id": "M6.16",
+        "title": "Protokol Hierarki dan Escalation",
+        "scope": "Root-to-leaf acquisition, leaf-to-root release, 2PL dan escalation"
+      }
+    ]
+  }
+]

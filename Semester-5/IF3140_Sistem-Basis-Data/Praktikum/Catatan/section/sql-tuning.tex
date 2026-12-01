@@ -1,0 +1,463 @@
+\section{SQL Tuning: Query Processing dan Query Optimization}
+
+\subsection{Tujuan dan Cara Berpikir}
+
+SQL bersifat deklaratif: pengguna menyatakan \textit{hasil apa} yang dibutuhkan, sedangkan DBMS menentukan \textit{bagaimana} hasil tersebut diperoleh. Satu query dapat memiliki banyak ekspresi relasional dan execution plan yang ekuivalen secara semantik, tetapi biayanya dapat berbeda sangat besar. SQL tuning berarti memahami pilihan planner, menemukan pekerjaan yang tidak perlu, lalu membuktikan bahwa alternatif tetap benar dan lebih efisien.
+
+\begin{definition}{Query Processing}{query-processing}
+\textit{Query processing} adalah rangkaian kegiatan yang mengubah teks SQL menjadi hasil: parsing dan translation, rewriting, planning/optimization, lalu execution. Optimizer memilih plan berbiaya estimasi paling rendah dari alternatif yang layak; executor menjalankan plan tersebut \cite{if3140-query-processing}.
+\end{definition}
+
+\begin{cmt}{Dua Syarat Query Pengganti}{dua-syarat}
+Query pengganti harus memenuhi dua syarat terpisah: (1) ekuivalen secara semantik pada seluruh keadaan database legal yang relevan; dan (2) terbukti lebih baik pada workload sasaran. Waktu satu kali yang lebih rendah tanpa pemeriksaan hasil dan plan belum cukup.
+\end{cmt}
+
+\subsection{Tahapan Pemrosesan Query pada DBMS}
+
+\subsubsection{Parsing dan Translation}
+
+Parser memeriksa sintaks, menemukan objek yang dirujuk, memeriksa nama kolom dan tipe, serta membangun representasi internal. SQL kemudian diterjemahkan menjadi query tree yang merepresentasikan operasi seperti selection, projection, join, aggregation, sorting, dan duplicate elimination.
+
+Kesalahan pada tahap ini meliputi sintaks tidak valid, tabel atau kolom tidak ditemukan, dan operator tidak cocok dengan tipe data. Cast implisit juga penting: predicate dengan tipe tidak sesuai dapat menghasilkan ekspresi yang tidak cocok dengan indeks atau estimasi yang kurang baik.
+
+\subsubsection{Rewriting}
+
+PostgreSQL dapat menulis ulang query tree menggunakan rule system dan transformasi semantik. View biasa pada dasarnya diekspansi menjadi definisi query-nya. Subquery tertentu dapat ditarik atau diubah menjadi bentuk semi-join/anti-join. Predicate dapat dipindahkan ke node yang lebih dekat dengan data asal jika perpindahan tersebut aman.
+
+Rewriting bukan eksekusi. Hasilnya masih merupakan representasi logis yang akan diberikan kepada planner.
+
+\subsubsection{Planning dan Optimization}
+
+Planner membangkitkan access path untuk setiap relasi, misalnya sequential scan, index scan, index-only scan, atau bitmap scan. Untuk query multirelasi, planner mempertimbangkan urutan join dan algoritma nested loop, hash join, serta merge join. Setiap kandidat diberi biaya berdasarkan statistik, parameter biaya, kebutuhan sorting, ukuran hasil antara, dan properti lain. Plan dengan estimasi biaya total yang paling sesuai dipilih \cite{postgresql-planner}.
+
+Jumlah urutan join tumbuh sangat cepat. PostgreSQL melakukan pencarian mendekati menyeluruh untuk jumlah relasi di bawah ambang \texttt{geqo\_threshold}; untuk jumlah join besar, Genetic Query Optimizer membatasi ruang pencarian agar planning tetap masuk akal.
+
+\subsubsection{Execution}
+
+Executor menjalankan plan tree. Secara konseptual, node induk meminta tuple dari child node; child dapat meminta tuple lagi dari child-nya. Sebagian operator dapat menghasilkan tuple segera, sedangkan operator \textit{blocking} harus mengonsumsi sebagian atau seluruh input terlebih dahulu.
+
+\begin{itemize}
+    \item \textbf{Streaming/pipelined}: Seq Scan, Index Scan, Filter, dan banyak bentuk Nested Loop dapat meneruskan tuple secara bertahap.
+    \item \textbf{Blocking}: Sort harus mengumpulkan input sebelum urutan akhir tersedia; Hash perlu membangun hash table sebelum probe; aggregate tertentu perlu menyelesaikan grup.
+    \item \textbf{Materialization}: hasil child disimpan sementara agar dapat dibaca ulang tanpa mengeksekusi child dari awal.
+\end{itemize}
+
+\subsection{Model Biaya dan Statistik Planner}
+
+Materi kuliah memodelkan biaya I/O melalui transfer block dan seek. PostgreSQL memakai unit biaya internal: \texttt{seq\_page\_cost} biasanya menjadi acuan, lalu biaya random page, CPU tuple, operator, dan pemrosesan indeks dinyatakan relatif terhadapnya. Nilai \texttt{cost} bukan milidetik dan tidak boleh dibandingkan langsung dengan hasil \texttt{\textbackslash timing}.
+
+Planner memerlukan statistik seperti:
+
+\begin{itemize}
+    \item jumlah tuple dan page sebuah relasi;
+    \item banyak nilai berbeda pada kolom;
+    \item frekuensi nilai yang paling umum;
+    \item histogram distribusi nilai;
+    \item proporsi \texttt{NULL};
+    \item korelasi urutan logis nilai dengan posisi fisik;
+    \item statistik multikolom jika dependensi atau korelasi antarkolom penting.
+\end{itemize}
+
+\subsubsection{Cardinality dan Selectivity}
+
+\textit{Cardinality estimate} adalah perkiraan jumlah baris keluaran suatu node. \textit{Selectivity} adalah proporsi baris yang memenuhi predicate. Kesalahan estimasi pada node bawah menjalar ke node atas dan dapat menyebabkan pilihan join order atau join algorithm yang buruk.
+
+Untuk equality pada nilai yang dianggap tersebar seragam, estimasi konseptualnya adalah:
+
+\[
+\left|\sigma_{A=v}(r)\right| \approx \frac{n_r}{V(A,r)},
+\]
+
+ketika $n_r$ adalah jumlah tuple relasi dan $V(A,r)$ banyak nilai berbeda atribut $A$. Histogram dan daftar most-common values memperbaiki asumsi seragam tersebut.
+
+Setelah perubahan data besar, jalankan:
+
+\begin{lstlisting}[language=SQL]
+ANALYZE nama_tabel;
+\end{lstlisting}
+
+Jika dua predicate berkorelasi tetapi planner menganggapnya independen, pertimbangkan extended statistics:
+
+\begin{lstlisting}[language=SQL]
+CREATE STATISTICS st_pelanggan_kota_status
+    (dependencies, mcv)
+ON kota, status
+FROM pelanggan;
+
+ANALYZE pelanggan;
+\end{lstlisting}
+
+\subsection{EXPLAIN dan EXPLAIN ANALYZE sebagai Jembatan ke Pemrosesan}
+
+\texttt{EXPLAIN} menampilkan plan yang dipilih tanpa menjalankan statement. \texttt{EXPLAIN ANALYZE} benar-benar menjalankannya dan menambahkan statistik aktual \cite{postgresql-explain}. Bentuk yang berguna untuk praktikum:
+
+\begin{lstlisting}[language=SQL]
+EXPLAIN (ANALYZE, BUFFERS, VERBOSE)
+SELECT ...;
+\end{lstlisting}
+
+\subsubsection{Cara Membaca Plan Tree}
+
+Baca node terdalam terlebih dahulu, lalu naik sesuai indentasi. Child menyediakan baris kepada parent. Untuk setiap node, jawab pertanyaan berikut:
+
+\begin{enumerate}
+    \item Data masuk dari mana dan melalui access path apa?
+    \item Berapa baris yang diperkirakan keluar, dan berapa aktualnya?
+    \item Berapa kali node dijalankan melalui \texttt{loops}?
+    \item Predicate mana menjadi \texttt{Index Cond}, \texttt{Join Filter}, atau \texttt{Filter}?
+    \item Apakah ada banyak \texttt{Rows Removed by Filter}?
+    \item Apakah sort atau hash tumpah ke temporary block?
+    \item Berapa shared buffer yang hit, read, dirtied, atau written?
+\end{enumerate}
+
+Contoh bentuk output:
+
+\begin{lstlisting}
+Nested Loop  (cost=... rows=... width=...)
+             (actual time=... rows=... loops=...)
+  -> Index Scan using idx_rental_customer on rental r
+       Index Cond: (customer_id = 5)
+  -> Index Scan using inventory_pkey on inventory i
+       Index Cond: (inventory_id = r.inventory_id)
+Planning Time: ... ms
+Execution Time: ... ms
+\end{lstlisting}
+
+\texttt{actual time=a..b} adalah waktu hingga tuple pertama dan hingga seluruh tuple node selesai untuk satu loop. \texttt{rows} aktual juga per loop. Node dengan \texttt{loops=1000} dan \texttt{rows=1} menghasilkan sekitar 1000 baris total, bukan satu baris total.
+
+\subsubsection{Estimated Cost, Planning Time, dan Execution Time}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{|L{0.25\textwidth}|X|}
+\hline
+\textbf{Metrik} & \textbf{Makna} \\
+\hline
+Startup cost & Biaya estimasi sebelum node dapat mengeluarkan baris pertama. Penting untuk \texttt{LIMIT} atau \texttt{EXISTS}. \\
+\hline
+Total cost & Biaya estimasi jika node dijalankan hingga selesai; mencakup biaya child. \\
+\hline
+Planning Time & Waktu membangun dan memilih plan. Bukan bagian dari eksekusi node. \\
+\hline
+Execution Time & Waktu server menjalankan statement menurut instrumentasi \texttt{EXPLAIN ANALYZE}. \\
+\hline
+\texttt{\textbackslash timing} & Waktu yang dilihat klien \texttt{psql}; mencakup perjalanan protokol dan pemrosesan hasil yang tidak sama dengan cost planner. \\
+\hline
+\end{tabularx}
+\caption{Perbedaan metrik perencanaan dan waktu}
+\label{tab:metrik-sql-tuning}
+\end{table}
+
+\subsubsection{Keamanan EXPLAIN ANALYZE untuk DML}
+
+Karena \texttt{ANALYZE} menjalankan statement, bungkus DML dalam transaksi yang di-rollback jika perubahan hanya untuk pengukuran:
+
+\begin{lstlisting}[language=SQL]
+BEGIN;
+EXPLAIN (ANALYZE, BUFFERS, WAL)
+UPDATE rental
+SET return_date = CURRENT_TIMESTAMP
+WHERE rental_id = 42;
+ROLLBACK;
+\end{lstlisting}
+
+Trigger, lock, dan pekerjaan statement tetap terjadi selama eksperimen. Jangan menjalankannya pada lingkungan produksi tanpa memahami efek concurrency.
+
+\subsection{Karakteristik Access Path PostgreSQL}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{|L{0.23\textwidth}|X|}
+\hline
+\textbf{Node} & \textbf{Karakteristik dan penggunaan} \\
+\hline
+Seq Scan & Membaca page relasi berurutan. Tepat untuk tabel kecil atau predicate yang mengambil persentase besar baris. Bukan otomatis masalah. \\
+\hline
+Index Scan & Menelusuri indeks lalu mengambil heap tuple. Efektif untuk hasil selektif atau ketika urutan indeks menghilangkan Sort. Random heap access dapat mahal untuk banyak baris. \\
+\hline
+Index Only Scan & Kolom query tersedia di indeks. Heap fetch masih mungkin jika visibility map belum menunjukkan page all-visible. \\
+\hline
+Bitmap Index Scan + Bitmap Heap Scan & Mengumpulkan lokasi tuple, mengurutkannya per page, lalu membaca heap. Cocok untuk hasil menengah atau kombinasi beberapa indeks. \\
+\hline
+Tid Scan & Mengambil tuple berdasarkan tuple identifier eksplisit; jarang ditulis langsung dalam aplikasi. \\
+\hline
+\end{tabularx}
+\caption{Access path utama PostgreSQL}
+\label{tab:access-path}
+\end{table}
+
+Planner dapat memilih Seq Scan walaupun indeks tersedia karena membaca sebagian besar tabel secara berurutan lebih murah daripada ribuan random heap fetch. Maka solusi bukan memaksa indeks secara refleks, melainkan memeriksa selectivity, statistik, bentuk predicate, dan kebutuhan kolom.
+
+\subsection{Algoritma Join dan Kondisi Ideal}
+
+\subsubsection{Nested Loop}
+
+Nested Loop mengambil satu baris outer lalu menjalankan inner plan untuk mencari pasangan. Ideal ketika outer relation kecil dan inner memiliki indeks pada join key. Plan ini juga cocok untuk parameterized index scan. Risiko utamanya adalah inner plan mahal yang diulang sangat banyak; periksa \texttt{loops}.
+
+\subsubsection{Hash Join}
+
+Hash Join membangun hash table dari satu input, biasanya input yang diperkirakan lebih kecil, kemudian memindai input lain untuk melakukan probe. Cocok untuk equi-join dengan input sedang atau besar dan tidak memerlukan urutan hasil. Jika hash table melebihi \texttt{work\_mem}, plan menggunakan beberapa batch dan I/O temporary meningkat.
+
+\subsubsection{Merge Join}
+
+Merge Join membaca dua input yang terurut pada join key. Cocok untuk equi-join dengan input besar ketika urutan sudah tersedia dari indeks atau dapat diperoleh dengan sort yang layak. Urutan keluar dapat berguna lagi untuk \texttt{ORDER BY}, grouping, atau merge berikutnya. Biaya sort wajib dihitung jika input belum terurut.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{|L{0.20\textwidth}|L{0.28\textwidth}|X|}
+\hline
+\textbf{Join} & \textbf{Kondisi kuat} & \textbf{Tanda bahaya} \\
+\hline
+Nested Loop & Outer kecil; inner lookup selektif dan berindeks & Inner scan penuh dengan loops besar \\
+\hline
+Hash Join & Equi-join; kedua input cukup besar; urutan tidak diperlukan & Batches atau temp I/O tinggi; build input sangat meleset \\
+\hline
+Merge Join & Input besar sudah terurut atau urutan berguna setelah join & Sort mahal hanya demi join; predicate bukan equality \\
+\hline
+\end{tabularx}
+\caption{Pemilihan algoritma join}
+\label{tab:join-choice}
+\end{table}
+
+\subsection{Sort, Aggregate, Materialize, dan Pipelining}
+
+\textbf{Sort} menggunakan algoritma in-memory jika cukup, atau external merge ketika data tumpah ke disk. Pada plan, cari \texttt{Sort Method}, \texttt{Memory}, dan penggunaan disk. Indeks yang cocok dengan \texttt{ORDER BY} dapat menghilangkan explicit Sort, terutama bersama \texttt{LIMIT}.
+
+\textbf{HashAggregate} membangun state agregasi per grup dalam hash table. \textbf{GroupAggregate} biasanya memerlukan input terurut dan memproses grup berurutan. Pilihan bergantung pada cardinality grup, urutan input, dan memori.
+
+\textbf{Materialize} menyimpan keluaran child untuk dibaca ulang. Ini dapat mempercepat inner side Nested Loop yang harus diulang, tetapi menambah memori atau temporary I/O. Materialize bukan selalu akibat CTE; node muncul berdasarkan kebutuhan plan.
+
+\textbf{Pipelining} meneruskan tuple tanpa menyimpan seluruh hasil antara. Pushing selection dan projection ke bawah mengurangi banyak tuple dan lebar tuple yang mengalir ke operator berikutnya. Namun PostgreSQL sering sudah melakukan transformasi aman ini; rewrite manual berguna jika bentuk query, korelasi, fungsi, atau batas semantik menghalangi optimizer.
+
+\subsection{Transformasi Query Ekuivalen}
+
+\subsubsection{Push-down Selection dan Projection}
+
+Filter sedini mungkin mengurangi cardinality intermediate result. Pilih kolom yang diperlukan untuk mengurangi width. Jangan mengganti \texttt{SELECT *} hanya demi gaya; manfaat muncul ketika kolom lebar memang tidak diperlukan atau indeks covering dapat dimanfaatkan.
+
+\begin{lstlisting}[language=SQL]
+-- Lebih eksplisit: hanya atribut keluaran yang diperlukan.
+SELECT r.rental_date, f.title
+FROM rental AS r
+JOIN inventory AS i ON i.inventory_id = r.inventory_id
+JOIN film AS f ON f.film_id = i.film_id
+WHERE r.customer_id = 5;
+\end{lstlisting}
+
+Predicate \texttt{r.customer\_id = 5} secara logis dapat diterapkan sebelum join karena hanya bergantung pada \texttt{rental}. Planner biasanya melakukan push-down ini tanpa CTE manual.
+
+\subsubsection{Join Ordering}
+
+Join bersifat asosiatif dan komutatif untuk inner join, tetapi ukuran intermediate result berbeda. Secara heuristik, relasi yang sangat selektif sebaiknya diproses lebih awal. PostgreSQL memilih join order berbasis estimasi biaya; query yang ditulis ulang dengan urutan \texttt{FROM} berbeda belum tentu menghasilkan plan berbeda.
+
+Outer join, lateral reference, volatile function, dan semantic barrier membatasi reorder. Jangan menerapkan aturan inner join secara buta pada \texttt{LEFT JOIN}: memindahkan predicate dari \texttt{ON} ke \texttt{WHERE} dapat menghapus baris null-extended dan mengubah hasil.
+
+\subsubsection{Decorrelation: Correlated Subquery ke Join dan Aggregate}
+
+Correlated scalar subquery berpotensi dijalankan sekali per baris outer. Contoh bentuk mahal:
+
+\begin{lstlisting}[language=SQL]
+SELECT c.customer_id,
+       (SELECT COUNT(*)
+        FROM rental AS r
+        WHERE r.customer_id = c.customer_id) AS total_rentals,
+       (SELECT SUM(p.amount)
+        FROM payment AS p
+        WHERE p.customer_id = c.customer_id) AS total_payment
+FROM customer AS c;
+\end{lstlisting}
+
+Alternatif set-oriented:
+
+\begin{lstlisting}[language=SQL]
+WITH rental_totals AS (
+    SELECT customer_id, COUNT(*) AS total_rentals
+    FROM rental
+    GROUP BY customer_id
+), payment_totals AS (
+    SELECT customer_id, SUM(amount) AS total_payment
+    FROM payment
+    GROUP BY customer_id
+)
+SELECT c.customer_id,
+       COALESCE(r.total_rentals, 0) AS total_rentals,
+       COALESCE(p.total_payment, 0) AS total_payment
+FROM customer AS c
+LEFT JOIN rental_totals AS r USING (customer_id)
+LEFT JOIN payment_totals AS p USING (customer_id);
+\end{lstlisting}
+
+Memisahkan agregasi mencegah fan-out. Menggabungkan \texttt{rental} dan \texttt{payment} langsung lalu menghitung keduanya dapat menggandakan baris jika relasi tidak satu-ke-satu. \texttt{LEFT JOIN} dan \texttt{COALESCE} mempertahankan pelanggan tanpa transaksi; menggantinya dengan inner join akan mengubah semantik.
+
+\subsubsection{EXISTS, IN, dan JOIN}
+
+Gunakan \texttt{EXISTS} ketika yang dibutuhkan hanya keberadaan pasangan. Executor dapat berhenti setelah menemukan satu baris. Mengganti \texttt{EXISTS} dengan inner join dapat membuat duplikat jika child memiliki banyak pasangan.
+
+\begin{lstlisting}[language=SQL]
+SELECT c.customer_id, c.first_name
+FROM customer AS c
+WHERE EXISTS (
+    SELECT 1
+    FROM rental AS r
+    WHERE r.customer_id = c.customer_id
+);
+\end{lstlisting}
+
+\texttt{NOT IN} memiliki perilaku tiga nilai bila subquery dapat menghasilkan \texttt{NULL}; \texttt{NOT EXISTS} sering lebih aman, tetapi kesetaraan wajib dibuktikan berdasarkan constraint \texttt{NOT NULL} dan kebutuhan hasil.
+
+\subsubsection{Predicate Sargable}
+
+Predicate \textit{sargable} memungkinkan indeks membentuk batas pencarian. Hindari membungkus kolom indeks dengan fungsi jika expression index tidak tersedia.
+
+\begin{lstlisting}[language=SQL]
+-- Kurang sargable tanpa expression index.
+WHERE DATE(payment_date) = DATE '2007-04-01'
+
+-- Range half-open yang dapat memakai B-tree pada payment_date.
+WHERE payment_date >= TIMESTAMP '2007-04-01 00:00:00'
+  AND payment_date <  TIMESTAMP '2007-04-02 00:00:00'
+\end{lstlisting}
+
+Untuk string, \texttt{LIKE '\%Drama\%'} memiliki wildcard awal sehingga B-tree biasa tidak dapat melakukan prefix lookup. Mengganti menjadi equality hanya benar jika business rule memang meminta category persis \texttt{Drama}; perubahan performa tidak membenarkan perubahan makna.
+
+\subsubsection{CTE Bukan Jaminan Optimasi}
+
+CTE meningkatkan keterbacaan dan dapat mengisolasi agregasi. Pada PostgreSQL 15, CTE non-recursive dan side-effect-free yang direferensikan sekali dapat di-inline. CTE yang dimaterialisasi dapat menjadi optimization fence, baik karena pilihan planner maupun karena \texttt{MATERIALIZED} eksplisit. Jadi klaim ``CTE pasti lebih cepat'' salah; buktikan melalui plan.
+
+\begin{lstlisting}[language=SQL]
+WITH filtered AS NOT MATERIALIZED (
+    SELECT * FROM rental WHERE customer_id = 5
+)
+SELECT ... FROM filtered ...;
+\end{lstlisting}
+
+Gunakan \texttt{MATERIALIZED} hanya ketika reuse atau pembatasan evaluasi memang menguntungkan. Gunakan \texttt{NOT MATERIALIZED} dengan sadar bahwa pekerjaan dapat diduplikasi bila CTE direferensikan berkali-kali.
+
+\subsection{Karakteristik Operasi SQL dalam Query Optimization}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{|L{0.22\textwidth}|X|}
+\hline
+\textbf{Operasi} & \textbf{Karakteristik optimasi} \\
+\hline
+SELECT/WHERE & Access path ditentukan oleh selectivity, statistik, predicate, kolom keluaran, dan indeks. \\
+\hline
+JOIN & Biaya dipengaruhi cardinality input, join order, join key, algoritma, dan indeks inner. \\
+\hline
+GROUP BY/DISTINCT & Umumnya menggunakan hashing atau sorting; jumlah grup dan memori menentukan biaya. \\
+\hline
+ORDER BY/LIMIT & Indeks berurutan dapat menghindari Sort; startup cost menjadi penting karena executor dapat berhenti dini. \\
+\hline
+UNION & Menghapus duplikat sehingga perlu sort/hash; \texttt{UNION ALL} tidak, tetapi hanya ekuivalen bila duplikat boleh dipertahankan. \\
+\hline
+INSERT & Menulis heap, WAL, dan seluruh indeks; batching atau \texttt{COPY} dapat mengurangi overhead per statement. \\
+\hline
+UPDATE & Membuat versi tuple baru; perubahan indexed column memelihara indeks dan dapat mencegah HOT update. \\
+\hline
+DELETE & Menandai versi tuple mati; indeks membantu pencarian target, tetapi cleanup tetap memerlukan vacuum. \\
+\hline
+CTE/Subquery & Dapat di-inline, diubah menjadi join, atau dimaterialisasi sesuai bentuk dan semantik; periksa plan. \\
+\hline
+View & View biasa menyimpan definisi, bukan data; materialized view menyimpan hasil dan memerlukan refresh. \\
+\hline
+\end{tabularx}
+\caption{Karakteristik operasi untuk query optimization}
+\label{tab:operasi-optimization}
+\end{table}
+
+\subsection{Peran \texttt{\textbackslash timing}}
+
+\texttt{\textbackslash timing on} membuat \texttt{psql} menampilkan elapsed time untuk setiap statement. Pengukuran ini berguna karena mewakili pengalaman klien, tetapi tidak menjelaskan penyebab lambat. Gunakan bersama execution plan:
+
+\begin{lstlisting}
+\timing on
+
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT ...;
+
+SELECT ...;
+\end{lstlisting}
+
+Perbedaan penting:
+
+\begin{itemize}
+    \item planner cost adalah estimasi unit internal, bukan waktu;
+    \item \texttt{Execution Time} adalah waktu server yang diinstrumentasi \texttt{EXPLAIN ANALYZE};
+    \item \texttt{\textbackslash timing} adalah elapsed time yang dilihat \texttt{psql};
+    \item \texttt{EXPLAIN ANALYZE} menambah overhead instrumentasi;
+    \item query biasa dapat menghabiskan waktu besar untuk mengirim dan mencetak hasil, sedangkan \texttt{EXPLAIN ANALYZE} membuang result rows setelah mengukurnya.
+\end{itemize}
+
+Untuk eksperimen, jalankan query beberapa kali, pisahkan cold/warm cache, gunakan data dan parameter yang sama, serta laporkan median atau rentang. Jangan menyimpulkan dari satu hasil karena aktivitas sistem lain, cache, dan sampling statistik dapat mengubah angka.
+
+\subsection{Prosedur Menentukan Query Pengganti}
+
+\begin{enumerate}
+    \item \textbf{Tetapkan kontrak hasil}: kolom, duplikat, urutan, perlakuan \texttt{NULL}, baris tanpa pasangan, dan efek samping.
+    \item \textbf{Ambil baseline}: simpan hasil query, \texttt{EXPLAIN (ANALYZE, BUFFERS)}, \texttt{\textbackslash timing}, dan jumlah baris.
+    \item \textbf{Temukan hotspot}: loops besar, rows removed, temp I/O, scan tak selektif, estimasi meleset, atau fan-out join.
+    \item \textbf{Buat hipotesis tunggal}: decorrelate subquery, push filter, sederhanakan predicate, hilangkan join redundan, atau tambahkan indeks yang sesuai.
+    \item \textbf{Buktikan ekuivalensi}: bandingkan dua arah dengan \texttt{EXCEPT ALL}; hasil keduanya harus kosong.
+    \item \textbf{Bandingkan plan dan waktu}: gunakan kondisi yang sama dan beberapa pengulangan.
+    \item \textbf{Periksa efek samping}: query lain, biaya DML, storage, lock, serta perubahan hasil pada edge case.
+\end{enumerate}
+
+Template pembuktian hasil:
+
+\begin{lstlisting}[language=SQL]
+WITH q_lama AS (
+    -- query lama
+), q_baru AS (
+    -- query pengganti
+)
+SELECT 'lama_minus_baru' AS sumber, *
+FROM (
+    SELECT * FROM q_lama
+    EXCEPT ALL
+    SELECT * FROM q_baru
+) AS d1
+UNION ALL
+SELECT 'baru_minus_lama' AS sumber, *
+FROM (
+    SELECT * FROM q_baru
+    EXCEPT ALL
+    SELECT * FROM q_lama
+) AS d2;
+\end{lstlisting}
+
+\texttt{EXCEPT ALL} mempertahankan perbedaan multiplicity, sehingga lebih kuat daripada membandingkan \texttt{COUNT(*)} atau memakai \texttt{EXCEPT} tanpa \texttt{ALL}. Jika urutan merupakan kontrak, bandingkan hasil dengan \texttt{ORDER BY} deterministik secara terpisah.
+
+\subsection{Pola dari Referensi Praktikum 2025}
+
+Referensi praktikum tahun sebelumnya digunakan hanya sebagai sinyal bentuk kemampuan yang diuji \cite{praktikum-2025}. Pola yang berulang adalah:
+
+\begin{itemize}
+    \item membandingkan beberapa formulasi query dengan hasil serupa;
+    \item menjelaskan Seq Scan, Index Scan, Nested Loop, Hash Join, dan Merge Join;
+    \item menilai dampak indeks melalui perubahan plan, bukan sekadar keberadaan indeks;
+    \item menemukan correlated subquery dan menggantinya dengan pemrosesan berbasis set;
+    \item membandingkan join langsung, derived table, CTE, atau view;
+    \item membuktikan perbaikan menggunakan \texttt{EXPLAIN ANALYZE} dan \texttt{\textbackslash timing}.
+\end{itemize}
+
+Beberapa jawaban pada dokumen tersebut terlalu umum atau tidak akurat jika dijadikan aturan, misalnya anggapan bahwa CTE otomatis lebih cepat, Hash Join ideal karena indeks, atau Seq Scan selalu buruk. Catatan ini menggunakan materi kuliah dan dokumentasi PostgreSQL sebagai dasar teknis; referensi lama hanya membantu menentukan fokus praktikum.
+
+\subsection{Checklist Interpretasi dan Optimasi}
+
+\begin{enumerate}
+    \item Pastikan statistik relevan dan data uji representatif.
+    \item Baca plan dari child terdalam menuju root.
+    \item Bandingkan estimated rows dengan actual rows pada setiap titik penting.
+    \item Kalikan dampak per-loop saat menilai nested execution.
+    \item Cari filter terlambat, intermediate result lebar, fan-out, sort/hash spill, dan temp I/O.
+    \item Jangan menilai node hanya dari namanya; Seq Scan dan Nested Loop dapat menjadi pilihan terbaik.
+    \item Bedakan planner cost, node timing, total execution time, dan \texttt{\textbackslash timing}.
+    \item Pastikan rewrite mempertahankan duplikat, \texttt{NULL}, outer rows, dan ordering yang dipersyaratkan.
+    \item Uji dua arah dengan \texttt{EXCEPT ALL}, lalu bandingkan plan dan waktu beberapa kali.
+    \item Pilih query paling sederhana yang memenuhi kontrak dan terbukti memerlukan pekerjaan lebih sedikit.
+\end{enumerate}

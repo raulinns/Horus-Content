@@ -1,0 +1,20 @@
+{
+  "status": "pass",
+  "tests": [
+    "Slash focus and Enter selection",
+    "Fuzzy typo and abbreviated name search",
+    "Slash preserved inside answer editor",
+    "Reading width changes actual layout",
+    "Numeric width validates and syncs with slider and buttons",
+    "Only concept row folds, material row remains visible",
+    "Fold and width persist after reload",
+    "Left contents tracks active page",
+    "Continued edge scrolling advances and returns",
+    "Momentum cooldown prevents skipped pages",
+    "No overscroll across material boundary",
+    "Overscroll can be disabled",
+    "Mobile contents closes after navigation",
+    "Mobile controls and no overflow",
+    "No math or JavaScript errors"
+  ]
+}

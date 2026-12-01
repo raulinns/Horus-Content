@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8" />
+        <title>HTML CSS demo</title>
+        <style>
+            body {
+                margin: 0;
+                padding: 24px;
+                background: #f7f7fb;
+                font: 16px sans-serif;
+                color: #1f2937;
+            }
+            .layout {
+                display: flex;
+                gap: 16px;
+                align-items: stretch;
+            }
+            .card {
+                flex: 1;
+                padding: 16px;
+                border: 2px solid #5b5bd6;
+                margin: 4px;
+                border-radius: 10px;
+                background: white;
+            }
+            .card h2 {
+                margin-top: 0;
+                color: #3636a3;
+            }
+            .badge {
+                display: inline-block;
+                padding: 4px 8px;
+                background: #d9f99d;
+                border-radius: 12px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="layout">
+            <section class="card">
+                <h2>HTML structure</h2>
+                <p>Content is organized as nested elements.</p>
+                <span class="badge">semantic section</span>
+            </section>
+            <section class="card">
+                <h2>CSS presentation</h2>
+                <p>
+                    Flexbox, padding, border, margin, and color shape the
+                    render.
+                </p>
+                <span class="badge">styled output</span>
+            </section>
+        </div>
+    </body>
+</html>

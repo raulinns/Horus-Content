@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device"><diagram id="single-37" name="37 Eisenhower - Prioritas PR dan PE"><mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2" value="37 Eisenhower - Prioritas PR dan PE" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="25" width="1320" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="Sumber: Bab 5.16, hal. 90-92 | Ganti teks [dalam kurung] sesuai kasus." style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontStyle=0;fontColor=#667085;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="72" width="1320" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="Rubrik catatan: skor 3-5 tinggi, 1-2 rendah. Masukkan setiap ID tepat satu kuadran berdasarkan U/I. Ambang ini adalah rubrik dokumen kelompok, bukan ketentuan universal." style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;fontSize=13;fontStyle=0;fontColor=#475467;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="890" width="1320" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="URGENT (U ≥ 3)" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=18;fontStyle=1;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="240" y="145" width="430" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="NON URGENT (U ≤ 2)" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=18;fontStyle=1;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="790" y="145" width="430" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="IMPORTANT (I ≥ 3)" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="35" y="280" width="160" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="Masalah: [PR-xx]&#10;Peluang: [PE-xx]&#10;&#10;PR-[ ] ([U],[I])&#10;PE-[ ] ([U],[I])&#10;Tindak lanjut: kerjakan dahulu" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#e8f0fe;spacing=10;align=left;verticalAlign=top;spacing=20;fontSize=17;" parent="1" vertex="1">
+          <mxGeometry x="215" y="220" width="565" height="285" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" value="Masalah: [PR-xx]&#10;Peluang: [PE-xx]&#10;&#10;PR-[ ] ([U],[I])&#10;PE-[ ] ([U],[I])&#10;Tindak lanjut: jadwalkan" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#e8f5e9;spacing=10;align=left;verticalAlign=top;spacing=20;fontSize=17;" parent="1" vertex="1">
+          <mxGeometry x="780" y="220" width="565" height="285" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" value="UNIMPORTANT (I ≤ 2)" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="35" y="565" width="160" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" value="Masalah: [PR-xx]&#10;Peluang: [PE-xx]&#10;&#10;PR-[ ] ([U],[I])&#10;PE-[ ] ([U],[I])&#10;Tindak lanjut: delegasikan" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#fff3e0;spacing=10;align=left;verticalAlign=top;spacing=20;fontSize=17;" parent="1" vertex="1">
+          <mxGeometry x="215" y="505" width="565" height="285" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" value="Masalah: [PR-xx]&#10;Peluang: [PE-xx]&#10;&#10;PR-[ ] ([U],[I])&#10;PE-[ ] ([U],[I])&#10;Tindak lanjut: prioritas rendah" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#f3e5f5;spacing=10;align=left;verticalAlign=top;spacing=20;fontSize=17;" parent="1" vertex="1">
+          <mxGeometry x="780" y="505" width="565" height="285" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram></mxfile>

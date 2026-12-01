@@ -1,0 +1,849 @@
+{
+  "source": "Bundel Soal Sistem Basis Data.pdf",
+  "source_sha256": "0e1b7a65546feef22fcf2e3066d299f59a5424269e6ad630aacb0a30ca750680",
+  "items": [
+    {
+      "id": "bundel-M1-1",
+      "material": "M1",
+      "exam": "UAS",
+      "year": "2025/2026",
+      "number": "3a–b",
+      "title": "Shared-Nothing dan Distributed Database",
+      "text": "a. Kelebihan dan kekurangan shared nothing architecture\nb. Kelebihan dan kekurangan distributed database architecture",
+      "crops": [
+        {
+          "page": 36,
+          "box": [
+            0.13,
+            0.307,
+            0.9,
+            0.364
+          ],
+          "path": "figures/bundel/bundel-M1-1-recent.png"
+        }
+      ],
+      "analysis": "Soal terbaru yang terkait materi ini; utamakan penjelasan mekanisme dan alasan, lalu gunakan soal UTS lebih lama untuk latihan penerapan.",
+      "note": "Catatan soal ringkas UAS pada bundel, bukan naskah resmi lengkap. Cuplikan mencakup konteks bersama; hanya subsoal pada label yang dipilih.",
+      "pages": [
+        36
+      ]
+    },
+    {
+      "id": "bundel-M1-2",
+      "material": "M1",
+      "exam": "UAS",
+      "year": "2024/2025",
+      "number": "I.4a–b",
+      "title": "Arsitektur E-Commerce Global",
+      "text": "4. Sebuah e commerce skala global mengalami lonjakan permintaan karena diskon besar-besaran, namun perusahaan menginginkan akses cepat dan scalability\na. Apa kelebihan dan kekurangan shared-nothing parallel database dan distributed database system?\nb. Berdasarkan kasus di atas, arsitektur mana yang paling bagus digunakan?",
+      "crops": [
+        {
+          "page": 35,
+          "box": [
+            0.105,
+            0.451,
+            0.91,
+            0.561
+          ],
+          "path": "figures/bundel/bundel-M1-2-recent.png"
+        }
+      ],
+      "analysis": "Soal terbaru yang terkait materi ini; utamakan penjelasan mekanisme dan alasan, lalu gunakan soal UTS lebih lama untuk latihan penerapan.",
+      "note": "Catatan soal ringkas UAS pada bundel, bukan naskah resmi lengkap. Cuplikan mencakup konteks bersama; hanya subsoal pada label yang dipilih.",
+      "pages": [
+        35
+      ]
+    },
+    {
+      "id": "bundel-M1-4",
+      "material": "M1",
+      "exam": "UAS",
+      "year": "2021/2022",
+      "number": "1a",
+      "title": "Pengulangan Kasus Bank",
+      "text": "Untuk setiap kasus di bawah ini, berikan saran arsitektur basis data terbaik yang bisa diterapkan. Tuliskan alasan mengapa arsitektur tersebut dianggap paling sesuai.\na. Sebuah bank memiliki banyak cabang di berbagai wilayah. Untuk melayani proses transaksi, telah dibangun sistem perbankan yang harus dapat diakses oleh semua cabang. Setiap kantor cabang hanya perlu melihat nasabah dari wilayahnya sendiri, namun kantor pusat perlu memiliki akses untuk melihat keseluruhan data nasabah.",
+      "crops": [
+        {
+          "page": 30,
+          "box": [
+            0.09,
+            0.16,
+            0.92,
+            0.296
+          ],
+          "path": "figures/bundel/bundel-M1-4-1.png"
+        }
+      ],
+      "analysis": "Kasus ini mengulang kebutuhan bank pada UAS 2020/2021 no. 6a. Latih alasan pemilihan arsitektur, karena nama arsitektur saja belum menjawab permintaan soal.",
+      "note": "Pendalaman UAS. Ini soal berbeda menurut tahun dan nomor, walaupun narasinya berulang.",
+      "pages": [
+        30
+      ]
+    },
+    {
+      "id": "bundel-M1-5",
+      "material": "M1",
+      "exam": "UAS",
+      "year": "2021/2022",
+      "number": "1b",
+      "title": "Pengulangan Kasus Prediksi Gempa",
+      "text": "Untuk setiap kasus di bawah ini, berikan saran arsitektur basis data terbaik yang bisa diterapkan. Tuliskan alasan mengapa arsitektur tersebut dianggap paling sesuai.\nb. Sebagai upaya mitigasi terhadap ancaman gempa bumi, perlu dibuat pemodelan untuk prediksi gempa. Pemodelan ini menggunakan perhitungan data analisis saintifik yang sangat besar sehingga dalam pemrosesannya dibutuhkan kekuatan komputasi yang besar selain digunakan untuk menyimpan data dalam jumlah besar.",
+      "crops": [
+        {
+          "page": 30,
+          "box": [
+            0.09,
+            0.16,
+            0.92,
+            0.226
+          ],
+          "path": "figures/bundel/bundel-M1-5-1.png"
+        },
+        {
+          "page": 30,
+          "box": [
+            0.09,
+            0.295,
+            0.92,
+            0.364
+          ],
+          "path": "figures/bundel/bundel-M1-5-2.png"
+        }
+      ],
+      "analysis": "Kasus ini mengulang UAS 2020/2021 no. 6b dan menguji alasan menghubungkan workload komputasi dengan arsitektur.",
+      "note": "Pendalaman UAS; lima entri M1 memuat tiga bentuk kasus, karena dua kasus benar-benar diulang pada tahun berikutnya.",
+      "pages": [
+        30
+      ]
+    },
+    {
+      "id": "bundel-M1-3",
+      "material": "M1",
+      "exam": "UAS",
+      "year": "2021/2022",
+      "number": "4a–b",
+      "title": "Speed-Up, Scale-Up, dan Batas Paralelisme",
+      "text": "Dalam sistem paralel terdapat 2 isu penting, yaitu speed-up dan scale-up.\na) Jelaskan pengertian dari speed-up dan scale-up.\nb) Sebut dan jelaskan 3 faktor yang dapat mempengaruhi kedua hal tsb.",
+      "crops": [
+        {
+          "page": 31,
+          "box": [
+            0.11,
+            0.696,
+            0.91,
+            0.78
+          ],
+          "path": "figures/bundel/bundel-M1-3-recent.png"
+        }
+      ],
+      "analysis": "Pendalaman arsitektur paralel: bedakan mempercepat beban yang sama dari mempertahankan waktu ketika beban dan sumber daya bertambah.",
+      "note": "Pendalaman UAS. Dipilih menggantikan pengulangan kasus komputasi saintifik tahun 2020/2021.",
+      "pages": [
+        31
+      ]
+    },
+    {
+      "id": "bundel-M2-5",
+      "material": "M2",
+      "exam": "UTS",
+      "year": "2020/2021",
+      "number": "2a(i–ii)",
+      "title": "Secondary Dense dan Bitmap",
+      "text": "Tipe index tuning.\ni. Apa yang dimaksud dengan secondary index, dan kenapa harus dense?\nii. Jelaskan pada situasi data/tabel/field seperti apa Bitmap index digunakan?",
+      "crops": [
+        {
+          "page": 9,
+          "box": [
+            0.09,
+            0.236,
+            0.92,
+            0.285
+          ],
+          "path": "figures/bundel/bundel-M2-5-1.png"
+        }
+      ],
+      "analysis": "Soal menggabungkan alasan struktural secondary index harus dense pada model slide dengan pemilihan bitmap berdasarkan karakter data. Ini melanjutkan pola pemilihan indeks pada dua UTS terdahulu.",
+      "note": "",
+      "pages": [
+        9
+      ]
+    },
+    {
+      "id": "bundel-M2-1",
+      "material": "M2",
+      "exam": "UTS",
+      "year": "2020/2021",
+      "number": "2b(i–iii)",
+      "title": "Indeks pada Basis Data Kepegawaian",
+      "text": "Diberikan cuplikan relasi basisdata kepegawaian dari perusahaan BukaPedia.\nKaryawan = (id_karyawan, nama, tanggal_bergabung, nama_departemen)\nDepartemen = (nama_departemen, no_ruangan, anggaran)\nGaji = (id_karyawan, tanggal_gaji, besaran_gaji)\nPerjalanan_dinas = (id_karyawan, timestamp, kota_tujuan, keperluan)\nAsumsi:\n• Perusahaan tersebut memiliki jumlah karyawan yang sangat banyak, sehingga penggunaan indeks pada basisdatanya menjadi penting.\n• Sering dilakukan query dengan kondisi pada atribut Perjalanan_dinas.timestamp sama dengan waktu tertentu.\nTentukan jenis indeks yang cocok untuk atribut-atribut berikut, dan berikan alasannya.\ni. Karyawan.nama_departemen\nii. Gaji.besaran_gaji\niii. Perjalanan_dinas.timestamp",
+      "crops": [
+        {
+          "page": 9,
+          "box": [
+            0.1,
+            0.302,
+            0.9,
+            0.516
+          ],
+          "path": "figures/bundel/bundel-M2-1-recent.png"
+        }
+      ],
+      "analysis": "UTS terbaru dalam bundel: latih alasan pemilihan indeks serta hasil perubahan state pohon. Soal 2019/2020 melengkapi variasi.",
+      "note": "",
+      "pages": [
+        9
+      ]
+    },
+    {
+      "id": "bundel-M2-2",
+      "material": "M2",
+      "exam": "UTS",
+      "year": "2020/2021",
+      "number": "2c(i–iii)",
+      "title": "Insert dan Delete B+-Tree Terbaru",
+      "text": "Diberikan sebuah B⁺Tree indeks dengan maximum degree = 3. Pada awalnya, B⁺Tree merupakan sebuah tree yang kosong. Selanjutnya, dilakukan insert data dalam sekuens S1 dan kemudian S2. Insert data suatu sekuens dilakukan secara terurut dari elemen pertama ke elemen terakhir.\nS1 = { a, f, j, m, r, t, v, x, z }\nS2 = { g, n, w, y }\ni. Gambarkan B⁺Tree ketika data pada sekuens S1 selesai di-insert.\nii. Gambarkan B⁺Tree jika setelah penyisipan data pada S1, dilakukan penyisipan data pada S2.\niii. Gambarkan B⁺Tree setelah “x” dihapus.",
+      "crops": [
+        {
+          "page": 9,
+          "box": [
+            0.1,
+            0.54,
+            0.9,
+            0.68
+          ],
+          "path": "figures/bundel/bundel-M2-2-recent.png"
+        }
+      ],
+      "analysis": "UTS terbaru dalam bundel: latih alasan pemilihan indeks serta hasil perubahan state pohon. Soal 2019/2020 melengkapi variasi.",
+      "note": "",
+      "pages": [
+        9
+      ]
+    },
+    {
+      "id": "bundel-M2-3",
+      "material": "M2",
+      "exam": "UTS",
+      "year": "2019/2020",
+      "number": "1b",
+      "title": "B+-Tree dan Bitmap",
+      "text": "Jelaskan pada situasi data/tabel/field seperti apa indeks berikut cocok digunakan.\ni. Indeks B⁺Tree\nii. Bitmap",
+      "crops": [
+        {
+          "page": 7,
+          "box": [
+            0.09,
+            0.159,
+            0.92,
+            0.205
+          ],
+          "path": "figures/bundel/bundel-M2-3-1.png"
+        }
+      ],
+      "analysis": "Pasangan ini menguji perbedaan struktur terurut dan representasi bit. Bandingkan jenis predicate, cardinality, dan intensitas update berdasarkan workload.",
+      "note": "",
+      "pages": [
+        7
+      ]
+    },
+    {
+      "id": "bundel-M2-4",
+      "material": "M2",
+      "exam": "UTS",
+      "year": "2019/2020",
+      "number": "1d",
+      "title": "Insert dan Delete B+-Tree",
+      "text": "Diberikan sebuah B⁺Tree indeks dengan maximum degree = 3. Pada awalnya, B⁺Tree merupakan sebuah tree yang kosong. Selanjutnya, dilakukan insert data dalam sekuens S1 dan kemudian S2. Insert data suatu sekuens dilakukan secara terurut dari elemen pertama ke elemen terakhir.\nS1 = { a, b, c, d, c, f, g, h, i, j }\nS2 = { f1, d1, h1 }\ni. Gambarkan B⁺Tree ketika data pada sekuens S1 selesai di-insert.\nii. Gambarkan B⁺Tree jika setelah penyisipan data pada S1, dilakukan penyisipan data pada S2.\niii. Gambarkan B⁺Tree setelah “j” dihapus.",
+      "crops": [
+        {
+          "page": 7,
+          "box": [
+            0.09,
+            0.427,
+            0.92,
+            0.552
+          ],
+          "path": "figures/bundel/bundel-M2-4-1.png"
+        }
+      ],
+      "analysis": "Pola perubahan pohon berulang pada UTS 2020/2021 no. 2c. Tunjukkan occupancy, split, separator, dan penanganan underflow, bukan hanya gambar akhirnya.",
+      "note": "S1 pada hasil pindai terbaca memuat c dua kali. Cuplikan asli menjadi acuan; nyatakan kebijakan duplicate sebelum mengerjakan. Simulator contoh sebelumnya menolak duplicate sehingga tidak langsung merepresentasikan asumsi soal ini.",
+      "pages": [
+        7
+      ]
+    },
+    {
+      "id": "bundel-M3-4",
+      "material": "M3",
+      "exam": "UTS",
+      "year": "2020/2021",
+      "number": "2d(i)",
+      "title": "Buffering dan Penambahan Memori",
+      "text": "Melakukan buffering data di memori akan menurunkan kebutuhan I/O, akan tetapi dengan batasan sumberdaya yang ada, tidak semua data bisa dibuffer. Berikan landasan: data yang seperti apa yang disarankan untuk dibuffer? Pada situasi seperti apa disarankan untuk membeli memori (menambah kapasitas memori) sehingga dapat menambah kapasitas untuk melakukan buffering data?",
+      "crops": [
+        {
+          "page": 9,
+          "box": [
+            0.09,
+            0.692,
+            0.92,
+            0.775
+          ],
+          "path": "figures/bundel/bundel-M3-4-1.png"
+        }
+      ],
+      "analysis": "Fokus soal adalah alasan memilih blok untuk buffer dan keputusan menambah RAM. Jelaskan reuse, bottleneck I/O, serta perbandingan biaya menyimpan blok dengan biaya akses berulang.",
+      "note": "",
+      "pages": [
+        9
+      ]
+    },
+    {
+      "id": "bundel-M3-5",
+      "material": "M3",
+      "exam": "UTS",
+      "year": "2020/2021",
+      "number": "2d(ii)",
+      "title": "RAID 5 dan RAID 10",
+      "text": "Jelaskan apa kelebihan dan kekurangan RAID 5 jika dibandingkan dengan RAID 10?",
+      "crops": [
+        {
+          "page": 9,
+          "box": [
+            0.09,
+            0.773,
+            0.92,
+            0.792
+          ],
+          "path": "figures/bundel/bundel-M3-5-1.png"
+        }
+      ],
+      "analysis": "Bandingkan kapasitas efektif, toleransi kegagalan, dan pekerjaan write parity atau mirror. Kaitkan kesimpulan dengan workload agar jawaban tidak berhenti pada hafalan definisi.",
+      "note": "",
+      "pages": [
+        9
+      ]
+    },
+    {
+      "id": "bundel-M3-3",
+      "material": "M3",
+      "exam": "UTS",
+      "year": "2019/2020",
+      "number": "1a",
+      "title": "Tiga Level Performance Tuning",
+      "text": "Sebutkan, jelaskan, dan berikan contoh 3 level performance tuning pada sistem basisdata.",
+      "crops": [
+        {
+          "page": 7,
+          "box": [
+            0.09,
+            0.145,
+            0.92,
+            0.162
+          ],
+          "path": "figures/bundel/bundel-M3-3-1.png"
+        }
+      ],
+      "analysis": "Soal ini menanyakan level tuning, bukan tiga strategi schema tuning. Bedakan lingkup keputusan desain/aplikasi, pengaturan DBMS, dan sumber daya hardware sesuai pembagian slide.",
+      "note": "",
+      "pages": [
+        7
+      ]
+    },
+    {
+      "id": "bundel-M3-1",
+      "material": "M3",
+      "exam": "UTS",
+      "year": "2017/2018",
+      "number": "1a",
+      "title": "Strategi Schema Tuning",
+      "text": "Sebutkan, jelaskan, dan berikan contoh 3 strategi untuk melakukan schema tuning.",
+      "crops": [
+        {
+          "page": 3,
+          "box": [
+            0.09,
+            0.199,
+            0.92,
+            0.222
+          ],
+          "path": "figures/bundel/bundel-M3-1-1.png"
+        }
+      ],
+      "analysis": "Tiga strategi perlu dijelaskan melalui perubahan struktur dan dampaknya pada workload. Horizontal splitting, vertical splitting, dan denormalisasi memberi kerangka jawaban, dengan konsekuensi maintenance masing-masing.",
+      "note": "",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "id": "bundel-M3-2",
+      "material": "M3",
+      "exam": "UTS",
+      "year": "2017/2018",
+      "number": "1b",
+      "title": "Tuning Sistem Akademik",
+      "text": "Perhatikan skema basisdata untuk sebuah sistem akademik sbb. (yang digarisbawahi berarti merupakan primary key):\nJelaskan minimal 2 strategi untuk melakukan perfomance tuning terkait basisdata tersebut di atas.",
+      "crops": [
+        {
+          "page": 3,
+          "box": [
+            0.09,
+            0.221,
+            0.92,
+            0.82
+          ],
+          "path": "figures/bundel/bundel-M3-2-1.png"
+        }
+      ],
+      "analysis": "Kasus memberikan pola akses IPK/capaian akademik yang sering dan biodata rinci yang jarang. Gunakan frekuensi tersebut untuk menjelaskan pemisahan kolom serta pengurangan komputasi berulang.",
+      "note": "Seluruh skema, foreign key, jumlah data, dan situasi operasi ada dalam cuplikan asli. Ejaan perfomance dipertahankan dari bundel.",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "id": "bundel-M4-5",
+      "material": "M4",
+      "exam": "UTS",
+      "year": "2020/2021",
+      "number": "3b",
+      "title": "Heuristics pada Query Plan",
+      "text": "Berikan 1 (satu) query plan lain yang setara dengan ekspresi aljabar relasional di atas menggunakan teknik heuristics. Jelaskan heuristics apa (saja) yang Anda gunakan dan bagaimana heuristics tersebut dapat membantu membuat estimasi cost menjadi lebih efisien.",
+      "crops": [
+        {
+          "page": 10,
+          "box": [
+            0.09,
+            0.197,
+            0.92,
+            0.505
+          ],
+          "path": "figures/bundel/bundel-M4-5-1.png"
+        },
+        {
+          "page": 10,
+          "box": [
+            0.09,
+            0.573,
+            0.92,
+            0.615
+          ],
+          "path": "figures/bundel/bundel-M4-5-2.png"
+        }
+      ],
+      "analysis": "Gunakan selection pushdown pada jenis_wahana dan keahlian_utama, pertahankan join key, lalu jelaskan perubahan ukuran input serta hasil antara. Kesetaraan hasil tetap menjadi syarat utama.",
+      "note": "Skema, indeks, statistik, dan ekspresi asli disertakan. Permintaan efisiensi dibahas secara kualitatif tanpa menghitung cost numerik.",
+      "pages": [
+        10
+      ]
+    },
+    {
+      "id": "bundel-M4-4",
+      "material": "M4",
+      "exam": "UTS",
+      "year": "2019/2020",
+      "number": "2b",
+      "title": "External Sort-Merge dengan Buffer Terbatas",
+      "text": "Jika diberikan M = 5 (M adalah jumlah blok yang bisa ditampung di memory buffer), tunjukkan bagaimana proses external sort-merge untuk melakukan sorting terhadap relasi Field berdasarkan atribut FieldID, dan hitunglah berapa blok transfer yang dibutuhkan (termasuk menuliskan hasil akhir sorting ke disk).",
+      "crops": [
+        {
+          "page": 7,
+          "box": [
+            0.09,
+            0.575,
+            0.92,
+            0.765
+          ],
+          "path": "figures/bundel/bundel-M4-4-1.png"
+        },
+        {
+          "page": 7,
+          "box": [
+            0.09,
+            0.809,
+            0.92,
+            0.855
+          ],
+          "path": "figures/bundel/bundel-M4-4-2.png"
+        }
+      ],
+      "analysis": "Soal menguji pembentukan sorted runs dan berapa input run dapat digabung dengan buffer yang tersedia. Bedakan tahap membuat run dengan tahap merge.",
+      "note": "Konteks skema dan statistik ikut disertakan. Bagian hitung blok transfer dipertahankan sebagai teks asli tetapi dilewati dalam cakupan belajar Anda.",
+      "pages": [
+        7
+      ]
+    },
+    {
+      "id": "bundel-M4-1",
+      "material": "M4",
+      "exam": "UTS",
+      "year": "2017/2018",
+      "number": "2a",
+      "title": "Nested-Loop dan Block Nested-Loop",
+      "text": "Bandingkanlah strategi join dengan nested-loop join dan block nested-loop join. Lengkapi dengan contoh.",
+      "crops": [
+        {
+          "page": 4,
+          "box": [
+            0.09,
+            0.584,
+            0.92,
+            0.626
+          ],
+          "path": "figures/bundel/bundel-M4-1-1.png"
+        }
+      ],
+      "analysis": "Jelaskan pasangan tuple yang diuji serta bagaimana block nested-loop memakai beberapa tuple outer bersama untuk mengurangi pengulangan akses inner.",
+      "note": "",
+      "pages": [
+        4
+      ]
+    },
+    {
+      "id": "bundel-M4-2",
+      "material": "M4",
+      "exam": "UTS",
+      "year": "2017/2018",
+      "number": "2b",
+      "title": "Dua Query Evaluation Plan",
+      "text": "Diketahui relasi dalam skema basisdata relasional sebagai berikut (yang digaris bawah adalah primary key).\nBuatlah 2 query evaluation plan yang ekivalen dengan query yang dituliskan dalam aljabar relasional sebagai berikut, lalu bandingkanlah dengan query cost untuk kedua plan dan tentukan mana yang lebih efisien",
+      "crops": [
+        {
+          "page": 4,
+          "box": [
+            0.09,
+            0.627,
+            0.92,
+            0.893
+          ],
+          "path": "figures/bundel/bundel-M4-2-1.png"
+        },
+        {
+          "page": 5,
+          "box": [
+            0.09,
+            0.088,
+            0.92,
+            0.567
+          ],
+          "path": "figures/bundel/bundel-M4-2-2.png"
+        }
+      ],
+      "analysis": "Latih dua plan yang setara dengan pushdown selection dan pilihan algoritme join. Skema, aljabar, dan statistik harus dibaca bersama sebelum menentukan operator.",
+      "note": "Instruksi hitung cost merupakan bagian teks asli dan tetap dipertahankan. Sesuai cakupan Anda, kerjakan konstruksi plan, kesetaraan, dan alasan efisiensi secara kualitatif; lewati perhitungan cost numerik.",
+      "pages": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "bundel-M4-3",
+      "material": "M4",
+      "exam": "UTS",
+      "year": "2017/2018",
+      "number": "2c(i–ii)",
+      "title": "Counterexample Kesetaraan Aljabar",
+      "text": "Untuk ekspresi-ekspresi aljabar relasional berikut, tunjukkan dengan memberikan contoh instans data bahwa kedua relasi tersebut tidak ekivalen:",
+      "crops": [
+        {
+          "page": 5,
+          "box": [
+            0.09,
+            0.596,
+            0.92,
+            0.737
+          ],
+          "path": "figures/bundel/bundel-M4-3-1.png"
+        }
+      ],
+      "analysis": "Dua pasangan ekspresi asli ada pada cuplikan. Gunakan instance kecil lalu hitung kedua sisi untuk menunjukkan hasil berbeda; satu counterexample cukup untuk membantah klaim universal.",
+      "note": "Notasi agregasi pada sumber dipertahankan dalam gambar agar simbol tidak berubah akibat transkripsi.",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "id": "bundel-M5-1",
+      "material": "M5",
+      "exam": "UAS",
+      "year": "2025/2026",
+      "number": "5c(iii)",
+      "title": "Phantom Phenomenon",
+      "text": "c. Bonus, pilih 1\niii. Jelaskan phantom phenomenon",
+      "crops": [
+        {
+          "page": 36,
+          "box": [
+            0.19,
+            0.508,
+            0.9,
+            0.586
+          ],
+          "path": "figures/bundel/bundel-M5-1-recent.png"
+        }
+      ],
+      "analysis": "Soal terbaru yang terkait materi ini; utamakan penjelasan mekanisme dan alasan, lalu gunakan soal UTS lebih lama untuk latihan penerapan.",
+      "note": "Catatan soal ringkas UAS pada bundel, bukan naskah resmi lengkap. Cuplikan mencakup konteks bersama; hanya subsoal pada label yang dipilih.",
+      "pages": [
+        36
+      ]
+    },
+    {
+      "id": "bundel-M5-5",
+      "material": "M5",
+      "exam": "UTS",
+      "year": "2020/2021",
+      "number": "4b(i–iii)",
+      "title": "Klasifikasi Tiga Schedule",
+      "text": "Untuk masing-masing schedule berikut, tentukan apakah merupakan schedule yang serializable, cascadeless, dan/atau recoverable. Jika schedule serializable, tuliskan pula schedule serial yang ekivalen. Ry(A) dan Wy(A) menyatakan operasi yang dilakukan oleh Transaksi Ty terhadap item data A, Cy menyatakan commit transaksi Ty. Jelaskan jawaban Anda.\ni. R1(Y); R2(X); W2(Z); R3(Z); R3(Y); W1(Y); C1; R3(X); C3; W2(X); C2\nii. R1(X); R2(Z); R3(X); R1(Z); R2(Y); R3(Y); W1(X); C1; W2(Z); R2(X); W3(Y); W2(Y); C3; C2\niii. R1(X); W1(X); R2(X); R1(Y); W1(Y); R2(Y); W2(X); R3(X); W3(X); C1; C2; C3",
+      "crops": [
+        {
+          "page": 11,
+          "box": [
+            0.09,
+            0.303,
+            0.92,
+            0.407
+          ],
+          "path": "figures/bundel/bundel-M5-5-1.png"
+        }
+      ],
+      "analysis": "Kerjakan tiga pemeriksaan untuk setiap schedule: graph konflik, asal write yang dibaca, dan posisi commit. Jika graph asiklik, tulis topological order sebagai bukti urutan serial ekuivalen.",
+      "note": "",
+      "pages": [
+        11
+      ]
+    },
+    {
+      "id": "bundel-M5-3",
+      "material": "M5",
+      "exam": "UTS",
+      "year": "2019/2020",
+      "number": "3a",
+      "title": "ACID pada Kasus Nonperbankan",
+      "text": "Sebutkan dan jelaskan 4 properti yang harus dipenuhi oleh transaksi. Lengkapi dengan contoh penerapan keempat properti tersebut pada sebuah transaksi di dunia nyata (tidak boleh berhubungan dengan perbankan).",
+      "crops": [
+        {
+          "page": 8,
+          "box": [
+            0.09,
+            0.306,
+            0.92,
+            0.349
+          ],
+          "path": "figures/bundel/bundel-M5-3-1.png"
+        }
+      ],
+      "analysis": "Larangan contoh perbankan berarti Anda perlu menyiapkan kasus reservasi, pembelian, atau inventori. Gunakan kasus yang cukup kaya untuk memperlihatkan kegagalan parsial dan perebutan data.",
+      "note": "",
+      "pages": [
+        8
+      ]
+    },
+    {
+      "id": "bundel-M5-4",
+      "material": "M5",
+      "exam": "UTS",
+      "year": "2019/2020",
+      "number": "3c(i–iii)",
+      "title": "Membangun Schedule dengan Sifat Tertentu",
+      "text": "Berikut ini adalah schedule serial hasil eksekusi transaksi T1, T2, dan T3. In(A) pada schedule berarti eksekusi instruksi I oleh Transaksi Tn terhadap item data A.\nR1(X); W1(X); R1(Y); W1(Y); C1; R2(X); R2(Y); W2(X); C2; R3(X); W3(X); C3\nBerikan contoh schedule hasil eksekusi konkuren transaksi-transaksi tersebut yang memenuhi karakteristik berikut (secara terpisah). Berikan alasan mengapa schedule masuk ke kelompok itu.\ni. Schedule yang serializable dan recoverable. Sebutkan juga apakah schedule tersebut cascadeless.\nii. Schedule yang serializable tapi tidak recoverable.\niii. Schedule yang tidak serializable.",
+      "crops": [
+        {
+          "page": 8,
+          "box": [
+            0.09,
+            0.365,
+            0.92,
+            0.498
+          ],
+          "path": "figures/bundel/bundel-M5-4-1.png"
+        }
+      ],
+      "analysis": "Soal meminta Anda membangun contoh, bukan hanya mengklasifikasikan schedule yang disediakan. Susun urutan read/write untuk mengendalikan edge, lalu atur posisi commit untuk mengendalikan recoverability.",
+      "note": "",
+      "pages": [
+        8
+      ]
+    },
+    {
+      "id": "bundel-M5-2",
+      "material": "M5",
+      "exam": "UTS",
+      "year": "2017/2018",
+      "number": "3b",
+      "title": "Serial, Serializable, Cascadeless, Recoverable",
+      "text": "Berikan penjelasan apa yang dimaksud dengan schedule serial, serializable, cascadeless, recoverable. Lengkapi penjelasan Anda dengan contoh schedule untuk ketiga transaksi berikut.",
+      "crops": [
+        {
+          "page": 5,
+          "box": [
+            0.09,
+            0.802,
+            0.92,
+            0.907
+          ],
+          "path": "figures/bundel/bundel-M5-2-1.png"
+        },
+        {
+          "page": 6,
+          "box": [
+            0.09,
+            0.087,
+            0.92,
+            0.159
+          ],
+          "path": "figures/bundel/bundel-M5-2-2.png"
+        }
+      ],
+      "analysis": "Pertahankan urutan internal setiap transaksi pada tabel asli saat membuat contoh. Uji konflik untuk serializability dan reads-from/commit untuk dua sifat recovery secara terpisah.",
+      "note": "Tabel transaksi berlanjut dari PDF 5 ke PDF 6; kedua potongan disertakan agar urutan setiap transaksi tidak hilang.",
+      "pages": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": "bundel-M6-1",
+      "material": "M6",
+      "exam": "UAS",
+      "year": "2025/2026",
+      "number": "5c(i)",
+      "title": "Lock-Granularity Escalation",
+      "text": "c. Bonus, pilih 1\ni. Jelasin lock-granularity escalation",
+      "crops": [
+        {
+          "page": 36,
+          "box": [
+            0.19,
+            0.508,
+            0.9,
+            0.586
+          ],
+          "path": "figures/bundel/bundel-M6-1-recent.png"
+        }
+      ],
+      "analysis": "Soal terbaru yang terkait materi ini; utamakan penjelasan mekanisme dan alasan, lalu gunakan soal UTS lebih lama untuk latihan penerapan.",
+      "note": "Catatan soal ringkas UAS pada bundel, bukan naskah resmi lengkap. Cuplikan mencakup konteks bersama; hanya subsoal pada label yang dipilih.",
+      "pages": [
+        36
+      ]
+    },
+    {
+      "id": "bundel-M6-2",
+      "material": "M6",
+      "exam": "UAS",
+      "year": "2025/2026",
+      "number": "5c(ii)",
+      "title": "Tree Protocol Mencegah Deadlock",
+      "text": "c. Bonus, pilih 1\nii. Jelaskan tree protocol mencegah deadlock",
+      "crops": [
+        {
+          "page": 36,
+          "box": [
+            0.19,
+            0.508,
+            0.9,
+            0.586
+          ],
+          "path": "figures/bundel/bundel-M6-2-recent.png"
+        }
+      ],
+      "analysis": "Soal terbaru yang terkait materi ini; utamakan penjelasan mekanisme dan alasan, lalu gunakan soal UTS lebih lama untuk latihan penerapan.",
+      "note": "Catatan soal ringkas UAS pada bundel, bukan naskah resmi lengkap. Cuplikan mencakup konteks bersama; hanya subsoal pada label yang dipilih.",
+      "pages": [
+        36
+      ]
+    },
+    {
+      "id": "bundel-M6-3",
+      "material": "M6",
+      "exam": "UTS",
+      "year": "2020/2021",
+      "number": "5A",
+      "title": "2PL dan Wait-Die",
+      "text": "Tuliskan schedule eksekusi ketiga transaksi tersebut. Schedule harus memuat lock oleh Ty (SLy – Shared Lock, XLy – Exclusive Lock, UPy – Upgrade Lock, ULy - Unlock), eksekusi instruksi (Ry, Wy, atau Cy), serta penanda aborted (jika ada transaksi yang harus di-rollback – Ay). Beri penjelasan untuk jawaban Anda.",
+      "crops": [
+        {
+          "page": 12,
+          "box": [
+            0.09,
+            0.13,
+            0.92,
+            0.537
+          ],
+          "path": "figures/bundel/bundel-M6-3-1.png"
+        }
+      ],
+      "analysis": "Soal menggabungkan automatic locking, upgrade, dan wait-die. Catat umur peminta dan holder, efek rollback, pelepasan lock, serta waktu restart sesuai ketentuan soal.",
+      "note": "Seluruh konteks, urutan operasi, timestamp, dan aturan restart ada pada cuplikan. Bunyi aturan restart sumber tetap menjadi acuan, bukan asumsi default simulator.",
+      "pages": [
+        12
+      ]
+    },
+    {
+      "id": "bundel-M6-4",
+      "material": "M6",
+      "exam": "UTS",
+      "year": "2020/2021",
+      "number": "5B(i–ii)",
+      "title": "Tree Protocol",
+      "text": "Tuliskan dua buah transaksi berikut ini yang mengikuti Tree Protocol dengan mengikuti partial ordering data di atas, lengkap dengan instruksi lock dan unlock serta commit.\n- T1 membaca nilai H dan K serta melakukan perubahan terhadap nilai K.\n- T2 membaca dan mengubah nilai A dan C.\nTuliskan sebuah contoh schedule eksekusi konkuren kedua transaksi tersebut. Perlihatkan bahwa schedule yang dihasilkan serial-able.",
+      "crops": [
+        {
+          "page": 12,
+          "box": [
+            0.09,
+            0.536,
+            0.92,
+            0.865
+          ],
+          "path": "figures/bundel/bundel-M6-4-1.png"
+        }
+      ],
+      "analysis": "Gunakan struktur partial ordering asli ketika memilih lock pertama dan ancestor yang harus tetap dipegang. Setelah membuat trace legal, tunjukkan serializability melalui ketergantungan konflik.",
+      "note": "Struktur pohon/list asli ada dalam cuplikan. Penomoran i–ii dipertahankan pada gambar sumber.",
+      "pages": [
+        12
+      ]
+    },
+    {
+      "id": "bundel-M6-5",
+      "material": "M6",
+      "exam": "UTS",
+      "year": "2020/2021",
+      "number": "5C(i–iii)",
+      "title": "Granularitas pada Tabel Pertandingan",
+      "text": "Tuliskan urutan perolehan lock oleh T1 yang sedang membaca seluruh record yang terdapat pada Tabel Pertandingan. Berikan penjelasan untuk jawaban Anda.\nTuliskan urutan perolehan lock oleh T2 yang sedang membaca seluruh record pertandingan yang dilangsungkan pada tanggal “16-10-2020”. Berikan penjelasan untuk jawaban Anda.\nPada saat yang bersamaan dengan T2, T3 ingin melakukan perubahan nilai atribut Wasit pada Tabel Pertandingan untuk 2 pertandingan pada tanggal “16-10-2020”. Tuliskan daftar lock yang diperlukan oleh T3. Apabila T3 harus berhenti/menunggu karena lock yang tidak kompatibel (dengan yang dipegang oleh T2) pada suatu item, tunjukkan pada posisi mana T3 berhenti.",
+      "crops": [
+        {
+          "page": 12,
+          "box": [
+            0.09,
+            0.887,
+            0.92,
+            0.963
+          ],
+          "path": "figures/bundel/bundel-M6-5-1.png"
+        },
+        {
+          "page": 13,
+          "box": [
+            0.09,
+            0.172,
+            0.92,
+            0.386
+          ],
+          "path": "figures/bundel/bundel-M6-5-2.png"
+        }
+      ],
+      "analysis": "Gunakan keterurutan tanggal untuk menentukan blok yang dibaca, lalu cocokkan mode T2 dan T3 pada node yang sama untuk menunjukkan titik wait. Membaca seluruh tabel dan membaca satu tanggal memerlukan pertimbangan granularity berbeda.",
+      "note": "Konteks terdiri atas 15 blok, blocking factor 10, 15 tanggal berdistribusi uniform, serta hierarki database–table–block–record. Sumber membolehkan asumsi posisi blok dan record; nyatakan asumsi itu.",
+      "pages": [
+        12,
+        13
+      ]
+    }
+  ]
+}

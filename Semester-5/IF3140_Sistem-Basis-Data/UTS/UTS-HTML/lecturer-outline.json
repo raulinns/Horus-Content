@@ -1,0 +1,2612 @@
+[
+  {
+    "id": "01-p001",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 1,
+    "heading_extract": "IF3140 – Sistem Basis Data / Introduction to"
+  },
+  {
+    "id": "01-p002",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 2,
+    "heading_extract": "References / Abraham Silberschatz, Henry F."
+  },
+  {
+    "id": "01-p003",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 3,
+    "heading_extract": "Database Systems / • Database consists of logically related data stored in a"
+  },
+  {
+    "id": "01-p004",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 4,
+    "heading_extract": "Database System / Environment"
+  },
+  {
+    "id": "01-p005",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 5,
+    "heading_extract": "What Is a DBMS? / IF3140/Sem 1 - 2026/2027"
+  },
+  {
+    "id": "01-p006",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 6,
+    "heading_extract": "Overall System / Structure"
+  },
+  {
+    "id": "01-p007",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 7,
+    "heading_extract": "Database Engine / • A database system is partitioned into modules that deal"
+  },
+  {
+    "id": "01-p008",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 8,
+    "heading_extract": "Database Engine / 8"
+  },
+  {
+    "id": "01-p009",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 9,
+    "heading_extract": "Storage Manager (1/2) / • A program module that provides the interface between"
+  },
+  {
+    "id": "01-p010",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 10,
+    "heading_extract": "Storage Manager (2/2) / The storage manager implements several data structures as part of the physical system"
+  },
+  {
+    "id": "01-p011",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 11,
+    "heading_extract": "Database Engine / 11"
+  },
+  {
+    "id": "01-p012",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 12,
+    "heading_extract": "Query Processor (1/2) / • The query processor components include:"
+  },
+  {
+    "id": "01-p013",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 13,
+    "heading_extract": "Query / Processing"
+  },
+  {
+    "id": "01-p014",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 14,
+    "heading_extract": "Database Engine / 14"
+  },
+  {
+    "id": "01-p015",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 15,
+    "heading_extract": "Transaction Management / • A transaction is a collection of"
+  },
+  {
+    "id": "01-p016",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 16,
+    "heading_extract": "Database / Applications"
+  },
+  {
+    "id": "01-p017",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 17,
+    "heading_extract": "Database / Users"
+  },
+  {
+    "id": "01-p018",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 18,
+    "heading_extract": "Database Administrator / • A person who has central control over the system is called a"
+  },
+  {
+    "id": "02-p001",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 1,
+    "heading_extract": "IF3140 – Sistem Basis Data / Performance Tuning"
+  },
+  {
+    "id": "02-p002",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 2,
+    "heading_extract": "Sumber / Silberschatz, Korth, Sudarshan:"
+  },
+  {
+    "id": "02-p003",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 3,
+    "heading_extract": "Objectives / Students are able to:"
+  },
+  {
+    "id": "02-p004",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 4,
+    "heading_extract": "Outline / Overview"
+  },
+  {
+    "id": "02-p005",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 5,
+    "heading_extract": "Overview / IF3140 - Sistem Basis Data"
+  },
+  {
+    "id": "02-p006",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 6,
+    "heading_extract": "6 / IF3140 - Sistem Basis Data"
+  },
+  {
+    "id": "02-p007",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 7,
+    "heading_extract": "7 / IF3140 - Sistem Basis Data"
+  },
+  {
+    "id": "02-p008",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 8,
+    "heading_extract": "Tuning Levels / • Can tune a database system at 3 levels:"
+  },
+  {
+    "id": "02-p009",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 9,
+    "heading_extract": "Overview – File Organization / Typical important constants"
+  },
+  {
+    "id": "02-p010",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 10,
+    "heading_extract": "Overview / • After ER design, schema refinement, and the definition of"
+  },
+  {
+    "id": "02-p011",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 11,
+    "heading_extract": "Understanding the Workload / • For each query in the workload:"
+  },
+  {
+    "id": "02-p012",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 12,
+    "heading_extract": "Decisions to Make / • What indices should we create?"
+  },
+  {
+    "id": "02-p013",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 13,
+    "heading_extract": "Indexing dan / Index Tuning"
+  },
+  {
+    "id": "02-p014",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 14,
+    "heading_extract": "• Index → used to speed up access to desired data. / • E.g., author catalog in library"
+  },
+  {
+    "id": "02-p015",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 15,
+    "heading_extract": "Index / • An index is a data structure that supports efficient access to data"
+  },
+  {
+    "id": "02-p016",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 16,
+    "heading_extract": "Schema Tuning / IF3140 - Sistem Basis Data"
+  },
+  {
+    "id": "02-p017",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 17,
+    "heading_extract": "Schema Tuning (1) / • Choice of logical schema should be guided by workload, in"
+  },
+  {
+    "id": "02-p018",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 18,
+    "heading_extract": "Schema Tuning (2) / • Can be done in several ways:"
+  },
+  {
+    "id": "02-p019",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 19,
+    "heading_extract": "Query Tuning / IF3140 - Sistem Basis Data"
+  },
+  {
+    "id": "02-p020",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 20,
+    "heading_extract": "Tuning of Queries: Query Plan / • Optimizer might not choose best plan"
+  },
+  {
+    "id": "02-p021",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 21,
+    "heading_extract": "IF3140 - Sistem Basis Data / 21"
+  },
+  {
+    "id": "02-p022",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 22,
+    "heading_extract": "Tuning of Queries: Set Orientation / • In an application program, it is often that a query is executed"
+  },
+  {
+    "id": "02-p023",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 23,
+    "heading_extract": "Transaction Tuning / IF3140 - Sistem Basis Data"
+  },
+  {
+    "id": "02-p024",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 24,
+    "heading_extract": "Tuning of Transactions / • Long transactions (typically read-only) that examine large parts"
+  },
+  {
+    "id": "02-p025",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 25,
+    "heading_extract": "Tuning of Transactions (Cont.) / • Long update transactions cause several problems"
+  },
+  {
+    "id": "02-p026",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 26,
+    "heading_extract": "Hardware Tuning / IF3140 - Sistem Basis Data"
+  },
+  {
+    "id": "02-p027",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 27,
+    "heading_extract": "Tuning of Hardware / • Even well-tuned transactions typically require a few I/O"
+  },
+  {
+    "id": "02-p028",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 28,
+    "heading_extract": "Hardware Tuning: Which Data to Keep in Memory? / • Economic consideration is popularly used to answer question"
+  },
+  {
+    "id": "02-p029",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 29,
+    "heading_extract": "Hardware Tuning: Which Data to Keep in Memory? / • In 1987, price per disk = $30,000 with 15 random access/s, while price per 1MB"
+  },
+  {
+    "id": "02-p030",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 30,
+    "heading_extract": "Hardware Tuning: Five-Minute Rule / • Using formula and data table below, we can get m from time to time:"
+  },
+  {
+    "id": "02-p031",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 31,
+    "heading_extract": "Hardware Tuning: One-Minute Rule / • Prices of disk and memory have changed greatly over the"
+  },
+  {
+    "id": "02-p032",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 32,
+    "heading_extract": "Hardware Tuning: RAID / • Redundant Array of Independent Disc (RAID):"
+  },
+  {
+    "id": "02-p033",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 33,
+    "heading_extract": "Hardware Tuning: RAID 0 / • Benefit:"
+  },
+  {
+    "id": "02-p034",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 34,
+    "heading_extract": "Hardware Tuning: RAID 1 / • Benefit:"
+  },
+  {
+    "id": "02-p035",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 35,
+    "heading_extract": "Hardware Tuning: RAID 5 / • Benefit:"
+  },
+  {
+    "id": "02-p036",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 36,
+    "heading_extract": "Hardware Tuning: RAID 10 / • Benefit:"
+  },
+  {
+    "id": "02-p037",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 37,
+    "heading_extract": "Hardware Tuning: Choice of RAID Level / • To use RAID 1 or RAID 5?"
+  },
+  {
+    "id": "02-p038",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 38,
+    "heading_extract": "Performance Simulation / • Performance simulation using queuing model useful to predict"
+  },
+  {
+    "id": "02-p039",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 39,
+    "heading_extract": "Performance / Benchmark"
+  },
+  {
+    "id": "02-p040",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 40,
+    "heading_extract": "Performance Benchmarks / • Suites of tasks used to quantify the performance of software"
+  },
+  {
+    "id": "02-p041",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 41,
+    "heading_extract": "Performance Benchmarks (Cont.) / • Beware when computing average throughput of different"
+  },
+  {
+    "id": "02-p042",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 42,
+    "heading_extract": "Database Application Classes / • Online transaction processing (OLTP)"
+  },
+  {
+    "id": "02-p043",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 43,
+    "heading_extract": "Benchmarks Suites / • The Transaction Processing Council (TPC) benchmark suites"
+  },
+  {
+    "id": "02-p044",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 44,
+    "heading_extract": "Benchmarks Suites (Cont.) / • TPC benchmarks (cont.)"
+  },
+  {
+    "id": "02-p045",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 45,
+    "heading_extract": "TPC Performance Measures / • TPC performance measures"
+  },
+  {
+    "id": "02-p046",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 46,
+    "heading_extract": "TPC Performance Measures / • Two types of tests for TPC-H and TPC-R"
+  },
+  {
+    "id": "02-p047",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 47,
+    "heading_extract": "End of Chapter / IF3140 - Sistem Basis Data"
+  },
+  {
+    "id": "03-p001",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 1,
+    "heading_extract": "IF3140 – Sistem Basis Data / Storage and File Structure"
+  },
+  {
+    "id": "03-p002",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 2,
+    "heading_extract": "Sumber / Silberschatz, Korth, Sudarshan:"
+  },
+  {
+    "id": "03-p003",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 3,
+    "heading_extract": "Objectives / Mahasiswa mampu:"
+  },
+  {
+    "id": "03-p004",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 4,
+    "heading_extract": "Outline / Classification of Physical"
+  },
+  {
+    "id": "03-p005",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 5,
+    "heading_extract": "Physical / Storage Systems"
+  },
+  {
+    "id": "03-p006",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 6,
+    "heading_extract": "Classification of Physical Storage Media / • Different types of storage:"
+  },
+  {
+    "id": "03-p007",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 7,
+    "heading_extract": "Storage / Hierarchy"
+  },
+  {
+    "id": "03-p008",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 8,
+    "heading_extract": "Magnetic Hard Disk Mechanism / • Surface of platter divided"
+  },
+  {
+    "id": "03-p009",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 9,
+    "heading_extract": "Disk Subsystem / • Disk controller – interfaces between the computer system and the disk"
+  },
+  {
+    "id": "03-p010",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 10,
+    "heading_extract": "Performance Measures of Disks / • Access time – the time it takes from when a read or write"
+  },
+  {
+    "id": "03-p011",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 11,
+    "heading_extract": "SSD / A solid-state drive(SSD) is a data storage"
+  },
+  {
+    "id": "03-p012",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 12,
+    "heading_extract": "Disk Block Access / • A database file is partitioned into fixed-length storage units called"
+  },
+  {
+    "id": "03-p013",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 13,
+    "heading_extract": "Fields, Records, / and Files"
+  },
+  {
+    "id": "03-p014",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 14,
+    "heading_extract": "Record Access / Mechanism"
+  },
+  {
+    "id": "03-p015",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 15,
+    "heading_extract": "Optimization of Disk Block Access / • Buffering of blocks"
+  },
+  {
+    "id": "03-p016",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 16,
+    "heading_extract": "Optimization of Disk Block Access / • Buffering of blocks in memory to satisfy future requests"
+  },
+  {
+    "id": "03-p017",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 17,
+    "heading_extract": "Optimization of Disk Block Access / • File organization – optimize block access time by organizing"
+  },
+  {
+    "id": "03-p018",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 18,
+    "heading_extract": "File / Organization"
+  },
+  {
+    "id": "03-p019",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 19,
+    "heading_extract": "File Organization / • The database is stored as a collection of files.  Each file is a"
+  },
+  {
+    "id": "03-p020",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 20,
+    "heading_extract": "Fixed-Length Records / • Simple approach:"
+  },
+  {
+    "id": "03-p021",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 21,
+    "heading_extract": "Fixed-Length Records / • Deletion of record i: alternative-1"
+  },
+  {
+    "id": "03-p022",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 22,
+    "heading_extract": "Fixed-Length Records / • Deletion of record i:"
+  },
+  {
+    "id": "03-p023",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 23,
+    "heading_extract": "Variable-Length Records / • Variable-length records arise in database systems in several ways:"
+  },
+  {
+    "id": "03-p024",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 24,
+    "heading_extract": "Variable-Length Records: / Slotted Page Structure"
+  },
+  {
+    "id": "03-p025",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 25,
+    "heading_extract": "File Performance Parameters / • R: The amount of storage required for a record"
+  },
+  {
+    "id": "03-p026",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 26,
+    "heading_extract": "Record Size / • Beside the data, a record may also stores descriptive and"
+  },
+  {
+    "id": "03-p027",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 27,
+    "heading_extract": "Fetch A Record / To be able to use data from a file, a record containing the"
+  },
+  {
+    "id": "03-p028",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 28,
+    "heading_extract": "Get the Next Record / Information is mainly generated by relating one fact with"
+  },
+  {
+    "id": "03-p029",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 29,
+    "heading_extract": "Insert A Record / Most applications require regular insertion of new data records into"
+  },
+  {
+    "id": "03-p030",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 30,
+    "heading_extract": "Update A Record / All changes of data do not require insertion of a new record."
+  },
+  {
+    "id": "03-p031",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 31,
+    "heading_extract": "Reorganize the File / Reorganization removes deleted and invalidated records,"
+  },
+  {
+    "id": "03-p032",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 32,
+    "heading_extract": "Organization of Records in Files / • Heap – record can be placed anywhere in the file where there is"
+  },
+  {
+    "id": "03-p033",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 33,
+    "heading_extract": "Heap File Organization / • Heap files are lists of unordered"
+  },
+  {
+    "id": "03-p034",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 34,
+    "heading_extract": "Heap File Organization / • Advantages"
+  },
+  {
+    "id": "03-p035",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 35,
+    "heading_extract": "Sequential File Organization / • Suitable for applications"
+  },
+  {
+    "id": "03-p036",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 36,
+    "heading_extract": "Sequential File Organization (Cont.) / • Deletion – use pointer chains"
+  },
+  {
+    "id": "03-p037",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 37,
+    "heading_extract": "Multitable Clustering File Organization / • Store several relations in one"
+  },
+  {
+    "id": "03-p038",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 38,
+    "heading_extract": "Data Dictionary Storage / • The Data dictionary (also called system catalog) stores metadata;"
+  },
+  {
+    "id": "03-p039",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 39,
+    "heading_extract": "Relational Representation of System / Metadata"
+  },
+  {
+    "id": "03-p040",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 40,
+    "heading_extract": "Additional Materials / Modified from Silberschatz’s slides,"
+  },
+  {
+    "id": "03-p041",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 41,
+    "heading_extract": "Storage Hierarchy / • primary storage: Fastest media but volatile"
+  },
+  {
+    "id": "03-p042",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 42,
+    "heading_extract": "Modified from Silberschatz’s slides, / “Database System Concepts”, 7th ed."
+  },
+  {
+    "id": "03-p043",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 43,
+    "heading_extract": "Magnetic Hard Disk Mechanism / • Surface of platter divided"
+  },
+  {
+    "id": "03-p044",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 44,
+    "heading_extract": "Magnetic Disks / • Disk controller – interfaces between the computer system"
+  },
+  {
+    "id": "03-p045",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 45,
+    "heading_extract": "Disk Subsystem / • Multiple disks connected to a"
+  },
+  {
+    "id": "03-p046",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 46,
+    "heading_extract": "Performance Measures of Disks / • Access time – the time it takes from when a read or write request is"
+  },
+  {
+    "id": "03-p047",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 47,
+    "heading_extract": "Performance Measures of Disks / • Mean time to failure (MTTF) – the average time the disk is"
+  },
+  {
+    "id": "03-p048",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 48,
+    "heading_extract": "Optimization of Disk Block Access / • Disk-arm-scheduling algorithms order pending accesses"
+  },
+  {
+    "id": "03-p049",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 49,
+    "heading_extract": "Optimization of Disk Block Access / • Nonvolatile write buffers speed up disk writes by writing blocks to a non-volatile"
+  },
+  {
+    "id": "03-p050",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 50,
+    "heading_extract": "SSD / • A solid-state drive(SSD) is a data storage device that uses"
+  },
+  {
+    "id": "03-p051",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 51,
+    "heading_extract": "SSD Structure / 51"
+  },
+  {
+    "id": "03-p052",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 52,
+    "heading_extract": "SSD Controller hides NAND Complexity / 52"
+  },
+  {
+    "id": "03-p053",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 53,
+    "heading_extract": "Record update process / (Example)"
+  },
+  {
+    "id": "03-p054",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 54,
+    "heading_extract": "SSD and HDD / • SSDs remove mechanics from HDD, but add flash constraints"
+  },
+  {
+    "id": "03-p055",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 55,
+    "heading_extract": "In term of Performance Tuning.. / • Random I/O becomes much cheaper"
+  },
+  {
+    "id": "03-p056",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 56,
+    "heading_extract": "In term of Performance Tuning.. (Cont.) / • SSDs handle random reads much better than HDDs, but large"
+  },
+  {
+    "id": "04-p001",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 1,
+    "heading_extract": "IF3140 – Sistem Basis Data / Indexing"
+  },
+  {
+    "id": "04-p002",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 2,
+    "heading_extract": "Sumber / Silberschatz, Korth, Sudarshan:"
+  },
+  {
+    "id": "04-p003",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 3,
+    "heading_extract": "• Index → used to speed up access to desired data. / • E.g., author catalog in library"
+  },
+  {
+    "id": "04-p004",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 4,
+    "heading_extract": "Index / • An index is a data structure that supports efficient access to data"
+  },
+  {
+    "id": "04-p005",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 5,
+    "heading_extract": "Index Evaluation Metrics / • Access types supported efficiently.  E.g.,"
+  },
+  {
+    "id": "04-p006",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 6,
+    "heading_extract": "Several Index Methods / • Several index methods we will discuss:"
+  },
+  {
+    "id": "04-p007",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 7,
+    "heading_extract": "Ordered Indices / • In an ordered index, index entries are stored sorted on the search"
+  },
+  {
+    "id": "04-p008",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 8,
+    "heading_extract": "Primary (clustering) vs. / Secondary (non-clustering) Index"
+  },
+  {
+    "id": "04-p009",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 9,
+    "heading_extract": "Ordered indices - Dense Index / • Dense index — Every search-key appears in the index records."
+  },
+  {
+    "id": "04-p010",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 10,
+    "heading_extract": "Ordered indices - Dense Index (Cont.) / • Dense index on dept_name, with instructor file sorted on"
+  },
+  {
+    "id": "04-p011",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 11,
+    "heading_extract": "Ordered indices – Sparse Index / • Sparse Index:  only some search-key values appear in the index records."
+  },
+  {
+    "id": "04-p012",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 12,
+    "heading_extract": "Ordered indices – Sparse Index (Cont.) / • Compared to dense indices:"
+  },
+  {
+    "id": "04-p013",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 13,
+    "heading_extract": "• Index record points to a bucket that contains pointers to all the actual / records with that particular search-key value."
+  },
+  {
+    "id": "04-p014",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 14,
+    "heading_extract": "Ordered indices – Multilevel Index / • If primary index does not fit in"
+  },
+  {
+    "id": "04-p015",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 15,
+    "heading_extract": "Ordered indices on Insert, Delete, Update / • In index-sequential file, as file grows with insert, delete and update,"
+  },
+  {
+    "id": "04-p016",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 16,
+    "heading_extract": "B+-Tree Index / • Disadvantage of indexed-sequential files"
+  },
+  {
+    "id": "04-p017",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 17,
+    "heading_extract": "Example of B+-Tree / Modified from Silberschatz’s slides,"
+  },
+  {
+    "id": "04-p018",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 18,
+    "heading_extract": "B+-Tree Index (Cont.) / • A B+-tree with max degree n is a rooted tree satisfying the"
+  },
+  {
+    "id": "04-p019",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 19,
+    "heading_extract": "B+-Tree Index (Cont.) / 19"
+  },
+  {
+    "id": "04-p020",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 20,
+    "heading_extract": "B+-Tree Index (Cont.) / • Search key is in sorted order, having properties of n-ary search tree"
+  },
+  {
+    "id": "04-p021",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 21,
+    "heading_extract": "Queries on B+-Trees / • With K search-key"
+  },
+  {
+    "id": "04-p022",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 22,
+    "heading_extract": "B+-Tree  Insertion / B+-Tree before and after insertion of “Adams”"
+  },
+  {
+    "id": "04-p023",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 23,
+    "heading_extract": "B+-Tree  Insertion (Cont.) / B+-Tree before and after insertion of “Lamport”"
+  },
+  {
+    "id": "04-p024",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 24,
+    "heading_extract": "Examples of B+-Tree Deletion / • Deleting “Srinivasan” causes merging of under-full leaves"
+  },
+  {
+    "id": "04-p025",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 25,
+    "heading_extract": "Examples of B+-Tree Deletion (Cont.) / • Leaf containing Singh and Wu became underfull, and borrowed a value"
+  },
+  {
+    "id": "04-p026",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 26,
+    "heading_extract": "B+-Tree File Organization / • B+-Tree File Organization:"
+  },
+  {
+    "id": "04-p027",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 27,
+    "heading_extract": "B+-Tree File Organization (Cont.) / • Example of B+-tree File Organization"
+  },
+  {
+    "id": "04-p028",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 28,
+    "heading_extract": "Hash Index / • Hash index uses"
+  },
+  {
+    "id": "04-p029",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 29,
+    "heading_extract": "Hash Index Example / Note: It efficiently"
+  },
+  {
+    "id": "04-p030",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 30,
+    "heading_extract": "Hash Index (Cont.) / • Records with different search-"
+  },
+  {
+    "id": "04-p031",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 31,
+    "heading_extract": "Hash Index (Cont.) / • Ideal hash function has these"
+  },
+  {
+    "id": "04-p032",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 32,
+    "heading_extract": "Hash Index (Cont.) / • Type of hashing methods:"
+  },
+  {
+    "id": "04-p033",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 33,
+    "heading_extract": "Hash File Organization / • A bucket is a unit of storage containing one or more records (a"
+  },
+  {
+    "id": "04-p034",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 34,
+    "heading_extract": "Example of Hash File Organization / • There are 10 buckets,"
+  },
+  {
+    "id": "04-p035",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 35,
+    "heading_extract": "Example of Hash File Organization (cont.) / 35"
+  },
+  {
+    "id": "04-p036",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 36,
+    "heading_extract": "Bitmap Indices / • Special type of index designed for efficient querying on multiple keys"
+  },
+  {
+    "id": "04-p037",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 37,
+    "heading_extract": "Bitmap Indices (Cont.) / •"
+  },
+  {
+    "id": "04-p038",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 38,
+    "heading_extract": "Index Definition in SQL / • Create an index:"
+  },
+  {
+    "id": "04-p039",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 39,
+    "heading_extract": "End of Topic / 39"
+  },
+  {
+    "id": "05-p001",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 1,
+    "heading_extract": "IF3140 – Sistem Basis Data / Schema and Index Tuning"
+  },
+  {
+    "id": "05-p002",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 2,
+    "heading_extract": "Sources / • “Database Systems: Design, Implementation, and"
+  },
+  {
+    "id": "05-p003",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 3,
+    "heading_extract": "Objectives / • Students are able to perform higher level database design"
+  },
+  {
+    "id": "05-p004",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 4,
+    "heading_extract": "Higher-Level Database Design Tuning / • After ER design, schema refinement, and the definition of"
+  },
+  {
+    "id": "05-p005",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 5,
+    "heading_extract": "Understanding the Workload / • For each query in the workload:"
+  },
+  {
+    "id": "05-p006",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 6,
+    "heading_extract": "Decisions to Make / • What indexes should we create?"
+  },
+  {
+    "id": "05-p007",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 7,
+    "heading_extract": "Schema Tuning / 7"
+  },
+  {
+    "id": "05-p008",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 8,
+    "heading_extract": "Schema Tuning (1) / • Choice of logical schema should be guided by workload, in"
+  },
+  {
+    "id": "05-p009",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 9,
+    "heading_extract": "Schema Tuning (2) / • Can be done in several ways:"
+  },
+  {
+    "id": "05-p010",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 10,
+    "heading_extract": "Schema Tuning: Horizontal Splitting (1) / • Horizontal splitting: Placing rows in two separate tables,"
+  },
+  {
+    "id": "05-p011",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 11,
+    "heading_extract": "Schema Tuning: Horizontal Splitting (2) / 11"
+  },
+  {
+    "id": "05-p012",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 12,
+    "heading_extract": "Schema Tuning: Vertical Splitting (1) / • Vertical Splitting: Partition relations to isolate the data that is"
+  },
+  {
+    "id": "05-p013",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 13,
+    "heading_extract": "Schema Tuning: Vertical Splitting (2) / Vertical Splitting Example"
+  },
+  {
+    "id": "05-p014",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 14,
+    "heading_extract": "Schema Tuning: Denormalization (1) / • Can be done with tables or columns"
+  },
+  {
+    "id": "05-p015",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 15,
+    "heading_extract": "Schema Tuning: Denormalization (2) / • Denormalization can improve performance by:"
+  },
+  {
+    "id": "05-p016",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 16,
+    "heading_extract": "Schema Tuning: Denormalization (3) / • Issues to examine when considering denormalization include:"
+  },
+  {
+    "id": "05-p017",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 17,
+    "heading_extract": "Schema Tuning: Denormalization / Adding Redundant Columns"
+  },
+  {
+    "id": "05-p018",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 18,
+    "heading_extract": "Schema Tuning: Denormalization / Adding Derived Columns"
+  },
+  {
+    "id": "05-p019",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 19,
+    "heading_extract": "Schema Tuning: Denormalization / Collapsing Tables"
+  },
+  {
+    "id": "05-p020",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 20,
+    "heading_extract": "Schema Tuning: Denormalization / Duplicating Tables"
+  },
+  {
+    "id": "05-p021",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 21,
+    "heading_extract": "Schema Tuning: / Managing Denormalized Data"
+  },
+  {
+    "id": "05-p022",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 22,
+    "heading_extract": "Tuning the Database Design: / Materialized view (1)"
+  },
+  {
+    "id": "05-p023",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 23,
+    "heading_extract": "Tuning the Database Design: / Materialized view (2)"
+  },
+  {
+    "id": "05-p024",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 24,
+    "heading_extract": "Index Tuning / 24"
+  },
+  {
+    "id": "05-p025",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 25,
+    "heading_extract": "Primary (Clustering) Indices / • Primary (clustering) indices determines the order of physical"
+  },
+  {
+    "id": "05-p026",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 26,
+    "heading_extract": "Secondary (Non-Clustering) Indices / • Useful for retrieving a single record or a range of records."
+  },
+  {
+    "id": "05-p027",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 27,
+    "heading_extract": "Index Tuning / • Create appropriate indices to speed up slow queries/updates."
+  },
+  {
+    "id": "05-p028",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 28,
+    "heading_extract": "When to use each type of index? (1) / • Primary (clustered) indices are actual physically written records →"
+  },
+  {
+    "id": "05-p029",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 29,
+    "heading_extract": "When to use each type of index? (2) / • Hash index:"
+  },
+  {
+    "id": "05-p030",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 30,
+    "heading_extract": "When should index be considered? / • Unique index are implicitly used in conjunction with a primary"
+  },
+  {
+    "id": "05-p031",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 31,
+    "heading_extract": "When should indexes be considered? (Cont.) / • Index should be created on columns with a high number of"
+  },
+  {
+    "id": "05-p032",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 32,
+    "heading_extract": "• Data within the column is frequently accessed, particularly if it is / used to filter data either by specific value or by range of values"
+  },
+  {
+    "id": "05-p033",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 33,
+    "heading_extract": "Index Tuning (cont.) / When should indexes be avoided?"
+  },
+  {
+    "id": "05-p034",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 34,
+    "heading_extract": "• Rebuild your index often / • Gather statistics"
+  },
+  {
+    "id": "05-p035",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 35,
+    "heading_extract": "How Many Indices? / • Adding non-clustered indices to a table can greatly speed"
+  },
+  {
+    "id": "05-p036",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 36,
+    "heading_extract": "Index Tuning Wizard / • The Index Tuning Wizard allows you to select and create an"
+  },
+  {
+    "id": "06-p001",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 1,
+    "heading_extract": "IF3140 – Sistem Basis Data / Query Processing"
+  },
+  {
+    "id": "06-p002",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 2,
+    "heading_extract": "References / • Abraham Silberschatz, Henry F."
+  },
+  {
+    "id": "06-p003",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 3,
+    "heading_extract": "Objectives / • Students are able to explain:"
+  },
+  {
+    "id": "06-p004",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 4,
+    "heading_extract": "Content / • Overview"
+  },
+  {
+    "id": "06-p005",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 5,
+    "heading_extract": "Basic Steps in Query Processing / 1."
+  },
+  {
+    "id": "06-p006",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 6,
+    "heading_extract": "Basic Steps in Query Processing (Cont.) / • Parsing and translation"
+  },
+  {
+    "id": "06-p007",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 7,
+    "heading_extract": "Basic Steps in Query Processing : / Optimization"
+  },
+  {
+    "id": "06-p008",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 8,
+    "heading_extract": "Basic Steps: Optimization (Cont.) / • Query Optimization: Amongst all equivalent evaluation plans"
+  },
+  {
+    "id": "06-p009",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 9,
+    "heading_extract": "Measures of Query Cost / • Cost is generally measured as total elapsed time for answering"
+  },
+  {
+    "id": "06-p010",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 10,
+    "heading_extract": "Measures of Query Cost (Cont.) / • For simplicity we just use the number of block transfers from disk"
+  },
+  {
+    "id": "06-p011",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 11,
+    "heading_extract": "Measures of Query Cost (Cont.) / • Several algorithms can reduce disk IO by using extra buffer"
+  },
+  {
+    "id": "06-p012",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 12,
+    "heading_extract": "Algorithms for / Individual"
+  },
+  {
+    "id": "06-p013",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 13,
+    "heading_extract": "Selection Operation / File scan"
+  },
+  {
+    "id": "06-p014",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 14,
+    "heading_extract": "Selections Using Indices / Index scan"
+  },
+  {
+    "id": "06-p015",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 15,
+    "heading_extract": "Selections Using Indices (Cont.) / • A4 (secondary index, equality on nonkey)"
+  },
+  {
+    "id": "06-p016",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 16,
+    "heading_extract": "Selections Involving Comparisons / Can implement selections of the form AV (r) or A  V(r) by using:"
+  },
+  {
+    "id": "06-p017",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 17,
+    "heading_extract": "Algorithms for Complex Selections / Conjunction:  1 2. . . n(r)"
+  },
+  {
+    "id": "06-p018",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 18,
+    "heading_extract": "Algorithms for Complex Selections / (Cont.)"
+  },
+  {
+    "id": "06-p019",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 19,
+    "heading_extract": "Sorting / • We may build an index on the relation, and then use the"
+  },
+  {
+    "id": "06-p020",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 20,
+    "heading_extract": "External Sort-Merge / Let M denote memory size (in pages)"
+  },
+  {
+    "id": "06-p021",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 21,
+    "heading_extract": "External Sort-Merge (Cont.) / 2. Merge the runs (N-way merge). We assume (for now) that N"
+  },
+  {
+    "id": "06-p022",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 22,
+    "heading_extract": "External Sort-Merge (Cont.) / • If N  M, several merge passes are required."
+  },
+  {
+    "id": "06-p023",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 23,
+    "heading_extract": "Example: / External"
+  },
+  {
+    "id": "06-p024",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 24,
+    "heading_extract": "External Merge Sort (Cont.) / • Cost analysis:"
+  },
+  {
+    "id": "06-p025",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 25,
+    "heading_extract": "External Merge Sort (Cont.) / • Cost of seeks"
+  },
+  {
+    "id": "06-p026",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 26,
+    "heading_extract": "Join Operation / • Several different algorithms to implement joins"
+  },
+  {
+    "id": "06-p027",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 27,
+    "heading_extract": "Nested-Loop Join / • To compute the theta join r ⨝ s"
+  },
+  {
+    "id": "06-p028",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 28,
+    "heading_extract": "Nested-Loop Join (Cont.) / • In the worst case, if there is enough memory only to hold one block of each relation, the"
+  },
+  {
+    "id": "06-p029",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 29,
+    "heading_extract": "Block Nested-Loop Join / • Variant of nested-loop join in which every block of inner"
+  },
+  {
+    "id": "06-p030",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 30,
+    "heading_extract": "Block Nested-Loop Join (Cont.) / • Worst case estimate:  br  bs + br  block transfers + 2 * br  seeks"
+  },
+  {
+    "id": "06-p031",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 31,
+    "heading_extract": "Indexed Nested-Loop Join / • Index lookups can replace file scans if:"
+  },
+  {
+    "id": "06-p032",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 32,
+    "heading_extract": "Example of Nested-Loop Join Costs / • Compute student ⨝ takes, with student as the outer relation."
+  },
+  {
+    "id": "06-p033",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 33,
+    "heading_extract": "Merge-Join / 1. Sort both relations on their join"
+  },
+  {
+    "id": "06-p034",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 34,
+    "heading_extract": "Merge-Join (Cont.) / • Can be used only for equi-joins and natural joins"
+  },
+  {
+    "id": "06-p035",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 35,
+    "heading_extract": "Hash-Join / • Applicable for equi-joins and natural joins."
+  },
+  {
+    "id": "06-p036",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 36,
+    "heading_extract": "Hash-Join / (Cont.)"
+  },
+  {
+    "id": "06-p037",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 37,
+    "heading_extract": "Hash-Join (Cont.) / • r tuples in ri need only to be compared with s tuples in si."
+  },
+  {
+    "id": "06-p038",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 38,
+    "heading_extract": "Hash-Join Algorithm / The hash-join of r and s is computed as follows."
+  },
+  {
+    "id": "06-p039",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 39,
+    "heading_extract": "Hash-Join algorithm (Cont.) / • The value n and the hash function h is chosen such that each si"
+  },
+  {
+    "id": "06-p040",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 40,
+    "heading_extract": "Handling of Overflows / • Partitioning is said to be skewed if some partitions have significantly more tuples than some"
+  },
+  {
+    "id": "06-p041",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 41,
+    "heading_extract": "Cost of Hash-Join / • If recursive partitioning is not required: cost of hash join is"
+  },
+  {
+    "id": "06-p042",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 42,
+    "heading_extract": "Example of Cost of Hash-Join / instructor ⨝ teaches"
+  },
+  {
+    "id": "06-p043",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 43,
+    "heading_extract": "Hybrid Hash–Join / • Useful when memory sized are relatively large, and the build input is bigger than memory."
+  },
+  {
+    "id": "06-p044",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 44,
+    "heading_extract": "Complex Joins / • Join with a conjunctive condition:"
+  },
+  {
+    "id": "06-p045",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 45,
+    "heading_extract": "Other Operations / • Duplicate elimination can be implemented via hashing or"
+  },
+  {
+    "id": "06-p046",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 46,
+    "heading_extract": "Evaluation of / Expressions"
+  },
+  {
+    "id": "06-p047",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 47,
+    "heading_extract": "Evaluation of Expressions / • So far: we have seen algorithms for individual operations"
+  },
+  {
+    "id": "06-p048",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 48,
+    "heading_extract": "Materialization / • Materialized evaluation:  evaluate one"
+  },
+  {
+    "id": "06-p049",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 49,
+    "heading_extract": "Materialization (Cont.) / • Materialized evaluation is always applicable"
+  },
+  {
+    "id": "06-p050",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 50,
+    "heading_extract": "Pipelining / • Pipelined evaluation :  evaluate several operations"
+  },
+  {
+    "id": "06-p051",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 51,
+    "heading_extract": "Pipelining (Cont.) / • In demand driven or lazy evaluation"
+  },
+  {
+    "id": "06-p052",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 52,
+    "heading_extract": "Pipelining (Cont.) / • Implementation of demand-driven pipelining"
+  },
+  {
+    "id": "06-p053",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 53,
+    "heading_extract": "Evaluation Algorithms for Pipelining / • Some algorithms are not able to output results even as they get input"
+  },
+  {
+    "id": "06-p054",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 54,
+    "heading_extract": "Additional / Materials"
+  },
+  {
+    "id": "06-p055",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 55,
+    "heading_extract": "Other Operations: Aggregation / • Aggregation can be implemented in a manner similar to"
+  },
+  {
+    "id": "06-p056",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 56,
+    "heading_extract": "Other Operations: Set Operations / • Set operations (,  and ⎯):  can either use variant of"
+  },
+  {
+    "id": "06-p057",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 57,
+    "heading_extract": "Other Operations: Set Operations / • E.g., Set operations using hashing:"
+  },
+  {
+    "id": "06-p058",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 58,
+    "heading_extract": "Other Operations: Outer Join / • Outer join can be computed either as"
+  },
+  {
+    "id": "06-p059",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 59,
+    "heading_extract": "Other Operations: Outer Join (Cont.) / • Modifying hash join to compute r         s"
+  },
+  {
+    "id": "06-p060",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 60,
+    "heading_extract": "Selection Operation (Cont.) / • Old-A2 (binary search).  Applicable if selection is an"
+  },
+  {
+    "id": "07-p001",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 1,
+    "heading_extract": "IF3140 – Sistem Basis Data / Query Optimization"
+  },
+  {
+    "id": "07-p002",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 2,
+    "heading_extract": "Objectives / • Students are able to explain:"
+  },
+  {
+    "id": "07-p003",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 3,
+    "heading_extract": "Content / • Introduction"
+  },
+  {
+    "id": "07-p004",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 4,
+    "heading_extract": "Basic Steps in Query Processing / 1."
+  },
+  {
+    "id": "07-p005",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 5,
+    "heading_extract": "Introduction / • Alternative ways of"
+  },
+  {
+    "id": "07-p006",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 6,
+    "heading_extract": "Introduction (Cont.) / • An evaluation plan defines"
+  },
+  {
+    "id": "07-p007",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 7,
+    "heading_extract": "Introduction (Cont.) / • Cost difference between evaluation plans for a query can be enormous"
+  },
+  {
+    "id": "07-p008",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 8,
+    "heading_extract": "Generating / Equivalent"
+  },
+  {
+    "id": "07-p009",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 9,
+    "heading_extract": "Transformation of Relational / Expressions"
+  },
+  {
+    "id": "07-p010",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 10,
+    "heading_extract": "Equivalence Rules / 1."
+  },
+  {
+    "id": "07-p011",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 11,
+    "heading_extract": "Equivalence Rules (Cont.) / 5. Theta-join operations (and natural joins) are commutative."
+  },
+  {
+    "id": "07-p012",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 12,
+    "heading_extract": "Pictorial Depiction of Equivalence Rules / Database System Concepts 6th edition - Chapter 13"
+  },
+  {
+    "id": "07-p013",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 13,
+    "heading_extract": "Equivalence Rules (Cont.) / 7. The selection operation distributes over the theta join"
+  },
+  {
+    "id": "07-p014",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 14,
+    "heading_extract": "Equivalence Rules (Cont.) / 8. The projection operation distributes over the theta join"
+  },
+  {
+    "id": "07-p015",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 15,
+    "heading_extract": "Equivalence Rules (Cont.) / 9."
+  },
+  {
+    "id": "07-p016",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 16,
+    "heading_extract": "Schema for University Database / • The following examples use the following relation"
+  },
+  {
+    "id": "07-p017",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 17,
+    "heading_extract": "Transformation Example: / Pushing Selections"
+  },
+  {
+    "id": "07-p018",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 18,
+    "heading_extract": "Example with Multiple / Transformations"
+  },
+  {
+    "id": "07-p019",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 19,
+    "heading_extract": "Multiple Transformations (Cont.) / Database System Concepts 6th edition - Chapter 13"
+  },
+  {
+    "id": "07-p020",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 20,
+    "heading_extract": "A possible query plan / 20"
+  },
+  {
+    "id": "07-p021",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 21,
+    "heading_extract": "Transformation Example: / Pushing Projections"
+  },
+  {
+    "id": "07-p022",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 22,
+    "heading_extract": "Join Ordering Example / • For all relations r1, r2, and r3,"
+  },
+  {
+    "id": "07-p023",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 23,
+    "heading_extract": "Join Ordering Example (Cont.) / • Consider the expression:"
+  },
+  {
+    "id": "07-p024",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 24,
+    "heading_extract": "Enumeration of Equivalent Expressions / • Query optimizers use equivalence rules to systematically"
+  },
+  {
+    "id": "07-p025",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 25,
+    "heading_extract": "Implementing Transformation Based / Optimization"
+  },
+  {
+    "id": "07-p026",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 26,
+    "heading_extract": "Cost Estimation / • Cost of each operator computed as described in Query"
+  },
+  {
+    "id": "07-p027",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 27,
+    "heading_extract": "Choice of Evaluation Plans / • Must consider the interaction of evaluation techniques when"
+  },
+  {
+    "id": "07-p028",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 28,
+    "heading_extract": "Cost-Based Optimization / • Consider finding the best join-order for r1 ⨝ r2 ⨝ … rn"
+  },
+  {
+    "id": "07-p029",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 29,
+    "heading_extract": "Dynamic Programming in / Optimization"
+  },
+  {
+    "id": "07-p030",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 30,
+    "heading_extract": "Join Order Optimization Algorithm / Some modifications"
+  },
+  {
+    "id": "07-p031",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 31,
+    "heading_extract": "Left Deep Join Trees / • In left-deep join trees, the right-hand-side input for each"
+  },
+  {
+    "id": "07-p032",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 32,
+    "heading_extract": "Cost of Optimization / • With dynamic programming time complexity of optimization with bushy trees is O(3n)."
+  },
+  {
+    "id": "07-p033",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 33,
+    "heading_extract": "Interesting Sort Orders / • Consider the expression (r1 ⨝ r2) ⨝ r3  (with A as common attribute)"
+  },
+  {
+    "id": "07-p034",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 34,
+    "heading_extract": "Cost Based Optimization with / Equivalence Rules"
+  },
+  {
+    "id": "07-p035",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 35,
+    "heading_extract": "Heuristic Optimization / • Cost-based optimization is expensive, even with dynamic"
+  },
+  {
+    "id": "07-p036",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 36,
+    "heading_extract": "Structure of Query Optimizers / • Many optimizers considers only left-deep join orders."
+  },
+  {
+    "id": "07-p037",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 37,
+    "heading_extract": "Structure of Query Optimizers (Cont.) / • Some query optimizers integrate heuristic selection and the generation of"
+  },
+  {
+    "id": "07-p038",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 38,
+    "heading_extract": "Statistics for / Cost Estimation"
+  },
+  {
+    "id": "07-p039",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 39,
+    "heading_extract": "Statistical Information for Cost / Estimation"
+  },
+  {
+    "id": "07-p040",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 40,
+    "heading_extract": "Histograms / • Histogram on attribute age of relation person"
+  },
+  {
+    "id": "07-p041",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 41,
+    "heading_extract": "Selection Size Estimation / • A=v(r)"
+  },
+  {
+    "id": "07-p042",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 42,
+    "heading_extract": "Size Estimation of Complex Selections / • The selectivity of a condition i is the probability that a tuple in the relation"
+  },
+  {
+    "id": "07-p043",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 43,
+    "heading_extract": "Join Operation:  Running Example / Running example:"
+  },
+  {
+    "id": "07-p044",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 44,
+    "heading_extract": "Estimation of the Size of Joins / • The Cartesian product r  s contains nr .ns tuples; each tuple occupies sr + ss"
+  },
+  {
+    "id": "07-p045",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 45,
+    "heading_extract": "Estimation of the Size of Joins (Cont.) / • If R  S = {A} is not a key for R or S;"
+  },
+  {
+    "id": "07-p046",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 46,
+    "heading_extract": "Estimation of the Size of Joins (Cont.) / • Compute the size estimates for takes ⨝ student without"
+  },
+  {
+    "id": "07-p047",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 47,
+    "heading_extract": "Estimation of Number of Distinct Values / Selections:  (r)"
+  },
+  {
+    "id": "07-p048",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 48,
+    "heading_extract": "Estimation of Distinct Values (Cont.) / Joins: r ⨝ s"
+  },
+  {
+    "id": "07-p049",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 49,
+    "heading_extract": "Estimation of Distinct Values (Cont.) / • Estimation of distinct values are straightforward for"
+  },
+  {
+    "id": "07-p050",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 50,
+    "heading_extract": "End / Database System Concepts 6th edition - Chapter 13"
+  },
+  {
+    "id": "07-p051",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 51,
+    "heading_extract": "Size Estimation for Other Operations / • Projection:  estimated size of ∏𝐴𝑟= 𝑉(𝐴, 𝑟)"
+  },
+  {
+    "id": "07-p052",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 52,
+    "heading_extract": "Size Estimation (Cont.) / • Outer join:"
+  },
+  {
+    "id": "07-p053",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 53,
+    "heading_extract": "Estimation of Distinct Values (Cont.) / • Estimation of distinct values are straightforward for"
+  },
+  {
+    "id": "07-p054",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 54,
+    "heading_extract": "Additional / Optimization"
+  },
+  {
+    "id": "07-p055",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 55,
+    "heading_extract": "Optimizing Nested Subqueries** / • Nested query example:"
+  },
+  {
+    "id": "07-p056",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 56,
+    "heading_extract": "Optimizing Nested Subqueries (Cont.) / • Correlated evaluation may be quite inefficient since"
+  },
+  {
+    "id": "07-p057",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 57,
+    "heading_extract": "Optimizing Nested Subqueries (Cont.) / • In general, SQL queries of the form below can be rewritten as shown"
+  },
+  {
+    "id": "07-p058",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 58,
+    "heading_extract": "Optimizing Nested Subqueries (Cont.) / • In our example, the original nested query would be transformed to"
+  },
+  {
+    "id": "07-p059",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 59,
+    "heading_extract": "Materialized Views** / • A materialized view is a view whose contents are computed"
+  },
+  {
+    "id": "07-p060",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 60,
+    "heading_extract": "Materialized View Maintenance / • The task of keeping a materialized view up-to-date with the underlying data is"
+  },
+  {
+    "id": "07-p061",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 61,
+    "heading_extract": "Incremental View Maintenance / • The changes (inserts and deletes) to a relation or expressions"
+  },
+  {
+    "id": "07-p062",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 62,
+    "heading_extract": "Join Operation / • Consider the materialized view v = r ⨝ s and an update to r"
+  },
+  {
+    "id": "07-p063",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 63,
+    "heading_extract": "Selection and Projection Operations / • Selection: Consider a view v = (r)."
+  },
+  {
+    "id": "07-p064",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 64,
+    "heading_extract": "Aggregation Operations / • count: v = 𝐴𝒢𝑐𝑜𝑢𝑛𝑡𝐵(𝑟)"
+  },
+  {
+    "id": "07-p065",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 65,
+    "heading_extract": "Aggregate Operations (Cont.) / • min, max: v = 𝐴𝒢𝑚𝑖𝑛𝐵(𝑟)"
+  },
+  {
+    "id": "07-p066",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 66,
+    "heading_extract": "Other Operations / • Set intersection: v = r  s"
+  },
+  {
+    "id": "07-p067",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 67,
+    "heading_extract": "Handling Expressions / • To handle an entire expression, we derive expressions for"
+  },
+  {
+    "id": "07-p068",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 68,
+    "heading_extract": "Query Optimization and Materialized / Views"
+  },
+  {
+    "id": "07-p069",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 69,
+    "heading_extract": "Materialized View Selection / • Materialized view selection: “What is the best set of views to materialize?”"
+  },
+  {
+    "id": "07-p070",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 70,
+    "heading_extract": "Additional / Optimization"
+  },
+  {
+    "id": "07-p071",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 71,
+    "heading_extract": "Top-K Queries / Top-K queries"
+  },
+  {
+    "id": "07-p072",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 72,
+    "heading_extract": "Optimization of Updates / Halloween problem"
+  },
+  {
+    "id": "07-p073",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 73,
+    "heading_extract": "Join Minimization / Join minimization"
+  },
+  {
+    "id": "07-p074",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 74,
+    "heading_extract": "Multiquery Optimization / • Example"
+  },
+  {
+    "id": "07-p075",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 75,
+    "heading_extract": "Multiquery Optimization (Cont.) / • Simple heuristic used in some database systems:"
+  },
+  {
+    "id": "07-p076",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 76,
+    "heading_extract": "Parametric Query Optimization / • Example"
+  },
+  {
+    "id": "07-p077",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 77,
+    "heading_extract": "Plan Stability Across Optimizer / Changes"
+  },
+  {
+    "id": "08-p001",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 1,
+    "heading_extract": "IF3140 Sistem Basis Data / SQL Performance Tuning"
+  },
+  {
+    "id": "08-p002",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 2,
+    "heading_extract": "Sources / • “Database Systems: Design, Implementation, and"
+  },
+  {
+    "id": "08-p003",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 3,
+    "heading_extract": "SQL Performance Tuning / • Most current-generation relational DBMSs perform automatic"
+  },
+  {
+    "id": "08-p004",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 4,
+    "heading_extract": "SQL Performance Tuning / • A poorly written SQL query can, and usually will, bring the"
+  },
+  {
+    "id": "08-p005",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 5,
+    "heading_extract": "SQL Performance Tuning / • Most recommendations in this material are related to the use"
+  },
+  {
+    "id": "08-p006",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 6,
+    "heading_extract": "Index Tuning - Revisited / • Indexes are the most important technique used in SQL"
+  },
+  {
+    "id": "08-p007",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 7,
+    "heading_extract": "Index Tuning - Revisited / • Some general guidelines for creating and using indexes"
+  },
+  {
+    "id": "08-p008",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 8,
+    "heading_extract": "Index Tuning – Revisited / • You cannot always use an index to improve performance:"
+  },
+  {
+    "id": "08-p009",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 9,
+    "heading_extract": "Conditional Expressions / • A conditional expression is normally placed within the WHERE"
+  },
+  {
+    "id": "08-p010",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 10,
+    "heading_extract": "Conditional Expressions / • Examples:"
+  },
+  {
+    "id": "08-p011",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 11,
+    "heading_extract": "Conditional Expressions / Some common practices used to write efficient conditional"
+  },
+  {
+    "id": "08-p012",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 12,
+    "heading_extract": "Conditional Expressions / • Numeric field comparisons are faster than character, date,"
+  },
+  {
+    "id": "08-p013",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 13,
+    "heading_extract": "Conditional Expressions / • Equality comparisons are faster than inequality comparisons"
+  },
+  {
+    "id": "08-p014",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 14,
+    "heading_extract": "Conditional Expressions / • Whenever possible, transform conditional expressions to use"
+  },
+  {
+    "id": "08-p015",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 15,
+    "heading_extract": "Conditional Expressions / • If you use multiple AND conditions, write the condition most likely"
+  },
+  {
+    "id": "08-p016",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 16,
+    "heading_extract": "Conditional Expressions / • Whenever possible, try to avoid the use of the NOT logical"
+  },
+  {
+    "id": "08-p017",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 17,
+    "heading_extract": "Query Formulation / • To formulate a query, you would normally follow the steps"
+  },
+  {
+    "id": "08-p018",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 18,
+    "heading_extract": "Query Formulation / • Identify the source tables"
+  },
+  {
+    "id": "08-p019",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 19,
+    "heading_extract": "Query Formulation / • Determine what selection criteria is needed."
+  },
+  {
+    "id": "08-p020",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 20,
+    "heading_extract": "Join vs Cartesian Product / • Cartesian product multiplies the rows of one table with those of another."
+  },
+  {
+    "id": "08-p021",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 21,
+    "heading_extract": "Joins vs Subqueries (incl. CTEs) / • Joins are often preferred over subqueries (incl. CTE-Common Table"
+  },
+  {
+    "id": "08-p022",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 22,
+    "heading_extract": "SQL Explain / • All in all: always check the performance different options of"
+  },
+  {
+    "id": "08-p023",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 23,
+    "heading_extract": "Optimizer Hints / • Although the optimizer generally performs very well under"
+  },
+  {
+    "id": "08-p024",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 24,
+    "heading_extract": "Optimizer Hints: Example / 24"
+  },
+  {
+    "id": "09-p001",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 1,
+    "heading_extract": "IF3140 – Sistem Basis Data / Transactions"
+  },
+  {
+    "id": "09-p002",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 2,
+    "heading_extract": "Sumber / Silberschatz, Korth, Sudarshan:"
+  },
+  {
+    "id": "09-p003",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 3,
+    "heading_extract": "Objectives / Students are able to:"
+  },
+  {
+    "id": "09-p004",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 4,
+    "heading_extract": "Outline / • Transaction Concept"
+  },
+  {
+    "id": "09-p005",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 5,
+    "heading_extract": "Transaction Concept / A transaction is a unit of program execution that accesses"
+  },
+  {
+    "id": "09-p006",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 6,
+    "heading_extract": "Example of Fund Transfer / Transaction to transfer $50 from"
+  },
+  {
+    "id": "09-p007",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 7,
+    "heading_extract": "Example of Fund Transfer (Cont.) / Transaction to transfer $50"
+  },
+  {
+    "id": "09-p008",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 8,
+    "heading_extract": "Example of Fund Transfer (Cont.) / Isolation requirement — if between steps 3"
+  },
+  {
+    "id": "09-p009",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 9,
+    "heading_extract": "ACID Properties / A  transaction is a unit of program execution that accesses and possibly updates various"
+  },
+  {
+    "id": "09-p010",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 10,
+    "heading_extract": "Transaction State / © Tim Pengajar IF3140"
+  },
+  {
+    "id": "09-p011",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 11,
+    "heading_extract": "Concurrent Executions / • Advantages are"
+  },
+  {
+    "id": "09-p012",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 12,
+    "heading_extract": "Schedules / Schedule – a sequences of instructions that specify the chronological"
+  },
+  {
+    "id": "09-p013",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 13,
+    "heading_extract": "© Tim Pengajar IF3140 / Let T1 transfer $50 from A to B, and"
+  },
+  {
+    "id": "09-p014",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 14,
+    "heading_extract": "© Tim Pengajar IF3140 / Let T1 transfer $50 from A to B, and"
+  },
+  {
+    "id": "09-p015",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 15,
+    "heading_extract": "© Tim Pengajar IF3140 / Let T1 transfer $50 from A to B, and"
+  },
+  {
+    "id": "09-p016",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 16,
+    "heading_extract": "© Tim Pengajar IF3140 / Let T1 transfer $50 from A to B, and"
+  },
+  {
+    "id": "09-p017",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 17,
+    "heading_extract": "Serializability / • Basic Assumption – Each transaction preserves database"
+  },
+  {
+    "id": "09-p018",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 18,
+    "heading_extract": "Simplified view of transactions / • We ignore operations other than read and write"
+  },
+  {
+    "id": "09-p019",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 19,
+    "heading_extract": "Conflicting / Instructions"
+  },
+  {
+    "id": "09-p020",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 20,
+    "heading_extract": "Conflict / Serializability"
+  },
+  {
+    "id": "09-p021",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 21,
+    "heading_extract": "Conflict Serializability – Example 1 / Schedule 3"
+  },
+  {
+    "id": "09-p022",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 22,
+    "heading_extract": "Conflict Serializability – Example 2 / Schedule 13"
+  },
+  {
+    "id": "09-p023",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 23,
+    "heading_extract": "View Serializability / © Tim Pengajar IF3140"
+  },
+  {
+    "id": "09-p024",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 24,
+    "heading_extract": "View Serializability – Example / Schedule 22"
+  },
+  {
+    "id": "09-p025",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 25,
+    "heading_extract": "Other Notions of / Serializability"
+  },
+  {
+    "id": "09-p026",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 26,
+    "heading_extract": "Testing for / Serializability"
+  },
+  {
+    "id": "09-p027",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 27,
+    "heading_extract": "Testing for / Serializability"
+  },
+  {
+    "id": "09-p028",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 28,
+    "heading_extract": "Test for / Conflict"
+  },
+  {
+    "id": "09-p029",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 29,
+    "heading_extract": "Test for View / Serializability?"
+  },
+  {
+    "id": "09-p030",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 30,
+    "heading_extract": "Recoverable / Schedules"
+  },
+  {
+    "id": "09-p031",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 31,
+    "heading_extract": "Cascadeless / Schedules"
+  },
+  {
+    "id": "09-p032",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 32,
+    "heading_extract": "Concurrency Control / © Tim Pengajar IF3140"
+  },
+  {
+    "id": "09-p033",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 33,
+    "heading_extract": "Weak Levels of / Consistency"
+  },
+  {
+    "id": "09-p034",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 34,
+    "heading_extract": "Read Phenomena / • The ANSI/ISO standard SQL 92 refers to three different read"
+  },
+  {
+    "id": "09-p035",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 35,
+    "heading_extract": "Dirty Reads / • aka. Uncommitted"
+  },
+  {
+    "id": "09-p036",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 36,
+    "heading_extract": "Non-Repeatable Reads / • During the course of a"
+  },
+  {
+    "id": "09-p037",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 37,
+    "heading_extract": "Phantom Reads / • In the course of a"
+  },
+  {
+    "id": "09-p038",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 38,
+    "heading_extract": "Transaction Definition in SQL / © Tim Pengajar IF3140"
+  },
+  {
+    "id": "09-p039",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 39,
+    "heading_extract": "Implementation of Isolation Levels / Locking"
+  },
+  {
+    "id": "09-p040",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 40,
+    "heading_extract": "Transactions as SQL Statements / select ID, name from instructor"
+  },
+  {
+    "id": "09-p041",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 41,
+    "heading_extract": "End of Chapter"
+  },
+  {
+    "id": "10a-p001",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 1,
+    "heading_extract": "IF3140 – Sistem Basis Data / Concurrency Control:"
+  },
+  {
+    "id": "10a-p002",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 2,
+    "heading_extract": "Sumber / Silberschatz, Korth, Sudarshan:"
+  },
+  {
+    "id": "10a-p003",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 3,
+    "heading_extract": "Objectives / Students are able to:"
+  },
+  {
+    "id": "10a-p004",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 4,
+    "heading_extract": "Outline / • Lock-Based Protocols"
+  },
+  {
+    "id": "10a-p005",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 5,
+    "heading_extract": "Lock-Based Protocols / • A lock is a mechanism to control concurrent access to a"
+  },
+  {
+    "id": "10a-p006",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 6,
+    "heading_extract": "Lock-Based Protocols (Cont.) / • Lock-compatibility matrix"
+  },
+  {
+    "id": "10a-p007",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 7,
+    "heading_extract": "Schedule With Lock Grants / • Grants omitted in rest of chapter"
+  },
+  {
+    "id": "10a-p008",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 8,
+    "heading_extract": "The Two-Phase Locking Protocol / • A protocol which ensures conflict-"
+  },
+  {
+    "id": "10a-p009",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 9,
+    "heading_extract": "Deadlock / • Consider the partial"
+  },
+  {
+    "id": "10a-p010",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 10,
+    "heading_extract": "Deadlock (Cont.) / • The potential for deadlock exists in most locking protocols."
+  },
+  {
+    "id": "10a-p011",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 11,
+    "heading_extract": "The Two-Phase Locking Protocol / (Cont.)"
+  },
+  {
+    "id": "10a-p012",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 12,
+    "heading_extract": "The Two-Phase Locking / Protocol (Cont.)"
+  },
+  {
+    "id": "10a-p013",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 13,
+    "heading_extract": "Locking Protocols / • Given a locking protocol (such as 2PL)"
+  },
+  {
+    "id": "10a-p014",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 14,
+    "heading_extract": "Exercise 1 / Consider the following two transactions:"
+  },
+  {
+    "id": "10a-p015",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 15,
+    "heading_extract": "Exercise 2 / Is the following schedule a two-phase locking (2PL)"
+  },
+  {
+    "id": "10a-p016",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 16,
+    "heading_extract": "Lock Conversions / • Two-phase locking protocol with lock conversions:"
+  },
+  {
+    "id": "10a-p017",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 17,
+    "heading_extract": "Automatic Acquisition of Locks / • A transaction Ti issues the standard read/write instruction, without explicit locking"
+  },
+  {
+    "id": "10a-p018",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 18,
+    "heading_extract": "Automatic Acquisition of Locks (Cont.) / • The operation write(D) is processed as:"
+  },
+  {
+    "id": "10a-p019",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 19,
+    "heading_extract": "Exercise 3 / Instructions from T1, T2, and T3 arrive in the following order."
+  },
+  {
+    "id": "10a-p020",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 20,
+    "heading_extract": "Deadlock / Handling"
+  },
+  {
+    "id": "10a-p021",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 21,
+    "heading_extract": "Deadlock Handling / • Deadlock prevention protocols ensure that the system will"
+  },
+  {
+    "id": "10a-p022",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 22,
+    "heading_extract": "More Deadlock Prevention Strategies / • wait-die scheme — non-preemptive"
+  },
+  {
+    "id": "10a-p023",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 23,
+    "heading_extract": "Deadlock prevention (Cont.) / • Timeout-Based Schemes:"
+  },
+  {
+    "id": "10a-p024",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 24,
+    "heading_extract": "Deadlock Detection / • Wait-for graph"
+  },
+  {
+    "id": "10a-p025",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 25,
+    "heading_extract": "Deadlock Recovery / • When deadlock is  detected :"
+  },
+  {
+    "id": "10a-p026",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 26,
+    "heading_extract": "Exercise 4 – Deadlock Prevention / Instructions from T1, T2, and T3 arrive in the following order (the"
+  },
+  {
+    "id": "10b-p001",
+    "source": "../../Materi/10b-Concurrency-Control.pdf",
+    "page": 1,
+    "heading_extract": "IF3140 – Sistem Basis Data / Concurrency Control:"
+  },
+  {
+    "id": "10b-p002",
+    "source": "../../Materi/10b-Concurrency-Control.pdf",
+    "page": 2,
+    "heading_extract": "Implementation of Locking / • A lock manager can be implemented as a separate process"
+  },
+  {
+    "id": "10b-p003",
+    "source": "../../Materi/10b-Concurrency-Control.pdf",
+    "page": 3,
+    "heading_extract": "Lock Table / • Dark rectangles indicate granted"
+  },
+  {
+    "id": "10b-p004",
+    "source": "../../Materi/10b-Concurrency-Control.pdf",
+    "page": 4,
+    "heading_extract": "Graph-Based Protocols / • Graph-based protocols are an alternative to two-phase"
+  },
+  {
+    "id": "10b-p005",
+    "source": "../../Materi/10b-Concurrency-Control.pdf",
+    "page": 5,
+    "heading_extract": "Tree Protocol / • Only exclusive locks are allowed."
+  },
+  {
+    "id": "10b-p006",
+    "source": "../../Materi/10b-Concurrency-Control.pdf",
+    "page": 6,
+    "heading_extract": "Graph-Based Protocols (Cont.) / • The tree protocol ensures conflict serializability as well as freedom"
+  },
+  {
+    "id": "10b-p007",
+    "source": "../../Materi/10b-Concurrency-Control.pdf",
+    "page": 7,
+    "heading_extract": "Multiple Granularity / • Allow data items to be of various sizes and define a hierarchy of"
+  },
+  {
+    "id": "10b-p008",
+    "source": "../../Materi/10b-Concurrency-Control.pdf",
+    "page": 8,
+    "heading_extract": "Example of Granularity Hierarchy / The levels, starting from the coarsest (top) level are"
+  },
+  {
+    "id": "10b-p009",
+    "source": "../../Materi/10b-Concurrency-Control.pdf",
+    "page": 9,
+    "heading_extract": "Intention Lock Modes / • In addition to S and X lock modes, there are three additional"
+  },
+  {
+    "id": "10b-p010",
+    "source": "../../Materi/10b-Concurrency-Control.pdf",
+    "page": 10,
+    "heading_extract": "Compatibility Matrix with Intention Lock Modes / • The compatibility matrix for all lock modes is:"
+  },
+  {
+    "id": "10b-p011",
+    "source": "../../Materi/10b-Concurrency-Control.pdf",
+    "page": 11,
+    "heading_extract": "Multiple Granularity Locking Scheme / • Transaction Ti can lock a node Q, using the following rules:"
+  }
+]

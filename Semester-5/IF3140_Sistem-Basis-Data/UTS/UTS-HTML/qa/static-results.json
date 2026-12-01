@@ -1,0 +1,9 @@
+{
+  "status": "pass",
+  "concepts": 81,
+  "embedded_images": 138,
+  "all_anchor_targets_valid": true,
+  "all_local_source_links_exist": true,
+  "all_concepts_have_explanation_example_misconception_source_and_question_links": true,
+  "html_sha256": "9d920bfd8f93f90bf96fecf1c427f81e2772b1722a6849e3652fe8b314c9e40b"
+}

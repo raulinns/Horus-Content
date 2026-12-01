@@ -1,0 +1,330 @@
+% Material ID: 03-
+% Modular section; source mapping in OUTLINE_TRACEABILITY.md.
+
+\section{HTML dan CSS}
+
+\subsection{Fondasi HTML}
+
+\subsubsection{HTML, Element, Tag, Dan DOM}
+HTML adalah bahasa yang dipakai browser untuk mendeskripsikan konten dan struktur
+halaman. HTML bukan sekadar kumpulan tag. Tag membuka atau menutup element pada
+source code, sedangkan element merupakan bagian dari document model yang dipakai
+browser untuk membangun DOM.
+
+\begin{lstlisting}[caption={Struktur sebuah element HTML}]
+<elname foo="bar">content goes here</elname>
+\end{lstlisting}
+
+Pada contoh tersebut, \texttt{elname} adalah nama element, \texttt{foo} adalah
+attribute, \texttt{bar} adalah value, dan bagian di antara opening serta closing tag
+adalah content. Beberapa element seperti \texttt{img} tidak memakai closing tag
+berpasangan dalam gaya HTML modern.
+
+\subsubsection{Struktur Dokumen}
+
+\begin{lstlisting}[caption={Kerangka dokumen HTML minimal}]
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Judul halaman</title>
+  </head>
+  <body>
+    <h1>Judul utama</h1>
+    <p>Isi halaman.</p>
+  </body>
+</html>
+\end{lstlisting}
+
+\texttt{DOCTYPE} membantu browser memilih mode HTML yang sesuai. \texttt{head}
+menampung metadata untuk pemrosesan, sedangkan \texttt{body} menampung konten yang
+menjadi bagian utama tampilan.
+
+\begin{table}[H]
+\centering\small
+\caption{Elemen HTML dasar.}
+\begin{tabular}{P{0.25\textwidth}P{0.55\textwidth}}
+\toprule
+\textbf{Element} & \textbf{Peran} \\
+\midrule
+\texttt{html} & Root dokumen HTML. \\
+\texttt{head} & Informasi dan metadata dokumen. \\
+\texttt{body} & Isi dokumen yang dirender. \\
+\texttt{h1}--\texttt{h6} & Heading dengan tingkat hierarki. \\
+\texttt{p} & Paragraph. \\
+\texttt{div} & Generic block section. \\
+\texttt{span} & Generic inline section. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Block Dan Inline}
+Block-level element memulai baris baru dan secara default mengambil lebar yang
+tersedia. Inline element tetap berada dalam alur teks dan hanya mengambil ruang yang
+diperlukan. Perbedaan ini berpengaruh pada layout sebelum CSS diterapkan. Materi
+memberi contoh \texttt{p} dan \texttt{div} sebagai block, serta \texttt{span}
+sebagai inline.
+
+\subsubsection{Element Praktis}
+
+\begin{table}[H]
+\centering\small
+\caption{Contoh sintaks HTML dan tujuan penggunaannya.}
+\begin{tabular}{P{0.30\textwidth}P{0.32\textwidth}P{0.24\textwidth}}
+\toprule
+\textbf{Kebutuhan} & \textbf{Sintaks} & \textbf{Catatan} \\
+\midrule
+Link & \texttt{<a href="URL">teks</a>} & Attribute \texttt{href} menentukan target. \\
+Image & \texttt{<img src="file" />} & \texttt{src} menunjuk resource gambar. \\
+Ordered list & \texttt{<ol>} + \texttt{<li>} & Browser memberi urutan angka. \\
+Unordered list & \texttt{<ul>} + \texttt{<li>} & Browser memberi bullet. \\
+Form & \texttt{<form>} & Mengelompokkan input untuk dikirim. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lstlisting}[caption={Contoh form HTML minimal}]
+<form action="/action_page.php" method="post">
+  <label for="name">Nama Lengkap:</label>
+  <input type="text" id="name" name="fname">
+  <input type="submit" value="Submit">
+</form>
+\end{lstlisting}
+
+Form tersebut menghubungkan label dengan input melalui \texttt{for} dan \texttt{id},
+lalu mengirim field bernama \texttt{fname}. Method form menentukan bagaimana data
+tersebut dikirim; ini menghubungkan HTML dengan pembahasan HTTP POST.
+
+\subsection{Fondasi CSS Dan Resolusi Style}
+
+\subsubsection{CSS Dan DOM}
+CSS adalah kumpulan aturan yang menjelaskan bagaimana element HTML ditampilkan.
+Browser menggabungkan konten HTML dengan informasi styling. DOM berbentuk tree:
+element, attribute, dan text menjadi node yang memiliki hubungan parent, child, dan
+sibling. CSS mengaitkan style dengan node tanpa mengubah struktur DOM itu sendiri.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners, align=center, minimum width=3cm, minimum height=0.7cm},
+  arrow/.style={->, thick, >=stealth},
+  node distance=0.75cm
+]
+  \node[box, fill=orange!12] (html) {HTML source};
+  \node[box, below left=of html, fill=blue!10] (dom) {DOM tree};
+  \node[box, below right=of html, fill=green!10] (css) {CSS rules};
+  \node[box, below=2.0cm of html, fill=yellow!18] (render) {Browser render};
+  \draw[arrow] (html) -- (dom);
+  \draw[arrow] (css) -- (render);
+  \draw[arrow] (dom) -- (render);
+  \draw[arrow] (html) -- (css);
+\end{tikzpicture}
+\caption{Hubungan konseptual HTML, DOM, CSS, dan hasil render.}
+\end{figure}
+
+\subsubsection{Ruleset Dan Selector}
+Sebuah CSS rule menghubungkan selector dengan declaration. Declaration memiliki
+property dan value.
+
+\begin{lstlisting}[caption={Ruleset CSS}]
+.card {
+  border: 1px solid black;
+  background-color: lime;
+}
+\end{lstlisting}
+
+Selector type memilih element berdasarkan nama tag. Selector class memilih element
+yang memiliki class tertentu dan dapat dipakai ulang pada banyak element. Selector ID
+menargetkan ID yang seharusnya unik di dalam dokumen.
+
+\begin{table}[H]
+\centering\small
+\caption{Selector dasar CSS.}
+\begin{tabular}{P{0.25\textwidth}P{0.27\textwidth}P{0.35\textwidth}}
+\toprule
+\textbf{Jenis} & \textbf{Contoh} & \textbf{Makna} \\
+\midrule
+Type & \texttt{p} & Semua element paragraph. \\
+Class & \texttt{.card} & Semua element dengan class \texttt{card}. \\
+ID & \texttt{\#main} & Element dengan ID \texttt{main}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Cascade Dan Specificity}
+Cascade menyelesaikan konflik ketika beberapa rule berlaku pada element yang sama.
+Materi membagi proses menjadi empat aspek: urutan dan posisi kemunculan, specificity,
+origin, dan importance. Specificity dapat dipahami sebagai skor: ID menyumbang 100,
+class/pseudo-class/attribute selector menyumbang 10, dan element/pseudo-element
+menyumbang 1. Inline style memiliki prioritas tinggi; \texttt{!important} dapat
+mengalahkan declaration normal, tetapi penggunaannya sebaiknya dibatasi karena
+membuat cascade lebih sulit dipelihara.
+
+\begin{lstlisting}[caption={Contoh konflik specificity}]
+p { color: red; }
+.test { color: green; }
+\end{lstlisting}
+
+Jika paragraph memiliki class \texttt{test}, selector class memiliki skor lebih
+besar daripada selector element sehingga warna hijau dipilih, selama tidak ada aturan
+origin/importance lain yang mengubah hasil.
+
+\subsubsection{Combinator}
+Combinator menyatakan hubungan antar-selector.
+
+\begin{table}[H]
+\centering\small
+\caption{Combinator CSS.}
+\begin{tabular}{P{0.22\textwidth}P{0.29\textwidth}P{0.35\textwidth}}
+\toprule
+\textbf{Combinator} & \textbf{Contoh} & \textbf{Target} \\
+\midrule
+Descendant (spasi) & \texttt{.container div} & Semua \texttt{div} di dalam container, termasuk nested descendant. \\
+Child (\texttt{>}) & \texttt{.container > div} & Hanya direct child. \\
+Adjacent sibling (\texttt{+}) & \texttt{\#c1 + p} & Satu sibling langsung setelah target. \\
+General sibling (\texttt{\textasciitilde}) & \texttt{\#c1 \textasciitilde p} & Semua sibling setelah target. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{CSS Layout}
+
+\subsubsection{Layout Dan Display}
+CSS layout menentukan posisi element berdasarkan normal flow, hubungan dengan element
+sekitar, parent, dan viewport. Property \texttt{display} mengubah cara browser
+memperlakukan element dan child-nya. Nilai yang dibahas meliputi \texttt{block},
+\texttt{flex}, \texttt{grid}, dan \texttt{none}.
+
+\subsubsection{Box Model}
+Box model menjelaskan bagaimana content, padding, border, dan margin membentuk box.
+Content adalah area isi; padding adalah ruang di sekitar content; border adalah
+lapisan pembatas; margin adalah ruang terluar antara element dan element lain.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \fill[orange!20] (0,0) rectangle (7,4);
+  \draw[thick] (0,0) rectangle (7,4);
+  \fill[blue!15] (0.55,0.55) rectangle (6.45,3.45);
+  \draw[thick] (0.55,0.55) rectangle (6.45,3.45);
+  \fill[green!20] (1.1,1.1) rectangle (5.9,2.9);
+  \draw[thick] (1.1,1.1) rectangle (5.9,2.9);
+  \node at (3.5,3.75) {margin};
+  \node at (3.5,3.18) {border};
+  \node at (3.5,2.65) {padding};
+  \node at (3.5,2.0) {content};
+\end{tikzpicture}
+\caption{Model konseptual CSS box model: dari luar ke dalam margin, border, padding, content.}
+\end{figure}
+
+\subsubsection{Grid, Flexbox, Dan Overflow}
+Grid adalah layout dua dimensi. \texttt{grid-auto-flow} menentukan bagaimana child
+ditempatkan ketika mencapai batas grid; mode row memprioritaskan baris, sedangkan
+mode column memprioritaskan kolom.
+
+Flexbox adalah layout satu dimensi untuk baris atau kolom. Flex container memiliki
+main axis dan cross axis; element di dalamnya disebut flex items. Flexbox membantu
+mendistribusikan ruang, melakukan alignment, dan membuat item menyesuaikan ukuran.
+
+\texttt{display: none} mengeluarkan element dari document layout sehingga tidak
+mengambil ruang. Ini berbeda dari \texttt{visibility: hidden}, yang menyembunyikan
+element tetapi tetap mempertahankan ruangnya.
+
+Property \texttt{overflow} mengatur child yang melebihi ukuran parent:
+\texttt{visible} menampilkan overflow, \texttt{hidden} memotongnya,
+\texttt{scroll} menyediakan scrollbar, dan \texttt{auto} menyediakan scrollbar
+ketika diperlukan.
+
+\begin{lstlisting}[caption={Contoh layout Flexbox}]
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Struktur HTML dan CSS untuk render}]
+<div class="layout">
+  <section class="card"><h2>HTML structure</h2>
+    <span class="badge">semantic section</span></section>
+  <section class="card"><h2>CSS presentation</h2>
+    <span class="badge">styled output</span></section>
+</div>
+
+.layout { display: flex; gap: 16px; }
+.card { padding: 16px; border: 2px solid #5b5bd6;
+        margin: 4px; background: white; }
+.badge { display: inline-block; padding: 4px 8px;
+         background: #d9f99d; }
+\end{lstlisting}
+
+Gambar berikut menunjukkan hubungan langsung antara source dan hasil render: dua
+\texttt{section.card} berada berdampingan karena \texttt{display: flex}; ruang di
+dalam card berasal dari \texttt{padding}, garis ungu dari \texttt{border}, jarak
+antar-card dari \texttt{gap} dan \texttt{margin}, sedangkan label hijau menjadi
+lebih pendek dari paragraf karena \texttt{display: inline-block}. Dengan demikian,
+gambar bukan dekorasi: pembaca dapat mencocokkan setiap aturan CSS dengan perubahan
+visual pada output.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/html-css-demo.png}
+\caption{Hasil render aktual dari source HTML/CSS di atas.}
+\end{figure}
+
+\subsection{Fitur HTML5}
+
+\subsubsection{HTML5 Dan Semantic Elements}
+HTML5 memperkenalkan atau mempopulerkan semantic elements, peningkatan form,
+local storage, WebSocket, Server-Sent Events, canvas, audio/video, geolocation,
+microdata, drag-and-drop, Web Worker, dan Service Worker. Elemen semantic membantu
+menyatakan struktur dokumen secara bermakna.
+
+\begin{table}[H]
+\centering\small
+\caption{Semantic element HTML5.}
+\begin{tabular}{P{0.24\textwidth}P{0.58\textwidth}}
+\toprule
+\textbf{Element} & \textbf{Peran} \\
+\midrule
+\texttt{header} & Header untuk dokumen atau section. \\
+\texttt{nav} & Bagian navigasi. \\
+\texttt{article} & Konten mandiri seperti artikel atau blog entry. \\
+\texttt{section} & Section generik dokumen/aplikasi. \\
+\texttt{aside} & Konten yang berhubungan secara tidak langsung. \\
+\texttt{footer} & Footer untuk dokumen atau section. \\
+\texttt{figure} & Content tertanam bersama caption. \\
+\texttt{dialog} & Menandai percakapan atau dialog. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Form Dan Penyimpanan Browser}
+HTML5 memperluas type pada \texttt{input}, antara lain \texttt{date},
+\texttt{datetime-local}, \texttt{month}, \texttt{week}, \texttt{time},
+\texttt{number}, \texttt{range}, \texttt{email}, dan \texttt{url}. Type membantu
+browser memvalidasi atau menyediakan kontrol yang sesuai, tetapi validasi client tidak
+menggantikan validasi server.
+
+Web Storage memiliki dua mekanisme. Session storage cocok untuk data selama sesi
+atau transaksi pada konteks window tertentu. Local storage bertahan melewati sesi
+dan dapat digunakan lintas window sesuai konteks origin.
+
+\begin{lstlisting}[caption={Operasi dasar localStorage}]
+localStorage.setItem("theme", "dark");
+const theme = localStorage.getItem("theme");
+\end{lstlisting}
+
+\subsubsection{WebSocket, Web Worker, Dan Service Worker}
+WebSocket menyediakan komunikasi dua arah melalui satu socket. Event penting yang
+dibahas adalah \texttt{open}, \texttt{message}, \texttt{error}, dan \texttt{close}.
+Client mengirim data melalui \texttt{send()} dan menerima data melalui handler
+\texttt{onmessage}.
+
+Web Worker menjalankan JavaScript di background sehingga pekerjaan tertentu tidak
+menghentikan interaksi UI. Service Worker berjalan terpisah dari UI dan dapat berada
+di antara browser dengan network seperti proxy untuk caching, push notification,
+background sync, dan dukungan offline. Service Worker bukan sekadar local storage:
+ia memiliki lifecycle serta hubungan dengan request network.
+
+\clearpage

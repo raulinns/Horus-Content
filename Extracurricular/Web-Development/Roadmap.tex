@@ -1,0 +1,360 @@
+\documentclass[11pt,a4paper]{article}
+
+% ===== Packages =====
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{colortbl}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{graphicx}
+\usepackage{tcolorbox}
+\usepackage{parskip}
+
+% ===== Colors =====
+\definecolor{primary}{HTML}{1F4E79}
+\definecolor{accent}{HTML}{2E7D32}
+\definecolor{warn}{HTML}{C62828}
+\definecolor{soft}{HTML}{F4F6F8}
+\definecolor{border}{HTML}{B0BEC5}
+
+% ===== Hyperref =====
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    urlcolor=accent,
+    citecolor=primary
+}
+
+% ===== Section styling =====
+\titleformat{\section}
+    {\Large\bfseries\color{primary}}
+    {\thesection}{1em}{}
+\titleformat{\subsection}
+    {\large\bfseries\color{primary!85!black}}
+    {\thesubsection}{1em}{}
+\titleformat{\subsubsection}
+    {\normalsize\bfseries\color{primary!75!black}}
+    {\thesubsubsection}{1em}{}
+
+% ===== Header / Footer =====
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{primary}Roadmap Belajar}
+\fancyhead[R]{\small\color{primary}27 Jun -- 15 Agu 2026}
+\fancyfoot[C]{\small Halaman \thepage{} dari \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ===== Custom boxes =====
+\newtcolorbox{infobox}{
+    colback=soft,
+    colframe=border,
+    boxrule=0.4pt,
+    arc=2pt,
+    left=8pt,right=8pt,top=6pt,bottom=6pt
+}
+\newtcolorbox{warnbox}{
+    colback=warn!5,
+    colframe=warn,
+    boxrule=0.4pt,
+    arc=2pt,
+    left=8pt,right=8pt,top=6pt,bottom=6pt
+}
+
+% ===== Title =====
+\title{\vspace{-1cm}\Huge\bfseries\color{primary}
+    Roadmap Belajar\\[0.2cm]
+    \large Web Development \& Cybersecurity\\[0.2cm]
+    \normalsize\itshape 27 Juni -- 15 Agustus 2026
+}
+\author{Narendra Dharma Wistara M.}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-0.6cm}
+
+% ===== Overview =====
+\begin{infobox}
+\noindent\textbf{Durasi total:} 49 hari (7 minggu)\\
+\textbf{Alokasi waktu:} 2 minggu Web Dev (sesuai estimasi) + 5 minggu Cybersecurity (fokus utama) + 1--2 hari review \& portofolio\\[4pt]
+\noindent\textbf{Tujuan:} Mengisi gap teknis web dev, kemudian membangun pondasi kuat keamanan informasi (ISO 27001, NIST, dokumentasi, infrastruktur IT) untuk kebutuhan karier di bidang GRC / Security Analyst.
+\end{infobox}
+
+\tableofcontents
+\vspace{0.5cm}
+
+% =====================================================================
+\section{Fase 1 -- Web Development (Minggu 1--2)}
+% =====================================================================
+\noindent\textit{27 Juni -- 10 Juli 2026}\\[4pt]
+\noindent\textbf{Asumsi awal:} Sudah memahami dasar-dasar web (HTML/CSS/JS), jaringan komputer, dan basis data. Fokus minggu ini adalah melengkapi React, backend, dan framework modern.
+
+% --- Minggu 1 ---
+\subsection{Minggu 1: Frontend Modern dengan React}
+
+\begin{longtable}{p{1.4cm}p{2.5cm}p{9cm}}
+\toprule
+\textbf{Hari} & \textbf{Topik} & \textbf{Detail} \\
+\midrule
+\endhead
+1--2 & JS Modern \& Setup & ES6+ (arrow function, destructuring, spread), async/await, fetch API, Vite sebagai build tool, package manager (pnpm/npm). \\
+\midrule
+3--4 & React Core & Component, JSX, props, state, \texttt{useState}, \texttt{useEffect}, event handling, conditional rendering, lists \& keys. \\
+\midrule
+5 & React Lanjutan & \texttt{useContext}, \texttt{useRef}, custom hooks, form handling (controlled vs uncontrolled), validasi dasar. \\
+\midrule
+6 & Routing \& State & React Router v6, state management (pilih satu: Zustand atau Redux Toolkit). \\
+\midrule
+7 & Styling \& UI & Tailwind CSS + shadcn/ui, responsive design (mobile-first), dark mode. \\
+\bottomrule
+\end{longtable}
+
+% --- Minggu 2 ---
+\subsection{Minggu 2: Backend \& Full-Stack}
+
+\begin{longtable}{p{1.4cm}p{2.5cm}p{9cm}}
+\toprule
+\textbf{Hari} & \textbf{Topik} & \textbf{Detail} \\
+\midrule
+\endhead
+8--9 & Node.js + Express & REST API design, middleware, error handling, environment variables dengan \texttt{dotenv}, struktur folder. \\
+\midrule
+10 & Database & PostgreSQL + Prisma ORM \textit{(atau} MongoDB + Mongoose\textit{)}. Schema design, migrasi, query dasar. \\
+\midrule
+11 & Auth \& Security & JWT, \texttt{bcrypt}, session, CORS, rate limiting, input validation (Zod / Joi). \\
+\midrule
+12 & Next.js & App Router, Server Components, API routes, SSR vs CSR, server actions. \\
+\midrule
+13 & Testing \& Deploy & Vitest (unit), Playwright (E2E dasar), deploy ke Vercel / Railway. \\
+\midrule
+14 & Integrasi Full-Stack & Menghubungkan React/Next.js + backend + database, membuat 1 mini-project. \\
+\bottomrule
+\end{longtable}
+
+% --- Sumber ---
+\subsubsection{Sumber Belajar Web Development}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{react.dev} -- dokumentasi resmi React (gratis, kualitas terbaik).
+    \item \textbf{The Odin Project} -- kurikulum full-stack lengkap.
+    \item \textbf{FreeCodeCamp} -- sertifikat gratis setelah menyelesaikan modul.
+    \item \textbf{Frontend Mentor} -- latihan UI dengan desain realistis.
+    \item \textbf{YouTube:} Theo (\texttt{t3.gg}), Jack Herrington, Web Dev Simplified.
+    \item \textbf{Dokumentasi:} \texttt{expressjs.com}, \texttt{prisma.io/docs}, \texttt{nextjs.org}.
+\end{itemize}
+
+% =====================================================================
+\section{Fase 2 -- Cybersecurity (Minggu 3--7)}
+% =====================================================================
+\noindent\textit{11 Juli -- 15 Agustus 2026}\\[4pt]
+\noindent\textbf{Kriteria yang menjadi target:}
+\begin{enumerate}[leftmargin=*]
+    \item Pemahaman Dasar Keamanan Informasi
+    \item Kemampuan Dokumentasi dan Analisis Data
+    \item Pemahaman Dasar Infrastruktur dan Teknologi Informasi
+\end{enumerate}
+
+% --- Minggu 3 ---
+\subsection{Minggu 3: Information Security Fundamentals}
+\begin{itemize}[leftmargin=*]
+    \item CIA Triad (Confidentiality, Integrity, Availability) dan AAA (Authentication, Authorization, Accounting).
+    \item Jenis ancaman: malware, phishing, social engineering, DDoS, insider threat, ransomware.
+    \item Kriptografi dasar: simetris vs asimetris, hashing (MD5/SHA), TLS/HTTPS, PKI, sertifikat digital.
+    \item Risk Management: identifikasi, assessment, treatment (qualitative \& quantitative), risk appetite.
+\end{itemize}
+\textbf{Sumber:}
+\begin{itemize}[leftmargin=*]
+    \item CompTIA Security+ syllabus (video gratis: \textit{Professor Messer} di YouTube).
+    \item ISO 27000 overview di \texttt{isms.online}.
+\end{itemize}
+\noindent\textit{Output:} Catatan ringkas CIA Triad + mind map ancaman.
+
+% --- Minggu 4 ---
+\subsection{Minggu 4: ISO 27001 \& ISO 27002}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{ISO 27001:} ISMS (Information Security Management System), Annex SL structure, Plan-Do-Check-Act (PDCA).
+    \item \textbf{ISO 27002 (2022):} 93 kontrol dalam 4 tema -- Organizational, People, Physical, Technological.
+    \item Statement of Applicability (SoA), risk treatment plan.
+    \item Audit internal: persiapan, main audit, follow-up audit.
+\end{itemize}
+\textbf{Sumber:}
+\begin{itemize}[leftmargin=*]
+    \item \texttt{isms.online} dan \texttt{advisira.com} -- ringkasan gratis ISO 27001/27002.
+    \item YouTube: \textit{``ISO 27001 explained''} oleh Janaka / ISMS.
+    \item \textbf{NIST SP 800-100} -- Information Security Handbook (gratis di \texttt{nist.gov}).
+\end{itemize}
+\noindent\textit{Output:} Tabel ringkasan kontrol ISO 27002 + contoh penerapannya di perusahaan fiktif.
+
+% --- Minggu 5 ---
+\subsection{Minggu 5: NIST Cybersecurity Framework}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{NIST CSF 2.0} (Feb 2024): fungsi \textit{Govern, Identify, Protect, Detect, Respond, Recover}.
+    \item Hirarki: Fungsi $\rightarrow$ Kategori $\rightarrow$ Subkategori $\rightarrow$ Implementation Tiers.
+    \item \textbf{NIST SP 800-53 Rev. 5:} katalog kontrol keamanan (lebih teknis dari ISO).
+    \item \textbf{NIST SP 800-30:} Risk Assessment Guide.
+    \item Pemetaan silang (mapping) antara ISO 27001 $\leftrightarrow$ NIST CSF.
+\end{itemize}
+\textbf{Sumber:}
+\begin{itemize}[leftmargin=*]
+    \item \texttt{nist.gov/cyberframework} -- publikasi resmi gratis.
+    \item NIST SP 800-53 control catalog (online).
+    \item \textbf{Output:} Spreadsheet pemetaan ISO 27002 $\rightarrow$ NIST CSF.
+\end{itemize}
+
+% --- Minggu 6 ---
+\subsection{Minggu 6: Policy, Procedure \& Documentation}
+\begin{itemize}[leftmargin=*]
+    \item Hierarki dokumen: \textit{Policy} $\rightarrow$ \textit{Standard} $\rightarrow$ \textit{Procedure} $\rightarrow$ \textit{Guideline}.
+    \item Menulis IS Policy, Acceptable Use Policy, Access Control Policy, Incident Response Plan, Business Continuity Plan.
+    \item Gap analysis, risk register, asset inventory, control maturity assessment.
+    \item \textbf{Kemampuan Dokumentasi \& Analisis Data yang diasah:}
+    \begin{itemize}
+        \item Menulis laporan insiden (5W1H, timeline, evidence chain).
+        \item Membuat risk register \& risk matrix (Likelihood $\times$ Impact).
+        \item Visualisasi: heatmap, control maturity chart, KPI dashboard (Excel/Google Sheets).
+    \end{itemize}
+\end{itemize}
+\textbf{Sumber:}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{SANS Policy Templates} (gratis): \texttt{sans.org/information-security-policy/}.
+    \item NIST SP 800-12 Rev. 1 -- Information Security Handbook.
+    \item YouTube: \textit{ISO 27001 lead auditor training slides}.
+\end{itemize}
+\noindent\textit{Output:} 1 policy lengkap + 1 risk register (template dapat di-download, lalu diisi dengan contoh kasus).
+
+% --- Minggu 7 ---
+\subsection{Minggu 7: IT Infrastructure \& Technology}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Jaringan:} OSI Layer, TCP/IP, subnetting, firewall (stateful vs stateless), IDS/IPS, VPN, Zero Trust Architecture.
+    \item \textbf{Sistem Operasi:} Windows Active Directory, Linux (file permission, log analysis, systemd), hardening OS.
+    \item \textbf{Cloud:} AWS/GCP basics -- IAM, S3, VPC, shared responsibility model.
+    \item \textbf{SIEM \& Monitoring:} konsep log, alert, correlation rule, SOAR.
+    \item \textbf{Regulasi:} UU PDP (Indonesia), GDPR ringkas, PCI-DSS overview.
+\end{itemize}
+\textbf{Sumber:}
+\begin{itemize}[leftmargin=*]
+    \item \textit{Professor Messer Network+} (dasar jaringan, gratis).
+    \item \textbf{TryHackMe} -- path \textit{Pre-Security} \& \textit{Cyber Defense} (gratis).
+    \item \textbf{AWS Cloud Practitioner Essentials} (gratis).
+    \item \textbf{Google Cybersecurity Certificate} (Coursera, audit gratis).
+\end{itemize}
+\noindent\textit{Output:} Diagram arsitektur keamanan + checklist hardening Windows/Linux.
+
+% =====================================================================
+\section{Proyek Web Development}
+% =====================================================================
+\noindent Pilih 2--3 proyek, deploy ke Vercel/Railway, simpan di GitHub dengan README rapi (portofolio).
+
+\begin{longtable}{p{0.8cm}p{4.5cm}p{8cm}}
+\toprule
+\textbf{\#} & \textbf{Proyek} & \textbf{Skill yang diasah} \\
+\midrule
+\endhead
+1 & Task Management App (Trello clone) & React + drag-drop, state management, auth. \\
+\midrule
+2 & Blog/CMS dengan Next.js + Prisma + PostgreSQL & Full-stack, SSR, DB design, deployment. \\
+\midrule
+3 & E-commerce sederhana (produk, cart, checkout mock) & API design, payment integration, security (JWT, validation). \\
+\midrule
+4 & Real-time chat app (WebSocket/Socket.io) & Real-time, auth, database. \\
+\midrule
+5 & URL Shortener + Analytics dashboard & Backend, Redis caching, chart visualization. \\
+\bottomrule
+\end{longtable}
+
+\begin{warnbox}
+\noindent\textbf{Rekomendasi:} Proyek 1 + 2. Alokasi 1 minggu untuk build, 1 minggu untuk polish. Ini cukup untuk portofolio.
+\end{warnbox}
+
+% =====================================================================
+\section{Proyek Cybersecurity}
+% =====================================================================
+\noindent Proyek difokuskan untuk membuktikan 3 kriteria pada posisi yang dilamar: pemahaman keamanan informasi, kemampuan dokumentasi \& analisis data, dan pemahaman IT infrastructure.
+
+\begin{longtable}{p{0.8cm}p{4.5cm}p{4.5cm}p{3.5cm}}
+\toprule
+\textbf{\#} & \textbf{Proyek} & \textbf{Skill yang diasah} & \textbf{Output} \\
+\midrule
+\endhead
+1 & Risk Assessment Perusahaan Fiktif (perusahaan SaaS UMKM) & ISO 27001, NIST CSF, risk matrix & Risk register (Excel) + laporan 10--15 halaman. \\
+\midrule
+2 & ISMS Documentation Package & ISO 27001 docs & 5--7 policy (Info Sec, AUP, Access Control, Incident Response, BCP) + SoA. \\
+\midrule
+3 & Network Security Lab (TryHackMe / HackTheBox) & IT infra, log analysis, SIEM dasar & Screenshot + write-up (sertifikat THM). \\
+\midrule
+4 & Hardening Checklist + Before/After Audit & Windows/Linux hardening, NIST 800-53 & PDF audit report. \\
+\midrule
+5 & Incident Response Tabletop Exercise & Dokumentasi, analisis & Laporan insiden fiktif lengkap (timeline, evidence, lesson learned). \\
+\midrule
+6 & Mini SIEM Dashboard (ELK Stack / Wazuh di VM lokal) & Monitoring, log analysis, alerting & Dashboard + alert rules. \\
+\midrule
+7 & Compliance Mapping ISO 27001 $\leftrightarrow$ NIST CSF $\leftrightarrow$ UU PDP & Regulasi, dokumentasi & Spreadsheet cross-mapping. \\
+\bottomrule
+\end{longtable}
+
+\begin{warnbox}
+\noindent\textbf{Rekomendasi kombinasi optimal:} Proyek 1 + 2 + 3. Ketiganya langsung menutupi ketiga kriteria yang diminta. Simpan di satu repo GitHub (folder terpisah) atau satu Google Drive folder terstruktur.
+\end{warnbox}
+
+% =====================================================================
+\section{Ringkasan Visual Timeline}
+% =====================================================================
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{2.5cm}|X|X|}
+\hline
+\rowcolor{primary!15}
+\textbf{Periode} & \textbf{Fase} & \textbf{Fokus Utama} \\
+\hline
+Minggu 1--2 & Web Development & React, Backend, Next.js \\
+\hline
+Minggu 3 & \multirow{5}{*}{\centering Cybersecurity} & Information Security Fundamentals \\
+\cline{1-1} \cline{3-3}
+Minggu 4 & & ISO 27001 / 27002 \\
+\cline{1-1} \cline{3-3}
+Minggu 5 & & NIST CSF + SP 800-53 \\
+\cline{1-1} \cline{3-3}
+Minggu 6 & & Policy, Procedure \& Risk Documentation \\
+\cline{1-1} \cline{3-3}
+Minggu 7 & & IT Infrastructure + Proyek \\
+\hline
+Sisa hari & Polish & Review portofolio, finalisasi GitHub/LinkedIn \\
+\hline
+\end{tabularx}
+\end{center}
+
+% =====================================================================
+\section{Tips Eksekusi}
+% =====================================================================
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Time-block harian:} 4--5 jam pada hari kerja (weekdays), lebih ringan di akhir pekan.
+    \item \textbf{Catat di Notion / Obsidian:} buat satu halaman per topik + simpan link sumber.
+    \item \textbf{Build in public:}
+    \begin{itemize}
+        \item \textit{Web dev:} commit harian ke GitHub.
+        \item \textit{Cybersecurity:} posting milestone di LinkedIn (mis.\ ringkasan ISO 27001, sertifikat TryHackMe).
+    \end{itemize}
+    \item \textbf{Aturan 2-hari:} jika stuck pada satu topik lebih dari 2 hari, lewati dulu dan lanjut ke topik berikutnya. Kembali lagi dengan kepala segar.
+    \item \textbf{Review mingguan:} setiap Minggu malam, review apa yang sudah dipelajari, tulis 3--5 poin utama yang diingat.
+\end{enumerate}
+
+\vspace{0.5cm}
+
+% =====================================================================
+\begin{center}
+\textit{``The best way to learn is by doing. Roadmap ini hanya peta; eksekusi dan konsistensi yang menentukan hasil.''}
+\end{center}
+% =====================================================================
+
+\end{document}

@@ -1,0 +1,357 @@
+PDF PAGE 670
+14.3
+B+-Tree Index Files
+641
+queries retrieve pointers to the records quite eﬃciently, although retrieval of the records
+may be expensive, as discussed earlier.
+14.3.3
+Updates on B+-Trees
+When a record is inserted into, or deleted from a relation, indices on the relation must
+be updated correspondingly. Recall that updates to a record can be modeled as a dele-
+tion of the old record followed by insertion of the updated record. Hence we only
+consider the case of insertion and deletion.
+Insertion and deletion are more complicated than lookup, since it may be neces-
+sary to split a node that becomes too large as the result of an insertion, or to coalesce
+nodes (i.e., combine nodes) if a node becomes too small (fewer than ⌈n∕2⌉pointers).
+Furthermore, when a node is split or a pair of nodes is combined, we must ensure that
+balance is preserved. To introduce the idea behind insertion and deletion in a B+-tree,
+we shall assume temporarily that nodes never become too large or too small. Under
+this assumption, insertion and deletion are performed as deﬁned next.
+• Insertion. Using the same technique as for lookup from the ﬁnd() function (Figure
+14.11), we ﬁrst ﬁnd the leaf node in which the search-key value would appear. We
+then insert an entry (i.e., a search-key value and record pointer pair) in the leaf
+node, positioning it such that the search keys are still in order.
+• Deletion. Using the same technique as for lookup, we ﬁnd the leaf node containing
+the entry to be deleted by performing a lookup on the search-key value of the
+deleted record; if there are multiple entries with the same search-key value, we
+search across all entries with the same search-key value until we ﬁnd the entry that
+points to the record being deleted. We then remove the entry from the leaf node.
+All entries in the leaf node that are to the right of the deleted entry are shifted left
+by one position, so that there are no gaps in the entries after the entry is deleted.
+We now consider the general case of insertion and deletion, dealing with node
+splitting and node coalescing.
+14.3.3.1
+Insertion
+We now consider an example of insertion in which a node must be split. Assume that
+a record is inserted on the instructor relation, with the name value being Adams. We
+then need to insert an entry for “Adams” into the B+-tree of Figure 14.9. Using the
+algorithm for lookup, we ﬁnd that “Adams” should appear in the leaf node containing
+“Brandt”, “Caliﬁeri”, and “Crick.” There is no room in this leaf to insert the search-
+key value “Adams.” Therefore, the node is split into two nodes. Figure 14.13 shows the
+two leaf nodes that result from the split of the leaf node on inserting “Adams”. The
+search-key values “Adams” and “Brandt” are in one leaf, and “Caliﬁeri” and “Crick”
+are in the other. In general, we take the n search-key values (the n −1 values in the leaf
+
+PDF PAGE 671
+642
+Chapter 14
+Indexing
+Adams
+Caliﬁeri
+Crick
+Brandt
+Figure 14.13
+Split of leaf node on insertion of “Adams”.
+node plus the value being inserted), and put the ﬁrst ⌈n∕2⌉in the existing node and
+the remaining values in a newly created node.
+Having split a leaf node, we must insert the new leaf node into the B+-tree structure.
+In our example, the new node has “Caliﬁeri” as its smallest search-key value. We need
+to insert an entry with this search-key value, and a pointer to the new node, into the
+parent of the leaf node that was split. The B+-tree of Figure 14.14 shows the result of the
+insertion. It was possible to perform this insertion with no further node split, because
+there was room in the parent node for the new entry. If there were no room, the parent
+would have had to be split, requiring an entry to be added to its parent. In the worst
+case, all nodes along the path to the root must be split. If the root itself is split, the
+entire tree becomes deeper.
+Splitting of a nonleaf node is a little diﬀerent from splitting of a leaf node. Figure
+14.15 shows the result of inserting a record with search key “Lamport” into the tree
+shown in Figure 14.14. The leaf node in which “Lamport” is to be inserted already has
+entries “Gold”, “Katz”, and “Kim”, and as a result the leaf node has to be split. The
+new right-hand-side node resulting from the split contains the search-key values “Kim”
+and “Lamport”. An entry (Kim, n1) must then be added to the parent node, where n1
+is a pointer to the new node, However, there is no space in the parent node to add a new
+entry, and the parent node has to be split. To do so, the parent node is conceptually
+expanded temporarily, the entry added, and the overfull node is then immediately split.
+When an overfull nonleaf node is split, the child pointers are divided among the
+original and the newly created nodes; in our example, the original node is left with
+the ﬁrst three pointers, and the newly created node to the right gets the remaining two
+pointers. The search key values are, however, handled a little diﬀerently. The search key
+values that lie between the pointers moved to the right node (in our example, the value
+“Kim”) are moved along with the pointers, while those that lie between the pointers
+that stay on the left (in our example, “Caliﬁeri” and “Einstein”) remain undisturbed.
+Adams
+Brandt
+Einstein
+El Said
+Gold
+Katz
+Kim
+Mozart
+Singh
+Srinivasan
+Wu
+Gold
+Srinivasan
+Mozart
+Einstein
+Caliﬁeri
+Crick
+Caliﬁeri
+Figure 14.14
+Insertion of “Adams” into the B+-tree of Figure 14.9.
+
+PDF PAGE 672
+14.3
+B+-Tree Index Files
+643
+Srinivasan
+Gold
+Caliﬁeri
+Einstein
+Mozart
+Kim
+Adams
+Brandt
+Einstein
+El Said
+Gold
+Katz
+Kim
+Lamport
+Mozart
+Singh
+Srinivasan
+Wu
+Crick
+Caliﬁeri
+Figure 14.15
+Insertion of “Lamport” into the B+-tree of Figure 14.14.
+However, the search key value that lies between the pointers that stay on the left,
+and the pointers that move to the right node is treated diﬀerently. In our example, the
+search key value “Gold” lies between the three pointers that went to the left node, and
+the two pointers that went to the right node. The value “Gold” is not added to either of
+the split nodes. Instead, an entry (Gold, n2) is added to the parent node, where n2 is a
+pointer to the newly created node that resulted from the split. In this case, the parent
+node is the root, and it has enough space for the new entry.
+The general technique for insertion into a B+-tree is to determine the leaf node l
+into which insertion must occur. If a split results, insert the new node into the parent
+procedure insert(value K, pointer P)
+if (tree is empty) create an empty leaf node L, which is also the root
+else Find the leaf node L that should contain key value K
+if (L has less than n −1 key values)
+then insert in leaf (L, K, P)
+else begin /* L has n −1 key values already, split it */
+Create node L′
+Copy L.P1 … L.Kn−1 to a block of memory T that can
+hold n (pointer, key-value) pairs
+insert in leaf (T, K, P)
+Set L′.Pn = L.Pn; Set L.Pn = L′
+Erase L.P1 through L.Kn−1 from L
+Copy T.P1 through T.K⌈n∕2⌉from T into L starting at L.P1
+Copy T.P⌈n∕2⌉+1 through T.Kn from T into L′ starting at L′.P1
+Let K′ be the smallest key-value in L′
+insert in parent(L, K′, L′)
+end
+Figure 14.16
+Insertion of entry in a B+-tree.
+
+PDF PAGE 673
+644
+Chapter 14
+Indexing
+of node l. If this insertion causes a split, proceed recursively up the tree until either an
+insertion does not cause a split or a new root is created.
+Figure 14.16 outlines the insertion algorithm in pseudocode. The procedure in-
+sert inserts a key-value pointer pair into the index, using two subsidiary procedures
+insert in leaf and insert in parent, shown in Figure 14.17. In the pseudocode, L, N, P
+and T denote pointers to nodes, with L being used to denote a leaf node. L.Ki and L.Pi
+denote the ith value and the ith pointer in node L, respectively; T.Ki and T.Pi are used
+similarly. The pseudocode also makes use of the function parent(N) to ﬁnd the parent
+of a node N. We can compute a list of nodes in the path from the root to the leaf while
+initially ﬁnding the leaf node, and we can use it later to ﬁnd the parent of any node in
+the path eﬃciently.
+procedure insert in leaf (node L, value K, pointer P)
+if (K < L.K1)
+then insert P, K into L just before L.P1
+else begin
+Let Ki be the highest value in L that is less than or equal to K
+Insert P, K into L just after L.Ki
+end
+procedure insert in parent(node N, value K′, node N′)
+if (N is the root of the tree)
+then begin
+Create a new node R containing N, K′, N′
+/* N and N′ are pointers */
+Make R the root of the tree
+return
+end
+Let P = parent (N)
+if (P has less than n pointers)
+then insert (K′, N′) in P just after N
+else begin /* Split P */
+Copy P to a block of memory T that can hold P and (K′, N′)
+Insert (K′, N′) into T just after N
+Erase all entries from P; Create node P′
+Copy T.P1 … T.P⌈(n+1)∕2⌉into P
+Let K′′ = T.K⌈(n+1)∕2⌉
+Copy T.P⌈(n+1)∕2⌉+1 … T.Pn+1 into P′
+insert in parent(P, K′′, P′)
+end
+Figure 14.17
+Subsidiary procedures for insertion of entry in a B+-tree.
+
+PDF PAGE 674
+14.3
+B+-Tree Index Files
+645
+The procedure insert in parent takes as parameters N, K′, N′, where node N was
+split into N and N′, with K′ being the least value in N′. The procedure modiﬁes the
+parent of N to record the split. The procedures insert into index and insert in parent
+use a temporary area of memory T to store the contents of a node being split. The
+procedures can be modiﬁed to copy data from the node being split directly to the newly
+created node, reducing the time required for copying data. However, the use of the
+temporary space T simpliﬁes the procedures.
+14.3.3.2
+Deletion
+We now consider deletions that cause tree nodes to contain too few pointers. First, let
+us delete “Srinivasan” from the B+-tree of Figure 14.14. The resulting B+-tree appears
+in Figure 14.18. We now consider how the deletion is performed. We ﬁrst locate the
+entry for “Srinivasan” by using our lookup algorithm. When we delete the entry for
+“Srinivasan” from its leaf node, the node is left with only one entry, “Wu”. Since, in
+our example, n = 4 and 1 < ⌈(n −1)∕2⌉, we must either merge the node with a
+sibling node or redistribute the entries between the nodes, to ensure that each node
+is at least half-full. In our example, the underfull node with the entry for “Wu” can be
+merged with its left sibling node. We merge the nodes by moving the entries from both
+the nodes into the left sibling and deleting the now-empty right sibling. Once the node
+is deleted, we must also delete the entry in the parent node that pointed to the just
+deleted node.
+In our example, the entry to be deleted is (Srinivasan, n3), where n3 is a pointer
+to the leaf containing “Srinivasan”. (In this case the entry to be deleted in the nonleaf
+node happens to be the same value as that deleted from the leaf; that would not be the
+case for most deletions.) After deleting the above entry, the parent node, which had
+a search key value “Srinivasan” and two pointers, now has one pointer (the leftmost
+pointer in the node) and no search-key values. Since 1 < ⌈n∕2⌉for n = 4, the parent
+node is underfull. (For larger n, a node that becomes underfull would still have some
+values as well as pointers.)
+Adams
+Brandt
+Caliﬁeri
+Crick
+Einstein
+El Said
+Gold
+Katz
+Kim
+Mozart
+Singh
+Wu
+Caliﬁeri
+Gold
+Mozart
+Einstein
+Figure 14.18
+Deletion of “Srinivasan” from the B+-tree of Figure 14.14.
+
+PDF PAGE 675
+646
+Chapter 14
+Indexing
+In this case, we look at a sibling node; in our example, the only sibling is the nonleaf
+node containing the search keys “Caliﬁeri”, “Einstein”, and “Gold”. If possible, we try
+to coalesce the node with its sibling. In this case, coalescing is not possible, since the
+node and its sibling together have ﬁve pointers, against a maximum of four. The solution
+in this case is to redistribute the pointers between the node and its sibling, such that each
+has at least ⌈n∕2⌉= 2 child pointers. To do so, we move the rightmost pointer from
+the left sibling (the one pointing to the leaf node containing “Gold”) to the underfull
+right sibling. However, the underfull right sibling would now have two pointers, namely,
+its leftmost pointer, and the newly moved pointer, with no value separating them. In
+fact, the value separating them is not present in either of the nodes, but is present
+in the parent node, between the pointers from the parent to the node and its sibling.
+In our example, the value “Mozart” separates the two pointers and is present in the
+right sibling after the redistribution. Redistribution of the pointers also means that the
+value “Mozart” in the parent no longer correctly separates search-key values in the two
+siblings. In fact, the value that now correctly separates search-key values in the two
+sibling nodes is the value “Gold”, which was in the left sibling before redistribution.
+As a result, as can be seen in the B+-tree in Figure 14.18, after redistribution of
+pointers between siblings, the value “Gold” has moved up into the parent, while the
+value that was there earlier, “Mozart”, has moved down into the right sibling.
+We next delete the search-key values “Singh” and “Wu” from the B+-tree of Figure
+14.18. The result is shown in Figure 14.19. The deletion of the ﬁrst of these values does
+not make the leaf node underfull, but the deletion of the second value does. It is not
+possible to merge the underfull node with its sibling, so a redistribution of values is
+carried out, moving the search-key value “Kim” into the node containing “Mozart”,
+resulting in the tree shown in Figure 14.19. The value separating the two siblings has
+been updated in the parent, from “Mozart” to “Kim”.
+Now we delete “Gold” from the above tree; the result is shown in Figure 14.20. This
+results in an underfull leaf, which can now be merged with its sibling. The resultant
+deletion of an entry from the parent node (the nonleaf node containing “Kim”) makes
+the parent underfull (it is left with just one pointer). This time around, the parent
+node can be merged with its sibling. This merge results in the search-key value “Gold”
+Adams
+Brandt
+Caliﬁeri
+Crick
+Einstein
+El Said
+Gold
+Katz
+Kim      Mozart
+Caliﬁeri
+Einstein
+Kim
+Gold
+Figure 14.19
+Deletion of “Singh” and “Wu” from the B+-tree of Figure 14.18.
+
+PDF PAGE 676
+14.3
+B+-Tree Index Files
+647
+Adams
+Brandt
+Einstein
+El Said
+Katz
+Kim
+Mozart
+Gold
+Caliﬁeri
+Caliﬁeri
+Einstein
+Crick
+Figure 14.20
+Deletion of “Gold” from the B+-tree of Figure 14.19.
+moving down from the parent into the merged node. As a result of this merge, an entry
+is deleted from its parent, which happens to be the root of the tree. And as a result
+of that deletion, the root is left with only one child pointer and no search-key value,
+violating the condition that the root must have at least two children. As a result, the
+root node is deleted and its sole child becomes the root, and the depth of the B+-tree
+has been decreased by 1.
+It is worth noting that, as a result of deletion, a key value that is present in a nonleaf
+node of the B+-tree may not be present at any leaf of the tree. For example, in Figure
+14.20, the value “Gold” has been deleted from the leaf level but is still present in a
+nonleaf node.
+In general, to delete a value in a B+-tree, we perform a lookup on the value and
+delete it. If the node is too small, we delete it from its parent. This deletion results
+in recursive application of the deletion algorithm until the root is reached, a parent
+remains adequately full after deletion, or redistribution is applied.
+Figure 14.21 outlines the pseudocode for deletion from a B+-tree. The procedure
+swap variables(N, N′) merely swaps the values of the (pointer) variables N and N′;
+this swap has no eﬀect on the tree itself. The pseudocode uses the condition “too few
+pointers/values.” For nonleaf nodes, this criterion means less than ⌈n∕2⌉pointers; for
+leaf nodes, it means less than ⌈(n−1)∕2⌉values. The pseudocode redistributes entries
+by borrowing a single entry from an adjacent node. We can also redistribute entries by
+repartitioning entries equally between the two nodes. The pseudocode refers to deleting
+an entry (K, P) from a node. In the case of leaf nodes, the pointer to an entry actually
+precedes the key value, so the pointer P precedes the key value K. For nonleaf nodes,
+P follows the key value K.
+14.3.4
+Complexity of B+-Tree Updates
+Although insertion and deletion operations on B+-trees are complicated, they require
+relatively few I/O operations, which is an important beneﬁt since I/O operations are
+expensive. It can be shown that the number of I/O operations needed in the worst case
+for an insertion is proportional to log⌈n∕2⌉(N), where n is the maximum number of
+pointers in a node, and N is the number of records in the ﬁle being indexed.
+The worst-case complexity of the deletion procedure is also proportional to
+log⌈n∕2⌉(N), provided there are no duplicate values for the search key; we discuss the
+case of nonunique search keys later in this chapter.

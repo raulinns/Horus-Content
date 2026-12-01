@@ -1,0 +1,212 @@
+ANALYZE
+ANALYZE
+=== OLTP Row Counts (Day 1) ===
+     tbl     | count  
+-------------+--------
+ products    |    500
+ customers   |  10000
+ payments    |  50000
+ orders      |  50000
+ order_items | 100000
+(5 rows)
+
+=== C2
+ updated_at   | timestamp without time zone |           | not null |         | plain    |             |              | 
+Partition key: RANGE (order_date)
+Indexes:
+    "orders_pkey" PRIMARY KEY, btree (order_id, order_date)
+    "idx_orders_updated_at" btree (updated_at)
+Foreign-key constraints:
+    "orders_customer_id_fkey" FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
+Partitions: orders_2025_01 FOR VALUES FROM ('2025-01-01') TO ('2025-02-01'),
+            orders_2025_02 FOR VALUES FROM ('2025-02-01') TO ('2025-03-01'),
+            orders_2025_03 FOR VALUES FROM ('2025-03-01') TO ('2025-04-01'),
+            orders_2025_04 FOR VALUES FROM ('2025-04-01') TO ('2025-05-01'),
+            orders_2025_05 FOR VALUES FROM ('2025-05-01') TO ('2025-06-01'),
+            orders_2025_06 FOR VALUES FROM ('2025-06-01') TO ('2025-07-01'),
+            orders_2025_07 FOR VALUES FROM ('2025-07-01') TO ('2025-08-01'),
+            orders_2025_08 FOR VALUES FROM ('2025-08-01') TO ('2025-09-01'),
+            orders_2025_09 FOR VALUES FROM ('2025-09-01') TO ('2025-10-01'),
+            orders_2025_10 FOR VALUES FROM ('2025-10-01') TO ('2025-11-01'),
+            orders_2025_11 FOR VALUES FROM ('2025-11-01') TO ('2025-12-01'),
+            orders_2025_12 FOR VALUES FROM ('2025-12-01') TO ('2026-01-01'),
+            orders_2026_01 FOR VALUES FROM ('2026-01-01') TO ('2026-02-01'),
+            orders_default DEFAULT
+
+       p        | count 
+----------------+-------
+ orders_2025_01 |  4246
+ orders_2025_12 |  4245
+(2 rows)
+
+    tableoid    | count 
+----------------+-------
+ orders_2025_01 |  4246
+ orders_2025_02 |  3836
+ orders_2025_03 |  4247
+ orders_2025_04 |  4110
+ orders_2025_05 |  4247
+ orders_2025_06 |  4110
+ orders_2025_07 |  4247
+ orders_2025_08 |  4247
+ orders_2025_09 |  4110
+ orders_2025_10 |  4247
+ orders_2025_11 |  4108
+ orders_2025_12 |  4245
+(12 rows)
+
+=== try PK on order_id only
+ERROR:  unique constraint on partitioned table must include all partitioning columns
+DETAIL:  PRIMARY KEY constraint on table "t_bad" lacks column "d" which is part of the partition key.
+=== D1
++---------------+-----------------+--------------+
+| CONN NAME     | CONN TYPE       | SOURCE       |
++---------------+-----------------+--------------+
+| DUCKDB_DWH    | DB - DuckDB     | env variable |
+| LOCAL         | FileSys - Local | built-in     |
+| POSTGRES_OLTP | DB - PostgreSQL | env variable |
++---------------+-----------------+--------------+
+[90m9:29AM[0m [32mINF[0m success!
+=== D3
+
+[90m9:29AM[0m [32mINF[0m [2 / 2] running stream [34mpublic.orders[0m
+[90m9:29AM[0m [32mINF[0m connecting to source database (postgres)
+[90m9:29AM[0m [32mINF[0m connecting to target database (duckdb)
+[90m9:29AM[0m [32mINF[0m reading from source database
+[90m9:29AM[0m [32mINF[0m writing to target database [mode: full-refresh]
+[90m9:29AM[0m [32mINF[0m created table "main"."orders_sling_duckdb_tmp"
+[90m9:29AM[0m [32mINF[0m streaming data
+[90m9:29AM[0m [32mINF[0m created table "raw"."orders"
+[90m9:29AM[0m [32mINF[0m inserted 50000 rows into "raw"."orders" in 1 secs [46,531 r/s] [3.5 MB]
+[90m9:29AM[0m [32mINF[0m execution succeeded
+
+[90m9:29AM[0m [32mINF[0m Sling Replication Completed in 10s | POSTGRES_OLTP -> DUCKDB_DWH | [32m2 Successes[0m | [32m0 Failures[0m
+
+
+┌─────────────┬──────────────┐
+│ 'customers' │ count_star() │
+│   varchar   │    int64     │
+├─────────────┼──────────────┤
+│ customers   │        10000 │
+│ orders      │        50000 │
+└─────────────┴──────────────┘
+┌──────────────┬───────────────┬─────────┬─────────┬─────────┬─────────┐
+│ column_name  │  column_type  │  null   │   key   │ default │  extra  │
+│   varchar    │    varchar    │ varchar │ varchar │ varchar │ varchar │
+├──────────────┼───────────────┼─────────┼─────────┼─────────┼─────────┤
+│ order_id     │ BIGINT        │ YES     │         │         │         │
+│ order_date   │ DATE          │ YES     │         │         │         │
+│ customer_id  │ INTEGER       │ YES     │         │         │         │
+│ status       │ VARCHAR       │ YES     │         │         │         │
+│ shipping_fee │ DECIMAL(24,6) │ YES     │         │         │         │
+│ updated_at   │ TIMESTAMP     │ YES     │         │         │         │
+└──────────────┴───────────────┴─────────┴─────────┴─────────┴─────────┘
+=== E1
+=== Running Prapraktikum mini-update on OLTP ===
+UPDATE 1
+UPDATE 1
+INSERT 0 1
+=== Updated rows in OLTP ===
+ customer_id | tier |     updated_at      
+-------------+------+---------------------
+           1 | GOLD | 2025-12-31 23:59:59
+(1 row)
+
+ order_id | order_date |  status  |     updated_at      
+----------+------------+----------+---------------------
+        1 | 2025-01-14 | REFUNDED | 2025-12-31 23:59:59
+    50001 | 2025-12-31 | PAID     | 2025-12-31 23:59:59
+(2 rows)
+
+=== E3 run1
+
+[90m9:29AM[0m [32mINF[0m [2 / 2] running stream [34mpublic.orders[0m
+[90m9:29AM[0m [32mINF[0m connecting to source database (postgres)
+[90m9:29AM[0m [32mINF[0m connecting to target database (duckdb)
+[90m9:29AM[0m [32mINF[0m getting checkpoint value (updated_at)
+[90m9:29AM[0m [32mINF[0m reading from source database
+[90m9:29AM[0m [32mINF[0m writing to target database [mode: incremental]
+[90m9:29AM[0m [32mINF[0m created table "main"."orders_sling_duckdb_tmp"
+[90m9:29AM[0m [32mINF[0m streaming data
+[90m9:29AM[0m [32mINF[0m inserted 2 rows into "raw"."orders" in 0 secs [2 r/s] [129 B]
+[90m9:29AM[0m [32mINF[0m execution succeeded
+
+[90m9:29AM[0m [32mINF[0m Sling Replication Completed in 3s | POSTGRES_OLTP -> DUCKDB_DWH | [32m2 Successes[0m | [32m0 Failures[0m
+
+
+=== E3 run2
+[90m9:29AM[0m [32mINF[0m [2 / 2] running stream [34mpublic.orders[0m
+[90m9:29AM[0m [32mINF[0m connecting to source database (postgres)
+[90m9:29AM[0m [32mINF[0m connecting to target database (duckdb)
+[90m9:29AM[0m [32mINF[0m getting checkpoint value (updated_at)
+[90m9:29AM[0m [32mINF[0m reading from source database
+[90m9:29AM[0m [32mINF[0m writing to target database [mode: incremental]
+[90m9:29AM[0m [32mINF[0m created table "main"."orders_sling_duckdb_tmp"
+[90m9:29AM[0m [32mINF[0m streaming data
+[90m9:29AM[0m [31mWRN[0m no data or records found in stream. Nothing to do. To allow Sling to create empty tables, set SLING_ALLOW_EMPTY=TRUE
+[90m9:29AM[0m [32mINF[0m inserted 0 rows into "raw"."orders" in 0 secs [0 r/s] 
+[90m9:29AM[0m [32mINF[0m execution succeeded
+
+[90m9:29AM[0m [32mINF[0m Sling Replication Completed in 2s | POSTGRES_OLTP -> DUCKDB_DWH | [32m2 Successes[0m | [32m0 Failures[0m
+
+
+=== E4
+┌───────┬───────┐
+│   n   │   d   │
+│ int64 │ int64 │
+├───────┼───────┤
+│ 10000 │ 10000 │
+└───────┴───────┘
+┌─────────────┬─────────┬─────────────────────┐
+│ customer_id │  tier   │     updated_at      │
+│    int32    │ varchar │      timestamp      │
+├─────────────┼─────────┼─────────────────────┤
+│           1 │ GOLD    │ 2025-12-31 23:59:59 │
+└─────────────┴─────────┴─────────────────────┘
+┌───────┬───────┐
+│   n   │   d   │
+│ int64 │ int64 │
+├───────┼───────┤
+│ 50001 │ 50001 │
+└───────┴───────┘
+┌──────────┬────────────┬──────────┬─────────────────────┐
+│ order_id │ order_date │  status  │     updated_at      │
+│  int64   │    date    │ varchar  │      timestamp      │
+├──────────┼────────────┼──────────┼─────────────────────┤
+│        1 │ 2025-01-14 │ REFUNDED │ 2025-12-31 23:59:59 │
+│    50001 │ 2025-12-31 │ PAID     │ 2025-12-31 23:59:59 │
+└──────────┴────────────┴──────────┴─────────────────────┘
+=== F
+┌──────────────┐
+│ count_star() │
+│    int64     │
+├──────────────┤
+│        50001 │
+└──────────────┘
+┌───────────────┬──────────────┐
+│   province    │ total_orders │
+│    varchar    │    int64     │
+├───────────────┼──────────────┤
+│ Jawa Barat    │         5001 │
+│ Bali          │         5000 │
+│ DI Yogyakarta │         5000 │
+│ DKI Jakarta   │         5000 │
+│ Jawa Tengah   │         5000 │
+└───────────────┴──────────────┘
+┌──────────────────┬──────────────┐
+│     province     │ total_orders │
+│     varchar      │    int64     │
+├──────────────────┼──────────────┤
+│ Jawa Barat       │         5001 │
+│ Bali             │         5000 │
+│ DI Yogyakarta    │         5000 │
+│ DKI Jakarta      │         5000 │
+│ Jawa Tengah      │         5000 │
+│ Jawa Timur       │         5000 │
+│ Kalimantan Timur │         5000 │
+│ Sulawesi Selatan │         5000 │
+│ Sumatera Selatan │         5000 │
+│ Sumatera Utara   │         5000 │
+├──────────────────┴──────────────┤
+│ 10 rows               2 columns │
+└─────────────────────────────────┘

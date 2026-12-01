@@ -1,0 +1,40 @@
+\usepackage[a4paper,margin=2.25cm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{array,tabularx,float}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage[unicode]{hyperref}
+
+\definecolor{hijau}{HTML}{59CC78}
+\definecolor{hijautua}{HTML}{366D5B}
+\definecolor{kuning}{HTML}{FFD56B}
+\definecolor{biru}{HTML}{60BBE5}
+\definecolor{ungu}{HTML}{8C5FBF}
+
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=ungu!70!black}
+\setlist{nosep}
+\setcounter{tocdepth}{2}
+\emergencystretch=2em
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{IF3170 Inteligensi Artifisial}
+\rhead{Catatan Kuis}
+\cfoot{\thepage}
+
+\newtcolorbox{definition}[1]{breakable,colback=biru!7,colframe=biru!60!black,
+  title=Definisi: #1,fonttitle=\bfseries}
+\newtcolorbox{cmt}[1]{breakable,colback=hijau!7,colframe=hijautua,
+  title=#1,fonttitle=\bfseries}
+\newtcolorbox{warningbox}[1]{breakable,colback=kuning!14,colframe=kuning!60!black,
+  title=#1,fonttitle=\bfseries}
+\newcommand{\utama}[1]{\textcolor{hijautua}{\textbf{#1}}}
+\newcommand{\tambahan}[1]{\colorbox{kuning!35}{#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}

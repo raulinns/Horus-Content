@@ -1,0 +1,103 @@
+\section{Constraint Satisfaction Problem}
+
+\subsection{Formulasi CSP}
+
+\begin{definition}{Constraint Satisfaction Problem}
+CSP terdiri atas variabel \(X_i\), domain \(D_i\) untuk setiap variabel, dan
+constraint yang menentukan kombinasi nilai yang diizinkan. Solusi adalah
+assignment yang lengkap dan konsisten.
+\end{definition}
+
+Berbeda dari standard search yang memperlakukan state sebagai black box, struktur
+variabel--domain--constraint memungkinkan algoritma inferensi umum. Untuk \(n\)
+variabel dengan domain berukuran \(d\), terdapat \(O(d^n)\) complete assignments.
+
+Pada map coloring Australia, variabel adalah region, domain
+\(\{red,green,blue\}\), dan region bertetangga harus memiliki warna berbeda.
+Binary CSP dapat divisualisasikan sebagai constraint graph: node ialah variabel,
+edge ialah binary constraint. Higher-order constraint dapat direpresentasikan
+dengan hypergraph.
+
+\subsection{Jenis Constraint dan Domain}
+
+\begin{itemize}
+  \item \utama{Unary}: melibatkan satu variabel, misalnya \(SA\ne green\).
+  \item \utama{Binary}: melibatkan dua variabel, misalnya \(SA\ne WA\).
+  \item \utama{Higher-order}: melibatkan tiga variabel atau lebih.
+  \item \tambahan{Preference/COP}: setiap pilihan memiliki cost dan dicari solusi optimal.
+\end{itemize}
+
+Domain dapat diskrit hingga, diskrit tak hingga, atau kontinu. Cryptarithmetic
+menggunakan digit dan carry variables, constraint aritmetika, serta
+\(AllDiff\) untuk memastikan huruf berbeda memakai digit berbeda.
+
+\subsection{Constraint Propagation dan Local Consistency}
+
+Constraint propagation menghapus nilai domain yang tidak mungkin; pengurangan satu
+domain dapat memicu pengurangan domain tetangga.
+
+\begin{description}
+  \item[Node consistency (1-consistency):] semua nilai memenuhi unary constraint.
+  \item[Arc consistency (2-consistency):] untuk setiap nilai \(x\in D_X\), ada
+        nilai \(y\in D_Y\) yang memenuhi binary constraint \(C(X,Y)\).
+  \item[Path consistency (3-consistency):] setiap assignment konsisten untuk dua
+        variabel dapat diperluas secara konsisten ke variabel ketiga.
+  \item[\(k\)-consistency:] setiap assignment konsisten pada \(k-1\) variabel
+        dapat diperluas ke variabel ke-\(k\).
+\end{description}
+
+Domain kosong membuktikan kegagalan. Domain singleton memberi assignment paksa,
+tetapi local consistency tidak selalu cukup untuk memperoleh solusi lengkap.
+
+\subsection{Backtracking Search}
+
+Backtracking melakukan DFS pada partial assignments. Karena assignment bersifat
+komutatif, setiap level cukup memilih satu variabel, bukan semua permutasi urutan
+assignment. Solusi muncul pada kedalaman \(n\).
+
+Peningkatan efisiensi:
+
+\begin{enumerate}
+  \item \utama{MRV/fail-first}: pilih variabel dengan legal values paling sedikit;
+  \item \utama{Degree heuristic}: pecahkan tie dengan memilih variabel yang paling
+        banyak membatasi unassigned variables;
+  \item \utama{Least Constraining Value}: coba nilai yang menghapus paling sedikit
+        nilai dari domain variabel lain.
+\end{enumerate}
+
+Value ordering tidak berpengaruh bila semua solusi harus dienumerasi, tetapi
+berpengaruh besar saat cukup mencari satu solusi.
+
+\subsection{Interleaving Search dan Inference}
+
+\utama{Forward checking} memperbarui legal values unassigned variables yang
+bertetangga setelah assignment dan gagal jika suatu domain kosong. Ia hanya
+mempropagasi dari assigned variable.
+
+\utama{Maintaining Arc Consistency (MAC)} berulang kali memeriksa arc terdampak.
+Jika \(D_X\) kehilangan nilai, arc dari neighbors menuju \(X\) diperiksa kembali.
+MAC mendeteksi beberapa kegagalan lebih awal daripada forward checking, tetapi
+membutuhkan kerja inferensi lebih besar.
+
+\subsection{Local Search dan Min-Conflicts}
+
+Local search untuk CSP memakai complete assignments walaupun masih melanggar
+constraint. Pilih conflicted variable, lalu pilih nilai yang menghasilkan jumlah
+pelanggaran paling sedikit. Untuk N-Queens:
+
+\begin{itemize}
+  \item state: satu queen per kolom;
+  \item action: pindahkan queen dalam kolom;
+  \item evaluation \(h(n)\): jumlah serangan/constraint yang dilanggar;
+  \item goal: \(h(n)=0\).
+\end{itemize}
+
+\begin{cmt}{Peta Pemilihan Metode}
+Gunakan inference untuk memangkas domain, backtracking untuk membangun partial
+assignment secara sistematis, dan min-conflicts ketika complete-state local search
+sesuai dengan struktur masalah.
+\end{cmt}
+
+\tambahan{Aplikasi CSP} mencakup assignment, timetabling, transportation dan
+factory scheduling, serta product configuration.
+

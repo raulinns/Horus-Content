@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device"><diagram id="single-41" name="41 DIKW - Data Informasi Wisdom"><mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2" value="41 DIKW - Data Informasi Wisdom" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="25" width="1320" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="Sumber: Bab 1.4, hal. 13-14 | Ganti teks [dalam kurung] sesuai kasus." style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontStyle=0;fontColor=#667085;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="72" width="1320" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="Ke atas: value makin tinggi. Ke bawah: volume makin besar. Isi contoh yang saling berhubungan dalam satu domain." style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;fontSize=13;fontStyle=0;fontColor=#475467;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="890" width="1320" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="WISDOM&#10;Knowledge + experience&#10;[Bagaimana memperbaiki?]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;shape=trapezoid;direction=north;fillColor=#e8f0fe;spacing=14;fontSize=17;" parent="1" vertex="1">
+          <mxGeometry x="565.0" y="165" width="270" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="KNOWLEDGE&#10;Information + rules&#10;[Mengapa terjadi?]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;shape=trapezoid;direction=north;fillColor=#e8f5e9;spacing=14;fontSize=17;" parent="1" vertex="1">
+          <mxGeometry x="440.0" y="330" width="520" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="INFORMATION&#10;Data + context&#10;[Apa hasil ringkasnya?]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;shape=trapezoid;direction=north;fillColor=#fff3e0;spacing=14;fontSize=17;" parent="1" vertex="1">
+          <mxGeometry x="315.0" y="495" width="770" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="DATA&#10;[Fakta mentah / catatan transaksi]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;shape=trapezoid;direction=north;fillColor=#f3e5f5;spacing=14;fontSize=17;" parent="1" vertex="1">
+          <mxGeometry x="190.0" y="660" width="1020" height="165" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram></mxfile>

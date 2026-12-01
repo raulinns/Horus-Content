@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "order": {
+    "materials": [
+      "pengantar",
+      "timestamp-validation",
+      "multiversion-snapshot",
+      "recovery-system",
+      "database-security"
+    ],
+    "demos": [
+      "timestamp-ordering",
+      "validation-protocol",
+      "multiversion-timestamp",
+      "snapshot-isolation",
+      "log-recovery"
+    ]
+  }
+}

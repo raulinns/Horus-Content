@@ -1,0 +1,101 @@
+\section{Intelligent Agent}
+
+\subsection{Agent dan Environment}
+
+\begin{definition}{Agent}
+Entitas yang menerima \emph{percepts} dari environment melalui sensor dan
+memengaruhi environment melalui actuator. Agent komputasional diharapkan mampu
+bertindak otonom untuk memenuhi tujuan desainnya.
+\end{definition}
+
+\emph{Agent function} memetakan seluruh percept sequence ke action,
+\(f:P^*\rightarrow A\). Agent program adalah implementasi konkret fungsi itu.
+Pada vacuum world, percept dapat berupa lokasi dan status kotor; action berupa
+Left, Right, Suck, atau NoOp.
+
+\subsection{Rasionalitas}
+
+Untuk setiap percept sequence, rational agent memilih action yang diperkirakan
+memaksimalkan performance measure berdasarkan bukti, percept, dan built-in
+knowledge.
+
+\begin{itemize}
+  \item \utama{Rationality bukan omniscience}: agent dinilai berdasarkan informasi
+        yang tersedia, bukan fakta yang tidak diketahuinya.
+  \item \utama{Rationality bukan success}: hasil yang kebetulan baik tidak membuat
+        keputusan awal menjadi rasional.
+  \item \utama{Limited rationality}: lakukan yang terbaik di bawah keterbatasan
+        komputasi.
+\end{itemize}
+
+Planning memilih action dengan mempertimbangkan konsekuensi masa depan:
+menghasilkan beberapa urutan action, menyimulasikan hasilnya, menilai utility,
+lalu berkomitmen pada pilihan terbaik.
+
+\subsection{PEAS}
+
+PEAS digunakan untuk merumuskan task environment sebelum merancang agent.
+
+\begin{description}
+  \item[Performance measure:] ukuran keberhasilan objektif.
+  \item[Environment:] dunia tempat agent beroperasi.
+  \item[Actuators:] sarana agent melakukan action.
+  \item[Sensors:] sarana agent memperoleh percept.
+\end{description}
+
+Contoh automated taxi: performance mencakup aman, cepat, legal, nyaman, dan
+profit; environment meliputi jalan, kendaraan, pejalan kaki, dan penumpang;
+actuator mencakup kemudi, rem, gas, lampu sein, dan klakson; sensor mencakup
+kamera, sonar, speedometer, GPS, dan odometer.
+
+\subsection{Properti Task Environment}
+
+\begin{description}
+  \item[Fully vs. partially observable:] apakah sensor mengungkap state lengkap.
+  \item[Deterministic vs. stochastic:] apakah current state dan action menentukan
+        next state sepenuhnya.
+  \item[Episodic vs. sequential:] apakah keputusan kini memengaruhi keputusan mendatang.
+  \item[Static vs. dynamic:] apakah environment berubah ketika agent berpikir.
+        Semidynamic berarti environment tetap tetapi skor berubah oleh waktu.
+  \item[Discrete vs. continuous:] apakah percept, state, waktu, atau action memiliki
+        nilai terpisah yang terbatas.
+  \item[Single-agent vs. multiagent:] apakah agent lain memengaruhi outcome.
+  \item[Known vs. unknown:] apakah hukum transisi environment diketahui agent.
+\end{description}
+
+Real world umumnya partially observable, stochastic, sequential, dynamic,
+continuous, dan multiagent. Klasifikasi environment menentukan desain agent.
+
+\subsection{Tipe Agent Program}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|L{0.25\textwidth}|Y|}\hline
+\textbf{Tipe} & \textbf{Dasar pemilihan action} \\ \hline
+Simple reflex & Condition--action rule berdasarkan percept saat ini. \\
+Model-based reflex & Percept saat ini dan internal state/model environment. \\
+Goal-based & Konsekuensi action terhadap goal. \\
+Utility-based & Nilai utility untuk membandingkan outcome. \\
+Learning agent & Pengalaman dan feedback untuk memperbaiki performance. \\ \hline
+\end{tabularx}
+\end{table}
+
+Table-lookup agent tidak praktis karena tabel sangat besar, lama dibangun, dan
+tidak otonom. Pada learning agent, \emph{performance element} memilih action,
+\emph{critic} memberi feedback, \emph{learning element} memperbaiki performance
+element, dan \emph{problem generator} menyarankan pengalaman informatif.
+
+\subsection{Level Agent pada Wumpus World}
+
+\begin{itemize}
+  \item \utama{Problem-solving agent}: model state telah diketahui; agent mencari
+        path dari initial state ke goal.
+  \item \utama{Knowledge-based agent}: hanya memiliki premis dasar; percept baru
+        diinferensikan untuk memperoleh fakta baru.
+  \item \utama{Learning agent}: belum memiliki model atau premis memadai; pola
+        dipelajari dari pengalaman dan feedback.
+\end{itemize}
+
+\tambahan{AI agents vs. agentic AI} diperkenalkan sebagai taksonomi kontemporer,
+tetapi fondasi kuis tetap model agent, PEAS, environment, dan tipe agent.
+

@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device"><diagram id="single-0" name="00 MULAI DI SINI"><mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2" value="00 MULAI DI SINI" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="25" width="1320" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="Sumber: PDF Catatan UTS IF3141 Sistem Informasi, 120 halaman | Ganti teks [dalam kurung] sesuai kasus." style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontStyle=0;fontColor=#667085;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="72" width="1320" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="Template generik berdasarkan jenis diagram dalam catatan; bukan salinan seluruh contoh perusahaan. Pelengkap 68-74 dan IGOE/choreography hanya disebut di PDF, sehingga memakai kerangka dasar." style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;fontSize=13;fontStyle=0;fontColor=#475467;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="1290" width="1320" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="PAKAI DALAM 4 LANGKAH" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="60" y="155" width="1240" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="1. Buka file ini di draw.io / diagrams.net melalui File → Open From → Device.&#10;2. Pilih tab sesuai jenis diagram; klik kanan tab → Duplicate agar template asli tersimpan.&#10;3. Klik dua kali shape / label panah lalu ganti teks [placeholder] sesuai soal.&#10;4. Hapus cabang yang tidak dipakai, tambah task dengan duplikasi, lalu sambungkan konektor." style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=#eef4ff;align=left;verticalAlign=middle;fontSize=20;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="60" y="225" width="1250" height="225" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="PILIH TAB SESUAI KEBUTUHAN" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="60" y="485" width="1240" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="Kebutuhan" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#dbeafe;spacing=10;align=left;verticalAlign=middle;fontSize=13;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="60" y="555" width="1010" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" value="Nomor tab" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#dbeafe;spacing=10;align=left;verticalAlign=middle;fontSize=13;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="1070" y="555" width="250" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" value="Proses bisnis / BPMN / flowchart / IDEF0" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#ffffff;spacing=10;align=left;verticalAlign=middle;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="60" y="625" width="1010" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" value="01-23" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#ffffff;spacing=10;align=left;verticalAlign=middle;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="1070" y="625" width="250" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" value="BMC, organisasi, RACI, value chain, SWOT, Five Forces, issue tree, Eisenhower" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#f8fafc;spacing=10;align=left;verticalAlign=middle;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="60" y="695" width="1010" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" value="24-38" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#f8fafc;spacing=10;align=left;verticalAlign=middle;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="1070" y="695" width="250" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" value="Konsep SI, data, manajemen, Mintzberg, produksi, strategi" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#ffffff;spacing=10;align=left;verticalAlign=middle;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="60" y="765" width="1010" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" value="39-59" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#ffffff;spacing=10;align=left;verticalAlign=middle;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="1070" y="765" width="250" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" value="Lifecycle, SDLC, RE" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#f8fafc;spacing=10;align=left;verticalAlign=middle;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="60" y="835" width="1010" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" value="60-67" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#f8fafc;spacing=10;align=left;verticalAlign=middle;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="1070" y="835" width="250" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" value="Model yang hanya disebut: use case, ERD, DFD, class, state, sequence, component" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#ffffff;spacing=10;align=left;verticalAlign=middle;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="60" y="905" width="1010" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" value="68-74" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#ffffff;spacing=10;align=left;verticalAlign=middle;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="1070" y="905" width="250" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" value="Lingkaran produksi, soft skills, keuangan, market research, digital marketing, R&amp;D" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#f8fafc;spacing=10;align=left;verticalAlign=middle;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="60" y="975" width="1010" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" value="75-82" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#f8fafc;spacing=10;align=left;verticalAlign=middle;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="1070" y="975" width="250" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" value="CEK CEPAT BPMN&#10;• Lane = peran di dalam satu pool. Pihak luar = pool terpisah.&#10;• Garis penuh antar-lane satu pool; garis putus-putus pesan antar-pool.&#10;• XOR pilih satu; AND semua cabang; OR satu atau lebih.&#10;• Task: kata kerja + objek. Gateway keputusan: pertanyaan + label cabang." style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=16;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="60" y="1080" width="1250" height="180" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram></mxfile>

@@ -1,0 +1,1672 @@
+﻿Pengantar Database + Performance Tuning
+1. Yang bukan merupakan komponen fungsional sistem basis data adalah:
+Storage manager
+Query processor
+Transaction manager
+Disk processor
+
+
+2. Yang merupakan tugas storage manager adalah: 
+Berinteraksi dengan OS file manager
+Menyimpan, mendapatkan, dan memperbaharui data secara efisien
+Mengeksekusi perintah low-level yang di-generate oleh DML compiler
+Memastikan basis data selalu dalam keadaan konsisten
+
+
+3. Yang merupakan komponen yang terdapat dalam query processor: 
+DDL interpreter
+DML compiler
+Query evaluation engine
+Authorization and integrity manager
+
+
+4. Yang benar terkait transaksi:
+Transaksi berisi satu buah operasi yang menjalankan fungsi logic dari aplikasi berbasis data
+Concurrency control manager bertugas untuk mengendalikan interaksi antar transaksi konkuren
+Transaction manager memastikan basis data selalu dalam keadaan konsisten
+Transaksi adalah kumpulan operasi yang digunakan untuk menjalankan suatu fungsi logic dari aplikasi berbasis data
+
+
+5. Mana sajakah pasangan jenis arsitektur database dan definisinya yang tepat.
+Centralized database: Terdapat satu pusat penyimpanan data, yang berjalan di atas sebuah sistem komputer tunggal yang tidak berinteraksi dengan sistem komputer lain
+Client-server: terdapat satu server penyimpan data yang melayani banyak client
+Parallel databases: Data tersebar di beberapa mesin (sering disebut site atau node)
+Distributed databases: Sistem terdiri atas banyak prosesor dan banyak disk yang terhubung melalui jaringan interkoneksi yang cepat
+
+
+6. Mana sajakah yang bukan merupakan fungsi Database Administrator: 
+Mendefinisikan skema basis data
+Melakukan maintenance rutin terhadap basis data, misalnya melakukan back-up rutin
+Memberikan hak akses terhadap data kepada pengguna
+Mengembangkan aplikasi yang mengakses basis data
+
+
+7. Mana sajakah yang tepat terkait database performance tuning: 
+Peningkatan kinerja basis data dilakukan menyesuaikan berbagai parameter and pilihan desain basis data
+Peningkatan kinerja basis data ditujukan untuk menurunkan throughput dan meningkatkan contention
+Prosedur umum dalam database performance tuning adalah dengan mengidentifikasi bottleneck pada sistem dan menghapusnya
+Peningkatan kinerja basis data ditargetkan untuk meminimalkan I/O disk karena biasanya I/O mendominasi potensi terjadinya bottleneck pada sistem.
+
+
+8. Basis data dapat diperbaiki pada berbagai level, yaitu:
+Higher level database design
+Database system parameter
+Database user
+Hardware
+
+
+9. Mana sajakah yang termasuk teknik perbaikan kinerja basis data pada higher level database design.
+Menambahkan indeks di suatu kolom di sebuah tabel
+Mengubah setting parameter DBMS
+Melakukan perubahan skema dengan cara mendekomposisi tabel secara vertikal maupun horizontal.
+Mengganti CPU dengan CPU berkinerja lebih tinggi.
+
+
+10. Berikut dapat mempengaruhi kinerja basis data, kecuali:
+Kinerja CPU
+Penentuan autorisasi pengguna
+Query ke basis data yang digunakan pada aplikasi
+Skema basis data
+
+
+11. Pernyataan yang tepat terkait meningkatkan kinerja basis data dengan indeks adalah
+Indeks mendukung operasi join, sorting, searching data
+Indeks tidak memengaruhi operasi perubahan (insert/update/delete) data
+Indeks sebaiknya diterapkan pada semua kolom di sebuah tabel
+Sebaiknya sebuah tabel hanya punya 1 indeks karena jika ada lebih dari 1 indeks pada sebuah tabel, kinerja basis data akan menurun
+
+
+12. Perbaikan kinerja basis data dengan cara memperbaiki skema dapat dilakukan dengan teknik yang mana saja?
+
+
+
+
+Horizontal/vertical splitting sebuah tabel
+Denormalisasi sebuah tabel dari skema BCNF menjadi 2NF
+Melakukan duplikasi sebuah tabel untuk kolom-kolom tertentu
+Menambahkan indeks pada kolom tertentu di sebuah tabel
+
+
+13. Mana sajakah pernyataan yang tepat terkait perbaikan kinerja basis data berikut.
+Memperbaiki kinerja basis data dapat dilakukan dengan menulis query SQL yang memiliki kinerja lebih baik dari yang lain.
+Optimizer hints adalah salah satu teknik yang digunakan oleh DBMS untuk melakukan optimisasi query basis data.
+Tuning terhadap transaksi dapat dilakukan dengan cara mengubah single transaction menjadi mini-batch transactions yang masing-masing  menjalankan bagian update tertentu.
+Database performance benchmarks dapat digunakan untuk membandingkan kinerja berbagai sistem basis data dalam pemenuhan terhadap standar. 
+
+
+14. Pernyataan yang tidak tepat terkait hardware tuning adalah: 
+Banyaknya operasi I/O per transaksi dapat dikurangi dengan menambah data yang di-buffer di memori. 
+Menurut five-minute rule, data yang diakses setiap 400 detik atau kurang layak utk di-buffer di memory. 
+Pada one-minute rule, data yang diakses secara sekuensial sekali atau lebih dalam 1 menit seharusnya di-buffer di memory 
+Five-minute rule tidak berubah, misalnya menjadi 1 hour rule atau 1 second rule, untuk random access, bahkan sampai pada tahun 2017
+
+
+15. Pernyataan yang tepat terkait RAID adalah:
+RAID terdiri atas sejumlah disk yang masing-masing akan mengandung data yang sama sehingga dapat menyediakan view dari sebuah single-disk.
+Bit-level stripping atau block-level stripping digunakan untuk membagi data pada berbagai disk dalam RAID sehingga dapat meningkatkan kecepatan transfer.
+Model RAID yang saat ini tersedia di pasaran antara lain adalah RAID 0, 1, 2, 3, 4, 5, 10. 
+RAID memungkinkan kehandalan sistem yang tinggi karena dimungkinkan menyimpan data secara redundan di lebih dari 1 disk, sehingga jika 1 disk fail, disk lain masih dapat menggantikan perannya.
+
+
+16. Pernyataan yang tepat terkait RAID 1 dan RAID 5 adalah:
+RAID 5 lebih disarankan digunakan jika jarang ada operasi write dan jumlah data sangat besar.
+
+
+RAID 5 lebih disarankan jika banyak operasi write dengan jumlah data tidak terlalu besar.
+Jika suatu aplikasi membutuhkan operasi read sebanyak r per detik dan operasi write sebanyak w per detik, maka RAID 1 membutuhkan operasi I/O sebanyak r+2w per detik.
+Jika suatu aplikasi membutuhkan operasi read sebanyak r per detik dan operasi write sebanyak w per detik, maka RAID 1 membutuhkan operasi I/O sebanyak r+4w per detik.
+
+
+
+
+17. Indexing
+1. Yang mana sajakah pernyataan yang benar: 
+Search key pada primary index selalu merupakan primary key.
+Index file adalah file berisi record index yang terdiri atas search key dan pointer.
+Kegunaan index adalah untuk mendukung akses yang efisien ke data.
+Jika data pada suatu atribut tabel yang diberi index diubah, maka index file tidak akan berubah.
+File index biasanya berukuran lebih kecil dari file data yang di-index.
+
+
+2. Primary index dan secondary index adalah tipe dari… 
+Ordered index
+Unordered index
+Linear index
+Relative search index
+Multi table clustering index
+
+
+3. Parameter yang dapat digunakan untuk mengevaluasi kinerja index adalah… 
+Waktu yang dibutuhkan untuk pengaksesan data 
+Waktu yang dibutuhkan untuk menambahkan data 
+Waktu yang dibutuhkan untuk menghapus data 
+Space overhead 
+Jumlah record yang disimpan
+
+
+4. Manakah dari pernyataan berikut ini yang benar...
+Sparse index files memiliki maintenance overhead untuk proses insert dan delete yang lebih sedikit dibanding dengan dense index 
+Sparse index files membutuhkan space yang lebih sedikit dibanding dengan dense index 
+Sparse indkasi records dibandingkan dengan dense index 
+Sparse index files membutuhkan waktu yang relative lebih banyak dalam menemukan lokasi records dibandingkan dengan dense index 
+Tidak ada kelebihan dari sparse index files dibandingkan dengan dense index
+
+
+5. Index dengan search key terurut dengan cara yang berbeda dengan urutan sekuensial fisik dari file adalah… 
+Ternary index 
+Secondary index 
+Primary index 
+Non-clustered index 
+Unary index
+
+
+
+
+ex files membutuhkan waktu yang lebih relative sedikit dalam menemukan loDiketahui B+-tree index sebagai berikut:
+  
+
+Berapa banyak jumlah nodes minimum (termasuk root node ) yang perlu dilewati untuk menjawab query “Carilah semua record yang memiliki search key lebih besar atau sama dengan 75 dan kurang dari 105”.
+
+
+78 -> 60 -> 69 -> [69 74] (blm) -> 78 -> [83 88] -> 90 -> [ 96 105] = 8
+
+
+6. Berikut ini adalah nilai search-key dari sebuah file.
+(17, 3, 2, 11, 19, 7, 29, 23, 31, 5)
+
+
+Buatlah B+-tree indeks untuk file di atas dengan jumlah pointer dalam 1 node adalah 5. Asumsikan bahwa awalnya pohon kosong. 
+
+
+Insert 17, 3, 2, 11
+[ 2 | 3 | 11 | 17 ]
+
+
+Insert 19
+[ 2 | 3 | 11 | 17 | 19 ] -> [ 2 | 3 | 11 ]     [ 17 | 19 ]
+
+
+              [ 17 ]
+             /      \
+ [ 2 | 3 | 11 ]    [ 17 | 19 ]
+
+
+Insert 7
+              [ 17 ]
+             /      \
+[ 2 | 3 | 7 | 11 ] [ 17 | 19 ]
+
+
+Insert 29
+           [ 17 ]
+          /      \
+[2|3|7|11]       [17|19|29]
+
+
+
+
+
+
+Insert 23
+           [ 17 ]
+          /      \
+[2|3|7|11]     [17|19|23|29]
+
+
+Insert 31
+
+
+[17 | 19 | 23 | 29 | 31] -> [17 | 19 | 23]     [29 | 31]
+
+
+                    [ 17 | 29 ]
+                  /      |       \
+      [2|3|7|11]   [17|19|23]   [29|31]
+
+
+
+
+Insert 5
+[2 | 3 | 5 | 7 | 11] -> [2 | 3 | 5] [7 | 11]
+
+
+                      [ 7 | 17 | 29 ]
+                   /     |        |      \
+                  /      |        |       \
+           [2|3|5]   [7|11]   [17|19|23]  [29|31]
+
+
+
+
+
+
+Buatlah struktur hash index untuk file tersebut jika fungsi hash h(x) = x mod 8, dan bucket dapat menyimpan 3 records.
+
+
+Key        Perhitungan        Bucket
+17        17 mod 8 = 1        1
+3        3 mod 8 = 3        3
+2        2 mod 8 = 2        2
+11        11 mod 8 = 3        3
+19        19 mod 8 = 3        3
+7        7 mod 8 = 7        7
+29        29 mod 8 = 5        5
+23        23 mod 8 = 7        7
+31        31 mod 8 = 7        7
+5        5 mod 8 = 5        5
+
+
+0 : -
+1 : 17
+2 : 2
+3 : 3, 11, 19
+4 : -
+5 : 29, 5
+6 : -
+7 : 7, 23, 31
+
+
+
+
+
+
+
+
+Schema & Index Tuning
+Berdasarkan hasil analisis terhadap workload sistem yang telah berjalan dan data yang ada di basis data, diperoleh fakta berikut ini.
+
+
+  
+
+* Terdapat 10.000 record pada SUPPLIER, 12.000 pada PRODUCT, 1.500.000 pada SUPPLY, dan 100 pada PRODUCT_CATEGORY.
+* 90% akses terhadap produk selalu membutuhkan nama kategori dari produk tersebut.
+* 80% akses terhadap supply hanya mengakses data pesanan dari supplier yang belum diterima saja. Setiap saat, rata-rata hanya ada 20.000 hingga 30.000 pesanan dari supplier yang belum diterima. Pesanan yang belum diterima ditandai dengan atribut RECEIVEDATE pada suatu baris data pesanan di tabel SUPPLY bernilai NULL.
+* Atribut Alamat, Kota, dan Rating dari supplier hanya diakses setiap awal bulan, pada saat akan membuat laporan kegiatan pada bulan sebelumnya. Atribut Balance sering sekali berubah, yaitu setiap kali ada pesanan ke supplier tersebut.
+* Pencarian data supplier dan product sangat sering dilakukan berdasarkan nama.
+* Untuk memenuhi kebutuhan dari pihak eksekutif, query untuk mendapatkan total harga terhutang dari seluruh pesanan yang belum diterima, baik per supplier maupun per tanggal pesanan, sering dijalankan.
+Tugas Anda:
+Berikan usulan schema tuning untuk meningkatkan kinerja sistem basis data di atas, termasuk kemungkinan untuk memanfaatkan materialized view dan kebutuhan akan indeks. Indeks yang tidak perlu dituliskan adalah indeks yang berkaitan dengan primary key. Untuk setiap usulan:
+* Tuliskan jenis tuning-nya dan jelaskan.
+* Tuliskan skema baru yang dihasilkan (jika ada).
+* Tuliskan kebutuhan proses tambahan di basis data untuk tetap menjaga konsistensi data (jika ada).
+* Jika perlu index, tuliskan dengan jelas relasi dan atribut indeks dan jenis indeks yang dibutuhkan.
+* Untuk setiap materialized view yang Anda usulkan, tuliskan perintah create view untuk mendapatkannya.
+Di akhir jawaban, tuliskan kembali seluruh skema basis data final yang Anda usulkan, termasuk skema materialized view (jika ada).
+
+
+
+
+________________
+
+
+1. Vertical Partitioning pada SUPPLIER
+Melakukan vertical partitioning pada tabel SUPPLIER. Atribut SADDRESS, SCITY, dan RATING hanya diakses pada awal bulan, sedangkan SNAME dan terutama BALANCE sering diakses atau diubah. Dengan memisahkan atribut yang jarang digunakan, ukuran record yang digunakan untuk transaksi sehari-hari menjadi lebih kecil sehingga akses dan perubahan BALANCE lebih efisien.
+
+
+Penambahan dan penghapusan supplier harus dilakukan pada kedua tabel dalam satu transaksi. Hubungan antara SUPPLIER_MAIN dan SUPPLIER_DETAIL harus selalu satu-ke-satu berdasarkan SID.
+
+
+Schema baru:
+SUPPLIER_MAIN(
+    SID,
+    SNAME,
+    BALANCE
+)
+PK: SID
+
+
+SUPPLIER_DETAIL(
+    SID,
+    SADDRESS,
+    SCITY,
+    RATING
+)
+PK: SID
+FK: SID -> SUPPLIER_MAIN.SID
+
+
+Karena pencarian supplier sering berdasarkan nama, indeks yang diperlukan yaitu:
+Relasi  : SUPPLIER_MAIN
+Atribut : SNAME
+Jenis   : Secondary B+-Tree Index
+
+
+CREATE INDEX IDX_SUPPLIER_SNAME
+ON SUPPLIER_MAIN(SNAME);
+
+
+________________
+
+
+2. Materialized View untuk PRODUCT dan PRODUCT_CATEGORY
+Melakukan materialisasi hasil join antara PRODUCT dan PRODUCT_CATEGORY. Sebanyak 90% akses terhadap produk membutuhkan CNAME, sehingga melakukan join berulang kali tidak efisien. Materialized view dapat menyimpan hasil join yang sering digunakan tersebut.
+
+
+MV_PRODUCT_CATEGORY(
+    PID,
+    PNAME,
+    CID,
+    CNAME,
+    WEIGHT
+)
+
+
+CREATE MATERIALIZED VIEW MV_PRODUCT_CATEGORY AS
+SELECT
+    P.PID,
+    P.PNAME,
+    P.CID,
+    C.CNAME,
+    P.WEIGHT
+FROM PRODUCT P
+JOIN PRODUCT_CATEGORY C
+    ON P.CID = C.CID;
+REFRESH MATERIALIZED VIEW MV_PRODUCT_CATEGORY;
+
+
+Karena produk sangat sering dicari berdasarkan nama, ditambahkan indeks.
+Relasi  : MV_PRODUCT_CATEGORY
+Atribut : PNAME
+Jenis   : Secondary B+-Tree Index
+
+
+CREATE INDEX IDX_MV_PRODUCT_PNAME
+ON MV_PRODUCT_CATEGORY(PNAME);
+
+
+
+
+
+
+________________
+
+
+3. Horizontal Partitioning pada SUPPLY
+Dari 1.500.000 record, hanya sekitar 20.000–30.000 record yang RECEIVEDATE IS NULL, sementara 80% akses terhadap SUPPLY hanya membutuhkan pesanan tersebut.
+
+
+SUPPLY_PENDING(
+    ORDERDATE,
+    PID,
+    SID,
+    QUANTITY,
+    PRICE
+)
+PK: (ORDERDATE, PID, SID)
+
+
+SUPPLY_RECEIVED(
+    ORDERDATE,
+    PID,
+    SID,
+    QUANTITY,
+    PRICE,
+    RECEIVEDATE
+)
+PK: (ORDERDATE, PID, SID)
+
+
+Saat pesanan dibuat, data dimasukkan ke SUPPLY_PENDING. Ketika barang diterima, record harus dipindahkan dari SUPPLY_PENDING ke SUPPLY_RECEIVED dalam satu transaksi.
+        
+BEGIN;
+
+
+INSERT INTO SUPPLY_RECEIVED
+    (ORDERDATE, PID, SID, QUANTITY, PRICE, RECEIVEDATE)
+SELECT
+    ORDERDATE, PID, SID, QUANTITY, PRICE, CURRENT_DATE
+FROM SUPPLY_PENDING
+WHERE ORDERDATE = ?
+  AND PID = ?
+  AND SID = ?;
+
+
+DELETE FROM SUPPLY_PENDING
+WHERE ORDERDATE = ?
+  AND PID = ?
+  AND SID = ?;
+
+
+COMMIT;
+
+
+        Pending supply butuh indeks tambahan:
+        Relasi  : SUPPLY_PENDING
+Atribut : (SID, ORDERDATE)
+Jenis   : Secondary Composite B+-Tree Index
+        
+        CREATE INDEX IDX_SUPPLY_PENDING_SID_DATE
+ON SUPPLY_PENDING(SID, ORDERDATE);
+
+
+
+
+________________
+
+
+4. Materialized View Total Utang per Supplier
+Melakukan precomputation/agregasi menggunakan materialized view. Query eksekutif untuk menghitung total harga pesanan yang belum diterima per supplier sering dijalankan. Daripada menghitung SUM(QUANTITY * PRICE) dari seluruh pesanan pending setiap kali, hasil agregasi disimpan sebelumnya.
+
+
+MV_OUTSTANDING_BY_SUPPLIER(
+    SID,
+    TOTAL_OUTSTANDING
+)
+
+
+CREATE MATERIALIZED VIEW MV_OUTSTANDING_BY_SUPPLIER AS
+SELECT
+    SID,
+    SUM(QUANTITY * PRICE) AS TOTAL_OUTSTANDING
+FROM SUPPLY_PENDING
+GROUP BY SID;
+
+
+Materialized view harus diupdate ketika terdapat pesanan baru, pesanan diterima, dan ketika QUANTITY, PRICE, atau SID berubah.
+
+
+
+
+________________
+
+
+5. Materialized View Total Utang per Tanggal Pesanan
+Membuat materialized view untuk query eksekutif yang sering menghitung total harga terhutang berdasarkan ORDERDATE.
+
+
+MV_OUTSTANDING_BY_DATE(
+    ORDERDATE,
+    TOTAL_OUTSTANDING
+)
+
+
+CREATE MATERIALIZED VIEW MV_OUTSTANDING_BY_DATE AS
+SELECT
+    ORDERDATE,
+    SUM(QUANTITY * PRICE) AS TOTAL_OUTSTANDING
+FROM SUPPLY_PENDING
+GROUP BY ORDERDATE;
+
+
+Materialized view harus diperbarui ketika terjadi insert, delete, atau perubahan ORDERDATE, QUANTITY, dan PRICE pada SUPPLY_PENDING.
+________________
+
+
+Schema Final
+
+
+SUPPLIER_MAIN(SID, SNAME, BALANCE)
+PK: SID
+
+
+
+
+SUPPLIER_DETAIL( SID, SADDRESS, SCITY, RATING )
+PK: SID
+FK: SID -> SUPPLIER_MAIN.SID
+
+
+
+
+PRODUCT(PID, PNAME, CID, WEIGHT )
+PK: PID
+FK: CID -> PRODUCT_CATEGORY.CID
+
+
+
+
+PRODUCT_CATEGORY( CID, CNAME, DESCRIPTION )
+PK: CID
+
+
+
+
+SUPPLY_PENDING( ORDERDATE, PID, SID, QUANTITY, PRICE )
+PK: (ORDERDATE, PID, SID)
+FK: PID -> PRODUCT.PID
+FK: SID -> SUPPLIER_MAIN.SID
+
+
+
+
+SUPPLY_RECEIVED( ORDERDATE, PID, SID, QUANTITY, PRICE, RECEIVEDATE)
+PK: (ORDERDATE, PID, SID)
+FK: PID -> PRODUCT.PID
+FK: SID -> SUPPLIER_MAIN.SID
+
+
+MV_PRODUCT_CATEGORY( PID, PNAME, CID, CNAME, WEIGHT)
+
+
+MV_OUTSTANDING_BY_SUPPLIER(SID, TOTAL_OUTSTANDING)
+
+
+MV_OUTSTANDING_BY_DATE(ORDERDATE, TOTAL_OUTSTANDING)
+Query Processing
+Diketahui relasi dalam skema basisdata relasional sebuah tempat persewaan buku sebagai berikut (yang digaris bawah adalah primary key).
+
+
+  
+
+Asumsikan:
+* Relasi Pelanggan terdiri atas 10000 tuple yang tersimpan dalam 1000 blok.
+* Relasi Buku terdiri atas 50000 tuple yang tersimpan dalam 5000 blok.
+* Relasi Peminjaman terdiri atas 300000 tuple yang tersimpan dalam 15000 blok.
+* Ada 500 orang penulis buku berbeda.
+* Umur pelanggan bervariasi antara 7 s.d. 24 tahun.
+* Distribusi seragam (uniform) pada nilai atribut penulis dan umur.
+Diasumsikan ukuran tuple hasil join antara relasi Buku dan Peminjaman adalah 2 kali ukuran tuple relasi Peminjaman.
+ 
+Diketahui query dalam aljabar relasional sebagai berikut.
+  
+
+Tuliskan sebuah evaluation plan untuk query tersebut dan estimasikan cost untuk menjalankan plan tersebut. Estimasi pula jumlah tuple yang akan dihasilkan.
+ 
+Format penulisan jawaban dalam bentuk tabel sbb:
+  
+
+Asumsi lain:
+* Mekanisme evaluasi ekspresi adalah pipeline (kec. dibutuhkan materialisasi)
+* Asumsikan worst case scenario untuk operasi join jika dibutuhkan, yaitu hanya tersedia memori cukup untuk menampung 1 blok dari setiap relasi
+________________
+  
+
+  
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+Query Optimization
+Diketahui relasi dalam skema basisdata relasional sebuah tempat persewaan buku sebagai berikut (yang digaris bawah adalah primary key).
+  
+Asumsikan:
+   * Relasi Pelanggan terdiri atas 10000 tuple yang tersimpan dalam 1000 blok.
+   * Relasi Buku terdiri atas 50000 tuple yang tersimpan dalam 5000 blok.
+   * Relasi Peminjaman terdiri atas 300000 tuple yang tersimpan dalam 15000 blok.
+   * Ada 500 orang penulis buku berbeda.
+   * Umur pelanggan bervariasi antara 7 s.d. 24 tahun.
+   * Distribusi seragam (uniform) pada nilai atribut penulis dan umur.
+   * Ukuran tuple hasil join antara relasi Buku dan Peminjaman adalah 2 kali ukuran tuple relasi Peminjaman.
+   * Terdapat primary index dengan key penulis pada relasi Buku, dengan kedalaman index = 2.
+   * Terdapat secondary index dengan key bid pada relasi Peminjaman, dengan kedalaman index = 3. 
+Diketahui query dalam aljabar relasional sebagai berikut.
+  
+
+   * Tuliskan sebuah evaluation plan yang memanfaatkan dua index yang disebutkan di atas untuk query tersebut dan estimasikan cost untuk menjalankan plan tersebut. Estimasi pula jumlah tuple yang akan dihasilkan.
+   * Tuliskan sebuah ekspresi aljabar relasional yang ekivalen dengan ekspresi tersebut (dengan menerapkan sejumlah equivalence rules) dan kemudian tuliskan sebuah evaluation plan berdasarkan ekspresi baru yang dihasilkan serta estimasikan cost untuk plan tersebut. Evaluation plan yang dibuat dapat menggunakan/tidak menggunakan index yang tersedia.
+
+
+
+
+
+
+
+
+SQL Performance Tuning
+Diketahui skema basis data sebuah aplikasi peminjaman buku online sebagai berikut. Yang diberi garis bawah adalah atribut primary key dan atribut yang dicetak miring merupakan foreign key reference yang mengacu ke atribut primary key dengan nama yang sama di tabel lain.
+
+
+  
+
+ 
+Sebuah query SQL digunakan untuk mendapatkan informasi peminjaman buku-buku Andrea Hirata pada tahun 2010 atau pada tahun 2020. Informasi yang diperlukan adalah nama pelanggan, alamat, tanggal pinjam, dan biaya.
+ 
+SELECT  *
+FROM    Pelanggan, Buku, Peminjaman 
+WHERE  Pelanggan.pid = Peminjaman.pid
+AND           Buku.bid = Peminjaman.bid
+AND           Buku.penulis LIKE “%Andrea%”
+AND           (YEAR(tanggal) = 2010 OR YEAR(tanggal) = 2020) 
+ 
+Berikut beberapa informasi terkait:
+   * Relasi Pelanggan terdiri atas 1.000 tuple.
+   * Relasi Buku terdiri atas 5.000 tuple.
+   * Relasi Peminjaman terdiri dari 100.000 tuple.
+   * Transaksi peminjaman buku dimulai dari tahun 2001 s.d. 2020, tapi data antara tahun 2015 s.d. 2020 jauh lebih banyak dari data tahun 2001 s.d. 2014 karena perusahaan berkembang pesat pada saat itu.
+   * Terdapat hash index pada nama penulis di tabel Buku.
+ 
+Tuliskan dan jelaskan saran-saran SQL Performance Tuning untuk memperbaiki kinerja query SQL di atas. Di akhir jawaban, tuliskan query SQL final berdasarkan semua saran yang Anda berikan. 
+
+
+________________
+
+
+   1. Hindari penggunaan SELECT * karena query hanya membutuhkan nama pelanggan, alamat, tanggal peminjaman, dan biaya
+   2. Ubah kondisi Buku.penulis LIKE '%Andrea%' menjadi Buku.penulis = 'Andrea Hirata', karena menggunakan hash index yang cocok dengan equality.
+   3. Hindari penggunaan fungsi YEAR() pada atribut Peminjaman.tanggal. Penggunaan fungsi terhadap kolom dapat menyebabkan index pada kolom tersebut tidak dapat dimanfaatkan secara langsung, dan ganti dengan selection menggunakan range.
+   4. Gunakan explicit JOIN daripada implicit join melalui FROM Pelanggan, Buku, Peminjaman.
+   5. Pastikan atribut yang digunakan untuk operasi JOIN memiliki index yang sesuai.
+   6. Untuk mendukung filtering berdasarkan buku dan tanggal peminjaman, dapat digunakan B-tree index pada Peminjaman.tanggal.
+
+
+Query Final:
+
+
+SELECT
+Pelanggan.nama,
+Pelanggan.alamat,
+Peminjaman.tanggal,
+Peminjaman.biaya
+FROM Buku
+INNER JOIN Peminjaman
+ON Buku.bid = Peminjaman.bid
+INNER JOIN Pelanggan
+ON Pelanggan.pid = Peminjaman.pid
+WHERE Buku.penulis = 'Andrea Hirata'
+AND (
+(Peminjaman.tanggal >= '2010-01-01'
+AND Peminjaman.tanggal < '2011-01-01')
+OR
+(Peminjaman.tanggal >= '2020-01-01'
+AND Peminjaman.tanggal < '2021-01-01')
+);
+Transactions
+   1. Terpenuhinya seluruh properti dari transaksi (ACID Property) merupakan tanggung jawab DBMS sepenuhnya.
+true
+false
+
+
+
+
+   2. Properti transaksi mana yang dideskripsikan oleh kalimat berikut ini?
+Semua perubahan yang dilakukan terhadap basis data oleh sebuah transaksi yang commit harus bertahan di basis data dan tidak boleh hilang seandainya terjadi kegagalan sistem
+   1. Atomicity
+   2. Consistency
+   3. Isolation
+   4. Durability
+
+
+
+
+   3. Properti isolation dari transaksi pada basis data memberikan kesan seolah-olah hanya ada 1 transaksi yang berjalan di dalam sistem meskipun pada saat itu ada sejumlah transaksi yang sedang berjalan secara bersama-sama
+True
+
+
+   4. Diketahui schedule transaksi sebagai berikut. 
+ 
+	T1
+	T2
+	1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+	read(X)
+X := X – 100
+write(X)
+ 
+ 
+ 
+ 
+read(Y)
+Y := Y + 100
+write(Y) 
+	 
+ 
+ 
+read(X)
+temp := X * 0.2
+X := X – temp
+write(X)
+ 
+ 
+ 
+read(Y)
+Y := Y + temp
+write(Y)
+	 
+Jika pada kondisi awal nilai X = 1000 dan Y = 2000 serta kondisi konsisten dinyatakan sebagai X + Y = 3000, manakah pernyataan yang benar terkait schedule konkuren di atas?
+   1. Schedule di atas tidak menjaga konsistensi basis data.
+   2. Schedule di atas conflict equivalent dengan schedule serial T1 -> T2.
+   3. Schedule di atas conflict equivalent dengan schedule serial T2 -> T1.
+   4. Schedule di atas tidak conflict serializable.
+
+
+   5. Diberikan 2 transaksi berikut ini:
+ 
+T1:
+	read(A);
+	T2:
+	read(B);
+	 
+	read(B);
+	 
+	read(A);
+	 
+	if A=0 then B := B+1;
+	 
+	if B=0 then A := A+1;
+	 
+	write(B);
+	 
+	write(A)
+	
+
+
+
+Consistency requirement yang harus dipenuhi adalah A=0 or B=0, dengan nilai awal A = B = 0 (sebelum kedua transaksi dijalankan).
+
+
+   1. Perlihatkan bahwa setiap eksekusi serial dari kedua transaksi tersebut akan selalu menjaga konsistensi basis data.
+
+
+T1 → T2:
+a. T1 = Baca A, lalu baca B, karena nilai awal A dan B adalah 0 maka proses if A=0 bernilai true sehingga B ditambah 1. Lalu write B
+b. T2 = Baca B, lalu baca A, karena nilai B sudah bernilai 1, maka proses if B=0 itu bernilai false sehingga A tetap bernilai 0. Lalu write A.
+eksekusi serial ini menjaga konsistensi basis data karena consistency requirement nya adalah nilai A atau B adalah 0. Begitu juga kalau dibalik T2 → T1
+
+
+   2. Berikan satu contoh schedule eksekusi konkuren kedua transaksi tersebut yang tidak serializable. Jelaskan jawaban Anda.
+
+
+Berikut adalah proses  konkuren kedua transaksi (urutan mulai dari pertama):
+T1: read(A) → A=0
+T2: read(B) → B=0
+T1: read(B) → B=0
+T2: read(A) → A=0
+T1: if A=0 then B := B+1; → sementara A=0, B=1
+T2: if B=0 then A := A+1; → sementara A=1, B=0
+T1: write B → nilai di database B=1
+T2: write A → nilai di database A=1
+Karena kedua transaksi mengakses data yang sama dan ada operasi write sehingga hasilnya tidak memenuhi consistency requirement. Kedua transaksi mengakses nilai awal A dan B sehingga kedua kondisi if bernilai true. Ini yang menyebabkan tidak serializable.
+
+
+   3. Apakah dimungkinkan eksekusi konkuren kedua transaksi tersebut menghasilkan serializable schedule?
+
+
+Tidak mungkin. Operasi pertama tiap transaksi akan konflik dengan operasi terakhir transaksi lawannya. Supaya hasilnya sama dengan serial, misal T1 → T2 maka write B di T1 harus lebih dahulu dibandingkan read B di T2. Dimana write B merupakan operasi terakhir dari T1, sehingga sama saja dengan serial bukan konkuren.
+Transactions 2
+   1. Berikut ini adalah schedule hasil eksekusi 3 buah transaksi secara konkuren. Pada schedule Ry(A) dan Wy(A) menyatakan operasi yang dilakukan oleh transaksi Ty terhadap item data A, Cy menyatakan commit transaksi Ty.
+
+
+R1(X); R3(Y); R3(X); W3(Y); R2(Y); R1(Y); W3(X); R2(X); C1; C2; C3;
+
+
+Sebutkan apakah schedule tersebut: serializable, recoverable, dan cascadeless dan jelaskan.
+
+
+Cek Serializable:
+
+
+Konflik:
+R1(X) → W3(X) => T1 → T3
+W3(X) → R2(X) => T3 → T2
+W3(Y) → R2(Y) => T3 → T2
+W3(Y) → R1(Y) => T3 → T1
+
+
+Terlihat ada siklus T1 → T3 → T1, sehingga schedule tidak conflict serializable
+
+
+
+
+Cek Recoverable dan Cascadeless
+
+
+Terdapat
+W3(Y) → R2(Y) berarti T2 membaca nilai Y hasil W3
+W3(Y) → R1(Y) berarti T1 membaca nilai Y hasil W3
+W3(X) → R2(X) berarti T2 membaca nilai X hasil W3
+
+
+Urutan commit C1, C2, C3, padahal T1 dan T2 membaca data dari T3, sehingga schedule tidak recoverable.
+Commit C3 tidak terjadi sebelum R2(Y), R1(Y), dan R2(X), sehingga schedule tidak cascadeless.
+	
+
+
+
+   2. Berikut ini adalah schedule hasil eksekusi 3 buah transaksi secara konkuren. Pada schedule Ry(A) dan Wy(A) menyatakan operasi yang dilakukan oleh transaksi Ty terhadap item data A, Cy menyatakan commit transaksi Ty.
+
+
+R1(X); R2(Z); R1(Z); R3(X); R3(Y); W1(X); C1; W3(Y); C3; R2(Y); W2(Z); W2(Y); C2;
+
+
+Sebutkan apakah schedule tersebut: serializable, recoverable, dan cascadeless dan jelaskan.
+
+
+
+
+Cek Serializable
+
+
+R3(X) → W1(X) => T3 → T1
+R1(Z) → W2(Z) => T1 → T2
+R3(Y) → W2(Y) => T3 → T2
+W3(Y) → R2(Y) => T3 → T2
+W3(Y) → W2(Y) => T3 → T2
+
+
+Tidak terdapat siklus, sehingga schedule conflict serializable.
+
+
+W3(Y) → R2(Y) berarti T2 membaca nilai Y hasil penulisan T3 dan C3 dicommit sebelum R2 dan sebelum C2 pula, sehingga schedule recoverable dan cascadeless
+	
+
+
+
+   3. Berikut ini adalah schedule hasil eksekusi 3 buah transaksi secara konkuren. Pada schedule Ry(A) dan Wy(A) menyatakan operasi yang dilakukan oleh transaksi Ty terhadap item data A, Cy menyatakan commit transaksi Ty.
+
+
+R1(X); R2(Z); R1(Z); R3(X); R3(Y); W1(X); W3(Y); R2(Y); W2(Z); W2(Y); C1; C2; C3;
+
+
+Sebutkan apakah schedule tersebut: serializable, recoverable, dan cascadeless dan jelaskan.
+
+
+Cek Serializable
+
+
+R3(X) → W1(X) => T3 → T1
+R1(Z) → W2(Z) => T1 → T2
+R3(Y) → W2(Y) => T3 → T2
+W3(Y) → R2(Y) => T3 → T2
+W3(Y) → W2(Y) => T3 → T2
+
+
+Tidak ada siklus sehingga schedule conflict serializable.
+
+
+W3(Y) → R2(Y) berarti T2 membaca nilai Y berdasarkan nilai write dari T3. Sedangkan, C2 lebih dahulu dibandingkan C3 dan R2, sehingga schedule tidak recoverable dan tidak cascadeless
+	
+
+
+
+   4. Berikut ini adalah schedule hasil eksekusi 2 buah transaksi secara konkuren. Pada schedule Ry(A) dan Wy(A) menyatakan operasi yang dilakukan oleh transaksi Ty terhadap item data A, Cy menyatakan commit transaksi Ty.
+
+
+R1(Z); W1(Y); R2(Y); W2(X); W1(X); W2(X); C1; C2;
+
+
+
+
+Sebutkan apakah schedule tersebut: serializable, recoverable, dan cascadeless dan jelaskan.
+
+
+Cek Serializable:
+
+
+W1(Y) → R2(Y) => T1 → T2
+W2(X) → W1(X) => T2 → T1
+W1(X) → W2(X) => T1 → T2
+
+
+Terdapat siklus T1 → T2 → T1, sehingga schedule tidak serializable.
+
+
+
+
+Cek Recoverable dan Cascadeless
+
+
+W1(Y) → R2(Y) berarti T2 membaca hasil dari T1 dan T1 dicommit sebelum T2, sehingga schedule recoverable
+
+
+Namun, T1 tidak dicommit sebelum R2, sehingga schedule tidak cascadeless
+	
+
+
+
+   5. Di antara masalah yang harus dicegah saat eksekusi transaksi adalah: (1) dirty read, (2) lost update, (3) transaction failure, dan (4) inconsistent database state. Apabila dua transaksi T1 dan T2 yang berjalan secara konkuren dan melakukan perubahan terhadap item data yang sama dieksekusi tanpa menggunakan mekanisme kontrol konkurensi, maka masalah yang dapat muncul adalah:
+
+
+   1. (1), (2), dan (3)
+   2. (3) dan (4)
+   3. (1) dan (2)
+   4. (1), (2), dan (4)
+
+
+   6. Pernyataan tentang level konsistensi yang didefinisikan pada SQL-92 berikut ini benar, kecuali:
+
+
+   1. Serializable: seluruh transaksi dijalankan secara serial untuk memastikan terjaganya properti isolation.
+   2. Repeatable read: hanya data yang sudah committed yang dapat dibaca dan hasil pembacaan sebuah item selalu sama. Memungkinkan terjadinya phantom phenomena.
+   3. Read committed: hanya data yang sudah committed yang dapat dibaca. Jika sebuah item data dibaca beberapa kali, nilai yang diperoleh mungkin tidak sama.
+   4. Read uncommitted: data yang belum committed tetap boleh dibaca. 
+
+
+
+
+Concurrency Control
+   1. Consider the following two transactions:
+  
+
+
+
+Add lock and unlock instructions to both transactions so that they follow the two-phase locking protocol.
+Can the execution of these two transactions result in a deadlock?
+
+
+T1
+SL1(A)
+R1(A)
+XL1(B)
+R1(B)
+B := B + 0.1*A
+W1(B)
+UL1(A)
+UL1(B)
+	T2
+SL2(B)
+R2(B)
+XL2(A)
+R2(A)
+A := A - 0.05*B
+W2(A)
+UL2(B)
+UL2(A)
+	
+
+Iya, terjadi deadlock:
+- T1 menunggu XL(B), tetapi B masih dikunci oleh T2 dengan SL(B).
+- T2 menunggu XL(A), tetapi A masih dikunci oleh T1 dengan SL(A).
+- Keduanya tidak dapat melepaskan lock karena belum menyelesaikan growing phase dan masih membutuhkan lock baru.
+Terdapat siklus T1 → T2 → T1 yang menunjukkan deadlock.
+
+
+
+
+   2. Is the following schedule a two-phase locking (2PL) schedule (legal under 2PL protocol)? Explain.
+
+
+  R1(A); R2(A); R3(B); W1(A); R2(C); R2(B); W2(B); W1(C);
+
+
+Tidak legal:
+R1(A) memerlukan setidaknya SL1(A).
+R2(A) memerlukan SL2(A), yang kompatibel dengan SL1(A).
+W1(A) memerlukan XL1(A). Agar diberikan, T2 harus terlebih dahulu melepaskan SL2(A).
+Namun, T2 masih akan menjalankan R2(C), R2(B), dan W2(B). Untuk itu, T2 masih memerlukan lock pada C dan B.
+Jika T2 melepaskan SL2(A) sebelum memperoleh seluruh lock yang dibutuhkan, T2 telah memasuki shrinking phase sehingga tidak boleh mengambil lock baru.
+Dengan demikian, terjadi pelanggaran terhadap aturan 2PL.
+
+
+
+
+   3. Instructions from T1, T2, and T3 arrive in the following order.
+
+
+R1(A); R2(A); R3(B); W1(A); R2(C); R2(B); C3; W2(B); C2; W1(C); C1;
+
+
+What is the final schedule if the 2-phase locking with automatic acquisition of locks is implemented by CC Manager?
+
+
+Dengan automatic acquisition of locks, sistem memberikan SL ketika transaksi membaca dan XL ketika menulis. Jika transaksi sudah memiliki SL dan ingin menulis item yang sama, sistem melakukan upgrade ke XL.
+
+
+No.
+	Operasi
+	Keterangan
+	1
+	SL1(A); R1(A)
+	T1 membaca A
+	2
+	SL2(A); R2(A)
+	T2 boleh membaca A karena SL kompatibel
+	3
+	SL3(B); R3(B)
+	T3 membaca B
+	4
+	Upgrade XL1(A)
+	WAIT, karena T2 masih memegang SL(A)
+	5
+	SL2(C); R2(C)
+	T2 membaca C
+	6
+	SL2(B); R2(B)
+	T2 membaca B
+	7
+	C3; UL3(B)
+	T3 commit dan melepas B
+	8
+	Upgrade XL2(B); W2(B)
+	Upgrade berhasil
+	9
+	C2; UL2(A,C,B)
+	T2 commit dan melepas seluruh lock
+	10
+	Upgrade XL1(A); W1(A)
+	T1 dapat melanjutkan penulisan A
+	11
+	XL1(C); W1(C)
+	T1 menulis C
+	12
+	C1; UL1(A,C)
+	T1 commit dan melepas lock
+	
+
+R/W/C only:
+R1(A); R2(A); R3(B);
+R2(C); R2(B); C3;
+W2(B); C2; W1(A);
+W1(C); C1;
+	
+
+Ketika W1(A) diajukan, T1 belum dapat melakukan upgrade dari SL(A) menjadi XL(A), karena T2 masih memegang SL(A). Oleh karena itu, T1 menunggu.
+
+
+Sementara T1 menunggu, T2 dan T3 dapat melanjutkan eksekusi. Setelah C3, lock T3 pada B dilepas. T2 kemudian dapat menulis B dan melakukan commit.
+Setelah C2, lock T2 pada A dilepas sehingga T1 dapat melanjutkan W1(A), kemudian W1(C), dan akhirnya commit.
+
+
+Kesimpulan: Schedule berhasil diselesaikan tanpa deadlock. T1 menunggu T2, tetapi T2 tidak menunggu T1 sehingga tidak terbentuk siklus pada wait-for graph.
+
+
+
+
+   4. Instructions from T1, T2, and T3 arrive in the following order.
+
+
+R1(A); R2(A); R3(B); W1(A); R2(C); R2(B); C3; W2(B); C2; W1(C); C1;
+
+
+What is the final schedule if the 2-phase locking with automatic acquisition of locks with
+   1. wait-die deadlock prevention scheme
+   2. wound-wait deadlock prevention scheme
+is implemented by CC Manager?  Assume that Timestamp (T1,T2,T3)=(1,2,3)
+
+
+   1. wait-die prevention
+Di awal:
+SL1(A); R1(A);
+SL2(A); R2(A);
+SL3(B); R3(B);
+
+
+Saat T1 meminta upgrade menjadi XL(A), lock tersebut belum dapat diberikan karena T2 masih memegang SL(A).
+Karena TS(T1) = 1 dan TS(T2) = 2, T1 lebih tua daripada T2. Berdasarkan wait-die, T1 diperbolehkan menunggu T2.
+
+
+T2 lanjut eksekusi:
+SL2(C); R2(C);
+SL2(B); R2(B);
+C3; UL3(B);
+Upgrade XL2(B); W2(B);
+C2; UL2(A,C,B);
+	
+
+Setelah T2 commit, T1 memperoleh XL(A) dan melanjutkan eksekusi
+R1(A); R2(A); R3(B);
+R2(C); R2(B); C3;
+W2(B); C2; W1(A);
+W1(C); C1;
+	
+
+   2. wound-wait
+Di awal:
+SL1(A); R1(A);
+SL2(A); R2(A);
+SL3(B); R3(B);
+
+
+Saat T1 meminta upgrade menjadi XL(A), terjadi konflik dengan SL(A) yang dimiliki T2.
+Karena T1 lebih tua daripada T2, T1 akan melakukan wound terhadap T2, sehingga: 
+ABORT2
+UL2(A)
+Upgrade XL1(A)
+W1(A)
+	T2 dibatalkan dan lock miliknya dilepaskan. T1 kemudian berhasil melakukan upgrade dan menulis A.
+Selanjutnya, T3 melakukan commit sehingga lock B dilepaskan. T1 meneruskan operasi W1(C), lalu commit.
+Setelah T1 selesai, T2 dapat dijalankan kembali menggunakan timestamp aslinya.
+
+
+R1(A); R2(A); R3(B);
+ABORT2; W1(A); C3;
+W1(C); C1;
+R2(A); R2(C); R2(B);
+W2(B); C2;
+	
+
+T2 mengalami rollback karena T1 merupakan transaksi yang lebih tua. Setelah T1 menyelesaikan pekerjaannya, T2 mengulangi seluruh operasi sejak awal, bukan hanya operasi yang sebelumnya terhenti.
+Dalam kedua metode, transaksi yang di-restart tetap menggunakan timestamp semula sesuai PPT. Waktu restart aktual dapat bergantung pada kebijakan penjadwalan sistem; schedule di atas menggunakan asumsi restart setelah T1 selesai.
+
+
+
+
+
+
+
+
+   5. Berikut ini adalah urutan kedatangan operasi-operasi dari 3 buah transaksi yang berjalan secara konkuren ke Transaction Manager. Ry(A) dan Wy(A) menyatakan operasi yang dilakukan oleh transaksi Ty terhadap item data A, Cy menyatakan commit transaksi Ty.
+
+
+
+
+R1(X); W2(X); W2(Y); W3(Y); W1(X); C1; C2; C3;
+Apabila protokol konkurensi yang digunakan adalah two phase locking, tuliskan schedule yang dihasilkan dari eksekusi urutan operasi di atas. Schedule harus memuat urutan pemberian lock (termasuk jenis lock yang diperoleh – SL atau XL), eksekusi operasi (R atau W atau C), dan pembebasan lock (UL). Beri penjelasan untuk jawaban Anda.
+
+
+Asumsikan bahwa lock diminta saat pertama kali transaksi akan mengakses sebuah item data, dengan jenis lock yang disesuaikan berdasarkan keperluan akses item tersebut oleh transaksi (exclusive lock jika nilainya akan diubah oleh transaksi atau shared lock jika tidak akan diubah).
+
+
+Secara umum transaction manager akan memproses operasi berdasarkan urutan kedatangan. Namun, jika sebuah transaksi sedang terblok (karena menunggu lock), semua operasi dari transaksi tersebut yang diterima oleh transaction manager akan diantrikan hingga transaksi bisa jalan kembali. Transaction manager akan melanjutkan eksekusi operasi berikutnya yang diterima. Pada saat sebuah transaksi yang tadinya terblok dapat berjalan kembali, semua operasi transaksi tersebut yang berada di antrian akan mendapat prioritas untuk dieksekusi sebelum transaction manager kembali melayani operasi berikutnya yang diterima.
+
+
+
+
+Penentuan jenis lock:
+- T1 membutuhkan XL(X) karena T1 akan melakukan W1(X).
+- T2 membutuhkan XL(X) dan XL(Y) karena akan menulis kedua item tersebut.
+- T3 membutuhkan XL(Y) karena akan melakukan W3(Y).
+Langkah
+	Operasi
+	Penjelasan
+	1
+	XL1(X); R1(X)
+	T1 memperoleh XL(X) karena nantinya menulis X
+	2
+	XL2(X) → WAIT
+	T2 terblokir karena X masih dikunci T1
+	3
+	W2(Y) → QUEUED
+	Operasi T2 berikutnya masuk antrean
+	4
+	XL3(Y); W3(Y)
+	T3 memperoleh XL(Y) dan menulis Y
+	5
+	W1(X)
+	T1 menulis X dengan lock yang sudah dimiliki
+	6
+	C1; UL1(X)
+	T1 commit dan melepaskan lock X
+	7
+	XL2(X); W2(X)
+	T2 memperoleh X dan menjalankan operasi tertunda
+	8
+	XL2(Y) → WAIT
+	T2 kembali terblokir karena Y masih dikunci T3
+	9
+	C2 → QUEUED
+	Commit T2 belum boleh dieksekusi
+	10
+	C3; UL3(Y)
+	T3 commit dan melepaskan lock Y
+	11
+	XL2(Y); W2(Y)
+	T2 memperoleh Y dan menjalankan operasi tertunda
+	12
+	C2; UL2(X); UL2(Y)
+	T2 commit dan melepaskan selursuh lock
+	
+
+Schedule akhir:
+XL1(X); R1(X);
+XL3(Y); W3(Y);
+W1(X); C1; UL1(X);
+XL2(X); W2(X);
+C3; UL3(Y);
+XL2(Y); W2(Y);
+C2; UL2(X); UL2(Y);
+	
+
+Schedule dengan queue:
+
+
+XL1(X);
+R1(X);
+
+
+XL2(X); WAIT2(X);
+QUEUE: W2(Y);
+
+
+XL3(Y);
+W3(Y);
+
+
+W1(X);
+C1;
+UL1(X);
+
+
+GRANT XL2(X);
+W2(X);
+
+
+XL2(Y); WAIT2(Y);
+QUEUE: C2;
+
+
+C3;
+UL3(Y);
+
+
+GRANT XL2(Y);
+W2(Y);
+C2;
+UL2(X);
+UL2(Y);
+	
+
+
+
+
+
+   6. Diberikan 2 (dua) buah transaksi berikut ini.
+
+
+T1: SL(E);  R(E); XL(F);  R(F);  XL(G); R(G);  W(F);  W(G); UL(F);  UL(G);
+T2: SL(G);  R(G); SL(F);  R(F);  XL(E); R(E);  W(E);  UL(G); UL(F);  UL(E);
+
+
+   1. Perlihatkan sebuah contoh schedule konkuren dari eksekusi kedua transaksi tersebut dengan menggunakan protokol two phase locking yang memiliki kondisi deadlock. Perlihatkan wait-for graph pada saat terjadi deadlock.
+
+
+Langkah
+	Operasi
+	Status
+	1
+	SL1(E)
+	Granted
+	2
+	R1(E)
+	Executed
+	3
+	SL2(G)
+	Granted
+	4
+	R2(G)
+	Executed
+	5
+	XL1(F)
+	Granted
+	6
+	R1(F)
+	Executed
+	7
+	SL2(F)
+	WAIT, karena T1 memegang XL(F)
+	8
+	XL1(G)
+	WAIT, karena T2 memegang SL(G)
+	
+
+Deadlock Schedule:
+SL1(E); R1(E);
+SL2(G); R2(G);
+XL1(F); R1(F);
+SL2(F); WAIT2(F);
+XL1(G); WAIT1(G);
+	
+
+T1 telah memegang SL(E) dan XL(F). Ketika T2 mencoba memperoleh SL(F), permintaan tersebut ditolak sementara karena T1 sudah memegang XL(F). Dengan demikian, T2 harus menunggu T1.
+
+
+Selanjutnya, T1 mencoba memperoleh XL(G). Namun, T2 masih memegang SL(G), sehingga T1 juga harus menunggu T2.
+Kondisi tersebut membentuk siklus ketergantungan antartransaksi.
+
+
+- T1 → T2: T1 menunggu XL(G) yang terhalang SL(G) milik T2.
+- T2 → T1: T2 menunggu SL(F) yang terhalang XL(F) milik T1.
+
+
+Terbentuk siklus T1 → T2 → T1. Berdasarkan materi Deadlock Detection pada PPT halaman 24, adanya cycle pada wait-for graph menunjukkan bahwa sistem berada dalam kondisi deadlock.
+Kesimpulan: Schedule tersebut mengalami deadlock karena T1 dan T2 saling menunggu lock yang dimiliki transaksi lainnya.
+
+
+   2. Jelaskan proses deadlock recovery yang dapat dilakukan pada kondisi deadlock pada poin a.
+Proses recovery:
+   1. Sistem mendeteksi siklus T1 → T2 → T1 pada wait-for graph.
+   2. Sistem memilih T2 sebagai victim berdasarkan biaya rollback, progres transaksi, atau pertimbangan lainnya.
+   3. T2 di-abort dan perubahan yang belum di-commit dibatalkan.
+   4. Seluruh lock yang dimiliki T2 dilepaskan, termasuk SL(G).
+   5. T1 dapat memperoleh XL(G) dan melanjutkan eksekusinya.
+   6. Setelah T1 selesai, T2 dapat dijalankan kembali dari awal.
+Recovery
+ABORT2;
+UL2(G);
+
+
+GRANT XL1(G);
+R1(G);
+W1(F);
+W1(G);
+UL1(F);
+UL1(G);
+UL1(E);
+	
+
+SL2(G); R2(G);
+SL2(F); R2(F);
+XL2(E); R2(E);
+W2(E);
+UL2(G);
+UL2(F);
+UL2(E);
+	
+
+
+
+   3. Dengan menggunakan schedule yang Anda hasilkan pada poin a, jelaskan 2 (dua) strategi deadlock prevention yang dapat dilakukan sehingga dapat mencegah terjadinya deadlock.
+Strategi 1: Pre-Declaration of Locks
+Jika T1 lebih dahulu berhasil memperoleh seluruh lock yang dibutuhkan, T2 harus menunggu sampai lock yang dibutuhkannya tersedia.
+T2 tidak diperbolehkan menjalankan sebagian operasi sambil memegang lock yang nantinya dapat menyebabkan saling menunggu.
+
+
+contoh:
+T1 memperoleh seluruh lock E, F, G.
+T1 menjalankan operasi.
+T1 selesai dan melepaskan seluruh lock.
+
+
+T2 memperoleh seluruh lock G, F, E.
+T2 menjalankan operasi.
+T2 selesai dan melepaskan seluruh lock.
+	
+
+Dengan cara ini, transaksi tidak memegang sebagian lock sambil menunggu lock lain yang dipegang transaksi berbeda. Akibatnya, kondisi circular wait dapat dicegah.
+Kekurangannya adalah konkurensi dapat berkurang karena sebuah transaksi harus menunggu semua lock tersedia sebelum mulai melakukan operasi.
+
+
+Strategi 2: Lock Ordering
+
+
+Misalnya, ditentukan urutan global: E → F → G
+Dengan demikian, semua transaksi yang membutuhkan beberapa item harus meminta lock sesuai urutan tersebut, meskipun urutan pembacaan atau penulisan awalnya berbeda.
+
+
+Contoh urutan pengambilan lock:
+T1:
+SL(E) → XL(F) → XL(G)
+
+
+T2:
+XL(E) → SL(F) → SL(G)
+	
+
+T2 tidak boleh terlebih dahulu mengambil lock pada G lalu meminta F dan E, seperti pada urutan aslinya. Permintaan lock harus disusun kembali agar mengikuti urutan global.
+Dengan aturan tersebut, circular wait tidak akan terbentuk karena seluruh transaksi mengikuti arah pengambilan lock yang sama.
+Kekurangannya adalah sistem perlu menentukan urutan lock yang konsisten untuk seluruh transaksi, dan transaksi mungkin harus memperoleh lock lebih awal daripada waktu akses datanya.
+
+
+Pre-declaration mencegah deadlock dengan mewajibkan seluruh lock diperoleh sebelum transaksi berjalan, sedangkan lock ordering mencegah deadlock dengan mewajibkan seluruh transaksi mengikuti urutan pengambilan lock yang sama.
+Concurrency Control 2
+   1. Diberikan 2 (dua) buah transaksi berikut ini.
+
+
+T1: R(E);  R(F); R(G);  W(F);  W(G);
+T2: R(G);  R(F); R(E);  W(E); 
+
+
+Tuliskan instruksi lock dan unlock pada kedua transaksi tersebut sehingga mengikuti TreeProtocol dengan partial ordering terhadap item berikut ini. Urutan perintah read dan write diasumsikan tidak berubah.
+  
+
+T1
+	T2
+	XL1(A);
+XL1(B);
+
+
+XL1(E);
+R1(E);
+UL1(E);
+
+
+XL1(F);
+R1(F);
+
+
+XL1(D);
+XL1(G);
+R1(G);
+
+
+W1(F);
+W1(G);
+
+
+UL1(G);
+UL1(D);
+UL1(F);
+UL1(B);
+UL1(A);
+	XL2(A);
+XL2(B);
+
+
+XL2(D);
+XL2(G);
+R2(G);
+UL2(G);
+UL2(D);
+
+
+XL2(F);
+R2(F);
+UL2(F);
+
+
+XL2(E);
+R2(E);
+W2(E);
+
+
+UL2(E);
+UL2(B);
+UL2(A);
+	
+
+
+
+
+
+T1
+T1 memperoleh XL(A) sebagai lock pertama. Kemudian XL(B) diperoleh karena A masih dikunci.
+Untuk membaca E, T1 memperoleh XL(E) melalui B. Setelah R1(E) selesai, lock E dapat dilepaskan karena tidak digunakan lagi.
+Selanjutnya, T1 memperoleh XL(F) dan menjalankan R1(F). Lock F harus dipertahankan karena transaksi masih akan menjalankan W1(F).
+Untuk mengakses G, T1 harus memperoleh XL(D) terlebih dahulu, karena D merupakan parent G. Setelah memperoleh XL(G), transaksi menjalankan R1(G).
+Terakhir, T1 menjalankan W1(F) dan W1(G), kemudian melepaskan lock yang tersisa.
+
+
+Kesimpulan: T1 memenuhi Tree Protocol karena setiap lock setelah lock pertama diperoleh melalui parent yang masih dikunci. Node yang sudah dilepaskan tidak dikunci kembali.
+        
+        T2
+T2 terlebih dahulu memperoleh XL(A), XL(B), dan XL(D), kemudian XL(G) untuk menjalankan R2(G).
+Setelah G selesai dibaca, lock G dan D dapat dilepaskan karena tidak dibutuhkan lagi. B tetap dikunci agar T2 masih dapat memperoleh lock pada node F dan E.
+T2 kemudian memperoleh XL(F), menjalankan R2(F), dan melepaskan lock F.
+Selanjutnya, T2 memperoleh XL(E) melalui B, menjalankan R2(E) dan W2(E), kemudian melepaskan seluruh lock yang tersisa.
+
+
+Kesimpulan: T2 juga memenuhi Tree Protocol. Meskipun ada unlock sebelum seluruh transaksi selesai, hal tersebut diperbolehkan dalam Tree Protocol selama setiap lock baru diperoleh melalui parent yang masih dikunci dan tidak ada node yang dikunci ulang.
+
+
+   2. Hirarki granularitas item pada sebuah basis data didefinisikan sebagai berikut.
+  
+
+   1. Apabila T1 sedang melakukan penulisan untuk ra2 dan rb1, tuliskan daftar lock yang dimiliki oleh T1. Apakah pada saat ini T2 dapat melakukan penulisan untuk rb3? Tuliskan daftar lock yang diperoleh T2 hingga berhasil melakukan operasinya atau harus menunggu lock
+
+
+Lock yang dimiliki T1:
+Karena T1 menulis dua record berbeda yang berada dalam area A1, T1 memerlukan Exclusive Lock pada masing-masing record serta Intention Exclusive Lock pada seluruh ancestor-nya.
+IX1(DB);
+IX1(A1);
+
+
+IX1(Fa);
+X1(ra2);
+
+
+IX1(Fb);
+X1(rb1);
+	   * IX(DB): menunjukkan bahwa T1 akan mengunci bagian database pada tingkat lebih rendah.
+   * IX(A1): menunjukkan bahwa T1 akan melakukan penulisan pada record dalam area A1.
+   * IX(Fa) dan X(ra2): memungkinkan T1 menulis ra2.
+   * IX(Fb) dan X(rb1): memungkinkan T1 menulis rb1.
+
+
+Apakah T2 dapat menulis rb3?
+T2 bisa menulis rb3 karena rb3 merupakan record yang berbeda dari rb1, meskipun keduanya berada pada file Fb.
+
+
+IX2(DB);
+IX2(A1);
+IX2(Fb);
+X2(rb3);
+W2(rb3);
+	Kesimpulan: T2 dapat langsung menulis rb3 tanpa menunggu T1. IX lock pada ancestor dapat dimiliki beberapa transaksi secara bersamaan, sedangkan Exclusive Lock pada record berbeda tidak saling bertentangan.
+
+
+
+
+   2. Apabila T1 sedang melakukan pembacaan untuk hampir semua record pada file Fb dan melakukan penulisan untuk rb3 dan rb4, tuliskan daftar lock yang dimiliki oleh T1. Apakah pada saat ini T2 dapat melakukan pembacaan untuk rb1? Bagaimana dengan T3 yang ingin melakukan penulisan terhadap rb5? Tuliskan daftar lock yang diperoleh T2 dan T3 hingga berhasil melakukan operasinya atau harus menunggu lock.
+                
+Daftar lock yang dimiliki T1:
+Karena T1 membaca hampir seluruh record dalam file Fb dan menulis sebagian record di dalamnya, jenis lock yang sesuai adalah SIX pada Fb, yaitu Shared and Intention Exclusive.
+SIX memungkinkan T1 membaca seluruh record pada Fb secara implisit, sekaligus memperoleh X lock secara eksplisit pada record tertentu.
+
+
+IX1(DB);
+IX1(A1);
+SIX1(Fb);
+
+
+X1(rb3);
+X1(rb4);
+	   * IX(DB) dan IX(A1) diperlukan karena T1 akan memperoleh lock eksklusif pada tingkat lebih rendah.
+   * SIX(Fb) memungkinkan pembacaan seluruh isi Fb, sekaligus menunjukkan niat menulis beberapa record di bawahnya.
+   * X(rb3) dan X(rb4) diperlukan untuk melakukan penulisan terhadap masing-masing record.
+T1 tidak perlu memperoleh S lock secara eksplisit pada seluruh record lain karena SIX(Fb) telah memberikan hak baca secara implisit.
+                
+                Apakah T2 dapat membaca rb1?
+Dapat, untuk membaca satu record, T2 membutuhkan IS pada ancestor dan S pada record tujuan.
+
+
+IS2(DB);
+IS2(A1);
+IS2(Fb);
+S2(rb1);
+R2(rb1);
+	
+
+Node
+	Lock T1
+	Permintaan T2
+	Hasil
+	DB
+	IX
+	IS
+	Kompatibel
+	A1
+	IX
+	IS
+	Kompatibel
+	Fb
+	SIX
+	IS
+	Kompatibel
+	rb1
+	Shared implisit dari T1
+	S
+	Kompatibel
+	Pada node Fb, IS milik T2 kompatibel dengan SIX milik T1 sesuai matriks pada PPT halaman 10.
+T2 dapat membaca rb1 karena pembacaan bersama diperbolehkan. T1 juga tidak memegang Exclusive Lock pada rb1.
+Kesimpulan: T2 berhasil membaca rb1 tanpa harus menunggu T1.
+
+
+
+
+                Apakah T3 dapat menulis rb5?
+                Tidak, T3 harus menunggu.
+Untuk menulis rb5, T3 membutuhkan:
+
+
+IX3(DB);
+IX3(A1);
+IX3(Fb);  → WAIT
+X3(rb5);  → Belum dapat diminta
+	
+
+
+
+Node
+	Lock T1
+	Permintaan T3
+	Hasil
+	DB
+	IX
+	IX
+	Kompatibel
+	A1
+	IX
+	IX
+	Kompatibel
+	Fb
+	SIX
+	IX
+	Tidak kompatibel
+	rb5
+	Shared implisit dari T1
+	X
+	Belum dapat diberikan
+	
+
+T3 berhasil memperoleh IX pada DB dan A1 karena IX kompatibel dengan IX.
+Namun, T3 tidak dapat memperoleh IX(Fb) karena T1 masih memegang SIX(Fb). Berdasarkan compatibility matrix, SIX tidak kompatibel dengan IX.
+Walaupun T1 hanya menulis rb3 dan rb4, SIX pada Fb berarti T1 juga memiliki hak baca terhadap seluruh record file tersebut. Oleh karena itu, T3 tidak boleh memperoleh Exclusive Lock pada rb5 selama SIX(Fb) masih dipegang T1.
+Kesimpulan: T3 harus menunggu sampai T1 melepaskan SIX(Fb), baru dapat memperoleh IX(Fb) dan X(rb5).
+
+
+
+
+   3. Apabila T1 sedang melakukan operasi seperti pada soal b, apakah pada saat ini T2 dapat melakukan pembacaan untuk seluruh record pada Fb? Tuliskan daftar lock yang diperoleh T2 hingga berhasil melakukan operasinya atau harus menunggu lock.
+T2 tidak dapat langsung membaca seluruh record Fb menggunakan Shared Lock pada tingkat file karena T1 sedang memegang SIX(Fb).
+
+
+Permintaan T1
+	Permintaan T2
+	IX1(DB);
+IX1(A1);
+SIX1(Fb);
+X1(rb3);
+X1(rb4);
+	IS2(DB);
+IS2(A1);
+S2(Fb); → WAIT
+
+
+	
+
+Node
+	Lock T1
+	Permintaan T2
+	Hasil
+	DB
+	IX
+	IS
+	Kompatibel
+	A1
+	IX
+	IS
+	Kompatibel
+	Fb
+	SIX
+	S
+	Tidak kompatibel
+	SIX(Fb) menunjukkan bahwa T1 sedang membaca seluruh file Fb dan berpotensi melakukan perubahan pada record tertentu di bawahnya. 
+
+
+Dalam kasus ini, T1 memang memegang X(rb3) dan X(rb4).
+Sementara itu, S(Fb) berarti T2 ingin membaca seluruh isi file tersebut, termasuk rb3 dan rb4.
+
+
+Apabila S(Fb) langsung diberikan, T2 akan memperoleh hak membaca record yang sedang dikunci secara eksklusif oleh T1. Hal tersebut melanggar kompatibilitas lock.
+
+
+Karena itu, permintaan S(Fb) harus menunggu sampai SIX(Fb) dilepaskan.

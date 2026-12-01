@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "phase": "complete",
+  "previous_phase": null,
+  "project": {
+    "course_name": "Sistem Paralel dan Terdistribusi",
+    "course_code": "IF3130",
+    "course_short_name": "SisParTer",
+    "exam_type": "UTS",
+    "entrypoint": "UTS-IF3130-SisParTer.tex",
+    "output_pdf": "UTS-IF3130-SisParTer.pdf",
+    "profile": "/home/raulin/.agents/skills/catatan-ujian/PROFILE.md"
+  },
+  "artifacts": {
+    "lecturer_outline": "OUTLINE.md#outline-dosen",
+    "formal_outline": "OUTLINE.md#outline-formal",
+    "traceability": "OUTLINE_TRACEABILITY.md",
+    "manifest": "MANIFEST_CAKUPAN.md",
+    "supporting_sources": "SOURCES_SUPPORTING.md"
+  },
+  "active_material": null,
+  "completed_materials": [
+    {
+      "id": "01-konsep-dasar-komputasi-paralel",
+      "title": "Konsep Dasar Komputasi Paralel",
+      "section": "section/01-konsep-dasar-komputasi-paralel.tex",
+      "source": "../../Materi/01-Konsep-Dasar-Komputasi -Paralel.pdf.pdf",
+      "completed_at": "2026-10-09T08:21:06+07:00"
+    }
+  ],
+  "outline_approval": {
+    "status": "approved",
+    "evidence": "Pengguna menyatakan: 'Outline disetujui, lanjutkan jadi catatan lengkap'.",
+    "decided_at": "2026-10-09T08:14:34+07:00"
+  },
+  "sources": [
+    {
+      "path": "../../Materi/01-Konsep-Dasar-Komputasi -Paralel.pdf.pdf",
+      "sha256": "sha256:bcd531e266c740b8a9dc3eac4273f5288493ab25e03f9867d5996f9891d3959c",
+      "size_bytes": 2430432,
+      "modified_at": "2026-09-29T04:58:13.914764+00:00",
+      "media_type": "application/pdf",
+      "read_status": "verified_text_and_visual",
+      "page_count": 55,
+      "scope_pages": "2-54",
+      "notes": "Halaman judul menyebut IF3230; metadata internal PDF menyebut IF3291. Kode proyek mengikuti instruksi pengguna: IF3130."
+    }
+  ],
+  "visuals": [
+    {
+      "id": "data-vs-task-parallelism",
+      "path": "figures/data-vs-task-parallelism.pdf",
+      "kind": "redrawn",
+      "source_type": "deterministic",
+      "source": "figures/src/data-vs-task-parallelism.dot",
+      "based_on": "slide 41-47",
+      "caption": "Perbedaan pembagian data dan pembagian task pada analogi pemeriksaan ujian.",
+      "content_verified": true,
+      "content_verified_at": "2026-10-09T08:21:06+07:00",
+      "layout_verified": true,
+      "layout_verified_at": "2026-10-09T08:21:06+07:00"
+    },
+    {
+      "id": "tree-reduction",
+      "path": "figures/tree-reduction.pdf",
+      "kind": "redrawn",
+      "source_type": "deterministic",
+      "source": "figures/src/tree-reduction.dot",
+      "based_on": "slide 35-40, dengan koreksi aritmetika dari data slide 31",
+      "caption": "Reduksi pohon delapan partial sum dengan total terkoreksi 94.",
+      "content_verified": true,
+      "content_verified_at": "2026-10-09T08:21:06+07:00",
+      "layout_verified": true,
+      "layout_verified_at": "2026-10-09T08:21:06+07:00"
+    },
+    {
+      "id": "memory-models",
+      "path": "figures/memory-models.pdf",
+      "kind": "redrawn",
+      "source_type": "deterministic",
+      "source": "figures/src/memory-models.dot",
+      "based_on": "slide 50-51",
+      "caption": "Perbandingan akses shared-memory dan pertukaran pesan distributed-memory.",
+      "content_verified": true,
+      "content_verified_at": "2026-10-09T08:21:06+07:00",
+      "layout_verified": true,
+      "layout_verified_at": "2026-10-09T08:21:06+07:00"
+    }
+  ],
+  "build": {
+    "status": "success",
+    "pdf": "UTS-IF3130-SisParTer.pdf",
+    "log": "UTS-IF3130-SisParTer.log",
+    "built_at": "2026-10-09T01:20:05.333871+00:00",
+    "entrypoint_sha256": "sha256:4a247ea481e39b3903b295a2314fd26fb5974dcdfa8cb8750c29c6c7acaad49c",
+    "pdf_sha256": "sha256:5b55df4b024f722b8a33b26c52f9ddadee275742109e9bb94857021038d4a9a8",
+    "warnings": {
+      "latex_errors": 0,
+      "undefined_references": 0,
+      "undefined_citations": 0,
+      "overfull_boxes": 0,
+      "underfull_boxes": 0
+    }
+  },
+  "qa": {
+    "self_containment": "passed",
+    "granularity": "passed",
+    "teach_back": "passed",
+    "depth_consistency": "passed_single_material_scope",
+    "visual": "passed_14_pages_inspected",
+    "verified_at": "2026-10-09T08:21:06+07:00"
+  },
+  "blockers": [],
+  "updated_at": "2026-10-09T08:21:06+07:00"
+}

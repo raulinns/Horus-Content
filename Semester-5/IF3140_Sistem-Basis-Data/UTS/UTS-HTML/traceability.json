@@ -1,0 +1,6216 @@
+[
+  {
+    "lecturer_id": "01-p001",
+    "lecturer_heading": "IF3140 – Sistem Basis Data / Introduction to",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 1,
+    "formal_ids": [
+      "outline"
+    ],
+    "evidence": [
+      "index.html#outline"
+    ],
+    "status": "merged",
+    "decision": "Metadata/judul/outline sumber; bukan konsep baru."
+  },
+  {
+    "lecturer_id": "01-p002",
+    "lecturer_heading": "References / Abraham Silberschatz, Henry F.",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 2,
+    "formal_ids": [
+      "sources"
+    ],
+    "evidence": [
+      "index.html#sources"
+    ],
+    "status": "merged",
+    "decision": "Metadata/judul/outline sumber; bukan konsep baru."
+  },
+  {
+    "lecturer_id": "01-p003",
+    "lecturer_heading": "Database Systems / • Database consists of logically related data stored in a",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 3,
+    "formal_ids": [
+      "M1.1"
+    ],
+    "evidence": [
+      "index.html#M1.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "01-p004",
+    "lecturer_heading": "Database System / Environment",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 4,
+    "formal_ids": [
+      "M1.1"
+    ],
+    "evidence": [
+      "index.html#M1.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "01-p005",
+    "lecturer_heading": "What Is a DBMS? / IF3140/Sem 1 - 2026/2027",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 5,
+    "formal_ids": [
+      "M1.1"
+    ],
+    "evidence": [
+      "index.html#M1.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "01-p006",
+    "lecturer_heading": "Overall System / Structure",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 6,
+    "formal_ids": [
+      "M1"
+    ],
+    "evidence": [
+      "index.html#M1"
+    ],
+    "status": "merged",
+    "decision": "Konteks/diagram atau pengulangan tingkat materi; lihat outline dan galeri slide asli. Bukan unit konsep tambahan."
+  },
+  {
+    "lecturer_id": "01-p007",
+    "lecturer_heading": "Database Engine / • A database system is partitioned into modules that deal",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 7,
+    "formal_ids": [
+      "M1.2"
+    ],
+    "evidence": [
+      "index.html#M1.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "01-p008",
+    "lecturer_heading": "Database Engine / 8",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 8,
+    "formal_ids": [
+      "M1.2"
+    ],
+    "evidence": [
+      "index.html#M1.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "01-p009",
+    "lecturer_heading": "Storage Manager (1/2) / • A program module that provides the interface between",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 9,
+    "formal_ids": [
+      "M1.2"
+    ],
+    "evidence": [
+      "index.html#M1.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "01-p010",
+    "lecturer_heading": "Storage Manager (2/2) / The storage manager implements several data structures as part of the physical system",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 10,
+    "formal_ids": [
+      "M1.2"
+    ],
+    "evidence": [
+      "index.html#M1.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "01-p011",
+    "lecturer_heading": "Database Engine / 11",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 11,
+    "formal_ids": [
+      "M1.3"
+    ],
+    "evidence": [
+      "index.html#M1.3"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "01-p012",
+    "lecturer_heading": "Query Processor (1/2) / • The query processor components include:",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 12,
+    "formal_ids": [
+      "M1.3"
+    ],
+    "evidence": [
+      "index.html#M1.3"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "01-p013",
+    "lecturer_heading": "Query / Processing",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 13,
+    "formal_ids": [
+      "M1.3"
+    ],
+    "evidence": [
+      "index.html#M1.3"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "01-p014",
+    "lecturer_heading": "Database Engine / 14",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 14,
+    "formal_ids": [
+      "M1.4"
+    ],
+    "evidence": [
+      "index.html#M1.4"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "01-p015",
+    "lecturer_heading": "Transaction Management / • A transaction is a collection of",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 15,
+    "formal_ids": [
+      "M1.4"
+    ],
+    "evidence": [
+      "index.html#M1.4"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "01-p016",
+    "lecturer_heading": "Database / Applications",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 16,
+    "formal_ids": [
+      "M1.5"
+    ],
+    "evidence": [
+      "index.html#M1.5"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "01-p017",
+    "lecturer_heading": "Database / Users",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 17,
+    "formal_ids": [
+      "M1.6"
+    ],
+    "evidence": [
+      "index.html#M1.6"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "01-p018",
+    "lecturer_heading": "Database Administrator / • A person who has central control over the system is called a",
+    "source": "../../Materi/01-Introduction-to-Database-System.pdf",
+    "page": 18,
+    "formal_ids": [
+      "M1.6"
+    ],
+    "evidence": [
+      "index.html#M1.6"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p001",
+    "lecturer_heading": "IF3140 – Sistem Basis Data / Performance Tuning",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 1,
+    "formal_ids": [
+      "outline"
+    ],
+    "evidence": [
+      "index.html#outline"
+    ],
+    "status": "merged",
+    "decision": "Metadata/judul/outline sumber; bukan konsep baru."
+  },
+  {
+    "lecturer_id": "02-p002",
+    "lecturer_heading": "Sumber / Silberschatz, Korth, Sudarshan:",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 2,
+    "formal_ids": [
+      "sources"
+    ],
+    "evidence": [
+      "index.html#sources"
+    ],
+    "status": "merged",
+    "decision": "Metadata/judul/outline sumber; bukan konsep baru."
+  },
+  {
+    "lecturer_id": "02-p003",
+    "lecturer_heading": "Objectives / Students are able to:",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 3,
+    "formal_ids": [
+      "outline"
+    ],
+    "evidence": [
+      "index.html#outline"
+    ],
+    "status": "merged",
+    "decision": "Metadata/judul/outline sumber; bukan konsep baru."
+  },
+  {
+    "lecturer_id": "02-p004",
+    "lecturer_heading": "Outline / Overview",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 4,
+    "formal_ids": [
+      "outline"
+    ],
+    "evidence": [
+      "index.html#outline"
+    ],
+    "status": "merged",
+    "decision": "Metadata/judul/outline sumber; bukan konsep baru."
+  },
+  {
+    "lecturer_id": "02-p005",
+    "lecturer_heading": "Overview / IF3140 - Sistem Basis Data",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 5,
+    "formal_ids": [
+      "M3.1"
+    ],
+    "evidence": [
+      "index.html#M3.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p006",
+    "lecturer_heading": "6 / IF3140 - Sistem Basis Data",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 6,
+    "formal_ids": [
+      "M3.1"
+    ],
+    "evidence": [
+      "index.html#M3.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p007",
+    "lecturer_heading": "7 / IF3140 - Sistem Basis Data",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 7,
+    "formal_ids": [
+      "M3.1"
+    ],
+    "evidence": [
+      "index.html#M3.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p008",
+    "lecturer_heading": "Tuning Levels / • Can tune a database system at 3 levels:",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 8,
+    "formal_ids": [
+      "M3.1",
+      "M3.2"
+    ],
+    "evidence": [
+      "index.html#M3.1",
+      "index.html#M3.2"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p009",
+    "lecturer_heading": "Overview – File Organization / Typical important constants",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 9,
+    "formal_ids": [
+      "M3.1"
+    ],
+    "evidence": [
+      "index.html#M3.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p010",
+    "lecturer_heading": "Overview / • After ER design, schema refinement, and the definition of",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 10,
+    "formal_ids": [
+      "M3.1"
+    ],
+    "evidence": [
+      "index.html#M3.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p011",
+    "lecturer_heading": "Understanding the Workload / • For each query in the workload:",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 11,
+    "formal_ids": [
+      "M3.1"
+    ],
+    "evidence": [
+      "index.html#M3.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p012",
+    "lecturer_heading": "Decisions to Make / • What indices should we create?",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 12,
+    "formal_ids": [
+      "M3.1"
+    ],
+    "evidence": [
+      "index.html#M3.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p013",
+    "lecturer_heading": "Indexing dan / Index Tuning",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 13,
+    "formal_ids": [
+      "M3.2"
+    ],
+    "evidence": [
+      "index.html#M3.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p014",
+    "lecturer_heading": "• Index → used to speed up access to desired data. / • E.g., author catalog in library",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 14,
+    "formal_ids": [
+      "M3.2"
+    ],
+    "evidence": [
+      "index.html#M3.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p015",
+    "lecturer_heading": "Index / • An index is a data structure that supports efficient access to data",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 15,
+    "formal_ids": [
+      "M3.2"
+    ],
+    "evidence": [
+      "index.html#M3.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p016",
+    "lecturer_heading": "Schema Tuning / IF3140 - Sistem Basis Data",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 16,
+    "formal_ids": [
+      "M3.2"
+    ],
+    "evidence": [
+      "index.html#M3.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p017",
+    "lecturer_heading": "Schema Tuning (1) / • Choice of logical schema should be guided by workload, in",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 17,
+    "formal_ids": [
+      "M3.2"
+    ],
+    "evidence": [
+      "index.html#M3.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p018",
+    "lecturer_heading": "Schema Tuning (2) / • Can be done in several ways:",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 18,
+    "formal_ids": [
+      "M3.2"
+    ],
+    "evidence": [
+      "index.html#M3.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p019",
+    "lecturer_heading": "Query Tuning / IF3140 - Sistem Basis Data",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 19,
+    "formal_ids": [
+      "M3.2"
+    ],
+    "evidence": [
+      "index.html#M3.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p020",
+    "lecturer_heading": "Tuning of Queries: Query Plan / • Optimizer might not choose best plan",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 20,
+    "formal_ids": [
+      "M3.2",
+      "M4.19"
+    ],
+    "evidence": [
+      "index.html#M3.2",
+      "index.html#M4.19"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p021",
+    "lecturer_heading": "IF3140 - Sistem Basis Data / 21",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 21,
+    "formal_ids": [
+      "M3.2",
+      "M4.19"
+    ],
+    "evidence": [
+      "index.html#M3.2",
+      "index.html#M4.19"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p022",
+    "lecturer_heading": "Tuning of Queries: Set Orientation / • In an application program, it is often that a query is executed",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 22,
+    "formal_ids": [
+      "M3.2"
+    ],
+    "evidence": [
+      "index.html#M3.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p023",
+    "lecturer_heading": "Transaction Tuning / IF3140 - Sistem Basis Data",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 23,
+    "formal_ids": [
+      "M3.2"
+    ],
+    "evidence": [
+      "index.html#M3.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p024",
+    "lecturer_heading": "Tuning of Transactions / • Long transactions (typically read-only) that examine large parts",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 24,
+    "formal_ids": [
+      "M3.2",
+      "M3.11"
+    ],
+    "evidence": [
+      "index.html#M3.2",
+      "index.html#M3.11"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p025",
+    "lecturer_heading": "Tuning of Transactions (Cont.) / • Long update transactions cause several problems",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 25,
+    "formal_ids": [
+      "M3.2",
+      "M3.11"
+    ],
+    "evidence": [
+      "index.html#M3.2",
+      "index.html#M3.11"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p026",
+    "lecturer_heading": "Hardware Tuning / IF3140 - Sistem Basis Data",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 26,
+    "formal_ids": [
+      "M3.2"
+    ],
+    "evidence": [
+      "index.html#M3.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p027",
+    "lecturer_heading": "Tuning of Hardware / • Even well-tuned transactions typically require a few I/O",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 27,
+    "formal_ids": [
+      "M3.2",
+      "M3.3"
+    ],
+    "evidence": [
+      "index.html#M3.2",
+      "index.html#M3.3"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p028",
+    "lecturer_heading": "Hardware Tuning: Which Data to Keep in Memory? / • Economic consideration is popularly used to answer question",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 28,
+    "formal_ids": [
+      "M3.3"
+    ],
+    "evidence": [
+      "index.html#M3.3"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p029",
+    "lecturer_heading": "Hardware Tuning: Which Data to Keep in Memory? / • In 1987, price per disk = $30,000 with 15 random access/s, while price per 1MB",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 29,
+    "formal_ids": [
+      "M3.3"
+    ],
+    "evidence": [
+      "index.html#M3.3"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p030",
+    "lecturer_heading": "Hardware Tuning: Five-Minute Rule / • Using formula and data table below, we can get m from time to time:",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 30,
+    "formal_ids": [
+      "M3.3"
+    ],
+    "evidence": [
+      "index.html#M3.3"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p031",
+    "lecturer_heading": "Hardware Tuning: One-Minute Rule / • Prices of disk and memory have changed greatly over the",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 31,
+    "formal_ids": [
+      "M3.3"
+    ],
+    "evidence": [
+      "index.html#M3.3"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p032",
+    "lecturer_heading": "Hardware Tuning: RAID / • Redundant Array of Independent Disc (RAID):",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 32,
+    "formal_ids": [
+      "M3.4"
+    ],
+    "evidence": [
+      "index.html#M3.4"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p033",
+    "lecturer_heading": "Hardware Tuning: RAID 0 / • Benefit:",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 33,
+    "formal_ids": [
+      "M3.4"
+    ],
+    "evidence": [
+      "index.html#M3.4"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p034",
+    "lecturer_heading": "Hardware Tuning: RAID 1 / • Benefit:",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 34,
+    "formal_ids": [
+      "M3.4"
+    ],
+    "evidence": [
+      "index.html#M3.4"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p035",
+    "lecturer_heading": "Hardware Tuning: RAID 5 / • Benefit:",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 35,
+    "formal_ids": [
+      "M3.4"
+    ],
+    "evidence": [
+      "index.html#M3.4"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p036",
+    "lecturer_heading": "Hardware Tuning: RAID 10 / • Benefit:",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 36,
+    "formal_ids": [
+      "M3.4"
+    ],
+    "evidence": [
+      "index.html#M3.4"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p037",
+    "lecturer_heading": "Hardware Tuning: Choice of RAID Level / • To use RAID 1 or RAID 5?",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 37,
+    "formal_ids": [
+      "M3.4"
+    ],
+    "evidence": [
+      "index.html#M3.4"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p038",
+    "lecturer_heading": "Performance Simulation / • Performance simulation using queuing model useful to predict",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 38,
+    "formal_ids": [
+      "M3.5"
+    ],
+    "evidence": [
+      "index.html#M3.5"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p039",
+    "lecturer_heading": "Performance / Benchmark",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 39,
+    "formal_ids": [
+      "M3.5"
+    ],
+    "evidence": [
+      "index.html#M3.5"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p040",
+    "lecturer_heading": "Performance Benchmarks / • Suites of tasks used to quantify the performance of software",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 40,
+    "formal_ids": [
+      "M3.5"
+    ],
+    "evidence": [
+      "index.html#M3.5"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p041",
+    "lecturer_heading": "Performance Benchmarks (Cont.) / • Beware when computing average throughput of different",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 41,
+    "formal_ids": [
+      "M3.5"
+    ],
+    "evidence": [
+      "index.html#M3.5"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p042",
+    "lecturer_heading": "Database Application Classes / • Online transaction processing (OLTP)",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 42,
+    "formal_ids": [
+      "M3.5"
+    ],
+    "evidence": [
+      "index.html#M3.5"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p043",
+    "lecturer_heading": "Benchmarks Suites / • The Transaction Processing Council (TPC) benchmark suites",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 43,
+    "formal_ids": [
+      "M3.5"
+    ],
+    "evidence": [
+      "index.html#M3.5"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p044",
+    "lecturer_heading": "Benchmarks Suites (Cont.) / • TPC benchmarks (cont.)",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 44,
+    "formal_ids": [
+      "M3.5"
+    ],
+    "evidence": [
+      "index.html#M3.5"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p045",
+    "lecturer_heading": "TPC Performance Measures / • TPC performance measures",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 45,
+    "formal_ids": [
+      "M3.5"
+    ],
+    "evidence": [
+      "index.html#M3.5"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p046",
+    "lecturer_heading": "TPC Performance Measures / • Two types of tests for TPC-H and TPC-R",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 46,
+    "formal_ids": [
+      "M3.5"
+    ],
+    "evidence": [
+      "index.html#M3.5"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "02-p047",
+    "lecturer_heading": "End of Chapter / IF3140 - Sistem Basis Data",
+    "source": "../../Materi/02-Performance-Tuning.pdf",
+    "page": 47,
+    "formal_ids": [
+      "outline"
+    ],
+    "evidence": [
+      "index.html#outline"
+    ],
+    "status": "merged",
+    "decision": "Metadata/judul/outline sumber; bukan konsep baru."
+  },
+  {
+    "lecturer_id": "03-p001",
+    "lecturer_heading": "IF3140 – Sistem Basis Data / Storage and File Structure",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 1,
+    "formal_ids": [
+      "outline"
+    ],
+    "evidence": [
+      "index.html#outline"
+    ],
+    "status": "merged",
+    "decision": "Metadata/judul/outline sumber; bukan konsep baru."
+  },
+  {
+    "lecturer_id": "03-p002",
+    "lecturer_heading": "Sumber / Silberschatz, Korth, Sudarshan:",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 2,
+    "formal_ids": [
+      "sources"
+    ],
+    "evidence": [
+      "index.html#sources"
+    ],
+    "status": "merged",
+    "decision": "Metadata/judul/outline sumber; bukan konsep baru."
+  },
+  {
+    "lecturer_id": "03-p003",
+    "lecturer_heading": "Objectives / Mahasiswa mampu:",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 3,
+    "formal_ids": [
+      "outline"
+    ],
+    "evidence": [
+      "index.html#outline"
+    ],
+    "status": "merged",
+    "decision": "Metadata/judul/outline sumber; bukan konsep baru."
+  },
+  {
+    "lecturer_id": "03-p004",
+    "lecturer_heading": "Outline / Classification of Physical",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 4,
+    "formal_ids": [
+      "outline"
+    ],
+    "evidence": [
+      "index.html#outline"
+    ],
+    "status": "merged",
+    "decision": "Metadata/judul/outline sumber; bukan konsep baru."
+  },
+  {
+    "lecturer_id": "03-p005",
+    "lecturer_heading": "Physical / Storage Systems",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 5,
+    "formal_ids": [
+      "M2.1"
+    ],
+    "evidence": [
+      "index.html#M2.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p006",
+    "lecturer_heading": "Classification of Physical Storage Media / • Different types of storage:",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 6,
+    "formal_ids": [
+      "M2.1"
+    ],
+    "evidence": [
+      "index.html#M2.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p007",
+    "lecturer_heading": "Storage / Hierarchy",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 7,
+    "formal_ids": [
+      "M2.1"
+    ],
+    "evidence": [
+      "index.html#M2.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p008",
+    "lecturer_heading": "Magnetic Hard Disk Mechanism / • Surface of platter divided",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 8,
+    "formal_ids": [
+      "M2.1"
+    ],
+    "evidence": [
+      "index.html#M2.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p009",
+    "lecturer_heading": "Disk Subsystem / • Disk controller – interfaces between the computer system and the disk",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 9,
+    "formal_ids": [
+      "M2.1"
+    ],
+    "evidence": [
+      "index.html#M2.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p010",
+    "lecturer_heading": "Performance Measures of Disks / • Access time – the time it takes from when a read or write",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 10,
+    "formal_ids": [
+      "M2.1"
+    ],
+    "evidence": [
+      "index.html#M2.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p011",
+    "lecturer_heading": "SSD / A solid-state drive(SSD) is a data storage",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 11,
+    "formal_ids": [
+      "M2.1"
+    ],
+    "evidence": [
+      "index.html#M2.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p012",
+    "lecturer_heading": "Disk Block Access / • A database file is partitioned into fixed-length storage units called",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 12,
+    "formal_ids": [
+      "M2.2"
+    ],
+    "evidence": [
+      "index.html#M2.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p013",
+    "lecturer_heading": "Fields, Records, / and Files",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 13,
+    "formal_ids": [
+      "M2.2"
+    ],
+    "evidence": [
+      "index.html#M2.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p014",
+    "lecturer_heading": "Record Access / Mechanism",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 14,
+    "formal_ids": [
+      "M2.2"
+    ],
+    "evidence": [
+      "index.html#M2.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p015",
+    "lecturer_heading": "Optimization of Disk Block Access / • Buffering of blocks",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 15,
+    "formal_ids": [
+      "M2.2"
+    ],
+    "evidence": [
+      "index.html#M2.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p016",
+    "lecturer_heading": "Optimization of Disk Block Access / • Buffering of blocks in memory to satisfy future requests",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 16,
+    "formal_ids": [
+      "M2.2"
+    ],
+    "evidence": [
+      "index.html#M2.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p017",
+    "lecturer_heading": "Optimization of Disk Block Access / • File organization – optimize block access time by organizing",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 17,
+    "formal_ids": [
+      "M2.2"
+    ],
+    "evidence": [
+      "index.html#M2.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p018",
+    "lecturer_heading": "File / Organization",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 18,
+    "formal_ids": [
+      "M2"
+    ],
+    "evidence": [
+      "index.html#M2"
+    ],
+    "status": "merged",
+    "decision": "Konteks/diagram atau pengulangan tingkat materi; lihat outline dan galeri slide asli. Bukan unit konsep tambahan."
+  },
+  {
+    "lecturer_id": "03-p019",
+    "lecturer_heading": "File Organization / • The database is stored as a collection of files.  Each file is a",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 19,
+    "formal_ids": [
+      "M2.3"
+    ],
+    "evidence": [
+      "index.html#M2.3"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p020",
+    "lecturer_heading": "Fixed-Length Records / • Simple approach:",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 20,
+    "formal_ids": [
+      "M2.3"
+    ],
+    "evidence": [
+      "index.html#M2.3"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p021",
+    "lecturer_heading": "Fixed-Length Records / • Deletion of record i: alternative-1",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 21,
+    "formal_ids": [
+      "M2.3"
+    ],
+    "evidence": [
+      "index.html#M2.3"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p022",
+    "lecturer_heading": "Fixed-Length Records / • Deletion of record i:",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 22,
+    "formal_ids": [
+      "M2.3"
+    ],
+    "evidence": [
+      "index.html#M2.3"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p023",
+    "lecturer_heading": "Variable-Length Records / • Variable-length records arise in database systems in several ways:",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 23,
+    "formal_ids": [
+      "M2.4"
+    ],
+    "evidence": [
+      "index.html#M2.4"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p024",
+    "lecturer_heading": "Variable-Length Records: / Slotted Page Structure",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 24,
+    "formal_ids": [
+      "M2.4"
+    ],
+    "evidence": [
+      "index.html#M2.4"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p025",
+    "lecturer_heading": "File Performance Parameters / • R: The amount of storage required for a record",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 25,
+    "formal_ids": [
+      "M2.2"
+    ],
+    "evidence": [
+      "index.html#M2.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p026",
+    "lecturer_heading": "Record Size / • Beside the data, a record may also stores descriptive and",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 26,
+    "formal_ids": [
+      "M2.2",
+      "M2.3"
+    ],
+    "evidence": [
+      "index.html#M2.2",
+      "index.html#M2.3"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p027",
+    "lecturer_heading": "Fetch A Record / To be able to use data from a file, a record containing the",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 27,
+    "formal_ids": [
+      "M2.2"
+    ],
+    "evidence": [
+      "index.html#M2.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p028",
+    "lecturer_heading": "Get the Next Record / Information is mainly generated by relating one fact with",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 28,
+    "formal_ids": [
+      "M2.2"
+    ],
+    "evidence": [
+      "index.html#M2.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p029",
+    "lecturer_heading": "Insert A Record / Most applications require regular insertion of new data records into",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 29,
+    "formal_ids": [
+      "M2.2"
+    ],
+    "evidence": [
+      "index.html#M2.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p030",
+    "lecturer_heading": "Update A Record / All changes of data do not require insertion of a new record.",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 30,
+    "formal_ids": [
+      "M2.2"
+    ],
+    "evidence": [
+      "index.html#M2.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p031",
+    "lecturer_heading": "Reorganize the File / Reorganization removes deleted and invalidated records,",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 31,
+    "formal_ids": [
+      "M2.2"
+    ],
+    "evidence": [
+      "index.html#M2.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p032",
+    "lecturer_heading": "Organization of Records in Files / • Heap – record can be placed anywhere in the file where there is",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 32,
+    "formal_ids": [
+      "M2.5"
+    ],
+    "evidence": [
+      "index.html#M2.5"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p033",
+    "lecturer_heading": "Heap File Organization / • Heap files are lists of unordered",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 33,
+    "formal_ids": [
+      "M2.5"
+    ],
+    "evidence": [
+      "index.html#M2.5"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p034",
+    "lecturer_heading": "Heap File Organization / • Advantages",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 34,
+    "formal_ids": [
+      "M2.5"
+    ],
+    "evidence": [
+      "index.html#M2.5"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p035",
+    "lecturer_heading": "Sequential File Organization / • Suitable for applications",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 35,
+    "formal_ids": [
+      "M2.6"
+    ],
+    "evidence": [
+      "index.html#M2.6"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p036",
+    "lecturer_heading": "Sequential File Organization (Cont.) / • Deletion – use pointer chains",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 36,
+    "formal_ids": [
+      "M2.6"
+    ],
+    "evidence": [
+      "index.html#M2.6"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p037",
+    "lecturer_heading": "Multitable Clustering File Organization / • Store several relations in one",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 37,
+    "formal_ids": [
+      "M2.7"
+    ],
+    "evidence": [
+      "index.html#M2.7"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p038",
+    "lecturer_heading": "Data Dictionary Storage / • The Data dictionary (also called system catalog) stores metadata;",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 38,
+    "formal_ids": [
+      "M2.8"
+    ],
+    "evidence": [
+      "index.html#M2.8"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p039",
+    "lecturer_heading": "Relational Representation of System / Metadata",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 39,
+    "formal_ids": [
+      "M2.8"
+    ],
+    "evidence": [
+      "index.html#M2.8"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p040",
+    "lecturer_heading": "Additional Materials / Modified from Silberschatz’s slides,",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 40,
+    "formal_ids": [
+      "M2"
+    ],
+    "evidence": [
+      "index.html#M2"
+    ],
+    "status": "merged",
+    "decision": "Konteks/diagram atau pengulangan tingkat materi; lihat outline dan galeri slide asli. Bukan unit konsep tambahan."
+  },
+  {
+    "lecturer_id": "03-p041",
+    "lecturer_heading": "Storage Hierarchy / • primary storage: Fastest media but volatile",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 41,
+    "formal_ids": [
+      "M2.1"
+    ],
+    "evidence": [
+      "index.html#M2.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p042",
+    "lecturer_heading": "Modified from Silberschatz’s slides, / “Database System Concepts”, 7th ed.",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 42,
+    "formal_ids": [
+      "M2.1"
+    ],
+    "evidence": [
+      "index.html#M2.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p043",
+    "lecturer_heading": "Magnetic Hard Disk Mechanism / • Surface of platter divided",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 43,
+    "formal_ids": [
+      "M2.1"
+    ],
+    "evidence": [
+      "index.html#M2.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p044",
+    "lecturer_heading": "Magnetic Disks / • Disk controller – interfaces between the computer system",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 44,
+    "formal_ids": [
+      "M2.1"
+    ],
+    "evidence": [
+      "index.html#M2.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p045",
+    "lecturer_heading": "Disk Subsystem / • Multiple disks connected to a",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 45,
+    "formal_ids": [
+      "M2.1"
+    ],
+    "evidence": [
+      "index.html#M2.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p046",
+    "lecturer_heading": "Performance Measures of Disks / • Access time – the time it takes from when a read or write request is",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 46,
+    "formal_ids": [
+      "M2.1"
+    ],
+    "evidence": [
+      "index.html#M2.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p047",
+    "lecturer_heading": "Performance Measures of Disks / • Mean time to failure (MTTF) – the average time the disk is",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 47,
+    "formal_ids": [
+      "M2.1"
+    ],
+    "evidence": [
+      "index.html#M2.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p048",
+    "lecturer_heading": "Optimization of Disk Block Access / • Disk-arm-scheduling algorithms order pending accesses",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 48,
+    "formal_ids": [
+      "M2.1",
+      "M2.2"
+    ],
+    "evidence": [
+      "index.html#M2.1",
+      "index.html#M2.2"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p049",
+    "lecturer_heading": "Optimization of Disk Block Access / • Nonvolatile write buffers speed up disk writes by writing blocks to a non-volatile",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 49,
+    "formal_ids": [
+      "M2.1",
+      "M2.2"
+    ],
+    "evidence": [
+      "index.html#M2.1",
+      "index.html#M2.2"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p050",
+    "lecturer_heading": "SSD / • A solid-state drive(SSD) is a data storage device that uses",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 50,
+    "formal_ids": [
+      "M2.1"
+    ],
+    "evidence": [
+      "index.html#M2.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p051",
+    "lecturer_heading": "SSD Structure / 51",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 51,
+    "formal_ids": [
+      "M2.1"
+    ],
+    "evidence": [
+      "index.html#M2.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p052",
+    "lecturer_heading": "SSD Controller hides NAND Complexity / 52",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 52,
+    "formal_ids": [
+      "M2.1"
+    ],
+    "evidence": [
+      "index.html#M2.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p053",
+    "lecturer_heading": "Record update process / (Example)",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 53,
+    "formal_ids": [
+      "M2.1"
+    ],
+    "evidence": [
+      "index.html#M2.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p054",
+    "lecturer_heading": "SSD and HDD / • SSDs remove mechanics from HDD, but add flash constraints",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 54,
+    "formal_ids": [
+      "M2.1"
+    ],
+    "evidence": [
+      "index.html#M2.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p055",
+    "lecturer_heading": "In term of Performance Tuning.. / • Random I/O becomes much cheaper",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 55,
+    "formal_ids": [
+      "M2.1"
+    ],
+    "evidence": [
+      "index.html#M2.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "03-p056",
+    "lecturer_heading": "In term of Performance Tuning.. (Cont.) / • SSDs handle random reads much better than HDDs, but large",
+    "source": "../../Materi/03-Storage-and-File-Structure.pdf",
+    "page": 56,
+    "formal_ids": [
+      "M2.1"
+    ],
+    "evidence": [
+      "index.html#M2.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p001",
+    "lecturer_heading": "IF3140 – Sistem Basis Data / Indexing",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 1,
+    "formal_ids": [
+      "outline"
+    ],
+    "evidence": [
+      "index.html#outline"
+    ],
+    "status": "merged",
+    "decision": "Metadata/judul/outline sumber; bukan konsep baru."
+  },
+  {
+    "lecturer_id": "04-p002",
+    "lecturer_heading": "Sumber / Silberschatz, Korth, Sudarshan:",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 2,
+    "formal_ids": [
+      "sources"
+    ],
+    "evidence": [
+      "index.html#sources"
+    ],
+    "status": "merged",
+    "decision": "Metadata/judul/outline sumber; bukan konsep baru."
+  },
+  {
+    "lecturer_id": "04-p003",
+    "lecturer_heading": "• Index → used to speed up access to desired data. / • E.g., author catalog in library",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 3,
+    "formal_ids": [
+      "M2.9"
+    ],
+    "evidence": [
+      "index.html#M2.9"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p004",
+    "lecturer_heading": "Index / • An index is a data structure that supports efficient access to data",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 4,
+    "formal_ids": [
+      "M2.9"
+    ],
+    "evidence": [
+      "index.html#M2.9"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p005",
+    "lecturer_heading": "Index Evaluation Metrics / • Access types supported efficiently.  E.g.,",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 5,
+    "formal_ids": [
+      "M2.9"
+    ],
+    "evidence": [
+      "index.html#M2.9"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p006",
+    "lecturer_heading": "Several Index Methods / • Several index methods we will discuss:",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 6,
+    "formal_ids": [
+      "M2.9"
+    ],
+    "evidence": [
+      "index.html#M2.9"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p007",
+    "lecturer_heading": "Ordered Indices / • In an ordered index, index entries are stored sorted on the search",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 7,
+    "formal_ids": [
+      "M2.10"
+    ],
+    "evidence": [
+      "index.html#M2.10"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p008",
+    "lecturer_heading": "Primary (clustering) vs. / Secondary (non-clustering) Index",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 8,
+    "formal_ids": [
+      "M2.10"
+    ],
+    "evidence": [
+      "index.html#M2.10"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p009",
+    "lecturer_heading": "Ordered indices - Dense Index / • Dense index — Every search-key appears in the index records.",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 9,
+    "formal_ids": [
+      "M2.11"
+    ],
+    "evidence": [
+      "index.html#M2.11"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p010",
+    "lecturer_heading": "Ordered indices - Dense Index (Cont.) / • Dense index on dept_name, with instructor file sorted on",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 10,
+    "formal_ids": [
+      "M2.11"
+    ],
+    "evidence": [
+      "index.html#M2.11"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p011",
+    "lecturer_heading": "Ordered indices – Sparse Index / • Sparse Index:  only some search-key values appear in the index records.",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 11,
+    "formal_ids": [
+      "M2.11"
+    ],
+    "evidence": [
+      "index.html#M2.11"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p012",
+    "lecturer_heading": "Ordered indices – Sparse Index (Cont.) / • Compared to dense indices:",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 12,
+    "formal_ids": [
+      "M2.11"
+    ],
+    "evidence": [
+      "index.html#M2.11"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p013",
+    "lecturer_heading": "• Index record points to a bucket that contains pointers to all the actual / records with that particular search-key value.",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 13,
+    "formal_ids": [
+      "M2.10",
+      "M2.11"
+    ],
+    "evidence": [
+      "index.html#M2.10",
+      "index.html#M2.11"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p014",
+    "lecturer_heading": "Ordered indices – Multilevel Index / • If primary index does not fit in",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 14,
+    "formal_ids": [
+      "M2.12"
+    ],
+    "evidence": [
+      "index.html#M2.12"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p015",
+    "lecturer_heading": "Ordered indices on Insert, Delete, Update / • In index-sequential file, as file grows with insert, delete and update,",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 15,
+    "formal_ids": [
+      "M2.12"
+    ],
+    "evidence": [
+      "index.html#M2.12"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p016",
+    "lecturer_heading": "B+-Tree Index / • Disadvantage of indexed-sequential files",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 16,
+    "formal_ids": [
+      "M2.13"
+    ],
+    "evidence": [
+      "index.html#M2.13"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p017",
+    "lecturer_heading": "Example of B+-Tree / Modified from Silberschatz’s slides,",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 17,
+    "formal_ids": [
+      "M2.13"
+    ],
+    "evidence": [
+      "index.html#M2.13"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p018",
+    "lecturer_heading": "B+-Tree Index (Cont.) / • A B+-tree with max degree n is a rooted tree satisfying the",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 18,
+    "formal_ids": [
+      "M2.13"
+    ],
+    "evidence": [
+      "index.html#M2.13"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p019",
+    "lecturer_heading": "B+-Tree Index (Cont.) / 19",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 19,
+    "formal_ids": [
+      "M2.13"
+    ],
+    "evidence": [
+      "index.html#M2.13"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p020",
+    "lecturer_heading": "B+-Tree Index (Cont.) / • Search key is in sorted order, having properties of n-ary search tree",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 20,
+    "formal_ids": [
+      "M2.13"
+    ],
+    "evidence": [
+      "index.html#M2.13"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p021",
+    "lecturer_heading": "Queries on B+-Trees / • With K search-key",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 21,
+    "formal_ids": [
+      "M2.13"
+    ],
+    "evidence": [
+      "index.html#M2.13"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p022",
+    "lecturer_heading": "B+-Tree  Insertion / B+-Tree before and after insertion of “Adams”",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 22,
+    "formal_ids": [
+      "M2.14"
+    ],
+    "evidence": [
+      "index.html#M2.14"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p023",
+    "lecturer_heading": "B+-Tree  Insertion (Cont.) / B+-Tree before and after insertion of “Lamport”",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 23,
+    "formal_ids": [
+      "M2.14"
+    ],
+    "evidence": [
+      "index.html#M2.14"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p024",
+    "lecturer_heading": "Examples of B+-Tree Deletion / • Deleting “Srinivasan” causes merging of under-full leaves",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 24,
+    "formal_ids": [
+      "M2.15"
+    ],
+    "evidence": [
+      "index.html#M2.15"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p025",
+    "lecturer_heading": "Examples of B+-Tree Deletion (Cont.) / • Leaf containing Singh and Wu became underfull, and borrowed a value",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 25,
+    "formal_ids": [
+      "M2.15"
+    ],
+    "evidence": [
+      "index.html#M2.15"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p026",
+    "lecturer_heading": "B+-Tree File Organization / • B+-Tree File Organization:",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 26,
+    "formal_ids": [
+      "M2.16"
+    ],
+    "evidence": [
+      "index.html#M2.16"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p027",
+    "lecturer_heading": "B+-Tree File Organization (Cont.) / • Example of B+-tree File Organization",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 27,
+    "formal_ids": [
+      "M2.16"
+    ],
+    "evidence": [
+      "index.html#M2.16"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p028",
+    "lecturer_heading": "Hash Index / • Hash index uses",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 28,
+    "formal_ids": [
+      "M2.17"
+    ],
+    "evidence": [
+      "index.html#M2.17"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p029",
+    "lecturer_heading": "Hash Index Example / Note: It efficiently",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 29,
+    "formal_ids": [
+      "M2.17"
+    ],
+    "evidence": [
+      "index.html#M2.17"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p030",
+    "lecturer_heading": "Hash Index (Cont.) / • Records with different search-",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 30,
+    "formal_ids": [
+      "M2.17"
+    ],
+    "evidence": [
+      "index.html#M2.17"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p031",
+    "lecturer_heading": "Hash Index (Cont.) / • Ideal hash function has these",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 31,
+    "formal_ids": [
+      "M2.17"
+    ],
+    "evidence": [
+      "index.html#M2.17"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p032",
+    "lecturer_heading": "Hash Index (Cont.) / • Type of hashing methods:",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 32,
+    "formal_ids": [
+      "M2.17"
+    ],
+    "evidence": [
+      "index.html#M2.17"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p033",
+    "lecturer_heading": "Hash File Organization / • A bucket is a unit of storage containing one or more records (a",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 33,
+    "formal_ids": [
+      "M2.17"
+    ],
+    "evidence": [
+      "index.html#M2.17"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p034",
+    "lecturer_heading": "Example of Hash File Organization / • There are 10 buckets,",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 34,
+    "formal_ids": [
+      "M2.17"
+    ],
+    "evidence": [
+      "index.html#M2.17"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p035",
+    "lecturer_heading": "Example of Hash File Organization (cont.) / 35",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 35,
+    "formal_ids": [
+      "M2.17"
+    ],
+    "evidence": [
+      "index.html#M2.17"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p036",
+    "lecturer_heading": "Bitmap Indices / • Special type of index designed for efficient querying on multiple keys",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 36,
+    "formal_ids": [
+      "M2.18"
+    ],
+    "evidence": [
+      "index.html#M2.18"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p037",
+    "lecturer_heading": "Bitmap Indices (Cont.) / •",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 37,
+    "formal_ids": [
+      "M2.18"
+    ],
+    "evidence": [
+      "index.html#M2.18"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p038",
+    "lecturer_heading": "Index Definition in SQL / • Create an index:",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 38,
+    "formal_ids": [
+      "M2.19"
+    ],
+    "evidence": [
+      "index.html#M2.19"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "04-p039",
+    "lecturer_heading": "End of Topic / 39",
+    "source": "../../Materi/04-Indexing.pdf",
+    "page": 39,
+    "formal_ids": [
+      "outline"
+    ],
+    "evidence": [
+      "index.html#outline"
+    ],
+    "status": "merged",
+    "decision": "Metadata/judul/outline sumber; bukan konsep baru."
+  },
+  {
+    "lecturer_id": "05-p001",
+    "lecturer_heading": "IF3140 – Sistem Basis Data / Schema and Index Tuning",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 1,
+    "formal_ids": [
+      "outline"
+    ],
+    "evidence": [
+      "index.html#outline"
+    ],
+    "status": "merged",
+    "decision": "Metadata/judul/outline sumber; bukan konsep baru."
+  },
+  {
+    "lecturer_id": "05-p002",
+    "lecturer_heading": "Sources / • “Database Systems: Design, Implementation, and",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 2,
+    "formal_ids": [
+      "M3"
+    ],
+    "evidence": [
+      "index.html#M3"
+    ],
+    "status": "merged",
+    "decision": "Konteks/diagram atau pengulangan tingkat materi; lihat outline dan galeri slide asli. Bukan unit konsep tambahan."
+  },
+  {
+    "lecturer_id": "05-p003",
+    "lecturer_heading": "Objectives / • Students are able to perform higher level database design",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 3,
+    "formal_ids": [
+      "outline"
+    ],
+    "evidence": [
+      "index.html#outline"
+    ],
+    "status": "merged",
+    "decision": "Metadata/judul/outline sumber; bukan konsep baru."
+  },
+  {
+    "lecturer_id": "05-p004",
+    "lecturer_heading": "Higher-Level Database Design Tuning / • After ER design, schema refinement, and the definition of",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 4,
+    "formal_ids": [
+      "M3.1"
+    ],
+    "evidence": [
+      "index.html#M3.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "05-p005",
+    "lecturer_heading": "Understanding the Workload / • For each query in the workload:",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 5,
+    "formal_ids": [
+      "M3.1"
+    ],
+    "evidence": [
+      "index.html#M3.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "05-p006",
+    "lecturer_heading": "Decisions to Make / • What indexes should we create?",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 6,
+    "formal_ids": [
+      "M3.1"
+    ],
+    "evidence": [
+      "index.html#M3.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "05-p007",
+    "lecturer_heading": "Schema Tuning / 7",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 7,
+    "formal_ids": [
+      "M3"
+    ],
+    "evidence": [
+      "index.html#M3"
+    ],
+    "status": "merged",
+    "decision": "Konteks/diagram atau pengulangan tingkat materi; lihat outline dan galeri slide asli. Bukan unit konsep tambahan."
+  },
+  {
+    "lecturer_id": "05-p008",
+    "lecturer_heading": "Schema Tuning (1) / • Choice of logical schema should be guided by workload, in",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 8,
+    "formal_ids": [
+      "M3.6"
+    ],
+    "evidence": [
+      "index.html#M3.6"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "05-p009",
+    "lecturer_heading": "Schema Tuning (2) / • Can be done in several ways:",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 9,
+    "formal_ids": [
+      "M3.6"
+    ],
+    "evidence": [
+      "index.html#M3.6"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "05-p010",
+    "lecturer_heading": "Schema Tuning: Horizontal Splitting (1) / • Horizontal splitting: Placing rows in two separate tables,",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 10,
+    "formal_ids": [
+      "M3.6"
+    ],
+    "evidence": [
+      "index.html#M3.6"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "05-p011",
+    "lecturer_heading": "Schema Tuning: Horizontal Splitting (2) / 11",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 11,
+    "formal_ids": [
+      "M3.6"
+    ],
+    "evidence": [
+      "index.html#M3.6"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "05-p012",
+    "lecturer_heading": "Schema Tuning: Vertical Splitting (1) / • Vertical Splitting: Partition relations to isolate the data that is",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 12,
+    "formal_ids": [
+      "M3.7"
+    ],
+    "evidence": [
+      "index.html#M3.7"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "05-p013",
+    "lecturer_heading": "Schema Tuning: Vertical Splitting (2) / Vertical Splitting Example",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 13,
+    "formal_ids": [
+      "M3.7"
+    ],
+    "evidence": [
+      "index.html#M3.7"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "05-p014",
+    "lecturer_heading": "Schema Tuning: Denormalization (1) / • Can be done with tables or columns",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 14,
+    "formal_ids": [
+      "M3.8"
+    ],
+    "evidence": [
+      "index.html#M3.8"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "05-p015",
+    "lecturer_heading": "Schema Tuning: Denormalization (2) / • Denormalization can improve performance by:",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 15,
+    "formal_ids": [
+      "M3.8"
+    ],
+    "evidence": [
+      "index.html#M3.8"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "05-p016",
+    "lecturer_heading": "Schema Tuning: Denormalization (3) / • Issues to examine when considering denormalization include:",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 16,
+    "formal_ids": [
+      "M3.8"
+    ],
+    "evidence": [
+      "index.html#M3.8"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "05-p017",
+    "lecturer_heading": "Schema Tuning: Denormalization / Adding Redundant Columns",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 17,
+    "formal_ids": [
+      "M3.8"
+    ],
+    "evidence": [
+      "index.html#M3.8"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "05-p018",
+    "lecturer_heading": "Schema Tuning: Denormalization / Adding Derived Columns",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 18,
+    "formal_ids": [
+      "M3.8"
+    ],
+    "evidence": [
+      "index.html#M3.8"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "05-p019",
+    "lecturer_heading": "Schema Tuning: Denormalization / Collapsing Tables",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 19,
+    "formal_ids": [
+      "M3.8"
+    ],
+    "evidence": [
+      "index.html#M3.8"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "05-p020",
+    "lecturer_heading": "Schema Tuning: Denormalization / Duplicating Tables",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 20,
+    "formal_ids": [
+      "M3.8"
+    ],
+    "evidence": [
+      "index.html#M3.8"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "05-p021",
+    "lecturer_heading": "Schema Tuning: / Managing Denormalized Data",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 21,
+    "formal_ids": [
+      "M3.8"
+    ],
+    "evidence": [
+      "index.html#M3.8"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "05-p022",
+    "lecturer_heading": "Tuning the Database Design: / Materialized view (1)",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 22,
+    "formal_ids": [
+      "M3.9"
+    ],
+    "evidence": [
+      "index.html#M3.9"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "05-p023",
+    "lecturer_heading": "Tuning the Database Design: / Materialized view (2)",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 23,
+    "formal_ids": [
+      "M3.9"
+    ],
+    "evidence": [
+      "index.html#M3.9"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "05-p024",
+    "lecturer_heading": "Index Tuning / 24",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 24,
+    "formal_ids": [
+      "M3.10"
+    ],
+    "evidence": [
+      "index.html#M3.10"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "05-p025",
+    "lecturer_heading": "Primary (Clustering) Indices / • Primary (clustering) indices determines the order of physical",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 25,
+    "formal_ids": [
+      "M2.10",
+      "M3.10"
+    ],
+    "evidence": [
+      "index.html#M2.10",
+      "index.html#M3.10"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "05-p026",
+    "lecturer_heading": "Secondary (Non-Clustering) Indices / • Useful for retrieving a single record or a range of records.",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 26,
+    "formal_ids": [
+      "M2.10",
+      "M3.10"
+    ],
+    "evidence": [
+      "index.html#M2.10",
+      "index.html#M3.10"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "05-p027",
+    "lecturer_heading": "Index Tuning / • Create appropriate indices to speed up slow queries/updates.",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 27,
+    "formal_ids": [
+      "M2.19",
+      "M3.10"
+    ],
+    "evidence": [
+      "index.html#M2.19",
+      "index.html#M3.10"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "05-p028",
+    "lecturer_heading": "When to use each type of index? (1) / • Primary (clustered) indices are actual physically written records →",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 28,
+    "formal_ids": [
+      "M2.19",
+      "M3.10"
+    ],
+    "evidence": [
+      "index.html#M2.19",
+      "index.html#M3.10"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "05-p029",
+    "lecturer_heading": "When to use each type of index? (2) / • Hash index:",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 29,
+    "formal_ids": [
+      "M2.19",
+      "M3.10"
+    ],
+    "evidence": [
+      "index.html#M2.19",
+      "index.html#M3.10"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "05-p030",
+    "lecturer_heading": "When should index be considered? / • Unique index are implicitly used in conjunction with a primary",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 30,
+    "formal_ids": [
+      "M2.19",
+      "M3.10"
+    ],
+    "evidence": [
+      "index.html#M2.19",
+      "index.html#M3.10"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "05-p031",
+    "lecturer_heading": "When should indexes be considered? (Cont.) / • Index should be created on columns with a high number of",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 31,
+    "formal_ids": [
+      "M2.19",
+      "M3.10"
+    ],
+    "evidence": [
+      "index.html#M2.19",
+      "index.html#M3.10"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "05-p032",
+    "lecturer_heading": "• Data within the column is frequently accessed, particularly if it is / used to filter data either by specific value or by range of values",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 32,
+    "formal_ids": [
+      "M2.19",
+      "M3.10"
+    ],
+    "evidence": [
+      "index.html#M2.19",
+      "index.html#M3.10"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "05-p033",
+    "lecturer_heading": "Index Tuning (cont.) / When should indexes be avoided?",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 33,
+    "formal_ids": [
+      "M2.19",
+      "M3.10"
+    ],
+    "evidence": [
+      "index.html#M2.19",
+      "index.html#M3.10"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "05-p034",
+    "lecturer_heading": "• Rebuild your index often / • Gather statistics",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 34,
+    "formal_ids": [
+      "M2.19",
+      "M3.10"
+    ],
+    "evidence": [
+      "index.html#M2.19",
+      "index.html#M3.10"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "05-p035",
+    "lecturer_heading": "How Many Indices? / • Adding non-clustered indices to a table can greatly speed",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 35,
+    "formal_ids": [
+      "M2.19",
+      "M3.10"
+    ],
+    "evidence": [
+      "index.html#M2.19",
+      "index.html#M3.10"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "05-p036",
+    "lecturer_heading": "Index Tuning Wizard / • The Index Tuning Wizard allows you to select and create an",
+    "source": "../../Materi/05-Schema-and-Index-Tuning.pdf",
+    "page": 36,
+    "formal_ids": [
+      "M3.10"
+    ],
+    "evidence": [
+      "index.html#M3.10"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p001",
+    "lecturer_heading": "IF3140 – Sistem Basis Data / Query Processing",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 1,
+    "formal_ids": [
+      "outline"
+    ],
+    "evidence": [
+      "index.html#outline"
+    ],
+    "status": "merged",
+    "decision": "Metadata/judul/outline sumber; bukan konsep baru."
+  },
+  {
+    "lecturer_id": "06-p002",
+    "lecturer_heading": "References / • Abraham Silberschatz, Henry F.",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 2,
+    "formal_ids": [
+      "sources"
+    ],
+    "evidence": [
+      "index.html#sources"
+    ],
+    "status": "merged",
+    "decision": "Metadata/judul/outline sumber; bukan konsep baru."
+  },
+  {
+    "lecturer_id": "06-p003",
+    "lecturer_heading": "Objectives / • Students are able to explain:",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 3,
+    "formal_ids": [
+      "outline"
+    ],
+    "evidence": [
+      "index.html#outline"
+    ],
+    "status": "merged",
+    "decision": "Metadata/judul/outline sumber; bukan konsep baru."
+  },
+  {
+    "lecturer_id": "06-p004",
+    "lecturer_heading": "Content / • Overview",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 4,
+    "formal_ids": [
+      "M4"
+    ],
+    "evidence": [
+      "index.html#M4"
+    ],
+    "status": "merged",
+    "decision": "Konteks/diagram atau pengulangan tingkat materi; lihat outline dan galeri slide asli. Bukan unit konsep tambahan."
+  },
+  {
+    "lecturer_id": "06-p005",
+    "lecturer_heading": "Basic Steps in Query Processing / 1.",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 5,
+    "formal_ids": [
+      "M4.1"
+    ],
+    "evidence": [
+      "index.html#M4.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p006",
+    "lecturer_heading": "Basic Steps in Query Processing (Cont.) / • Parsing and translation",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 6,
+    "formal_ids": [
+      "M4.1"
+    ],
+    "evidence": [
+      "index.html#M4.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p007",
+    "lecturer_heading": "Basic Steps in Query Processing : / Optimization",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 7,
+    "formal_ids": [
+      "M4.1"
+    ],
+    "evidence": [
+      "index.html#M4.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p008",
+    "lecturer_heading": "Basic Steps: Optimization (Cont.) / • Query Optimization: Amongst all equivalent evaluation plans",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 8,
+    "formal_ids": [
+      "M4.1"
+    ],
+    "evidence": [
+      "index.html#M4.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p009",
+    "lecturer_heading": "Measures of Query Cost / • Cost is generally measured as total elapsed time for answering",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 9,
+    "formal_ids": [
+      "M4.1"
+    ],
+    "evidence": [
+      "index.html#M4.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan. Hitung cost numerik dikecualikan eksplisit oleh pengguna; mekanisme dan trade-off tetap dibahas."
+  },
+  {
+    "lecturer_id": "06-p010",
+    "lecturer_heading": "Measures of Query Cost (Cont.) / • For simplicity we just use the number of block transfers from disk",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 10,
+    "formal_ids": [
+      "M4.1"
+    ],
+    "evidence": [
+      "index.html#M4.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan. Hitung cost numerik dikecualikan eksplisit oleh pengguna; mekanisme dan trade-off tetap dibahas."
+  },
+  {
+    "lecturer_id": "06-p011",
+    "lecturer_heading": "Measures of Query Cost (Cont.) / • Several algorithms can reduce disk IO by using extra buffer",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 11,
+    "formal_ids": [
+      "M4.1"
+    ],
+    "evidence": [
+      "index.html#M4.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan. Hitung cost numerik dikecualikan eksplisit oleh pengguna; mekanisme dan trade-off tetap dibahas."
+  },
+  {
+    "lecturer_id": "06-p012",
+    "lecturer_heading": "Algorithms for / Individual",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 12,
+    "formal_ids": [
+      "M4"
+    ],
+    "evidence": [
+      "index.html#M4"
+    ],
+    "status": "merged",
+    "decision": "Konteks/diagram atau pengulangan tingkat materi; lihat outline dan galeri slide asli. Bukan unit konsep tambahan."
+  },
+  {
+    "lecturer_id": "06-p013",
+    "lecturer_heading": "Selection Operation / File scan",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 13,
+    "formal_ids": [
+      "M4.2"
+    ],
+    "evidence": [
+      "index.html#M4.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p014",
+    "lecturer_heading": "Selections Using Indices / Index scan",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 14,
+    "formal_ids": [
+      "M4.2"
+    ],
+    "evidence": [
+      "index.html#M4.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p015",
+    "lecturer_heading": "Selections Using Indices (Cont.) / • A4 (secondary index, equality on nonkey)",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 15,
+    "formal_ids": [
+      "M4.2"
+    ],
+    "evidence": [
+      "index.html#M4.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p016",
+    "lecturer_heading": "Selections Involving Comparisons / Can implement selections of the form AV (r) or A  V(r) by using:",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 16,
+    "formal_ids": [
+      "M4.2"
+    ],
+    "evidence": [
+      "index.html#M4.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p017",
+    "lecturer_heading": "Algorithms for Complex Selections / Conjunction:  1 2. . . n(r)",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 17,
+    "formal_ids": [
+      "M4.2"
+    ],
+    "evidence": [
+      "index.html#M4.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p018",
+    "lecturer_heading": "Algorithms for Complex Selections / (Cont.)",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 18,
+    "formal_ids": [
+      "M4.2"
+    ],
+    "evidence": [
+      "index.html#M4.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p019",
+    "lecturer_heading": "Sorting / • We may build an index on the relation, and then use the",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 19,
+    "formal_ids": [
+      "M4.3"
+    ],
+    "evidence": [
+      "index.html#M4.3"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p020",
+    "lecturer_heading": "External Sort-Merge / Let M denote memory size (in pages)",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 20,
+    "formal_ids": [
+      "M4.3"
+    ],
+    "evidence": [
+      "index.html#M4.3"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p021",
+    "lecturer_heading": "External Sort-Merge (Cont.) / 2. Merge the runs (N-way merge). We assume (for now) that N",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 21,
+    "formal_ids": [
+      "M4.3"
+    ],
+    "evidence": [
+      "index.html#M4.3"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p022",
+    "lecturer_heading": "External Sort-Merge (Cont.) / • If N  M, several merge passes are required.",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 22,
+    "formal_ids": [
+      "M4.3"
+    ],
+    "evidence": [
+      "index.html#M4.3"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p023",
+    "lecturer_heading": "Example: / External",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 23,
+    "formal_ids": [
+      "M4.3"
+    ],
+    "evidence": [
+      "index.html#M4.3"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p024",
+    "lecturer_heading": "External Merge Sort (Cont.) / • Cost analysis:",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 24,
+    "formal_ids": [
+      "M4.3"
+    ],
+    "evidence": [
+      "index.html#M4.3"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan. Hitung cost numerik dikecualikan eksplisit oleh pengguna; mekanisme dan trade-off tetap dibahas."
+  },
+  {
+    "lecturer_id": "06-p025",
+    "lecturer_heading": "External Merge Sort (Cont.) / • Cost of seeks",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 25,
+    "formal_ids": [
+      "M4.3"
+    ],
+    "evidence": [
+      "index.html#M4.3"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan. Hitung cost numerik dikecualikan eksplisit oleh pengguna; mekanisme dan trade-off tetap dibahas."
+  },
+  {
+    "lecturer_id": "06-p026",
+    "lecturer_heading": "Join Operation / • Several different algorithms to implement joins",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 26,
+    "formal_ids": [
+      "M4.4"
+    ],
+    "evidence": [
+      "index.html#M4.4"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p027",
+    "lecturer_heading": "Nested-Loop Join / • To compute the theta join r ⨝ s",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 27,
+    "formal_ids": [
+      "M4.4"
+    ],
+    "evidence": [
+      "index.html#M4.4"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p028",
+    "lecturer_heading": "Nested-Loop Join (Cont.) / • In the worst case, if there is enough memory only to hold one block of each relation, the",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 28,
+    "formal_ids": [
+      "M4.4"
+    ],
+    "evidence": [
+      "index.html#M4.4"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan. Hitung cost numerik dikecualikan eksplisit oleh pengguna; mekanisme dan trade-off tetap dibahas."
+  },
+  {
+    "lecturer_id": "06-p029",
+    "lecturer_heading": "Block Nested-Loop Join / • Variant of nested-loop join in which every block of inner",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 29,
+    "formal_ids": [
+      "M4.4"
+    ],
+    "evidence": [
+      "index.html#M4.4"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p030",
+    "lecturer_heading": "Block Nested-Loop Join (Cont.) / • Worst case estimate:  br  bs + br  block transfers + 2 * br  seeks",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 30,
+    "formal_ids": [
+      "M4.4"
+    ],
+    "evidence": [
+      "index.html#M4.4"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan. Hitung cost numerik dikecualikan eksplisit oleh pengguna; mekanisme dan trade-off tetap dibahas."
+  },
+  {
+    "lecturer_id": "06-p031",
+    "lecturer_heading": "Indexed Nested-Loop Join / • Index lookups can replace file scans if:",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 31,
+    "formal_ids": [
+      "M4.5"
+    ],
+    "evidence": [
+      "index.html#M4.5"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p032",
+    "lecturer_heading": "Example of Nested-Loop Join Costs / • Compute student ⨝ takes, with student as the outer relation.",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 32,
+    "formal_ids": [
+      "M4.5"
+    ],
+    "evidence": [
+      "index.html#M4.5"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan. Hitung cost numerik dikecualikan eksplisit oleh pengguna; mekanisme dan trade-off tetap dibahas."
+  },
+  {
+    "lecturer_id": "06-p033",
+    "lecturer_heading": "Merge-Join / 1. Sort both relations on their join",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 33,
+    "formal_ids": [
+      "M4.6"
+    ],
+    "evidence": [
+      "index.html#M4.6"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p034",
+    "lecturer_heading": "Merge-Join (Cont.) / • Can be used only for equi-joins and natural joins",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 34,
+    "formal_ids": [
+      "M4.6"
+    ],
+    "evidence": [
+      "index.html#M4.6"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p035",
+    "lecturer_heading": "Hash-Join / • Applicable for equi-joins and natural joins.",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 35,
+    "formal_ids": [
+      "M4.7"
+    ],
+    "evidence": [
+      "index.html#M4.7"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p036",
+    "lecturer_heading": "Hash-Join / (Cont.)",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 36,
+    "formal_ids": [
+      "M4.7"
+    ],
+    "evidence": [
+      "index.html#M4.7"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p037",
+    "lecturer_heading": "Hash-Join (Cont.) / • r tuples in ri need only to be compared with s tuples in si.",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 37,
+    "formal_ids": [
+      "M4.7"
+    ],
+    "evidence": [
+      "index.html#M4.7"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p038",
+    "lecturer_heading": "Hash-Join Algorithm / The hash-join of r and s is computed as follows.",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 38,
+    "formal_ids": [
+      "M4.7"
+    ],
+    "evidence": [
+      "index.html#M4.7"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p039",
+    "lecturer_heading": "Hash-Join algorithm (Cont.) / • The value n and the hash function h is chosen such that each si",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 39,
+    "formal_ids": [
+      "M4.7"
+    ],
+    "evidence": [
+      "index.html#M4.7"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p040",
+    "lecturer_heading": "Handling of Overflows / • Partitioning is said to be skewed if some partitions have significantly more tuples than some",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 40,
+    "formal_ids": [
+      "M4.7"
+    ],
+    "evidence": [
+      "index.html#M4.7"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p041",
+    "lecturer_heading": "Cost of Hash-Join / • If recursive partitioning is not required: cost of hash join is",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 41,
+    "formal_ids": [
+      "M4.7"
+    ],
+    "evidence": [
+      "index.html#M4.7"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan. Hitung cost numerik dikecualikan eksplisit oleh pengguna; mekanisme dan trade-off tetap dibahas."
+  },
+  {
+    "lecturer_id": "06-p042",
+    "lecturer_heading": "Example of Cost of Hash-Join / instructor ⨝ teaches",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 42,
+    "formal_ids": [
+      "M4.7"
+    ],
+    "evidence": [
+      "index.html#M4.7"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan. Hitung cost numerik dikecualikan eksplisit oleh pengguna; mekanisme dan trade-off tetap dibahas."
+  },
+  {
+    "lecturer_id": "06-p043",
+    "lecturer_heading": "Hybrid Hash–Join / • Useful when memory sized are relatively large, and the build input is bigger than memory.",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 43,
+    "formal_ids": [
+      "M4.7"
+    ],
+    "evidence": [
+      "index.html#M4.7"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p044",
+    "lecturer_heading": "Complex Joins / • Join with a conjunctive condition:",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 44,
+    "formal_ids": [
+      "M4.7"
+    ],
+    "evidence": [
+      "index.html#M4.7"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p045",
+    "lecturer_heading": "Other Operations / • Duplicate elimination can be implemented via hashing or",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 45,
+    "formal_ids": [
+      "M4.8"
+    ],
+    "evidence": [
+      "index.html#M4.8"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p046",
+    "lecturer_heading": "Evaluation of / Expressions",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 46,
+    "formal_ids": [
+      "M4"
+    ],
+    "evidence": [
+      "index.html#M4"
+    ],
+    "status": "merged",
+    "decision": "Konteks/diagram atau pengulangan tingkat materi; lihat outline dan galeri slide asli. Bukan unit konsep tambahan."
+  },
+  {
+    "lecturer_id": "06-p047",
+    "lecturer_heading": "Evaluation of Expressions / • So far: we have seen algorithms for individual operations",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 47,
+    "formal_ids": [
+      "M4.9"
+    ],
+    "evidence": [
+      "index.html#M4.9"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p048",
+    "lecturer_heading": "Materialization / • Materialized evaluation:  evaluate one",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 48,
+    "formal_ids": [
+      "M4.9"
+    ],
+    "evidence": [
+      "index.html#M4.9"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p049",
+    "lecturer_heading": "Materialization (Cont.) / • Materialized evaluation is always applicable",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 49,
+    "formal_ids": [
+      "M4.9"
+    ],
+    "evidence": [
+      "index.html#M4.9"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p050",
+    "lecturer_heading": "Pipelining / • Pipelined evaluation :  evaluate several operations",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 50,
+    "formal_ids": [
+      "M4.10"
+    ],
+    "evidence": [
+      "index.html#M4.10"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p051",
+    "lecturer_heading": "Pipelining (Cont.) / • In demand driven or lazy evaluation",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 51,
+    "formal_ids": [
+      "M4.10"
+    ],
+    "evidence": [
+      "index.html#M4.10"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p052",
+    "lecturer_heading": "Pipelining (Cont.) / • Implementation of demand-driven pipelining",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 52,
+    "formal_ids": [
+      "M4.10"
+    ],
+    "evidence": [
+      "index.html#M4.10"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p053",
+    "lecturer_heading": "Evaluation Algorithms for Pipelining / • Some algorithms are not able to output results even as they get input",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 53,
+    "formal_ids": [
+      "M4.10"
+    ],
+    "evidence": [
+      "index.html#M4.10"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p054",
+    "lecturer_heading": "Additional / Materials",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 54,
+    "formal_ids": [
+      "M4"
+    ],
+    "evidence": [
+      "index.html#M4"
+    ],
+    "status": "merged",
+    "decision": "Konteks/diagram atau pengulangan tingkat materi; lihat outline dan galeri slide asli. Bukan unit konsep tambahan."
+  },
+  {
+    "lecturer_id": "06-p055",
+    "lecturer_heading": "Other Operations: Aggregation / • Aggregation can be implemented in a manner similar to",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 55,
+    "formal_ids": [
+      "M4.8"
+    ],
+    "evidence": [
+      "index.html#M4.8"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p056",
+    "lecturer_heading": "Other Operations: Set Operations / • Set operations (,  and ⎯):  can either use variant of",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 56,
+    "formal_ids": [
+      "M4.8"
+    ],
+    "evidence": [
+      "index.html#M4.8"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p057",
+    "lecturer_heading": "Other Operations: Set Operations / • E.g., Set operations using hashing:",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 57,
+    "formal_ids": [
+      "M4.8"
+    ],
+    "evidence": [
+      "index.html#M4.8"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p058",
+    "lecturer_heading": "Other Operations: Outer Join / • Outer join can be computed either as",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 58,
+    "formal_ids": [
+      "M4.8"
+    ],
+    "evidence": [
+      "index.html#M4.8"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p059",
+    "lecturer_heading": "Other Operations: Outer Join (Cont.) / • Modifying hash join to compute r         s",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 59,
+    "formal_ids": [
+      "M4.8"
+    ],
+    "evidence": [
+      "index.html#M4.8"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "06-p060",
+    "lecturer_heading": "Selection Operation (Cont.) / • Old-A2 (binary search).  Applicable if selection is an",
+    "source": "../../Materi/06-Query-Processing.pdf",
+    "page": 60,
+    "formal_ids": [
+      "M4.2"
+    ],
+    "evidence": [
+      "index.html#M4.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p001",
+    "lecturer_heading": "IF3140 – Sistem Basis Data / Query Optimization",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 1,
+    "formal_ids": [
+      "outline"
+    ],
+    "evidence": [
+      "index.html#outline"
+    ],
+    "status": "merged",
+    "decision": "Metadata/judul/outline sumber; bukan konsep baru."
+  },
+  {
+    "lecturer_id": "07-p002",
+    "lecturer_heading": "Objectives / • Students are able to explain:",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 2,
+    "formal_ids": [
+      "outline"
+    ],
+    "evidence": [
+      "index.html#outline"
+    ],
+    "status": "merged",
+    "decision": "Metadata/judul/outline sumber; bukan konsep baru."
+  },
+  {
+    "lecturer_id": "07-p003",
+    "lecturer_heading": "Content / • Introduction",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 3,
+    "formal_ids": [
+      "M4.1"
+    ],
+    "evidence": [
+      "index.html#M4.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p004",
+    "lecturer_heading": "Basic Steps in Query Processing / 1.",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 4,
+    "formal_ids": [
+      "M4.1"
+    ],
+    "evidence": [
+      "index.html#M4.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p005",
+    "lecturer_heading": "Introduction / • Alternative ways of",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 5,
+    "formal_ids": [
+      "M4.1"
+    ],
+    "evidence": [
+      "index.html#M4.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p006",
+    "lecturer_heading": "Introduction (Cont.) / • An evaluation plan defines",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 6,
+    "formal_ids": [
+      "M4.1"
+    ],
+    "evidence": [
+      "index.html#M4.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p007",
+    "lecturer_heading": "Introduction (Cont.) / • Cost difference between evaluation plans for a query can be enormous",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 7,
+    "formal_ids": [
+      "M4.1"
+    ],
+    "evidence": [
+      "index.html#M4.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p008",
+    "lecturer_heading": "Generating / Equivalent",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 8,
+    "formal_ids": [
+      "M4.1"
+    ],
+    "evidence": [
+      "index.html#M4.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p009",
+    "lecturer_heading": "Transformation of Relational / Expressions",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 9,
+    "formal_ids": [
+      "M4.1"
+    ],
+    "evidence": [
+      "index.html#M4.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p010",
+    "lecturer_heading": "Equivalence Rules / 1.",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 10,
+    "formal_ids": [
+      "M4.11"
+    ],
+    "evidence": [
+      "index.html#M4.11"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p011",
+    "lecturer_heading": "Equivalence Rules (Cont.) / 5. Theta-join operations (and natural joins) are commutative.",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 11,
+    "formal_ids": [
+      "M4.11"
+    ],
+    "evidence": [
+      "index.html#M4.11"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p012",
+    "lecturer_heading": "Pictorial Depiction of Equivalence Rules / Database System Concepts 6th edition - Chapter 13",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 12,
+    "formal_ids": [
+      "M4.11"
+    ],
+    "evidence": [
+      "index.html#M4.11"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p013",
+    "lecturer_heading": "Equivalence Rules (Cont.) / 7. The selection operation distributes over the theta join",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 13,
+    "formal_ids": [
+      "M4.11"
+    ],
+    "evidence": [
+      "index.html#M4.11"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p014",
+    "lecturer_heading": "Equivalence Rules (Cont.) / 8. The projection operation distributes over the theta join",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 14,
+    "formal_ids": [
+      "M4.11"
+    ],
+    "evidence": [
+      "index.html#M4.11"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p015",
+    "lecturer_heading": "Equivalence Rules (Cont.) / 9.",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 15,
+    "formal_ids": [
+      "M4.11"
+    ],
+    "evidence": [
+      "index.html#M4.11"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p016",
+    "lecturer_heading": "Schema for University Database / • The following examples use the following relation",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 16,
+    "formal_ids": [
+      "M4.11"
+    ],
+    "evidence": [
+      "index.html#M4.11"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p017",
+    "lecturer_heading": "Transformation Example: / Pushing Selections",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 17,
+    "formal_ids": [
+      "M4.11"
+    ],
+    "evidence": [
+      "index.html#M4.11"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p018",
+    "lecturer_heading": "Example with Multiple / Transformations",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 18,
+    "formal_ids": [
+      "M4.11"
+    ],
+    "evidence": [
+      "index.html#M4.11"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p019",
+    "lecturer_heading": "Multiple Transformations (Cont.) / Database System Concepts 6th edition - Chapter 13",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 19,
+    "formal_ids": [
+      "M4.11"
+    ],
+    "evidence": [
+      "index.html#M4.11"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p020",
+    "lecturer_heading": "A possible query plan / 20",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 20,
+    "formal_ids": [
+      "M4.11"
+    ],
+    "evidence": [
+      "index.html#M4.11"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p021",
+    "lecturer_heading": "Transformation Example: / Pushing Projections",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 21,
+    "formal_ids": [
+      "M4.11"
+    ],
+    "evidence": [
+      "index.html#M4.11"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p022",
+    "lecturer_heading": "Join Ordering Example / • For all relations r1, r2, and r3,",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 22,
+    "formal_ids": [
+      "M4.11",
+      "M4.12"
+    ],
+    "evidence": [
+      "index.html#M4.11",
+      "index.html#M4.12"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p023",
+    "lecturer_heading": "Join Ordering Example (Cont.) / • Consider the expression:",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 23,
+    "formal_ids": [
+      "M4.11",
+      "M4.12"
+    ],
+    "evidence": [
+      "index.html#M4.11",
+      "index.html#M4.12"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p024",
+    "lecturer_heading": "Enumeration of Equivalent Expressions / • Query optimizers use equivalence rules to systematically",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 24,
+    "formal_ids": [
+      "M4.12",
+      "M4.14"
+    ],
+    "evidence": [
+      "index.html#M4.12",
+      "index.html#M4.14"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p025",
+    "lecturer_heading": "Implementing Transformation Based / Optimization",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 25,
+    "formal_ids": [
+      "M4.12",
+      "M4.14"
+    ],
+    "evidence": [
+      "index.html#M4.12",
+      "index.html#M4.14"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p026",
+    "lecturer_heading": "Cost Estimation / • Cost of each operator computed as described in Query",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 26,
+    "formal_ids": [
+      "M4.12",
+      "M4.14"
+    ],
+    "evidence": [
+      "index.html#M4.12",
+      "index.html#M4.14"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p027",
+    "lecturer_heading": "Choice of Evaluation Plans / • Must consider the interaction of evaluation techniques when",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 27,
+    "formal_ids": [
+      "M4.12",
+      "M4.14"
+    ],
+    "evidence": [
+      "index.html#M4.12",
+      "index.html#M4.14"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p028",
+    "lecturer_heading": "Cost-Based Optimization / • Consider finding the best join-order for r1 ⨝ r2 ⨝ … rn",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 28,
+    "formal_ids": [
+      "M4.12",
+      "M4.14"
+    ],
+    "evidence": [
+      "index.html#M4.12",
+      "index.html#M4.14"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p029",
+    "lecturer_heading": "Dynamic Programming in / Optimization",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 29,
+    "formal_ids": [
+      "M4.12",
+      "M4.14"
+    ],
+    "evidence": [
+      "index.html#M4.12",
+      "index.html#M4.14"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p030",
+    "lecturer_heading": "Join Order Optimization Algorithm / Some modifications",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 30,
+    "formal_ids": [
+      "M4.12",
+      "M4.14"
+    ],
+    "evidence": [
+      "index.html#M4.12",
+      "index.html#M4.14"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p031",
+    "lecturer_heading": "Left Deep Join Trees / • In left-deep join trees, the right-hand-side input for each",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 31,
+    "formal_ids": [
+      "M4.12",
+      "M4.14"
+    ],
+    "evidence": [
+      "index.html#M4.12",
+      "index.html#M4.14"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p032",
+    "lecturer_heading": "Cost of Optimization / • With dynamic programming time complexity of optimization with bushy trees is O(3n).",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 32,
+    "formal_ids": [
+      "M4.12",
+      "M4.14"
+    ],
+    "evidence": [
+      "index.html#M4.12",
+      "index.html#M4.14"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p033",
+    "lecturer_heading": "Interesting Sort Orders / • Consider the expression (r1 ⨝ r2) ⨝ r3  (with A as common attribute)",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 33,
+    "formal_ids": [
+      "M4.12",
+      "M4.14"
+    ],
+    "evidence": [
+      "index.html#M4.12",
+      "index.html#M4.14"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p034",
+    "lecturer_heading": "Cost Based Optimization with / Equivalence Rules",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 34,
+    "formal_ids": [
+      "M4.12",
+      "M4.14"
+    ],
+    "evidence": [
+      "index.html#M4.12",
+      "index.html#M4.14"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p035",
+    "lecturer_heading": "Heuristic Optimization / • Cost-based optimization is expensive, even with dynamic",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 35,
+    "formal_ids": [
+      "M4.12",
+      "M4.14"
+    ],
+    "evidence": [
+      "index.html#M4.12",
+      "index.html#M4.14"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p036",
+    "lecturer_heading": "Structure of Query Optimizers / • Many optimizers considers only left-deep join orders.",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 36,
+    "formal_ids": [
+      "M4.12",
+      "M4.14"
+    ],
+    "evidence": [
+      "index.html#M4.12",
+      "index.html#M4.14"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p037",
+    "lecturer_heading": "Structure of Query Optimizers (Cont.) / • Some query optimizers integrate heuristic selection and the generation of",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 37,
+    "formal_ids": [
+      "M4.12",
+      "M4.14"
+    ],
+    "evidence": [
+      "index.html#M4.12",
+      "index.html#M4.14"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p038",
+    "lecturer_heading": "Statistics for / Cost Estimation",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 38,
+    "formal_ids": [
+      "M4.13"
+    ],
+    "evidence": [
+      "index.html#M4.13"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p039",
+    "lecturer_heading": "Statistical Information for Cost / Estimation",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 39,
+    "formal_ids": [
+      "M4.13"
+    ],
+    "evidence": [
+      "index.html#M4.13"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p040",
+    "lecturer_heading": "Histograms / • Histogram on attribute age of relation person",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 40,
+    "formal_ids": [
+      "M4.13"
+    ],
+    "evidence": [
+      "index.html#M4.13"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p041",
+    "lecturer_heading": "Selection Size Estimation / • A=v(r)",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 41,
+    "formal_ids": [
+      "M4.13"
+    ],
+    "evidence": [
+      "index.html#M4.13"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p042",
+    "lecturer_heading": "Size Estimation of Complex Selections / • The selectivity of a condition i is the probability that a tuple in the relation",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 42,
+    "formal_ids": [
+      "M4.13"
+    ],
+    "evidence": [
+      "index.html#M4.13"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p043",
+    "lecturer_heading": "Join Operation:  Running Example / Running example:",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 43,
+    "formal_ids": [
+      "M4.13"
+    ],
+    "evidence": [
+      "index.html#M4.13"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p044",
+    "lecturer_heading": "Estimation of the Size of Joins / • The Cartesian product r  s contains nr .ns tuples; each tuple occupies sr + ss",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 44,
+    "formal_ids": [
+      "M4.13"
+    ],
+    "evidence": [
+      "index.html#M4.13"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p045",
+    "lecturer_heading": "Estimation of the Size of Joins (Cont.) / • If R  S = {A} is not a key for R or S;",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 45,
+    "formal_ids": [
+      "M4.13"
+    ],
+    "evidence": [
+      "index.html#M4.13"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p046",
+    "lecturer_heading": "Estimation of the Size of Joins (Cont.) / • Compute the size estimates for takes ⨝ student without",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 46,
+    "formal_ids": [
+      "M4.13"
+    ],
+    "evidence": [
+      "index.html#M4.13"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p047",
+    "lecturer_heading": "Estimation of Number of Distinct Values / Selections:  (r)",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 47,
+    "formal_ids": [
+      "M4.13"
+    ],
+    "evidence": [
+      "index.html#M4.13"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p048",
+    "lecturer_heading": "Estimation of Distinct Values (Cont.) / Joins: r ⨝ s",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 48,
+    "formal_ids": [
+      "M4.13"
+    ],
+    "evidence": [
+      "index.html#M4.13"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p049",
+    "lecturer_heading": "Estimation of Distinct Values (Cont.) / • Estimation of distinct values are straightforward for",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 49,
+    "formal_ids": [
+      "M4.13"
+    ],
+    "evidence": [
+      "index.html#M4.13"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p050",
+    "lecturer_heading": "End / Database System Concepts 6th edition - Chapter 13",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 50,
+    "formal_ids": [
+      "outline"
+    ],
+    "evidence": [
+      "index.html#outline"
+    ],
+    "status": "merged",
+    "decision": "Metadata/judul/outline sumber; bukan konsep baru."
+  },
+  {
+    "lecturer_id": "07-p051",
+    "lecturer_heading": "Size Estimation for Other Operations / • Projection:  estimated size of ∏𝐴𝑟= 𝑉(𝐴, 𝑟)",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 51,
+    "formal_ids": [
+      "M4.8",
+      "M4.13"
+    ],
+    "evidence": [
+      "index.html#M4.8",
+      "index.html#M4.13"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p052",
+    "lecturer_heading": "Size Estimation (Cont.) / • Outer join:",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 52,
+    "formal_ids": [
+      "M4.8",
+      "M4.13"
+    ],
+    "evidence": [
+      "index.html#M4.8",
+      "index.html#M4.13"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p053",
+    "lecturer_heading": "Estimation of Distinct Values (Cont.) / • Estimation of distinct values are straightforward for",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 53,
+    "formal_ids": [
+      "M4.13"
+    ],
+    "evidence": [
+      "index.html#M4.13"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p054",
+    "lecturer_heading": "Additional / Optimization",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 54,
+    "formal_ids": [
+      "M4"
+    ],
+    "evidence": [
+      "index.html#M4"
+    ],
+    "status": "merged",
+    "decision": "Konteks/diagram atau pengulangan tingkat materi; lihat outline dan galeri slide asli. Bukan unit konsep tambahan."
+  },
+  {
+    "lecturer_id": "07-p055",
+    "lecturer_heading": "Optimizing Nested Subqueries** / • Nested query example:",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 55,
+    "formal_ids": [
+      "M4.15"
+    ],
+    "evidence": [
+      "index.html#M4.15"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p056",
+    "lecturer_heading": "Optimizing Nested Subqueries (Cont.) / • Correlated evaluation may be quite inefficient since",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 56,
+    "formal_ids": [
+      "M4.15"
+    ],
+    "evidence": [
+      "index.html#M4.15"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p057",
+    "lecturer_heading": "Optimizing Nested Subqueries (Cont.) / • In general, SQL queries of the form below can be rewritten as shown",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 57,
+    "formal_ids": [
+      "M4.15"
+    ],
+    "evidence": [
+      "index.html#M4.15"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p058",
+    "lecturer_heading": "Optimizing Nested Subqueries (Cont.) / • In our example, the original nested query would be transformed to",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 58,
+    "formal_ids": [
+      "M4.15"
+    ],
+    "evidence": [
+      "index.html#M4.15"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p059",
+    "lecturer_heading": "Materialized Views** / • A materialized view is a view whose contents are computed",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 59,
+    "formal_ids": [
+      "M3.9",
+      "M4.16"
+    ],
+    "evidence": [
+      "index.html#M3.9",
+      "index.html#M4.16"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p060",
+    "lecturer_heading": "Materialized View Maintenance / • The task of keeping a materialized view up-to-date with the underlying data is",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 60,
+    "formal_ids": [
+      "M3.9",
+      "M4.16"
+    ],
+    "evidence": [
+      "index.html#M3.9",
+      "index.html#M4.16"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p061",
+    "lecturer_heading": "Incremental View Maintenance / • The changes (inserts and deletes) to a relation or expressions",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 61,
+    "formal_ids": [
+      "M3.9",
+      "M4.16"
+    ],
+    "evidence": [
+      "index.html#M3.9",
+      "index.html#M4.16"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p062",
+    "lecturer_heading": "Join Operation / • Consider the materialized view v = r ⨝ s and an update to r",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 62,
+    "formal_ids": [
+      "M3.9",
+      "M4.16"
+    ],
+    "evidence": [
+      "index.html#M3.9",
+      "index.html#M4.16"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p063",
+    "lecturer_heading": "Selection and Projection Operations / • Selection: Consider a view v = (r).",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 63,
+    "formal_ids": [
+      "M3.9",
+      "M4.16"
+    ],
+    "evidence": [
+      "index.html#M3.9",
+      "index.html#M4.16"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p064",
+    "lecturer_heading": "Aggregation Operations / • count: v = 𝐴𝒢𝑐𝑜𝑢𝑛𝑡𝐵(𝑟)",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 64,
+    "formal_ids": [
+      "M3.9",
+      "M4.16"
+    ],
+    "evidence": [
+      "index.html#M3.9",
+      "index.html#M4.16"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p065",
+    "lecturer_heading": "Aggregate Operations (Cont.) / • min, max: v = 𝐴𝒢𝑚𝑖𝑛𝐵(𝑟)",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 65,
+    "formal_ids": [
+      "M3.9",
+      "M4.16"
+    ],
+    "evidence": [
+      "index.html#M3.9",
+      "index.html#M4.16"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p066",
+    "lecturer_heading": "Other Operations / • Set intersection: v = r  s",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 66,
+    "formal_ids": [
+      "M3.9",
+      "M4.16"
+    ],
+    "evidence": [
+      "index.html#M3.9",
+      "index.html#M4.16"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p067",
+    "lecturer_heading": "Handling Expressions / • To handle an entire expression, we derive expressions for",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 67,
+    "formal_ids": [
+      "M3.9",
+      "M4.16"
+    ],
+    "evidence": [
+      "index.html#M3.9",
+      "index.html#M4.16"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p068",
+    "lecturer_heading": "Query Optimization and Materialized / Views",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 68,
+    "formal_ids": [
+      "M3.9",
+      "M4.16"
+    ],
+    "evidence": [
+      "index.html#M3.9",
+      "index.html#M4.16"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p069",
+    "lecturer_heading": "Materialized View Selection / • Materialized view selection: “What is the best set of views to materialize?”",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 69,
+    "formal_ids": [
+      "M3.9",
+      "M4.16"
+    ],
+    "evidence": [
+      "index.html#M3.9",
+      "index.html#M4.16"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p070",
+    "lecturer_heading": "Additional / Optimization",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 70,
+    "formal_ids": [
+      "M4.16"
+    ],
+    "evidence": [
+      "index.html#M4.16"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p071",
+    "lecturer_heading": "Top-K Queries / Top-K queries",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 71,
+    "formal_ids": [
+      "M4.16"
+    ],
+    "evidence": [
+      "index.html#M4.16"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p072",
+    "lecturer_heading": "Optimization of Updates / Halloween problem",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 72,
+    "formal_ids": [
+      "M4.16"
+    ],
+    "evidence": [
+      "index.html#M4.16"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p073",
+    "lecturer_heading": "Join Minimization / Join minimization",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 73,
+    "formal_ids": [
+      "M4.16"
+    ],
+    "evidence": [
+      "index.html#M4.16"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p074",
+    "lecturer_heading": "Multiquery Optimization / • Example",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 74,
+    "formal_ids": [
+      "M4.16"
+    ],
+    "evidence": [
+      "index.html#M4.16"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p075",
+    "lecturer_heading": "Multiquery Optimization (Cont.) / • Simple heuristic used in some database systems:",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 75,
+    "formal_ids": [
+      "M4.16"
+    ],
+    "evidence": [
+      "index.html#M4.16"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p076",
+    "lecturer_heading": "Parametric Query Optimization / • Example",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 76,
+    "formal_ids": [
+      "M4.16"
+    ],
+    "evidence": [
+      "index.html#M4.16"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "07-p077",
+    "lecturer_heading": "Plan Stability Across Optimizer / Changes",
+    "source": "../../Materi/07-Query-Optimization.pdf",
+    "page": 77,
+    "formal_ids": [
+      "M4.16"
+    ],
+    "evidence": [
+      "index.html#M4.16"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "08-p001",
+    "lecturer_heading": "IF3140 Sistem Basis Data / SQL Performance Tuning",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 1,
+    "formal_ids": [
+      "outline"
+    ],
+    "evidence": [
+      "index.html#outline"
+    ],
+    "status": "merged",
+    "decision": "Metadata/judul/outline sumber; bukan konsep baru."
+  },
+  {
+    "lecturer_id": "08-p002",
+    "lecturer_heading": "Sources / • “Database Systems: Design, Implementation, and",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 2,
+    "formal_ids": [
+      "M4"
+    ],
+    "evidence": [
+      "index.html#M4"
+    ],
+    "status": "merged",
+    "decision": "Konteks/diagram atau pengulangan tingkat materi; lihat outline dan galeri slide asli. Bukan unit konsep tambahan."
+  },
+  {
+    "lecturer_id": "08-p003",
+    "lecturer_heading": "SQL Performance Tuning / • Most current-generation relational DBMSs perform automatic",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 3,
+    "formal_ids": [
+      "M4"
+    ],
+    "evidence": [
+      "index.html#M4"
+    ],
+    "status": "merged",
+    "decision": "Konteks/diagram atau pengulangan tingkat materi; lihat outline dan galeri slide asli. Bukan unit konsep tambahan."
+  },
+  {
+    "lecturer_id": "08-p004",
+    "lecturer_heading": "SQL Performance Tuning / • A poorly written SQL query can, and usually will, bring the",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 4,
+    "formal_ids": [
+      "M4"
+    ],
+    "evidence": [
+      "index.html#M4"
+    ],
+    "status": "merged",
+    "decision": "Konteks/diagram atau pengulangan tingkat materi; lihat outline dan galeri slide asli. Bukan unit konsep tambahan."
+  },
+  {
+    "lecturer_id": "08-p005",
+    "lecturer_heading": "SQL Performance Tuning / • Most recommendations in this material are related to the use",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 5,
+    "formal_ids": [
+      "M4"
+    ],
+    "evidence": [
+      "index.html#M4"
+    ],
+    "status": "merged",
+    "decision": "Konteks/diagram atau pengulangan tingkat materi; lihat outline dan galeri slide asli. Bukan unit konsep tambahan."
+  },
+  {
+    "lecturer_id": "08-p006",
+    "lecturer_heading": "Index Tuning - Revisited / • Indexes are the most important technique used in SQL",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 6,
+    "formal_ids": [
+      "M4.17"
+    ],
+    "evidence": [
+      "index.html#M4.17"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "08-p007",
+    "lecturer_heading": "Index Tuning - Revisited / • Some general guidelines for creating and using indexes",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 7,
+    "formal_ids": [
+      "M4.17"
+    ],
+    "evidence": [
+      "index.html#M4.17"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "08-p008",
+    "lecturer_heading": "Index Tuning – Revisited / • You cannot always use an index to improve performance:",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 8,
+    "formal_ids": [
+      "M4.17"
+    ],
+    "evidence": [
+      "index.html#M4.17"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "08-p009",
+    "lecturer_heading": "Conditional Expressions / • A conditional expression is normally placed within the WHERE",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 9,
+    "formal_ids": [
+      "M4.17"
+    ],
+    "evidence": [
+      "index.html#M4.17"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "08-p010",
+    "lecturer_heading": "Conditional Expressions / • Examples:",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 10,
+    "formal_ids": [
+      "M4.17"
+    ],
+    "evidence": [
+      "index.html#M4.17"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "08-p011",
+    "lecturer_heading": "Conditional Expressions / Some common practices used to write efficient conditional",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 11,
+    "formal_ids": [
+      "M4.17"
+    ],
+    "evidence": [
+      "index.html#M4.17"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "08-p012",
+    "lecturer_heading": "Conditional Expressions / • Numeric field comparisons are faster than character, date,",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 12,
+    "formal_ids": [
+      "M4.17"
+    ],
+    "evidence": [
+      "index.html#M4.17"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "08-p013",
+    "lecturer_heading": "Conditional Expressions / • Equality comparisons are faster than inequality comparisons",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 13,
+    "formal_ids": [
+      "M4.17"
+    ],
+    "evidence": [
+      "index.html#M4.17"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "08-p014",
+    "lecturer_heading": "Conditional Expressions / • Whenever possible, transform conditional expressions to use",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 14,
+    "formal_ids": [
+      "M4.17"
+    ],
+    "evidence": [
+      "index.html#M4.17"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "08-p015",
+    "lecturer_heading": "Conditional Expressions / • If you use multiple AND conditions, write the condition most likely",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 15,
+    "formal_ids": [
+      "M4.17"
+    ],
+    "evidence": [
+      "index.html#M4.17"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "08-p016",
+    "lecturer_heading": "Conditional Expressions / • Whenever possible, try to avoid the use of the NOT logical",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 16,
+    "formal_ids": [
+      "M4.17"
+    ],
+    "evidence": [
+      "index.html#M4.17"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "08-p017",
+    "lecturer_heading": "Query Formulation / • To formulate a query, you would normally follow the steps",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 17,
+    "formal_ids": [
+      "M4.18"
+    ],
+    "evidence": [
+      "index.html#M4.18"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "08-p018",
+    "lecturer_heading": "Query Formulation / • Identify the source tables",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 18,
+    "formal_ids": [
+      "M4.18"
+    ],
+    "evidence": [
+      "index.html#M4.18"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "08-p019",
+    "lecturer_heading": "Query Formulation / • Determine what selection criteria is needed.",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 19,
+    "formal_ids": [
+      "M4.18"
+    ],
+    "evidence": [
+      "index.html#M4.18"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "08-p020",
+    "lecturer_heading": "Join vs Cartesian Product / • Cartesian product multiplies the rows of one table with those of another.",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 20,
+    "formal_ids": [
+      "M4.18"
+    ],
+    "evidence": [
+      "index.html#M4.18"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "08-p021",
+    "lecturer_heading": "Joins vs Subqueries (incl. CTEs) / • Joins are often preferred over subqueries (incl. CTE-Common Table",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 21,
+    "formal_ids": [
+      "M4.15",
+      "M4.18"
+    ],
+    "evidence": [
+      "index.html#M4.15",
+      "index.html#M4.18"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "08-p022",
+    "lecturer_heading": "SQL Explain / • All in all: always check the performance different options of",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 22,
+    "formal_ids": [
+      "M4.19"
+    ],
+    "evidence": [
+      "index.html#M4.19"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "08-p023",
+    "lecturer_heading": "Optimizer Hints / • Although the optimizer generally performs very well under",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 23,
+    "formal_ids": [
+      "M4.19"
+    ],
+    "evidence": [
+      "index.html#M4.19"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "08-p024",
+    "lecturer_heading": "Optimizer Hints: Example / 24",
+    "source": "../../Materi/08-SQL-Performance-Tuning.pdf",
+    "page": 24,
+    "formal_ids": [
+      "M4.19"
+    ],
+    "evidence": [
+      "index.html#M4.19"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p001",
+    "lecturer_heading": "IF3140 – Sistem Basis Data / Transactions",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 1,
+    "formal_ids": [
+      "outline"
+    ],
+    "evidence": [
+      "index.html#outline"
+    ],
+    "status": "merged",
+    "decision": "Metadata/judul/outline sumber; bukan konsep baru."
+  },
+  {
+    "lecturer_id": "09-p002",
+    "lecturer_heading": "Sumber / Silberschatz, Korth, Sudarshan:",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 2,
+    "formal_ids": [
+      "sources"
+    ],
+    "evidence": [
+      "index.html#sources"
+    ],
+    "status": "merged",
+    "decision": "Metadata/judul/outline sumber; bukan konsep baru."
+  },
+  {
+    "lecturer_id": "09-p003",
+    "lecturer_heading": "Objectives / Students are able to:",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 3,
+    "formal_ids": [
+      "outline"
+    ],
+    "evidence": [
+      "index.html#outline"
+    ],
+    "status": "merged",
+    "decision": "Metadata/judul/outline sumber; bukan konsep baru."
+  },
+  {
+    "lecturer_id": "09-p004",
+    "lecturer_heading": "Outline / • Transaction Concept",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 4,
+    "formal_ids": [
+      "outline"
+    ],
+    "evidence": [
+      "index.html#outline"
+    ],
+    "status": "merged",
+    "decision": "Metadata/judul/outline sumber; bukan konsep baru."
+  },
+  {
+    "lecturer_id": "09-p005",
+    "lecturer_heading": "Transaction Concept / A transaction is a unit of program execution that accesses",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 5,
+    "formal_ids": [
+      "M5.1"
+    ],
+    "evidence": [
+      "index.html#M5.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p006",
+    "lecturer_heading": "Example of Fund Transfer / Transaction to transfer $50 from",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 6,
+    "formal_ids": [
+      "M5.1"
+    ],
+    "evidence": [
+      "index.html#M5.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p007",
+    "lecturer_heading": "Example of Fund Transfer (Cont.) / Transaction to transfer $50",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 7,
+    "formal_ids": [
+      "M5.1"
+    ],
+    "evidence": [
+      "index.html#M5.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p008",
+    "lecturer_heading": "Example of Fund Transfer (Cont.) / Isolation requirement — if between steps 3",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 8,
+    "formal_ids": [
+      "M5.1"
+    ],
+    "evidence": [
+      "index.html#M5.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p009",
+    "lecturer_heading": "ACID Properties / A  transaction is a unit of program execution that accesses and possibly updates various",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 9,
+    "formal_ids": [
+      "M5.1"
+    ],
+    "evidence": [
+      "index.html#M5.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p010",
+    "lecturer_heading": "Transaction State / © Tim Pengajar IF3140",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 10,
+    "formal_ids": [
+      "M5.2"
+    ],
+    "evidence": [
+      "index.html#M5.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p011",
+    "lecturer_heading": "Concurrent Executions / • Advantages are",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 11,
+    "formal_ids": [
+      "M5.3"
+    ],
+    "evidence": [
+      "index.html#M5.3"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p012",
+    "lecturer_heading": "Schedules / Schedule – a sequences of instructions that specify the chronological",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 12,
+    "formal_ids": [
+      "M5.3"
+    ],
+    "evidence": [
+      "index.html#M5.3"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p013",
+    "lecturer_heading": "© Tim Pengajar IF3140 / Let T1 transfer $50 from A to B, and",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 13,
+    "formal_ids": [
+      "M5.3"
+    ],
+    "evidence": [
+      "index.html#M5.3"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p014",
+    "lecturer_heading": "© Tim Pengajar IF3140 / Let T1 transfer $50 from A to B, and",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 14,
+    "formal_ids": [
+      "M5.3"
+    ],
+    "evidence": [
+      "index.html#M5.3"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p015",
+    "lecturer_heading": "© Tim Pengajar IF3140 / Let T1 transfer $50 from A to B, and",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 15,
+    "formal_ids": [
+      "M5.3"
+    ],
+    "evidence": [
+      "index.html#M5.3"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p016",
+    "lecturer_heading": "© Tim Pengajar IF3140 / Let T1 transfer $50 from A to B, and",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 16,
+    "formal_ids": [
+      "M5.3"
+    ],
+    "evidence": [
+      "index.html#M5.3"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p017",
+    "lecturer_heading": "Serializability / • Basic Assumption – Each transaction preserves database",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 17,
+    "formal_ids": [
+      "M5.3"
+    ],
+    "evidence": [
+      "index.html#M5.3"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p018",
+    "lecturer_heading": "Simplified view of transactions / • We ignore operations other than read and write",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 18,
+    "formal_ids": [
+      "M5.3"
+    ],
+    "evidence": [
+      "index.html#M5.3"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p019",
+    "lecturer_heading": "Conflicting / Instructions",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 19,
+    "formal_ids": [
+      "M5.4"
+    ],
+    "evidence": [
+      "index.html#M5.4"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p020",
+    "lecturer_heading": "Conflict / Serializability",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 20,
+    "formal_ids": [
+      "M5.4"
+    ],
+    "evidence": [
+      "index.html#M5.4"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p021",
+    "lecturer_heading": "Conflict Serializability – Example 1 / Schedule 3",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 21,
+    "formal_ids": [
+      "M5.4"
+    ],
+    "evidence": [
+      "index.html#M5.4"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p022",
+    "lecturer_heading": "Conflict Serializability – Example 2 / Schedule 13",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 22,
+    "formal_ids": [
+      "M5.4"
+    ],
+    "evidence": [
+      "index.html#M5.4"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p023",
+    "lecturer_heading": "View Serializability / © Tim Pengajar IF3140",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 23,
+    "formal_ids": [
+      "M5.6"
+    ],
+    "evidence": [
+      "index.html#M5.6"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p024",
+    "lecturer_heading": "View Serializability – Example / Schedule 22",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 24,
+    "formal_ids": [
+      "M5.6"
+    ],
+    "evidence": [
+      "index.html#M5.6"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p025",
+    "lecturer_heading": "Other Notions of / Serializability",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 25,
+    "formal_ids": [
+      "M5.6"
+    ],
+    "evidence": [
+      "index.html#M5.6"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p026",
+    "lecturer_heading": "Testing for / Serializability",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 26,
+    "formal_ids": [
+      "M5.5"
+    ],
+    "evidence": [
+      "index.html#M5.5"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p027",
+    "lecturer_heading": "Testing for / Serializability",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 27,
+    "formal_ids": [
+      "M5.5"
+    ],
+    "evidence": [
+      "index.html#M5.5"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p028",
+    "lecturer_heading": "Test for / Conflict",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 28,
+    "formal_ids": [
+      "M5.5"
+    ],
+    "evidence": [
+      "index.html#M5.5"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p029",
+    "lecturer_heading": "Test for View / Serializability?",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 29,
+    "formal_ids": [
+      "M5.6"
+    ],
+    "evidence": [
+      "index.html#M5.6"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p030",
+    "lecturer_heading": "Recoverable / Schedules",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 30,
+    "formal_ids": [
+      "M5.7"
+    ],
+    "evidence": [
+      "index.html#M5.7"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p031",
+    "lecturer_heading": "Cascadeless / Schedules",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 31,
+    "formal_ids": [
+      "M5.8"
+    ],
+    "evidence": [
+      "index.html#M5.8"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p032",
+    "lecturer_heading": "Concurrency Control / © Tim Pengajar IF3140",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 32,
+    "formal_ids": [
+      "M5.8"
+    ],
+    "evidence": [
+      "index.html#M5.8"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p033",
+    "lecturer_heading": "Weak Levels of / Consistency",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 33,
+    "formal_ids": [
+      "M5.9"
+    ],
+    "evidence": [
+      "index.html#M5.9"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p034",
+    "lecturer_heading": "Read Phenomena / • The ANSI/ISO standard SQL 92 refers to three different read",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 34,
+    "formal_ids": [
+      "M5.9"
+    ],
+    "evidence": [
+      "index.html#M5.9"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p035",
+    "lecturer_heading": "Dirty Reads / • aka. Uncommitted",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 35,
+    "formal_ids": [
+      "M5.9"
+    ],
+    "evidence": [
+      "index.html#M5.9"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p036",
+    "lecturer_heading": "Non-Repeatable Reads / • During the course of a",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 36,
+    "formal_ids": [
+      "M5.9"
+    ],
+    "evidence": [
+      "index.html#M5.9"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p037",
+    "lecturer_heading": "Phantom Reads / • In the course of a",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 37,
+    "formal_ids": [
+      "M5.9"
+    ],
+    "evidence": [
+      "index.html#M5.9"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p038",
+    "lecturer_heading": "Transaction Definition in SQL / © Tim Pengajar IF3140",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 38,
+    "formal_ids": [
+      "M5.9",
+      "M5.10"
+    ],
+    "evidence": [
+      "index.html#M5.9",
+      "index.html#M5.10"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p039",
+    "lecturer_heading": "Implementation of Isolation Levels / Locking",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 39,
+    "formal_ids": [
+      "M5.9",
+      "M5.10"
+    ],
+    "evidence": [
+      "index.html#M5.9",
+      "index.html#M5.10"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p040",
+    "lecturer_heading": "Transactions as SQL Statements / select ID, name from instructor",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 40,
+    "formal_ids": [
+      "M5.10"
+    ],
+    "evidence": [
+      "index.html#M5.10"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "09-p041",
+    "lecturer_heading": "End of Chapter",
+    "source": "../../Materi/09-Transactions.pdf",
+    "page": 41,
+    "formal_ids": [
+      "outline"
+    ],
+    "evidence": [
+      "index.html#outline"
+    ],
+    "status": "merged",
+    "decision": "Metadata/judul/outline sumber; bukan konsep baru."
+  },
+  {
+    "lecturer_id": "10a-p001",
+    "lecturer_heading": "IF3140 – Sistem Basis Data / Concurrency Control:",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 1,
+    "formal_ids": [
+      "outline"
+    ],
+    "evidence": [
+      "index.html#outline"
+    ],
+    "status": "merged",
+    "decision": "Metadata/judul/outline sumber; bukan konsep baru."
+  },
+  {
+    "lecturer_id": "10a-p002",
+    "lecturer_heading": "Sumber / Silberschatz, Korth, Sudarshan:",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 2,
+    "formal_ids": [
+      "sources"
+    ],
+    "evidence": [
+      "index.html#sources"
+    ],
+    "status": "merged",
+    "decision": "Metadata/judul/outline sumber; bukan konsep baru."
+  },
+  {
+    "lecturer_id": "10a-p003",
+    "lecturer_heading": "Objectives / Students are able to:",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 3,
+    "formal_ids": [
+      "outline"
+    ],
+    "evidence": [
+      "index.html#outline"
+    ],
+    "status": "merged",
+    "decision": "Metadata/judul/outline sumber; bukan konsep baru."
+  },
+  {
+    "lecturer_id": "10a-p004",
+    "lecturer_heading": "Outline / • Lock-Based Protocols",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 4,
+    "formal_ids": [
+      "outline"
+    ],
+    "evidence": [
+      "index.html#outline"
+    ],
+    "status": "merged",
+    "decision": "Metadata/judul/outline sumber; bukan konsep baru."
+  },
+  {
+    "lecturer_id": "10a-p005",
+    "lecturer_heading": "Lock-Based Protocols / • A lock is a mechanism to control concurrent access to a",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 5,
+    "formal_ids": [
+      "M6.1"
+    ],
+    "evidence": [
+      "index.html#M6.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "10a-p006",
+    "lecturer_heading": "Lock-Based Protocols (Cont.) / • Lock-compatibility matrix",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 6,
+    "formal_ids": [
+      "M6.1"
+    ],
+    "evidence": [
+      "index.html#M6.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "10a-p007",
+    "lecturer_heading": "Schedule With Lock Grants / • Grants omitted in rest of chapter",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 7,
+    "formal_ids": [
+      "M6.1"
+    ],
+    "evidence": [
+      "index.html#M6.1"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "10a-p008",
+    "lecturer_heading": "The Two-Phase Locking Protocol / • A protocol which ensures conflict-",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 8,
+    "formal_ids": [
+      "M6.2"
+    ],
+    "evidence": [
+      "index.html#M6.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "10a-p009",
+    "lecturer_heading": "Deadlock / • Consider the partial",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 9,
+    "formal_ids": [
+      "M6.6"
+    ],
+    "evidence": [
+      "index.html#M6.6"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "10a-p010",
+    "lecturer_heading": "Deadlock (Cont.) / • The potential for deadlock exists in most locking protocols.",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 10,
+    "formal_ids": [
+      "M6.6"
+    ],
+    "evidence": [
+      "index.html#M6.6"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "10a-p011",
+    "lecturer_heading": "The Two-Phase Locking Protocol / (Cont.)",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 11,
+    "formal_ids": [
+      "M6.2",
+      "M6.3"
+    ],
+    "evidence": [
+      "index.html#M6.2",
+      "index.html#M6.3"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "10a-p012",
+    "lecturer_heading": "The Two-Phase Locking / Protocol (Cont.)",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 12,
+    "formal_ids": [
+      "M6.2"
+    ],
+    "evidence": [
+      "index.html#M6.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "10a-p013",
+    "lecturer_heading": "Locking Protocols / • Given a locking protocol (such as 2PL)",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 13,
+    "formal_ids": [
+      "M6.2"
+    ],
+    "evidence": [
+      "index.html#M6.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "10a-p014",
+    "lecturer_heading": "Exercise 1 / Consider the following two transactions:",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 14,
+    "formal_ids": [
+      "M6.2"
+    ],
+    "evidence": [
+      "index.html#M6.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "10a-p015",
+    "lecturer_heading": "Exercise 2 / Is the following schedule a two-phase locking (2PL)",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 15,
+    "formal_ids": [
+      "M6.2"
+    ],
+    "evidence": [
+      "index.html#M6.2"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "10a-p016",
+    "lecturer_heading": "Lock Conversions / • Two-phase locking protocol with lock conversions:",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 16,
+    "formal_ids": [
+      "M6.4"
+    ],
+    "evidence": [
+      "index.html#M6.4"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "10a-p017",
+    "lecturer_heading": "Automatic Acquisition of Locks / • A transaction Ti issues the standard read/write instruction, without explicit locking",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 17,
+    "formal_ids": [
+      "M6.3",
+      "M6.4",
+      "M6.5"
+    ],
+    "evidence": [
+      "index.html#M6.3",
+      "index.html#M6.4",
+      "index.html#M6.5"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "10a-p018",
+    "lecturer_heading": "Automatic Acquisition of Locks (Cont.) / • The operation write(D) is processed as:",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 18,
+    "formal_ids": [
+      "M6.3",
+      "M6.4",
+      "M6.5"
+    ],
+    "evidence": [
+      "index.html#M6.3",
+      "index.html#M6.4",
+      "index.html#M6.5"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "10a-p019",
+    "lecturer_heading": "Exercise 3 / Instructions from T1, T2, and T3 arrive in the following order.",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 19,
+    "formal_ids": [
+      "M6.5"
+    ],
+    "evidence": [
+      "index.html#M6.5"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "10a-p020",
+    "lecturer_heading": "Deadlock / Handling",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 20,
+    "formal_ids": [
+      "M6.6"
+    ],
+    "evidence": [
+      "index.html#M6.6"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "10a-p021",
+    "lecturer_heading": "Deadlock Handling / • Deadlock prevention protocols ensure that the system will",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 21,
+    "formal_ids": [
+      "M6.8"
+    ],
+    "evidence": [
+      "index.html#M6.8"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "10a-p022",
+    "lecturer_heading": "More Deadlock Prevention Strategies / • wait-die scheme — non-preemptive",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 22,
+    "formal_ids": [
+      "M6.9",
+      "M6.10"
+    ],
+    "evidence": [
+      "index.html#M6.9",
+      "index.html#M6.10"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "10a-p023",
+    "lecturer_heading": "Deadlock prevention (Cont.) / • Timeout-Based Schemes:",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 23,
+    "formal_ids": [
+      "M6.11"
+    ],
+    "evidence": [
+      "index.html#M6.11"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "10a-p024",
+    "lecturer_heading": "Deadlock Detection / • Wait-for graph",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 24,
+    "formal_ids": [
+      "M6.6",
+      "M6.7"
+    ],
+    "evidence": [
+      "index.html#M6.6",
+      "index.html#M6.7"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "10a-p025",
+    "lecturer_heading": "Deadlock Recovery / • When deadlock is  detected :",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 25,
+    "formal_ids": [
+      "M6.7"
+    ],
+    "evidence": [
+      "index.html#M6.7"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "10a-p026",
+    "lecturer_heading": "Exercise 4 – Deadlock Prevention / Instructions from T1, T2, and T3 arrive in the following order (the",
+    "source": "../../Materi/10a-Concurrency-Control.pdf",
+    "page": 26,
+    "formal_ids": [
+      "M6.5",
+      "M6.9",
+      "M6.10"
+    ],
+    "evidence": [
+      "index.html#M6.5",
+      "index.html#M6.9",
+      "index.html#M6.10"
+    ],
+    "status": "merged",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "10b-p001",
+    "lecturer_heading": "IF3140 – Sistem Basis Data / Concurrency Control:",
+    "source": "../../Materi/10b-Concurrency-Control.pdf",
+    "page": 1,
+    "formal_ids": [
+      "outline"
+    ],
+    "evidence": [
+      "index.html#outline"
+    ],
+    "status": "merged",
+    "decision": "Metadata/judul/outline sumber; bukan konsep baru."
+  },
+  {
+    "lecturer_id": "10b-p002",
+    "lecturer_heading": "Implementation of Locking / • A lock manager can be implemented as a separate process",
+    "source": "../../Materi/10b-Concurrency-Control.pdf",
+    "page": 2,
+    "formal_ids": [
+      "M6.12"
+    ],
+    "evidence": [
+      "index.html#M6.12"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "10b-p003",
+    "lecturer_heading": "Lock Table / • Dark rectangles indicate granted",
+    "source": "../../Materi/10b-Concurrency-Control.pdf",
+    "page": 3,
+    "formal_ids": [
+      "M6.12"
+    ],
+    "evidence": [
+      "index.html#M6.12"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "10b-p004",
+    "lecturer_heading": "Graph-Based Protocols / • Graph-based protocols are an alternative to two-phase",
+    "source": "../../Materi/10b-Concurrency-Control.pdf",
+    "page": 4,
+    "formal_ids": [
+      "M6.13"
+    ],
+    "evidence": [
+      "index.html#M6.13"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "10b-p005",
+    "lecturer_heading": "Tree Protocol / • Only exclusive locks are allowed.",
+    "source": "../../Materi/10b-Concurrency-Control.pdf",
+    "page": 5,
+    "formal_ids": [
+      "M6.13"
+    ],
+    "evidence": [
+      "index.html#M6.13"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "10b-p006",
+    "lecturer_heading": "Graph-Based Protocols (Cont.) / • The tree protocol ensures conflict serializability as well as freedom",
+    "source": "../../Materi/10b-Concurrency-Control.pdf",
+    "page": 6,
+    "formal_ids": [
+      "M6.13"
+    ],
+    "evidence": [
+      "index.html#M6.13"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "10b-p007",
+    "lecturer_heading": "Multiple Granularity / • Allow data items to be of various sizes and define a hierarchy of",
+    "source": "../../Materi/10b-Concurrency-Control.pdf",
+    "page": 7,
+    "formal_ids": [
+      "M6.14"
+    ],
+    "evidence": [
+      "index.html#M6.14"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "10b-p008",
+    "lecturer_heading": "Example of Granularity Hierarchy / The levels, starting from the coarsest (top) level are",
+    "source": "../../Materi/10b-Concurrency-Control.pdf",
+    "page": 8,
+    "formal_ids": [
+      "M6.14"
+    ],
+    "evidence": [
+      "index.html#M6.14"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "10b-p009",
+    "lecturer_heading": "Intention Lock Modes / • In addition to S and X lock modes, there are three additional",
+    "source": "../../Materi/10b-Concurrency-Control.pdf",
+    "page": 9,
+    "formal_ids": [
+      "M6.15"
+    ],
+    "evidence": [
+      "index.html#M6.15"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "10b-p010",
+    "lecturer_heading": "Compatibility Matrix with Intention Lock Modes / • The compatibility matrix for all lock modes is:",
+    "source": "../../Materi/10b-Concurrency-Control.pdf",
+    "page": 10,
+    "formal_ids": [
+      "M6.15"
+    ],
+    "evidence": [
+      "index.html#M6.15"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  },
+  {
+    "lecturer_id": "10b-p011",
+    "lecturer_heading": "Multiple Granularity Locking Scheme / • Transaction Ti can lock a node Q, using the following rules:",
+    "source": "../../Materi/10b-Concurrency-Control.pdf",
+    "page": 11,
+    "formal_ids": [
+      "M6.16"
+    ],
+    "evidence": [
+      "index.html#M6.16"
+    ],
+    "status": "covered",
+    "decision": "Substansi dipetakan ke penjelasan konsep; contoh berulang dikelompokkan."
+  }
+]

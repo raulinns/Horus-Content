@@ -1,0 +1,93 @@
+% arara: pdflatex
+% arara: pdflatex
+\documentclass[11pt,a4paper]{article}
+
+\input{preamble.sty}
+
+\newcommand{\ProjectExamType}{UTS}
+\newcommand{\ProjectCourseCode}{IF3130}
+\newcommand{\ProjectCourseName}{Sistem Paralel dan Terdistribusi}
+\newcommand{\ProjectTerm}{Semester 5}
+
+\title{%
+  \vspace{-2cm}
+  \textbf{\LARGE Catatan \ProjectExamType}\\[0.35em]
+  \Large \ProjectCourseCode{} --- \ProjectCourseName\\[0.25em]
+  \normalsize \ProjectTerm
+}
+\author{}
+\date{}
+
+\begin{document}
+
+\pagenumbering{gobble}
+\begin{titlepage}
+  \maketitle
+  \thispagestyle{empty}
+\end{titlepage}
+
+\clearpage
+\pagenumbering{roman}
+\tableofcontents
+
+\clearpage
+\pagenumbering{arabic}
+
+\section*{Informasi Ujian}
+\addcontentsline{toc}{section}{Informasi Ujian}
+
+\begin{notetable}{H{0.30\textwidth}P{0.60\textwidth}}
+\toprule
+\textbf{Jenis Evaluasi} & \ProjectExamType \\
+\textbf{Mata Kuliah} & \ProjectCourseCode{} --- \ProjectCourseName \\
+\textbf{Periode} & \ProjectTerm \\
+\bottomrule
+\end{notetable}
+
+% TODO[optional]: tambahkan CPMK/CLO dan mapping hanya jika benar-benar tersedia.
+
+\section*{Outline Materi}
+\addcontentsline{toc}{section}{Outline Materi}
+
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{H{0.20\textwidth}P{0.51\textwidth}P{0.21\textwidth}}
+\toprule
+\textbf{Materi yang Diujikan} & \textbf{Topik yang Dibahas} & \textbf{Sumber} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Materi yang Diujikan} & \textbf{Topik yang Dibahas} & \textbf{Sumber} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multirow{6}{0.20\textwidth}{Konsep Dasar Komputasi Paralel} &
+Motivasi, tren kinerja prosesor, batas penskalaan, evolusi HPC, dan kebutuhan komputasi &
+\multirow{6}{0.21\textwidth}{01-Konsep-Dasar-Komputasi -Paralel, slide 2--54} \\
+\cmidrule(lr){2-2}
+& Terminologi concurrent, parallel, dan distributed computing serta peran developer & \\
+\cmidrule(lr){2-2}
+& Paralelisme tingkat instruksi, data, thread, request, serta data dan task parallelism & \\
+\cmidrule(lr){2-2}
+& Dekomposisi data, partial sum, reduksi terpusat, dan reduksi pohon & \\
+\cmidrule(lr){2-2}
+& Communication, load balancing, synchronization, shared-memory, dan distributed-memory & \\
+\cmidrule(lr){2-2}
+& Pemrograman eksplisit, perancangan ulang algoritma, dan peta awal sarana paralel & \\
+\end{longtable}
+\normalsize
+
+\section*{Pendahuluan}
+\addcontentsline{toc}{section}{Pendahuluan}
+
+Catatan ini menyusun kembali alur slide menjadi urutan belajar yang dimulai dari
+motivasi hardware, dilanjutkan dengan terminologi dan bentuk paralelisme, kemudian
+perancangan algoritma, koordinasi, organisasi memori, serta sarana pemrograman.
+Contoh pada slide ditelusuri sampai hasil dan dilengkapi dengan batasan yang
+dibutuhkan agar pembaca dapat belajar tanpa membuka kembali sumber kelas.
+
+\clearpage
+\input{section/01-konsep-dasar-komputasi-paralel.tex}
+
+\end{document}

@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device"><diagram id="single-39" name="39 Work System Framework - Alter"><mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2" value="39 Work System Framework - Alter" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="25" width="1320" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="Sumber: Bab 1.5, 2.1, 5.17; hal. 15-16, 22, 93 | Ganti teks [dalam kurung] sesuai kasus." style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontStyle=0;fontColor=#667085;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="72" width="1320" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="Framework 8 elemen dalam catatan. Isi satu sistem kerja yang spesifik, bukan keseluruhan perusahaan. Context dan infrastructure mengelilingi/mendasari sistem kerja." style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;fontSize=13;fontStyle=0;fontColor=#475467;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="890" width="1320" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;shape=triangle;direction=north;fillColor=#f8fafc;strokeColor=#94a3b8;" parent="1" vertex="1">
+          <mxGeometry x="220" y="170" width="940" height="620" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="CUSTOMERS&#10;[Penerima manfaat]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#dbeafe;spacing=10;" parent="1" vertex="1">
+          <mxGeometry x="545" y="195" width="310" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="PRODUCTS &amp; SERVICES&#10;[Produk / layanan yang dihasilkan]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#e8f5e9;spacing=10;" parent="1" vertex="1">
+          <mxGeometry x="415" y="330" width="570" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="BUSINESS PROCESS&#10;[Langkah yang menghasilkan produk / layanan]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#fff3e0;spacing=10;" parent="1" vertex="1">
+          <mxGeometry x="320" y="465" width="760" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" value="PARTICIPANTS&#10;[Pelaku]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#ffffff;spacing=10;" parent="1" vertex="1">
+          <mxGeometry x="210" y="640" width="320" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" value="INFORMATION&#10;[Data / informasi]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#ffffff;spacing=10;" parent="1" vertex="1">
+          <mxGeometry x="540" y="640" width="320" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" value="TECHNOLOGY&#10;[TI / peralatan]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;rounded=0;fillColor=#ffffff;spacing=10;" parent="1" vertex="1">
+          <mxGeometry x="870" y="640" width="320" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" value="CONTEXT&#10;[Lingkungan organisasi / persaingan / aturan]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=#f1f5f9;align=left;verticalAlign=middle;fontSize=14;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="30" y="250" width="180" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" value="INFRASTRUCTURE&#10;[Sumber daya manusia / teknis di luar sistem kerja]" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;strokeColor=#344054;strokeWidth=1.4;fontColor=#172b4d;text;strokeColor=none;fillColor=#f1f5f9;align=left;verticalAlign=middle;fontSize=15;fontStyle=0;fontColor=#172b4d;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="280" y="790" width="850" height="75" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram></mxfile>

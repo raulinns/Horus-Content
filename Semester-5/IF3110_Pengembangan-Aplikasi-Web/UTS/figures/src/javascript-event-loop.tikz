@@ -1,0 +1,15 @@
+% Source editable diagram event loop JavaScript.
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners,align=center,minimum width=3.0cm,minimum height=0.72cm},
+  arrow/.style={->,thick,>=stealth}, node distance=0.75cm
+]
+  \node[box,fill=blue!10] (stack) {Call stack};
+  \node[box,fill=green!12,right=2.0cm of stack] (heap) {Heap};
+  \node[box,fill=orange!15,below=of stack] (task) {Task queue\\event, timer};
+  \node[box,fill=yellow!20,below=of heap] (micro) {Microtask queue\\Promise handlers};
+  \node[box,fill=purple!12,below=1.35cm of $(task)!0.5!(micro)$] (loop) {Event loop};
+  \draw[arrow] (loop.west) .. controls +(-1.1,0) and +(-1.1,-0.5) .. node[left,font=\scriptsize]{ambil task saat stack kosong} (stack.south);
+  \draw[arrow] (task) -- (loop);
+  \draw[arrow] (micro) -- (loop);
+  \draw[arrow] (stack) -- (heap);
+\end{tikzpicture}

@@ -1,0 +1,476 @@
+
+=== HALAMAN 1 ===
+IF3140 – Sistem Basis Data
+Concurrency Control:
+•
+Introduction
+•
+Lock-based Protocol
+•
+Deadlock Handling
+SEMESTER I TAHUN AJARAN 2020/2021
+
+
+=== HALAMAN 2 ===
+Sumber
+Silberschatz, Korth, Sudarshan: 
+“Database System Concepts”, 
+7th Edition
+• Chapter 18: 
+Concurrency Control 
+ 
+©Silberschatz et.al. (2019)                                                      
+[modified by Tim Pengajar IF3140 Semester 1 2024/2025]
+2
+
+
+=== HALAMAN 3 ===
+Objectives
+Students are able to:
+• Explain the effect of different 
+isolation levels on the concurrency 
+control mechanisms
+• Choose the proper isolation level 
+for implementing a specified 
+transaction protocol
+©Silberschatz et.al. (2019)                                                      
+[modified by Tim Pengajar IF3140 Semester 1 2024/2025]
+3
+
+
+=== HALAMAN 4 ===
+Outline
+• Lock-Based Protocols
+• 2-phase locking
+• Graph-based protocols
+• Deadlock handling
+• Multiple granularity
+• Timestamp-Based Protocols
+• Validation-Based Protocols
+• Insert and delete operations
+• Multiversion Schemes
+• MV Timestamp ordering
+• MV 2-phase locking
+• Snapshot isolation
+• Weak levels of consistency
+4
+©Silberschatz et.al. (2019)                                                      
+[modified by Tim Pengajar IF3140 Semester 1 2024/2025]
+
+
+=== HALAMAN 5 ===
+Lock-Based Protocols
+• A lock is a mechanism to control concurrent access to a 
+data item
+• Data items can be locked in two modes :
+1.
+exclusive (X) mode. Data item can be both read as well  as   
+written. X-lock is requested using lock-X instruction.
+2.
+shared (S) mode. Data item can only be read. S-lock is          
+requested using lock-S instruction.
+• Lock requests are made to concurrency-control manager. 
+Transaction can proceed only after request is granted.
+©Silberschatz et.al. (2019)                   
+[modified by Tim Pengajar IF3140 Semester 1 2024/2025]
+5
+
+
+=== HALAMAN 6 ===
+Lock-Based Protocols (Cont.)
+• Lock-compatibility matrix
+• A transaction may be granted 
+a lock on an item if the 
+requested lock is compatible 
+with locks already held on the 
+item by other transactions
+• Any number of transactions 
+can hold shared locks on an 
+item, 
+• But if any transaction holds an 
+exclusive on the item no other 
+transaction may hold any lock 
+on the item.
+©Silberschatz et.al. (2019)                   
+[modified by Tim Pengajar IF3140 Semester 1 2024/2025]
+6
+
+
+=== HALAMAN 7 ===
+Schedule With Lock Grants
+• Grants omitted in rest of chapter
+• Assume grant happens just before 
+the next instruction following lock 
+request
+• This schedule is not serializable 
+(why?)
+• A  locking protocol is a set of 
+rules followed by all transactions 
+while requesting and releasing 
+locks.
+• Locking protocols enforce 
+serializability by restricting the set 
+of possible schedules.
+7
+©Silberschatz et.al. (2019)                   
+[modified by Tim Pengajar IF3140 Semester 1 2024/2025]
+
+
+=== HALAMAN 8 ===
+The Two-Phase Locking Protocol
+• A protocol which ensures conflict-
+serializable schedules.
+• Phase 1: Growing Phase
+• Transaction may obtain locks 
+• Transaction may not release locks
+• Phase 2: Shrinking Phase
+• Transaction may release locks
+• Transaction may not obtain locks
+• The protocol assures serializability. It 
+can be proved that the transactions 
+can be serialized in the order of their 
+lock points (i.e., the point where a 
+transaction acquired its final lock). 
+8
+©Silberschatz et.al. (2019)                   
+[modified by Tim Pengajar IF3140 Semester 1 2024/2025]
+Time
+Locks
+
+
+=== HALAMAN 9 ===
+Deadlock
+• Consider the partial 
+schedule
+• Neither T3 nor T4 can make 
+progress — executing  lock-
+S(B) causes T4 to wait for T3 
+to release its lock on B, 
+while executing  lock-X(A) 
+causes T3 to wait for T4 to 
+release its lock on A.
+• Such a situation is called a 
+deadlock. 
+• To handle a deadlock one of 
+T3 or T4 must be rolled back 
+and its locks released.
+9
+©Silberschatz et.al. (2019)                   
+[modified by Tim Pengajar IF3140 Semester 1 2024/2025]
+
+
+=== HALAMAN 10 ===
+Deadlock (Cont.)
+• The potential for deadlock exists in most locking protocols. 
+Deadlocks are a necessary evil.
+• Starvation is also possible if concurrency control manager is 
+badly designed. For example:
+• A transaction may be waiting for an X-lock on an item, while a 
+sequence of other transactions request and are granted an S-lock on 
+the same item.  
+• The same transaction is repeatedly rolled back due to deadlocks.
+• Concurrency control manager can be designed to prevent 
+starvation.
+10
+©Silberschatz et.al. (2019)                   
+[modified by Tim Pengajar IF3140 Semester 1 2024/2025]
+
+
+=== HALAMAN 11 ===
+The Two-Phase Locking Protocol 
+(Cont.)
+• Two-phase locking does not ensure freedom from deadlocks
+• Extensions to basic two-phase locking needed to ensure 
+recoverability or freedom from cascading roll-back
+• Strict two-phase locking: a transaction must hold all its exclusive locks 
+till it commits/aborts.
+• Ensures recoverability and avoids cascading roll-backs
+• Rigorous two-phase locking: a transaction must hold all locks till 
+commit/abort. 
+• Transactions can be serialized in the order in which they commit.
+• Most databases implement rigorous two-phase locking, but 
+refer to it as simply two-phase locking
+11
+©Silberschatz et.al. (2019)                   
+[modified by Tim Pengajar IF3140 Semester 1 2024/2025]
+
+
+=== HALAMAN 12 ===
+The Two-Phase Locking 
+Protocol (Cont.)
+• Two-phase locking is not a 
+necessary condition for serializability
+• There are conflict serializable 
+schedules that cannot be obtained if 
+the two-phase locking protocol is 
+used.  
+• In the absence of extra information 
+(e.g., ordering of  access to data), 
+two-phase locking is necessary for 
+conflict serializability in the following 
+sense:
+• Given a transaction Ti that does not 
+follow two-phase locking, we can find 
+a transaction Tj that uses two-phase 
+locking, and a schedule for Ti and Tj 
+that is not conflict serializable.
+12
+©Silberschatz et.al. (2019)                   
+[modified by Tim Pengajar IF3140 Semester 1 2024/2025]
+
+
+=== HALAMAN 13 ===
+Locking Protocols
+• Given a locking protocol (such as 2PL)
+• A schedule S is legal under a locking protocol if it can be 
+generated by a set of transactions that follow the protocol 
+• A protocol ensures serializability if all legal schedules under that 
+protocol are serializable
+13
+©Silberschatz et.al. (2019)                   
+[modified by Tim Pengajar IF3140 Semester 1 2024/2025]
+
+
+=== HALAMAN 14 ===
+Exercise 1
+Consider the following two transactions:
+T1: 
+read (A) 
+ 
+ 
+ 
+T2: 
+read (B)
+ 
+read (B) 
+ 
+ 
+ 
+ 
+read (A)
+ 
+B := B + 0.1*A 
+ 
+ 
+ 
+A := A – 0.05*B
+ 
+write (B) 
+ 
+ 
+ 
+ 
+write (A)
+a) Add lock and unlock instructions to both transactions so that 
+they follow the two-phase locking protocol.
+b) Can the execution of these two transactions result in a 
+deadlock?
+14
+©Silberschatz et.al. (2019)                   
+[modified by Tim Pengajar IF3140 Semester 1 2024/2025]
+Solution
+
+
+=== HALAMAN 15 ===
+Exercise 2
+Is the following schedule a two-phase locking (2PL) 
+schedule (legal under 2PL protocol)?
+ 
+R1(A); R2(A); R3(B); W1(A); R2(C); R2(B); W2(B); W1(C);
+15
+©Silberschatz et.al. (2019)                   
+[modified by Tim Pengajar IF3140 Semester 1 2024/2025]
+Solution
+
+
+=== HALAMAN 16 ===
+Lock Conversions
+• Two-phase locking protocol with lock conversions:
+     –   Growing Phase:        
+• can acquire a lock-S on item
+• can acquire a lock-X on item
+• can convert a lock-S to a lock-X (upgrade)
+     –   Shrinking Phase:
+• can release a lock-S
+• can release a lock-X
+• can convert a lock-X to a lock-S  (downgrade)
+• This protocol ensures serializability
+16
+©Silberschatz et.al. (2019)                   
+[modified by Tim Pengajar IF3140 Semester 1 2024/2025]
+
+
+=== HALAMAN 17 ===
+Automatic Acquisition of Locks
+• A transaction Ti issues the standard read/write instruction, without explicit locking 
+calls.
+• The operation read(D) is processed as:
+                      if Ti has a lock on D
+                         then
+                                read(D) 
+                         else begin 
+                                   if necessary wait until no other  
+                                       transaction has a lock-X on D
+                                   grant Ti a lock-S on D;
+                                   read(D)
+                                end
+17
+©Silberschatz et.al. (2019)                   
+[modified by Tim Pengajar IF3140 Semester 1 2024/2025]
+
+
+=== HALAMAN 18 ===
+Automatic Acquisition of Locks (Cont.)
+• The operation write(D) is processed as:
+     if Ti has a  lock-X on D 
+        then 
+          write(D)
+       else begin
+            if necessary wait until no other trans. has any lock on D,
+            if Ti has a lock-S on D
+                 then
+                    upgrade lock on D  to lock-X
+                else
+                    grant Ti a lock-X on D
+                write(D)
+         end;
+• All locks are released after commit or abort
+18
+©Silberschatz et.al. (2019)                   
+[modified by Tim Pengajar IF3140 Semester 1 2024/2025]
+
+
+=== HALAMAN 19 ===
+Exercise 3
+Instructions from T1, T2, and T3 arrive in the following order.
+R1(A); R2(A); R3(B); W1(A); R2(C); R2(B); C3; W2(B); C2; 
+W1(C); C1;
+What is the final schedule if the 2-phase locking with 
+automatic acquisition of locks is implemented by CC 
+Manager?
+19
+©Silberschatz et.al. (2019)                   
+[modified by Tim Pengajar IF3140 Semester 1 2024/2025]
+Solution
+
+
+=== HALAMAN 20 ===
+Deadlock 
+Handling
+System is deadlocked if there is a set 
+of transactions such that every 
+transaction in the set is waiting for 
+another transaction in the set.
+20
+©Silberschatz et.al. (2019)                   
+[modified by Tim Pengajar IF3140 Semester 1 2024/2025]
+
+
+=== HALAMAN 21 ===
+Deadlock Handling
+• Deadlock prevention protocols ensure that the system will 
+never enter into a deadlock state. Some prevention 
+strategies:
+• Require that each transaction locks all its data items before it 
+begins execution (pre-declaration).
+• Impose partial ordering of all data items and require that a 
+transaction can lock data items only in the order specified by the 
+partial order (graph-based protocol).
+21
+©Silberschatz et.al. (2019)                   
+[modified by Tim Pengajar IF3140 Semester 1 2024/2025]
+
+
+=== HALAMAN 22 ===
+More Deadlock Prevention Strategies
+• wait-die scheme — non-preemptive
+• Older transaction may wait for younger one to release data item.
+• Younger transactions never wait for older ones; they are rolled back instead.
+• A transaction may die several times before acquiring a lock
+• wound-wait scheme — preemptive
+• Older transaction wounds (forces rollback) of younger transaction instead of 
+waiting for it. 
+• Younger transactions may wait for older ones.
+• Fewer rollbacks than wait-die scheme.
+• In both schemes, a rolled back transactions is restarted with its 
+original timestamp. 
+• Ensures that older transactions have precedence over newer ones, and 
+starvation is thus avoided.
+22
+©Silberschatz et.al. (2019)                   
+[modified by Tim Pengajar IF3140 Semester 1 2024/2025]
+
+
+=== HALAMAN 23 ===
+Deadlock prevention (Cont.)
+• Timeout-Based Schemes:
+• A transaction waits for a lock only for a specified amount of time. 
+After that, the wait times out and the transaction is rolled back.
+• Ensures that deadlocks get resolved by timeout if they occur
+• Simple to implement
+• But may roll back transaction unnecessarily in absence of 
+deadlock
+• Difficult to determine good value of the timeout interval.
+• Starvation is also possible
+23
+©Silberschatz et.al. (2019)                   
+[modified by Tim Pengajar IF3140 Semester 1 2024/2025]
+
+
+=== HALAMAN 24 ===
+Deadlock Detection
+• Wait-for graph
+• Vertices: transactions
+• Edge from Ti →Tj. : if Ti is 
+waiting for a lock held in 
+conflicting mode byTj 
+• The system is in a deadlock 
+state if and only if the wait-
+for graph has a cycle.  
+• Invoke a deadlock-
+detection algorithm 
+periodically to look for 
+cycles.
+24
+©Silberschatz et.al. (2019)                   
+[modified by Tim Pengajar IF3140 Semester 1 2024/2025]
+Wait-for graph without a cycle
+Wait-for graph  with a cycle
+
+
+=== HALAMAN 25 ===
+Deadlock Recovery
+• When deadlock is  detected :
+• Some transaction will have to rolled back (made a victim) to 
+break deadlock cycle.  
+• Select that transaction as victim that will incur minimum cost
+• Rollback -- determine how far to roll back transaction
+• Total rollback: Abort the transaction and then restart it.
+• Partial rollback: Roll back victim transaction only as far as necessary to 
+release locks that another transaction in cycle is waiting for
+• Starvation can happen (why?)
+• One solution: oldest transaction in the deadlock set is never 
+chosen as victim
+25
+©Silberschatz et.al. (2019)                   
+[modified by Tim Pengajar IF3140 Semester 1 2024/2025]
+
+
+=== HALAMAN 26 ===
+Exercise 4 – Deadlock Prevention
+Instructions from T1, T2, and T3 arrive in the following order (the 
+same as Exercise 9.3).
+R1(A); R2(A); R3(B); W1(A); R2(C); R2(B); C3; W2(B); C2; W1(C); 
+C1;
+What is the final schedule if the 2-phase locking with automatic 
+acquisition of locks with
+a.
+wait-die deadlock prevention scheme
+b.
+wound-wait deadlock prevention scheme
+is implemented by CC Manager? 
+Assume that Timestamp (T1,T2,T3)=(1,2,3)
+26
+©Silberschatz et.al. (2019)                   
+[modified by Tim Pengajar IF3140 Semester 1 2024/2025]
+Solution

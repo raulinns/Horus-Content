@@ -1,0 +1,718 @@
+% Material ID: 04-javascript
+% Source: ../../Materi/04-JavaScript.pdf, slides 2--56.
+% Supporting sources: MDN Grammar and types; Expressions and operators;
+% Functions; JavaScript execution model.
+
+\section{JavaScript}
+
+JavaScript memberi perilaku pada halaman web: mengolah nilai, merespons event, mengubah
+DOM, dan menjalankan operasi asynchronous. Bagian ini memisahkan konsep yang berbeda agar
+setiap subsection dapat dipelajari mandiri. Sumber kelas menentukan scope; dokumentasi MDN
+melengkapi mekanisme dan edge case yang hanya disebut singkat dalam slide.
+
+\subsection{JavaScript, ECMAScript, Engine, dan Host Environment}
+JavaScript adalah bahasa pemrograman, sedangkan ECMAScript adalah spesifikasi yang
+mendefinisikan sintaks dan perilaku inti bahasa. Engine seperti V8, SpiderMonkey, atau
+JavaScriptCore mengimplementasikan spesifikasi itu: source code diparsing, dikompilasi atau
+diinterpretasi, lalu dieksekusi. Host environment menyediakan kemampuan di luar bahasa.
+Browser menyediakan \texttt{window}, DOM, timer, event, dan Fetch API; Node.js menyediakan
+API server dan filesystem, tetapi tidak memiliki DOM browser secara default.
+
+Pemisahan ini penting saat membaca dokumentasi. \texttt{Array}, \texttt{Promise}, dan
+operator adalah bagian ECMAScript. \texttt{document.querySelector} dan \texttt{fetch}
+adalah API host. Kode yang valid secara bahasa belum tentu tersedia pada semua host.
+
+\subsection{Pemuatan dan Eksekusi Script}
+Script inline berada di dalam elemen \texttt{script}; script eksternal memakai atribut
+\texttt{src}. Ketika parser menemukan script klasik tanpa atribut khusus, parsing HTML
+berhenti sampai script diambil dan dieksekusi. Akibatnya, script mungkin memperlambat
+pembuatan DOM atau mengakses node yang belum tersedia.
+
+\begin{lstlisting}[caption={Strategi pemuatan script}]
+<script src="blocking.js"></script>
+<script defer src="app.js"></script>
+<script async src="analytics.js"></script>
+<script type="module" src="main.js"></script>
+\end{lstlisting}
+\texttt{defer} mempertahankan urutan script dan menjalankannya setelah parsing selesai.
+\texttt{async} berjalan segera setelah file siap sehingga urutan antar-script tidak
+dijamin. Module bersifat deferred secara default dan memiliki scope sendiri. Jika strategi
+pemuatan tidak dapat diubah, event \texttt{DOMContentLoaded} dapat dipakai untuk menunggu
+DOM selesai dibentuk.
+
+\subsection{Lexical Grammar, Statement, dan Expression}
+JavaScript case-sensitive: \texttt{score} dan \texttt{Score} adalah identifier berbeda.
+Identifier dimulai dengan huruf, \texttt{\_}, atau \texttt{\$}; digit boleh muncul setelah
+karakter pertama. Keyword seperti \texttt{const} dan \texttt{return} tidak dapat menjadi
+nama variabel. Literal menuliskan nilai langsung, misalnya \texttt{42}, \texttt{"web"},
+\texttt{true}, array, atau object literal.
+
+Statement adalah instruksi lengkap, sedangkan expression menghasilkan nilai. Assignment
+adalah expression yang juga memiliki side effect. Semicolon dapat disisipkan otomatis oleh
+ASI, tetapi baris baru tidak selalu berarti akhir statement; semicolon konsisten dan
+parentheses eksplisit mengurangi ambiguitas.
+
+\begin{lstlisting}[caption={Statement dan expression}]
+const name = "Ayu";               // declaration statement
+const message = `Halo, ${name}`;  // template literal expression
+const result = 2 * (3 + 4);       // grouping expression; hasil 14
+\end{lstlisting}
+
+\subsection{Variabel dan Binding}
+Variabel adalah nama yang terikat pada nilai. Declaration memperkenalkan nama,
+initialization memberi nilai awal, assignment memberi nilai, dan reassignment mengganti
+nilai binding yang telah ada. \texttt{const} wajib diinisialisasi dan tidak dapat di-assign
+ulang; \texttt{let} dapat di-assign ulang; \texttt{var} memiliki aturan scope dan hoisting
+lama yang lebih mudah menimbulkan bug.
+
+\begin{lstlisting}[caption={Binding dan mutasi object}]
+const user = {name: "Nara"};
+user.name = "Dina"; // valid: object berubah, binding tetap
+// user = {};       // TypeError: binding const di-assign ulang
+let count = 0;
+count += 1;
+\end{lstlisting}
+\texttt{const} tidak membuat object immutable. Ia hanya mencegah binding menunjuk nilai
+lain. Gunakan \texttt{const} sebagai default dan \texttt{let} ketika reassignment memang
+bagian dari algoritme. Assignment tanpa declaration dapat menciptakan global tak sengaja
+pada script non-strict dan harus dihindari.
+
+\subsection{Scope, Scope Chain, dan Shadowing}
+Scope menentukan lokasi tempat nama dapat diakses. \texttt{let} dan \texttt{const} memiliki
+block scope; \texttt{var} memiliki function scope. Function membentuk scope baru, sedangkan
+block seperti \texttt{if} dan \texttt{for} hanya membatasi binding block-scoped.
+
+Saat nama dipakai, engine mencari dari scope aktif menuju lexical parent; urutan ini disebut
+scope chain. Shadowing terjadi ketika scope dalam mendeklarasikan nama yang sama sehingga
+nama luar tertutup sementara. Shadowing legal, tetapi nama yang sama untuk makna berbeda
+dapat membingungkan.
+
+\begin{lstlisting}[caption={Scope chain dan shadowing}]
+const label = "global";
+function show() {
+  const label = "local";
+  console.log(label); // "local"
+}
+show();
+console.log(label);   // "global"
+\end{lstlisting}
+
+\subsection{Hoisting dan Temporal Dead Zone}
+Hoisting adalah cara declaration diproses sebelum eksekusi statement. Binding \texttt{var}
+dibuat dan diinisialisasi dengan \texttt{undefined}; assignment tetap terjadi di posisi
+aslinya. Function declaration dapat dipanggil sebelum baris deklarasinya. Binding
+\texttt{let} dan \texttt{const} juga dibuat lebih awal, tetapi belum dapat diakses sampai
+deklarasi dievaluasi; interval ini disebut temporal dead zone (TDZ).
+
+\begin{lstlisting}[caption={Perbedaan hoisting}]
+console.log(oldValue); // undefined
+var oldValue = 3;
+
+// console.log(newValue); // ReferenceError: TDZ
+let newValue = 3;
+\end{lstlisting}
+Hoisting tidak berarti source code dipindah. Model yang tepat: environment menyiapkan
+binding sebelum statement dijalankan, dengan aturan inisialisasi berbeda.
+
+\subsection{Tipe Data dan Representasi Nilai}
+Primitive meliputi \texttt{number}, \texttt{bigint}, \texttt{string}, \texttt{boolean},
+\texttt{undefined}, \texttt{null}, dan \texttt{symbol}. Primitive bersifat immutable.
+Object menyimpan kumpulan property dan mencakup array serta function. Variabel JavaScript
+tidak memiliki tipe tetap; nilai yang sedang dipeganglah yang memiliki tipe.
+
+\texttt{number} memakai floating-point IEEE-754. \texttt{NaN} menandai hasil numerik tidak
+valid dan tidak sama dengan dirinya sendiri; gunakan \texttt{Number.isNaN}. \texttt{Infinity}
+dapat muncul dari pembagian number bukan nol dengan nol. \texttt{bigint} menyimpan integer
+besar secara eksak, tetapi tidak boleh dicampur langsung dengan \texttt{number} dalam
+operasi aritmatik. \texttt{null} biasanya menyatakan ketiadaan yang disengaja, sedangkan
+\texttt{undefined} sering berarti nilai belum diberikan.
+
+\subsection{Coercion, Truthiness, dan Equality}
+Coercion adalah konversi tipe. Konversi eksplisit memakai \texttt{Number}, \texttt{String},
+atau \texttt{Boolean}; coercion implisit dipicu operator atau konteks boolean. Dalam kondisi
+seperti \texttt{if}, nilai yang dikonversi menjadi \texttt{true} disebut \emph{truthy},
+sedangkan nilai yang menjadi \texttt{false} disebut \emph{falsy}. Nilai falsy adalah
+\texttt{false}, \texttt{0}, \texttt{-0}, \texttt{0n}, string kosong, \texttt{null},
+\texttt{undefined}, dan \texttt{NaN}; semua nilai lain truthy. Karena itu string
+\texttt{"false"}, string \texttt{"0"}, array kosong, dan object kosong tetap truthy.
+
+\begin{lstlisting}[caption={Coercion, truthiness, dan equality}]
+10 + "2";         // "102": concatenation
+"10" - "2";      // 8: coercion numerik
+Boolean("");      // false
+Boolean("false"); // true: string tidak kosong
+Boolean([]);       // true: array adalah object
+"5" == 5;         // true: loose equality melakukan coercion
+"5" === 5;        // false: strict equality membandingkan tipe
+\end{lstlisting}
+Gunakan \texttt{===} dan \texttt{!==} sebagai default. Loose equality memiliki aturan
+khusus yang sulit ditebak, misalnya \texttt{null == undefined} bernilai true. Truthiness
+berguna bila semua nilai falsy memang berarti ``tidak ada''. Jika \texttt{0}, \texttt{false},
+atau string kosong merupakan nilai sah, lakukan pemeriksaan eksplisit. Untuk nilai default,
+\texttt{a || b} mengganti semua nilai falsy, sedangkan \texttt{a ?? b} hanya mengganti
+\texttt{null} atau \texttt{undefined}.
+
+\subsection{Operasi Aritmatik dan Presisi Numerik}
+Operator aritmatik utama adalah \texttt{+}, \texttt{-}, \texttt{*}, \texttt{/},
+\texttt{\%}, dan \texttt{**}. Remainder \texttt{\%} berguna untuk paritas atau siklus,
+tetapi hasil untuk operand negatif mengikuti tanda dividend. Unary plus mencoba konversi
+ke number; unary minus membalik tanda. Prefix \texttt{++x} menghasilkan nilai sesudah
+increment, sedangkan postfix \texttt{x++} menghasilkan nilai lama lalu menaikkan x.
+
+\begin{lstlisting}[caption={Aritmatik dan edge case number}]
+14 % 3;             // 2
+2 ** 3;             // 8
+1 / 0;              // Infinity
+0 / 0;              // NaN
+0.1 + 0.2;          // 0.30000000000000004
+\end{lstlisting}
+Pecahan biner tidak selalu merepresentasikan desimal dengan tepat. Untuk membandingkan
+hasil floating-point, gunakan toleransi; untuk uang, pertimbangkan integer satuan terkecil
+seperti sen, bukan equality langsung pada pecahan.
+
+\subsection{Operator Assignment, Perbandingan, dan Logika}
+Assignment gabungan seperti \texttt{x += y} menulis kembali hasil operasi ke x. Operator
+relasional \texttt{<}, \texttt{>}, \texttt{<=}, dan \texttt{>=} membandingkan operand.
+Operator logika \texttt{\&\&} dan \texttt{||} melakukan short-circuit dan mengembalikan
+salah satu operand, bukan selalu boolean. \texttt{??} memilih operand kanan hanya ketika
+operand kiri \texttt{null} atau \texttt{undefined}.
+
+\begin{lstlisting}[caption={Short-circuit dan nullish coalescing}]
+const displayA = input || "default"; // 0 dan "" diganti
+const displayB = input ?? "default"; // hanya null/undefined diganti
+ready && start();                    // start dipanggil bila ready truthy
+const status = score >= 60 ? "lulus" : "ulang";
+\end{lstlisting}
+Pilih \texttt{??} saat nol atau string kosong adalah nilai sah. Operator \texttt{!}
+mengubah truthiness menjadi boolean terbalik; \texttt{!!value} menormalisasi ke boolean.
+
+\subsection{Precedence dan Associativity}
+Precedence menentukan operator yang dikelompokkan lebih dahulu. Multiplication memiliki
+precedence lebih tinggi daripada addition. Associativity menentukan pengelompokan operator
+dengan precedence sama: subtraction left-associative, sedangkan exponentiation dan
+assignment right-associative. Parentheses harus dipakai ketika maksud tidak segera jelas.
+
+\begin{lstlisting}[caption={Trace precedence}]
+1 + 2 * 3;       // 1 + (2 * 3) = 7
+(1 + 2) * 3;     // 9
+10 - 3 - 2;      // (10 - 3) - 2 = 5
+2 ** 3 ** 2;     // 2 ** (3 ** 2) = 512
+\end{lstlisting}
+Jangan mengandalkan hafalan precedence pada expression panjang. Parentheses menjadikan
+urutan evaluasi dapat dibaca dan mengurangi kesalahan pemeliharaan.
+
+\subsection{Percabangan}
+\texttt{if}/\texttt{else} memilih berdasarkan kondisi boolean atau truthiness. Rangkaian
+\texttt{else if} cocok untuk kondisi berbeda. \texttt{switch} cocok ketika satu expression
+dibandingkan dengan beberapa nilai diskret menggunakan strict equality. Tanpa
+\texttt{break}, eksekusi jatuh ke case berikutnya (fall-through).
+
+\begin{lstlisting}[caption={Percabangan switch tanpa fall-through tak sengaja}]
+switch (role) {
+  case "admin": access = "all"; break;
+  case "editor": access = "write"; break;
+  default: access = "read";
+}
+\end{lstlisting}
+Gunakan early return untuk mengurangi nesting ketika sebuah kondisi langsung menentukan
+hasil gagal atau selesai.
+
+\subsection{Perulangan dan Iterasi}
+\texttt{for} cocok ketika initialization, condition, dan update jelas. \texttt{while}
+mengecek kondisi sebelum iterasi; \texttt{do...while} menjamin satu iterasi. \texttt{for...of}
+mengambil nilai iterable seperti array, sedangkan \texttt{for...in} mengambil nama property
+enumerable dan tidak tepat untuk nilai array.
+
+\begin{lstlisting}[caption={Iterasi nilai dan property}]
+for (const value of [10, 20]) console.log(value); // 10, 20
+const user = {name: "Ayu", active: true};
+for (const key in user) console.log(key, user[key]);
+\end{lstlisting}
+\texttt{break} menghentikan loop; \texttt{continue} melompat ke iterasi berikutnya. Setiap
+loop harus memiliki kondisi terminasi yang dapat dicapai untuk mencegah infinite loop.
+
+\subsection{Exception dan Penanganan Error}
+Exception memindahkan control flow ke handler terdekat. \texttt{throw} dapat melempar nilai
+apa pun, tetapi object \texttt{Error} menyediakan message dan stack yang berguna.
+\texttt{try} membungkus operasi berisiko, \texttt{catch} menangani kegagalan, dan
+\texttt{finally} selalu berjalan untuk cleanup.
+
+\begin{lstlisting}[caption={Error eksplisit dan propagation}]
+function divide(a, b) {
+  if (b === 0) throw new Error("pembagi tidak boleh nol");
+  return a / b;
+}
+try {
+  console.log(divide(8, 0));
+} catch (error) {
+  console.error(error.message);
+}
+\end{lstlisting}
+Tangkap error hanya bila layer tersebut dapat memulihkan, menambah konteks, atau melaporkan.
+\texttt{catch} kosong menutupi bug; melempar ulang mempertahankan propagation ke caller.
+
+\subsection{Function dan Parameter}
+Function membungkus perilaku yang dapat dipanggil ulang. Function declaration di-hoist;
+function expression disimpan sebagai nilai; arrow function ringkas dan tidak memiliki
+\texttt{this} sendiri. Parameter adalah nama pada definisi, argument adalah nilai saat
+pemanggilan. Default parameter menangani argument \texttt{undefined}; rest parameter
+mengumpulkan sisa argument menjadi array.
+
+\begin{lstlisting}[caption={Function, parameter, dan return}]
+function total(tax = 0, ...prices) {
+  return prices.reduce((sum, price) => sum + price, 0) * (1 + tax);
+}
+const result = total(0.11, 100, 50); // 166.5
+\end{lstlisting}
+Function menerima argument secara by-value. Untuk object, nilai yang disalin adalah
+reference; mutasi property terlihat di luar function, tetapi assignment parameter ke object
+baru tidak mengganti binding caller. Function yang diteruskan sebagai argument disebut
+callback; function yang menerima atau mengembalikan function disebut higher-order function.
+
+\subsection{Closure dan Lexical Environment}
+Closure adalah pasangan function dengan lexical environment tempat function dibuat.
+Karena itu function dalam tetap dapat membaca binding function luar setelah pemanggilan
+luar selesai. Setiap pemanggilan membentuk environment tersendiri.
+
+\begin{lstlisting}[caption={Closure membentuk state privat}]
+function makeCounter(start = 0) {
+  let value = start;
+  return {
+    next: () => ++value,
+    current: () => value,
+  };
+}
+const counter = makeCounter(5);
+counter.next();    // 6
+counter.current(); // 6
+\end{lstlisting}
+Closure berguna untuk factory, callback, dan enkapsulasi state. Namun closure juga menjaga
+reference tetap reachable. Jika closure berumur panjang menyimpan DOM atau data besar,
+memory tidak dapat dikoleksi sampai closure dilepas.
+
+\subsection{Array}
+Array adalah object berurutan dengan indeks integer dan property \texttt{length}. Array
+dapat menyimpan tipe campuran, tetapi data homogen lebih mudah dipahami. \texttt{push},
+\texttt{pop}, \texttt{shift}, \texttt{unshift}, \texttt{splice}, dan \texttt{sort} memutasi
+array. \texttt{slice}, \texttt{map}, \texttt{filter}, dan \texttt{concat} menghasilkan
+array baru; \texttt{reduce} mengakumulasi satu hasil.
+
+\begin{lstlisting}[caption={Transformasi array tanpa mengubah sumber}]
+const scores = [80, 45, 90];
+const passed = scores.filter(score => score >= 60); // [80, 90]
+const bonus = passed.map(score => score + 5);       // [85, 95]
+\end{lstlisting}
+\texttt{sort()} default membandingkan string, sehingga angka perlu comparator:
+\texttt{numbers.sort((a, b) => a - b)}. Spread \texttt{[...array]} hanya membuat shallow
+copy; object di dalamnya masih dibagi melalui reference. Hole pada sparse array berbeda
+dari elemen bernilai \texttt{undefined} dan dapat diperlakukan berbeda oleh method iterasi.
+
+\subsection{Object dan Prototype}
+Object JavaScript adalah kumpulan property berbentuk pasangan key--value. Berbeda dari Java,
+object tidak harus dibuat dari class: object literal sudah menghasilkan instance yang dapat
+langsung diberi data dan method. Key berupa string atau symbol, sedangkan value boleh berupa
+primitive, array, object lain, atau function. Function yang disimpan sebagai property disebut
+method.
+
+\begin{lstlisting}[caption={Property tetap, dinamis, dan method}]
+const key = "role";
+const user = {
+  name: "Ayu",
+  [key]: "admin",
+  greet() { return `Halo, ${this.name}`; },
+};
+console.log(user.name);       // "Ayu"
+console.log(user["role"]);   // "admin"
+console.log(user.greet());    // "Halo, Ayu"
+\end{lstlisting}
+Dot notation dipakai ketika key diketahui dan merupakan identifier valid. Bracket notation
+mengevaluasi expression sehingga diperlukan untuk key dinamis atau nama seperti
+\texttt{"full-name"}. Pada pemanggilan \texttt{user.greet()}, \texttt{this} merujuk
+\texttt{user}; jika method dilepas menjadi callback biasa, receiver dapat hilang. Arrow
+function tidak mempunyai \texttt{this} sendiri sehingga biasanya tidak dipakai sebagai
+method yang membutuhkan receiver.
+
+Object disimpan melalui reference. Setelah \texttt{const alias = user}, kedua binding
+menunjuk object sama; mutasi melalui \texttt{alias} terlihat melalui \texttt{user}. Spread
+\texttt{\{...user\}} membuat object luar baru, tetapi hanya shallow copy: nested object
+masih berbagi reference. Equality object juga membandingkan identitas, sehingga dua literal
+dengan isi sama tetap tidak \texttt{===}.
+
+\begin{lstlisting}[caption={Reference dan shallow copy}]
+const original = {profile: {city: "Bandung"}};
+const alias = original;
+const copy = {...original};
+alias.profile.city = "Jakarta";
+console.log(original.profile.city);       // "Jakarta"
+console.log(copy.profile === original.profile); // true
+console.log({x: 1} === {x: 1});           // false
+\end{lstlisting}
+
+Setiap object memiliki internal link ke prototype. Ketika property tidak ditemukan pada
+object sendiri, engine mencarinya sepanjang prototype chain hingga ditemukan atau mencapai
+\texttt{null}. Ini berbeda dari copy: method prototype tidak disalin ke setiap instance.
+Sintaks \texttt{class} JavaScript adalah lapisan deklaratif di atas mekanisme ini.
+
+\begin{lstlisting}[caption={Lookup melalui prototype chain}]
+const animal = {speak() { return "suara"; }};
+const cat = Object.create(animal);
+cat.name = "Milo";
+console.log(cat.speak());                 // "suara"
+console.log(Object.hasOwn(cat, "speak")); // false
+console.log("speak" in cat);              // true
+\end{lstlisting}
+\texttt{Object.hasOwn} hanya memeriksa property milik instance, sedangkan operator
+\texttt{in} juga melihat prototype. Dibanding Java, prototype berperan mirip tempat method
+yang dibagi antar-instance, tetapi hubungan inheritance-nya terjadi antar-object dan dapat
+diinspeksi dengan \texttt{Object.getPrototypeOf}.
+
+\subsection{Browser Object dan DOM}
+Browser menyediakan object yang bukan bagian inti ECMAScript. \texttt{window} adalah global
+object untuk satu browsing context; \texttt{document} adalah entry point ke Document Object
+Model (DOM). DOM merepresentasikan HTML sebagai tree node di memory. \texttt{Document},
+\texttt{Element}, dan \texttt{Text} adalah jenis node berbeda; JavaScript mengubah object
+DOM, lalu browser menghitung tampilan baru.
+
+\begin{lstlisting}[caption={Memilih dan membuat node DOM}]
+const list = document.querySelector("#items");
+if (list === null) throw new Error("#items tidak ditemukan");
+
+const item = document.createElement("li");
+item.textContent = "Baru";
+item.dataset.id = "42";
+list.append(item);
+console.log(list.children.length); // jumlah child element setelah append
+\end{lstlisting}
+\texttt{getElementById} memilih satu ID. \texttt{querySelector} mengembalikan elemen pertama
+sesuai selector CSS atau \texttt{null}; \texttt{querySelectorAll} menghasilkan NodeList
+statis. Traversal memakai \texttt{parentElement}, \texttt{children},
+\texttt{nextElementSibling}, atau \texttt{closest}. Selalu tangani kemungkinan
+\texttt{null}; type DOM bukan jaminan elemen memang ada pada halaman saat kode berjalan.
+
+Node dapat dipindah, bukan diduplikasi, ketika node yang sama di-append ke parent baru.
+Gunakan \texttt{cloneNode} bila membutuhkan salinan dan \texttt{remove} untuk melepaskan
+node. Perubahan berulang dapat dikumpulkan dalam \texttt{DocumentFragment} agar operasi
+insert lebih terstruktur.
+
+\subsection{Manipulasi Konten dan Keamanan DOM}
+\texttt{textContent} memperlakukan input sebagai teks literal, sedangkan \texttt{innerHTML}
+mem-parsing string menjadi markup. Perbedaan ini adalah boundary keamanan: data pengguna
+yang dimasukkan ke \texttt{innerHTML} dapat menciptakan element atau event handler berbahaya
+dan menyebabkan DOM-based XSS.
+
+\begin{lstlisting}[caption={Teks aman dibanding parsing markup}]
+const output = document.querySelector("#output");
+const input = '<img src=x onerror="alert(1)">';
+output.textContent = input; // tampil sebagai teks; tidak dieksekusi
+// output.innerHTML = input; // berbahaya untuk input tak tepercaya
+\end{lstlisting}
+Untuk konten biasa, pilih \texttt{textContent} dan API seperti \texttt{createElement}.
+Jika aplikasi memang harus menerima HTML, gunakan sanitizer yang sesuai; escaping teks saja
+tidak cukup untuk semua konteks HTML, attribute, URL, dan script. Gunakan
+\texttt{classList.add/remove/toggle} untuk class, property DOM untuk state element, dan
+\texttt{setAttribute} hanya ketika attribute memang diperlukan.
+
+Setelah DOM berubah, browser dapat menjalankan style calculation, layout, paint, dan
+compositing. Pola baca layout lalu tulis style berulang dapat memaksa layout sinkron
+(layout thrashing). Kelompokkan pembacaan dan perubahan; jangan menjadikan optimasi alasan
+mengorbankan keamanan atau kejelasan.
+
+\subsection{Event dan Listener}
+Event adalah object yang menggambarkan kejadian, misalnya \texttt{click}, \texttt{input},
+\texttt{submit}, atau \texttt{keydown}. Browser melakukan dispatch ke target lalu memanggil
+listener yang terdaftar. Event object memuat type, target, waktu, serta data khusus seperti
+key atau posisi pointer.
+
+\begin{lstlisting}[caption={Mendaftarkan listener dan membatalkan aksi default}]
+const form = document.querySelector("#profile-form");
+function handleSubmit(event) {
+  event.preventDefault();
+  console.log(event.type); // "submit"
+  console.log(event.currentTarget === form); // true
+}
+form.addEventListener("submit", handleSubmit);
+// cleanup:
+form.removeEventListener("submit", handleSubmit);
+\end{lstlisting}
+\texttt{preventDefault} membatalkan perilaku default bila event cancelable; ia tidak
+menghentikan propagation. Option \texttt{once: true} menghapus listener setelah satu kali,
+\texttt{passive: true} menyatakan listener tidak memanggil \texttt{preventDefault}, dan
+\texttt{signal} dapat menghubungkan cleanup dengan \texttt{AbortController}.
+
+Cleanup membutuhkan type, callback reference, dan capture flag yang cocok. Menulis arrow
+function baru pada \texttt{removeEventListener} tidak menghapus function lama karena
+identitas function berbeda. Listener berumur panjang yang menangkap DOM atau data besar juga
+dapat mempertahankan memory.
+
+\subsection{Propagasi dan Delegasi Event}
+Dispatch event DOM memiliki tiga fase: capturing bergerak dari ancestor menuju target,
+target menjalankan listener pada elemen asal, lalu bubbling bergerak kembali ke ancestor.
+Listener default mengikuti bubbling; \texttt{capture: true} memilih fase capturing.
+\texttt{event.target} adalah node asal, sedangkan \texttt{event.currentTarget} adalah node
+yang listener-nya sedang berjalan.
+
+Delegasi memasang satu listener pada container untuk menangani banyak child, termasuk child
+yang ditambahkan kemudian. Pola ini mengurangi jumlah listener, tetapi selector harus
+memastikan target benar-benar berada di dalam container.
+
+\begin{lstlisting}[caption={Delegasi event pada daftar}]
+const list = document.querySelector("#items");
+list.addEventListener("click", event => {
+  const button = event.target.closest("button[data-id]");
+  if (button === null || !list.contains(button)) return;
+  console.log(button.dataset.id);
+});
+\end{lstlisting}
+\texttt{stopPropagation} menghentikan perjalanan ke node lain, sedangkan
+\texttt{stopImmediatePropagation} juga mencegah listener berikutnya pada node sama. Gunakan
+keduanya hanya bila kontrak komponen membutuhkan isolasi; penghentian tanpa alasan dapat
+merusak analytics, delegasi, atau komponen ancestor. Tidak semua event bubble, sehingga
+periksa kontrak event sebelum memilih delegasi.
+
+\subsection{Manajemen Memori dan Garbage Collection}
+JavaScript mengelola pelepasan memory secara otomatis. Object, array, dan function berada
+di area konseptual heap; binding menyimpan reference, bukan menyalin seluruh object. Dua
+binding karena itu dapat menunjuk object sama.
+
+\begin{lstlisting}[caption={Dua reference menuju object sama}]
+const first = {name: "Ayu"};
+const second = first;
+second.name = "Dina";
+console.log(first.name); // "Dina"
+\end{lstlisting}
+Garbage collector mengambil object yang tidak lagi reachable dari root seperti global
+object, call stack, module aktif, atau closure yang masih disimpan. Model mark-and-sweep
+menandai object reachable, mengikuti reference antarobject, lalu mengambil sisanya.
+Programmer tidak menentukan kapan koleksi berjalan.
+
+\begin{lstlisting}[caption={Reachability dan kandidat garbage collection}]
+let user = {name: "Ayu"};
+let alias = user;
+user = null;  // object masih reachable melalui alias
+alias = null; // tidak ada reference tersisa
+\end{lstlisting}
+Siklus reference dapat dikoleksi jika seluruh siklus tidak lagi reachable. Memory leak
+berarti data tak berguna tetap reachable, misalnya karena cache tanpa batas, timer aktif,
+listener yang tidak dilepas, global tak sengaja, atau closure berumur panjang.
+
+\begin{lstlisting}[caption={Listener dengan cleanup eksplisit}]
+function attachPreview(button, largeData) {
+  function showPreview() { console.log(largeData[0]); }
+  button.addEventListener("click", showPreview);
+  return () => button.removeEventListener("click", showPreview);
+}
+const cleanup = attachPreview(button, largeData);
+cleanup(); // dipanggil ketika komponen dibuang
+\end{lstlisting}
+Closure bukan leak otomatis; leak muncul ketika lifecycle closure lebih panjang daripada
+data yang ditahannya. Java juga memakai reachability-based GC, tetapi browser menambahkan
+jalur reference melalui DOM, listener, dan timer.
+
+\subsection{Call Stack dan Pengantar Eksekusi Asynchronous}
+Satu agent JavaScript menjalankan satu potong kode pada satu waktu. Kode yang sedang aktif
+berjalan sampai selesai sebelum potongan kode JavaScript lain mengambil giliran. Call stack
+adalah struktur LIFO untuk execution context: pemanggilan menambah frame; return atau
+exception menghapus frame. Frame menyimpan parameter, binding lokal, dan lokasi kembali.
+
+\begin{lstlisting}[caption={Call stack pada pemanggilan bertingkat}]
+function square(x) { return x * x; }
+function sumOfSquares(a, b) {
+  return square(a) + square(b);
+}
+console.log(sumOfSquares(2, 3)); // 13
+\end{lstlisting}
+Trace-nya: global memanggil \texttt{sumOfSquares}, function itu memanggil
+\texttt{square(2)} lalu \texttt{square(3)}, kemudian mengembalikan 13. Rekursi tanpa base
+case terus menambah frame sampai stack overflow.
+
+Pada eksekusi \emph{synchronous}, langkah berikutnya menunggu langkah aktif selesai. Jika
+langkah aktif sangat lama, input pengguna dan rendering ikut tertunda. Pada eksekusi
+\emph{asynchronous}, program memulai operasi seperti timer atau network lalu melanjutkan
+kode lain tanpa menunggu hasil operasi tersebut. Host environment browser mengelola
+operasinya dan meminta JavaScript menjalankan function lanjutan ketika hasil siap.
+
+\begin{lstlisting}[caption={Operasi asynchronous tidak menahan alur utama}]
+console.log("mulai");
+setTimeout(() => console.log("timer selesai"), 0);
+console.log("lanjut");
+// Output: mulai, lanjut, timer selesai
+\end{lstlisting}
+Delay nol tidak berarti function langsung berjalan. Contoh ini baru menunjukkan bahwa
+function lanjutan dijalankan setelah kode aktif selesai. Function lanjutan tersebut adalah
+\emph{callback}; cara callback disusun, keterbatasannya, dan alternatif Promise dijelaskan
+lebih dahulu sebelum mekanisme queue dan event loop ditelusuri secara lengkap.
+
+\subsection{Callback}
+Callback adalah function yang diberikan kepada kode lain untuk dipanggil sesuai kontrak.
+Callback dapat sinkron seperti pada \texttt{map}/\texttt{reduce}, atau asynchronous seperti
+timer dan event. Pemilik operasi menentukan kapan, berapa kali, dan dengan argument apa
+callback dipanggil; nama parameter callback bebas, posisinya yang menentukan arti.
+
+\begin{lstlisting}[caption={Callback sinkron dan asynchronous}]
+const taxed = [100, 200].map(price => price * 1.11);
+console.log(taxed); // [111, 222]
+setTimeout(() => console.log("later"), 0);
+\end{lstlisting}
+Callback \texttt{map} dipanggil saat operasi \texttt{map} masih berjalan, sedangkan callback
+timer baru dapat dipanggil setelah timer siap dan kode JavaScript yang sedang aktif selesai.
+Jadi, istilah callback tidak otomatis berarti asynchronous; kontrak API yang menerimanya
+menentukan waktu pemanggilan.
+
+Callback sering menjadi closure karena membaca binding luar. Return dari callback
+asynchronous bukan return function luar:
+
+\begin{lstlisting}[caption={Return callback tidak menjadi return caller}]
+function wrong() {
+  setTimeout(() => { return 42; }, 0);
+}
+console.log(wrong()); // undefined
+\end{lstlisting}
+Hasil asynchronous harus diteruskan melalui callback lain, Promise, atau async/await.
+Nesting callback dapat membuat error handling dan urutan sulit diikuti (callback hell).
+API berbasis callback juga harus menentukan bagaimana keberhasilan dan kegagalan dikirim,
+misalnya melalui dua callback terpisah atau argument error. Kontrak yang tidak konsisten
+membuat komposisi beberapa operasi semakin sulit.
+Java memakai pola serupa lewat functional interface dan listener; lambda Java hanya dapat
+menangkap local variable yang final/effectively final, sedangkan closure JavaScript dapat
+memutasi binding luar.
+
+\subsection{Promise}
+Promise adalah object yang mewakili hasil masa depan. State awalnya \texttt{pending}, lalu
+settled menjadi \texttt{fulfilled} dengan value atau \texttt{rejected} dengan reason.
+Settlement hanya sekali. Promise tidak sama dengan nilai hasil; ia adalah pegangan untuk
+memasang reaksi keberhasilan atau kegagalan. Executor \texttt{new Promise} mulai berjalan
+saat Promise dibuat, sedangkan handler \texttt{then}, \texttt{catch}, dan \texttt{finally}
+dijadwalkan untuk giliran setelah kode aktif. Aturan antrean tepatnya dibahas pada event loop.
+
+\begin{lstlisting}[caption={Membuat dan menggunakan Promise}]
+function delay(value, ms) {
+  return new Promise((resolve, reject) => {
+    if (ms < 0) return reject(new RangeError("ms negatif"));
+    setTimeout(() => resolve(value), ms);
+  });
+}
+delay("selesai", 100)
+  .then(value => console.log(value))
+  .catch(error => console.error(error.message));
+\end{lstlisting}
+\texttt{then} selalu menghasilkan Promise baru. Nilai return memenuhi Promise berikutnya;
+Promise yang di-return akan ditunggu; throw membuat rejection. \texttt{catch} menangani
+rejection sebelumnya dan dapat memulihkan chain dengan mengembalikan nilai.
+
+\begin{lstlisting}[caption={Chaining dan error propagation}]
+Promise.resolve(5)
+  .then(value => value * 2) // 10
+  .then(value => value + 1) // 11
+  .then(value => { throw new Error(`gagal ${value}`); })
+  .catch(error => console.log(error.message)); // "gagal 11"
+\end{lstlisting}
+\texttt{Promise.all} menunggu semua dan reject cepat; \texttt{allSettled} menunggu semua
+status; \texttt{race} mengikuti settlement pertama; \texttt{any} mengikuti fulfillment
+pertama. Kesalahan umum: lupa return dalam \texttt{then}, membungkus API Promise dengan
+\texttt{new Promise} tanpa perlu, dan mengira Fetch reject untuk HTTP 404/500. Fetch harus
+memeriksa \texttt{response.ok}. Promise mirip \texttt{CompletableFuture} Java, tetapi tidak
+berarti pekerjaan otomatis berjalan pada thread baru.
+
+\subsection{Queue dan Event Loop}
+Setelah callback dan Promise dipahami, urutan eksekusinya dapat dijelaskan dengan queue.
+Timer, event, dan network dikelola host. Ketika hasil siap, function lanjutan tidak memotong
+kode JavaScript yang sedang aktif, tetapi menunggu pada antrean yang sesuai.
+
+\begin{description}
+  \item[Task queue.] Menampung task seperti callback timer dan event pengguna.
+  \item[Microtask queue.] Menampung reaksi Promise seperti handler \texttt{then},
+  \texttt{catch}, \texttt{finally}, serta kelanjutan setelah \texttt{await}.
+\end{description}
+
+Event loop berulang kali memeriksa keadaan runtime. Ia menunggu call stack kosong,
+menjalankan satu task sampai selesai, lalu mengosongkan microtask queue sebelum browser
+berkesempatan melakukan rendering dan mengambil task berikutnya. Karena itu microtask yang
+sudah siap mendapat giliran sebelum timer yang menunggu sebagai task.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/src/javascript-event-loop.tikz}
+  \caption{Event loop memasukkan pekerjaan ke call stack hanya ketika stack kosong dan
+  memprioritaskan microtask setelah task aktif selesai.}
+\end{figure}
+
+\begin{lstlisting}[caption={Urutan sinkron, microtask, dan task}]
+console.log("A");
+setTimeout(() => console.log("B"), 0);
+Promise.resolve().then(() => console.log("C"));
+console.log("D");
+// Output: A, D, C, B
+\end{lstlisting}
+Script utama adalah task aktif sehingga mencetak A dan D terlebih dahulu. Handler Promise
+yang mencetak C masuk microtask queue. Callback timer yang mencetak B masuk task queue.
+Setelah script selesai dan stack kosong, event loop menghabiskan microtask sehingga C
+muncul sebelum mengambil task timer dan mencetak B.
+
+Task panjang tetap memblokir input dan rendering karena satu task dijalankan sampai selesai.
+Sebaliknya, microtask yang terus menambahkan microtask baru dapat menyebabkan
+\emph{starvation}: browser belum sempat merender atau mengambil task berikutnya. Event loop
+main thread adalah dispatcher tunggal; Web Worker membuat agent JavaScript terpisah, bukan
+mengubah satu call stack menjadi multithread.
+
+\subsection{Async/Await}
+\texttt{async}/\texttt{await} adalah sintaks di atas Promise. Function \texttt{async}
+selalu mengembalikan Promise: return menjadi fulfillment, throw menjadi rejection.
+\texttt{await} menunda kelanjutan function sampai Promise settled tanpa memblokir main
+thread; kelanjutannya dijadwalkan sebagai microtask.
+
+\begin{lstlisting}[caption={Async function dengan validasi HTTP}]
+async function loadUser(id) {
+  const response = await fetch(`/api/users/${id}`);
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return response.json();
+}
+\end{lstlisting}
+Await berurutan tepat bila operasi kedua bergantung pada hasil pertama. Operasi independen
+sebaiknya dimulai bersama agar latency tidak dijumlahkan.
+
+\begin{lstlisting}[caption={Sequential dan concurrent await}]
+const user = await loadUser(7);
+const posts = await loadPosts(user.id); // bergantung user
+
+const [profile, settings] = await Promise.all([
+  loadProfile(), loadSettings(), // independent
+]);
+\end{lstlisting}
+Gunakan \texttt{try}/\texttt{catch} pada boundary yang dapat memulihkan atau menambah
+konteks. \texttt{forEach(async ...)} tidak menunggu callback; gunakan \texttt{for...of}
+untuk urutan atau \texttt{Promise.all(items.map(...))} untuk concurrency. Tidak seperti
+\texttt{Future.get()} Java yang dapat memblokir thread, await JavaScript memecah kelanjutan
+function dan mengembalikan kontrol ke event loop.
+
+\subsection{TypeScript sebagai Pembanding}
+TypeScript adalah superset sintaks JavaScript yang menambahkan static type checking.
+Source diperiksa lalu ditranspilasi menjadi JavaScript; annotation tipe dihapus dan tidak
+tersedia otomatis saat runtime. Inference mengurangi kebutuhan annotation eksplisit.
+
+\begin{lstlisting}[caption={Kontrak dan narrowing TypeScript}]
+type User = {id: number; name: string};
+function label(user: User): string {
+  return `${user.id}: ${user.name}`;
+}
+function format(value: string | number): string {
+  return typeof value === "number" ? value.toFixed(2) : value.trim();
+}
+\end{lstlisting}
+TypeScript memakai structural typing: object kompatibel bila strukturnya sesuai, berbeda
+dari nominal typing Java yang mengikuti deklarasi class/interface. Runtime tetap JavaScript,
+termasuk prototype, coercion, Promise, dan event loop.
+
+Data form, JSON, storage, dan network tetap harus divalidasi saat runtime. Assertion seperti
+\texttt{value as User} hanya memberi informasi kepada compiler; ia tidak memeriksa object.
+Hindari \texttt{any} dan assertion yang menutupi ketidakpastian. TypeScript mengurangi kelas
+bug tertentu dan meningkatkan tooling, tetapi tidak menggantikan testing, validasi input,
+atau pemahaman semantik JavaScript.
+
+\begin{cmt}
+Urutan belajar: pahami binding dan tipe sebelum operator; pahami function, closure, array,
+dan object sebagai konsep terpisah; pahami DOM dan event sebagai API browser; lalu pelajari
+call stack dan makna asynchronous, callback, serta Promise sebelum memakai queue, event loop,
+dan async/await untuk menalar urutan eksekusi asynchronous.
+\end{cmt}
+
+\clearpage

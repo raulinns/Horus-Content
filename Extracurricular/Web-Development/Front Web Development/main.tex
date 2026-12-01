@@ -1,0 +1,124 @@
+% arara: pdflatex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{graphicx}
+\input{preamble.sty}
+
+\title{%
+    \vspace{-2cm}
+    \textbf{\LARGE Catatan Belajar} \\[0.25em]
+    \Large Web Development -- Front End \\[0.25em]
+    \normalsize JavaScript Modern (ES6+) \& TypeScript, React, Routing \& State Management, Styling \& UI \\[2em]
+}
+
+\author{%
+    Narendra Dharma Wistara M. \\[0.25em]
+}
+
+\date{\today}
+
+\begin{document}
+\pagenumbering{gobble}
+\begin{titlepage}
+    \thispagestyle{empty}
+    \centering
+
+    {\Huge\bfseries Front End Web Development\par}
+    \vspace{0.6cm}
+    {\LARGE IT Learning Notes\par}
+
+    \vspace{1.8cm}
+
+    {\large\textbf{Topik:}\par}
+    \centering
+    \begin{itemize}[label=$\bullet$]
+        \item JavaScript Modern (ES6+) \& TypeScript
+        \item React
+        \item Routing \& State Management
+        \item Styling \& UI
+    \end{itemize}
+
+    \vfill
+
+    {\large Narendra Dharma Wistara M.\par}
+    {\normalsize andradaffamarpaung@gmail.com\par}
+    \vspace{0.8cm}
+    {\large Juli 2026\par}
+\end{titlepage}
+
+\clearpage
+
+\pagenumbering{roman}
+\tableofcontents
+
+\clearpage
+\pagenumbering{arabic}
+
+\section{Informasi Topik}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|L{0.30\textwidth}|X|}
+\hline
+\textbf{Nama Topik} & Web Development -- Front End \\
+\hline
+\textbf{Tujuan Pembelajaran} & Memahami konsep fundamental pengembangan web front-end modern secara sistematis, mulai dari fondasi bahasa pemrograman (JavaScript/TypeScript) hingga pustaka antarmuka pengguna (React), manajemen state, routing, dan styling modern, sehingga mampu membangun aplikasi web yang terstruktur, mudah dipelihara, dan sesuai dengan standar industri. \\
+\hline
+\textbf{Sumber NotebookLM} & web-development-front-end-2025/2026 \\
+\hline
+\end{tabularx}
+\caption{Informasi topik}
+\label{tab:informasi-topik}
+\end{table}
+
+\section{Outline Keseluruhan Materi}
+
+Bagian ini menyajikan peta belajar ringkas untuk seluruh subtopik yang dipelajari.
+Penjelasan mendalam tersedia pada section masing-masing subtopik.
+
+\subsection{JavaScript Modern (ES6+) \& TypeScript}
+\begin{itemize}
+    \item Fondasi JavaScript: variabel \texttt{let/const}, tipe data, operator, DOM, dan event handling.
+    \item Fitur ES6+ utama: arrow function, destructuring, spread/rest, template literals, module \texttt{import/export}, \texttt{async/await}, dan \texttt{fetch API}.
+    \item Ekosistem tooling: package manager \texttt{npm}/\texttt{pnpm} dan build tool \texttt{Vite}.
+    \item TypeScript sebagai superset JavaScript: static typing, structural typing, type inference, interface/type alias, union types, generics, dan enum.
+    \item Integrasi TypeScript dengan React serta konfigurasi \texttt{tsconfig.json} dan bundler.
+\end{itemize}
+
+\subsection{React}
+\begin{itemize}
+    \item Filosofi dan arsitektur inti React: declarative UI, component-based, JSX, Virtual DOM, reconciliation, dan unidirectional data flow.
+    \item Komponen fungsional, props, state, event handling, Context API, controlled/uncontrolled components, lifting state up, dan composition.
+    \item React Hooks: \texttt{useState}, \allowbreak \texttt{useEffect}, \allowbreak \texttt{useContext}, \allowbreak \texttt{useRef}, \allowbreak \texttt{useReducer}, \allowbreak \texttt{useMemo}, \allowbreak \texttt{useCallback}, dan custom hooks.
+    \item Conditional rendering, list \& keys, dan React Fragment.
+    \item Pola komponen lanjut: lifecycle methods (class), HOC, dan render props.
+    \item Ekosistem pendukung: React Router, state management, data fetching, form handling, dan testing.
+    \item Arsitektur modern: React 19, React Server Components, hydration, error boundaries, Suspense, portals, meta-frameworks, dan React Native.
+    \item Perbandingan React dengan Angular, Vue, Svelte, dan SolidJS.
+\end{itemize}
+
+\subsection{Routing \& State Management}
+\begin{itemize}
+    \item State lokal dengan \texttt{useState} dan \texttt{useReducer}; state global dengan Context API, Redux, Zustand, dan Jotai.
+    \item Data fetching dengan TanStack Query/SWR dan transisi ke React 19 Actions.
+    \item Routing SPA dengan React Router v6: \texttt{BrowserRouter}, \texttt{Routes}, \texttt{Route}, \texttt{Link}, \texttt{useParams}, dan pengetikan parameter dinamis.
+\end{itemize}
+
+\subsection{Styling \& UI}
+\begin{itemize}
+    \item Modern CSS: nesting, container queries, \texttt{:has()}, variabel CSS, dan pendekatan mobile-first.
+    \item Tailwind CSS: utility-first, konfigurasi tema, breakpoint responsif, dan dark mode.
+    \item shadcn/ui: prinsip komposisi komponen, aksesibilitas, dan integrasi dengan Tailwind.
+    \item Responsive design, dark mode, serta keseimbangan performa dan konsistensi visual.
+\end{itemize}
+
+\newpage
+\input{section/1-javascript-typescript.tex}
+\newpage
+\input{section/2-react.tex}
+\newpage
+\input{section/3-routing-state.tex}
+\newpage
+\input{section/4-styling-ui.tex}
+
+\end{document}

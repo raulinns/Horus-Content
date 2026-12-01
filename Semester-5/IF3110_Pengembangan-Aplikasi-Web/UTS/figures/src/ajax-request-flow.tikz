@@ -1,0 +1,13 @@
+% Source editable diagram alur AJAX.
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners,align=center,minimum width=3.2cm,minimum height=0.75cm},
+  arrow/.style={->,thick,>=stealth}, node distance=1.4cm
+]
+  \node[box,fill=blue!10] (user) {Pengguna / DOM};
+  \node[box,fill=green!12,right=of user] (js) {JavaScript\\XHR atau Fetch};
+  \node[box,fill=orange!15,right=of js] (server) {Web server};
+  \draw[arrow] (user) -- node[above,font=\scriptsize]{event} (js);
+  \draw[arrow] (js) -- node[above,font=\scriptsize]{HTTP request} (server);
+  \draw[arrow] (server) to[bend left=28] node[below,font=\scriptsize]{HTTP response} (js);
+  \draw[arrow] (js) to[bend left=28] node[below,font=\scriptsize]{ubah DOM} (user);
+\end{tikzpicture}

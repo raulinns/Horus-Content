@@ -1,0 +1,45 @@
+digraph ParallelismComparison {
+  graph [bgcolor="white", rankdir=LR, nodesep=0.35, ranksep=0.55,
+         pad=0.20, margin=0, fontname="Helvetica"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11,
+        color="#412F66", penwidth=1.2, margin="0.12,0.08"];
+  edge [fontname="Helvetica", fontsize=9, color="#5A6170", arrowsize=0.7];
+
+  subgraph cluster_data {
+    label="DATA PARALLELISM";
+    labelloc=t;
+    fontsize=13;
+    fontname="Helvetica-Bold";
+    color="#60BBE5";
+    penwidth=1.5;
+    style="rounded";
+
+    full_data [label="300 lembar ujian", fillcolor="#EAF7FC"];
+    d1 [label="Data 1\n100 lembar", fillcolor="#EAF7FC"];
+    d2 [label="Data 2\n100 lembar", fillcolor="#EAF7FC"];
+    d3 [label="Data 3\n100 lembar", fillcolor="#EAF7FC"];
+    same_op [label="Operasi sama pada tiap partisi:\nperiksa pertanyaan 1--15", fillcolor="#DFF4E5"];
+
+    full_data -> {d1 d2 d3} [label="partisi data"];
+    {d1 d2 d3} -> same_op;
+  }
+
+  subgraph cluster_task {
+    label="TASK PARALLELISM";
+    labelloc=t;
+    fontsize=13;
+    fontname="Helvetica-Bold";
+    color="#8C5FBF";
+    penwidth=1.5;
+    style="rounded";
+
+    same_data [label="300 lembar ujian", fillcolor="#F3ECFA"];
+    t1 [label="Task 1\npertanyaan 1--5", fillcolor="#F3ECFA"];
+    t2 [label="Task 2\npertanyaan 6--10", fillcolor="#F3ECFA"];
+    t3 [label="Task 3\npertanyaan 11--15", fillcolor="#F3ECFA"];
+    combine [label="Hasil task digabung\nuntuk setiap lembar", fillcolor="#FFF4D7"];
+
+    same_data -> {t1 t2 t3} [label="partisi task"];
+    {t1 t2 t3} -> combine;
+  }
+}

@@ -1,0 +1,294 @@
+\section{Beyond Classical Search}
+
+\subsection{Dari Classical Search ke Local Search}
+
+\subsubsection{Classical Search}
+\emph{Classical search} digunakan ketika solusi adalah \textbf{path}: urutan action
+dari initial state menuju goal. Suatu masalah dirumuskan dengan initial state,
+operator/action, successor function, goal test, dan (bila relevan) path cost.
+Algoritma mengeksplorasi search space secara sistematis. Pada N-puzzle, misalnya,
+urutan ``down, right, down'' bernilai karena itulah instruksi untuk mencapai goal.
+
+\subsubsection{Local Search}
+Pada banyak masalah optimasi, path tidak penting; yang dibutuhkan adalah
+konfigurasi akhir. Pada N-Queens, solusi \(X=(8,6,4,2,7,5,3,1)\) berarti queen
+di kolom ke-\(i\) berada pada baris \(x_i\). Urutan saat queen ditempatkan tidak
+relevan selama konfigurasi akhir valid. \emph{Local search} menyimpan satu
+\emph{current state}, lalu terus berpindah ke state tetangganya yang lebih baik.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|L{0.24\textwidth}|Y|Y|}\hline
+ & \textbf{Classical search} & \textbf{Local search} \\ \hline
+State & Biasanya parsial/incremental. & Konfigurasi lengkap (complete state). \\ \hline
+Memori & Frontier dan path menuju node. & Umumnya satu current state. \\ \hline
+Action & Membangun path menuju goal. & Bergerak ke neighbor current state. \\ \hline
+Penilaian & Goal test dan path cost. & Objective/state value atau heuristic cost. \\ \hline
+Solusi & Sequence of actions. & Final state/configuration. \\ \hline
+\end{tabularx}
+\caption{Perbedaan inti classical dan local search.}
+\end{table}
+
+\begin{definition}{State-space landscape}
+Landscape memandang setiap state sebagai lokasi dan nilai objective/heuristic
+sebagai elevasi. Local search berusaha mencapai global maximum (atau global
+minimum jika yang digunakan adalah cost) melalui perpindahan lokal.
+\end{definition}
+
+\subsubsection{Komponen Local Search}
+\begin{description}
+  \item[State:] kandidat solusi lengkap.
+  \item[State value:] ukuran kualitas state. Value lebih besar lebih baik; jika
+  memakai cost, cost lebih kecil lebih baik.
+  \item[Successor function:] menghasilkan state yang dapat dicapai dengan satu
+  perubahan lokal.
+  \item[Neighbor:] successor yang dipilih untuk diperiksa/ditempati berikutnya.
+\end{description}
+
+Tidak adanya path cost tidak berarti local search tidak memiliki evaluasi.
+Evaluasi berpindah dari ``seberapa mahal perjalanan?'' menjadi ``seberapa baik
+konfigurasi ini?''. Juga, global optimum tidak otomatis tercapai karena algoritma
+hanya melihat lingkungan lokal.
+
+\subsubsection{Contoh Lengkap: 8-Queens}
+State direpresentasikan oleh \(X=(x_1,\ldots,x_8)\): satu queen di setiap kolom,
+dan \(x_i\) adalah baris queen ke-\(i\). Jadi state selalu lengkap. Slide memakai
+\[
+h(X)=-\bigl(\text{jumlah pasangan queen yang saling menyerang}\bigr).
+\]
+Pasangan menyerang bila berada pada baris atau diagonal sama. Nilai terbaik adalah
+\(h=0\), karena tidak ada konflik. Successor diperoleh dengan memindahkan tepat
+satu queen ke baris lain pada kolomnya; setiap queen memiliki tujuh pilihan, jadi
+ada \(8\times7=56\) successor. \emph{Highest-valued successor} adalah neighbor
+terbaik; jika beberapa sama baik, pilih salah satunya secara acak. \emph{Random
+successor} adalah satu successor acak tanpa membandingkan semua 56 state.
+
+\begin{cmt}{Teknik menghitung \(h\)}
+Daftar setiap pasangan queen sekali saja. Hitung yang berbagi baris atau diagonal,
+lalu beri tanda negatif pada jumlahnya. Contoh \(h=-1\) berarti tepat satu
+pasangan menyerang; jangan menghitung satu konflik dua kali.
+\end{cmt}
+
+\subsection{Hill-Climbing Search}
+
+Hill-climbing terus bergerak ke arah value yang meningkat atau cost yang menurun.
+Analogi slide: mendaki Everest dalam kabut tebal dan amnesia--agent tahu keadaan
+sekitar, tetapi tidak mengetahui peta global.
+
+\subsubsection{Steepest-Ascent: Langkah dan Pseudocode}
+\begin{enumerate}
+  \item Bangkitkan initial complete state, lazimnya acak.
+  \item Hasilkan dan evaluasi semua successor current state.
+  \item Ambil successor dengan value tertinggi; seri dipecahkan acak.
+  \item Bila tidak ada neighbor yang lebih baik, berhenti.
+  \item Bila ada, jadikan neighbor itu sebagai current state dan ulangi.
+\end{enumerate}
+
+Slide menampilkan flow algoritmik, bukan blok pseudocode formal. Pseudocode ini
+adalah transliterasi langsung dari flow tersebut.
+\begin{verbatim}
+HILL-CLIMBING(problem)
+    current <- random complete state
+    loop do
+        neighbor <- highest-valued successor(current)
+        if value(neighbor) <= value(current) then return current
+        current <- neighbor
+\end{verbatim}
+
+\subsubsection{Mengapa Dapat Gagal?}
+\begin{itemize}
+  \item \utama{Local maximum}: semua neighbor lebih buruk, walaupun ada state
+  lebih baik di bagian lain landscape.
+  \item \utama{Plateau/flat local maximum}: banyak neighbor bernilai sama,
+  sehingga tidak ada arah naik yang terlihat.
+  \item \utama{Shoulder}: daerah datar yang sebenarnya masih memiliki jalan ke
+  global maximum, tetapi perlu sideways move.
+\end{itemize}
+Pada contoh 8-Queens slide, hill-climbing biasa hanya menyelesaikan sekitar 14\%
+instance; hasil bergantung kuat pada initial state.
+
+\subsubsection{Variasi}
+\paragraph{Sideways move.} Izinkan move ke state bernilai sama dengan batas jumlah
+sideways move berturut-turut. Ini dapat melintasi shoulder, namun dapat berputar
+tanpa batas jika limit tidak ada. Pada slide, limit 100 menaikkan success rate
+8-Queens dari 14\% menjadi 94\%, tetapi rata-rata langkah juga meningkat.
+
+\paragraph{Random restart.} Jalankan hill-climbing dari initial state acak sampai
+goal ditemukan.
+\begin{verbatim}
+RANDOM-RESTART-HILL-CLIMBING(problem)
+    loop do
+        result <- HILL-CLIMBING(problem)
+        if result is a goal state then return result
+\end{verbatim}
+Jika peluang satu run sukses adalah \(p\), expected jumlah restart adalah
+\(1/p\). Bila rata-rata langkah sukses \(s\) dan gagal \(f\), slide memberi
+expected steps \(s+f(1-p)/p\). Random restart efektif saat banyak basin lokal
+tetapi sebagian initial state tetap mengarah ke solusi.
+
+\paragraph{Stochastic hill-climbing.} Bangkitkan satu successor acak pada setiap
+iterasi dan pindah hanya jika ia lebih baik. Per iterasi lebih murah daripada
+steepest-ascent, tetapi ia dapat melewatkan neighbor terbaik dan biasanya lebih
+lambat dalam jumlah iterasi.
+
+\subsubsection{Use Case, Kelebihan, Kekurangan}
+Hill-climbing cocok untuk N-Queens, layout, tuning parameter, dan penjadwalan
+sederhana ketika hanya konfigurasi akhir yang diperlukan. Kelebihannya: sederhana,
+hemat memori, dan cepat bila landscape baik. Kekurangannya: tidak complete, tidak
+optimal, sensitif terhadap initial state, serta mudah terjebak local maximum atau
+plateau. Pilih random restart bila kegagalan terutama dari initial state.
+
+\subsubsection{Contoh Soal Latihan}
+\begin{enumerate}
+  \item Diberikan susunan 8 queen, hitung \(h\).
+  \item Diberikan value seluruh successor, pilih move steepest-ascent dan tentukan
+  apakah algoritma berhenti.
+  \item Identifikasi local maximum, plateau, atau shoulder dari suatu landscape;
+  jelaskan varian hill-climbing yang sesuai.
+  \item Jika \(p=0.14\), hitung \(1/p\) dan interpretasikan hasilnya.
+\end{enumerate}
+
+\subsection{Simulated Annealing}
+
+Simulated annealing (SA) adalah stochastic hill-climbing yang sesekali menerima
+move lebih buruk. Prinsipnya meniru pendinginan logam: saat temperatur tinggi,
+gerakan acak banyak terjadi; ketika temperatur turun, agent menjadi semakin
+selektif. Ini memberi kesempatan keluar dari local maximum.
+
+\subsubsection{Aturan Penerimaan}
+Untuk satu random successor, definisikan
+\[
+\Delta E=\operatorname{value}(next)-\operatorname{value}(current).
+\]
+Jika \(\Delta E>0\), \code{next} selalu diterima. Jika \(\Delta E<0\), ia
+diterima dengan probabilitas
+\[
+P=e^{\Delta E/T},
+\]
+dengan \(T>0\) yang berkurang mengikuti \emph{schedule}. Karena \(\Delta E<0\),
+probabilitas berada antara 0 dan 1. Untuk current \(h=-1\), next \(h=-2\), dan
+\(T=10\), diperoleh \(P=e^{-0.1}\approx0.90\). Terima bila angka acak
+\(r\in[0,1)\) lebih kecil daripada \(P\).
+
+\subsubsection{Langkah dan Pseudocode}
+\begin{enumerate}
+  \item Mulai dari state acak dan temperatur awal tinggi.
+  \item Pilih satu successor acak.
+  \item Hitung \(\Delta E\); selalu ambil perbaikan.
+  \item Untuk langkah buruk, ambil hanya secara probabilistik.
+  \item Turunkan \(T\) menurut schedule; berhenti saat \(T=0\) atau batas iterasi.
+\end{enumerate}
+\begin{verbatim}
+SIMULATED-ANNEALING(problem, schedule)
+    current <- random complete state
+    for t = 1 to infinity do
+        T <- schedule(t)
+        if T = 0 then return current
+        next <- random successor(current)
+        DeltaE <- value(next) - value(current)
+        if DeltaE > 0 then current <- next
+        else if random(0,1) < exp(DeltaE/T) then current <- next
+\end{verbatim}
+
+\subsubsection{Use Case, Kelebihan, Kekurangan}
+SA digunakan pada VLSI layout, airline scheduling, routing, penjadwalan, dan
+contoh slide: paraphrase generation. Kelebihannya: hemat memori, dapat keluar
+dari local maximum, dan secara teoritis mencapai global optimum dengan
+probabilitas mendekati satu bila \(T\) turun cukup lambat. Kekurangannya:
+hasil dan waktu sangat dipengaruhi initial temperature, schedule, dan random
+seed. Schedule terlalu cepat membuatnya seperti hill-climbing; terlalu lambat
+membuat komputasi mahal.
+
+\subsubsection{Contoh Soal Latihan}
+\begin{enumerate}
+  \item Hitung \(\Delta E\) dan \(P\) dari value current, next, dan \(T\).
+  \item Tentukan apakah bad move diterima untuk nilai random \(r\) tertentu.
+  \item Jelaskan perbedaan perilaku saat \(T\) tinggi dan saat \(T\to0\).
+  \item Bandingkan SA dengan stochastic hill-climbing dalam menghadapi local maximum.
+\end{enumerate}
+
+\subsection{Genetic Algorithm}
+
+Genetic algorithm (GA) mengoptimalkan \textbf{populasi}, bukan satu current state.
+Setiap state adalah individual/chromosome, yaitu string atas alfabet terbatas
+(sering 0 dan 1); satu karakter lazimnya mewakili satu variabel. \emph{Fitness
+function} mengukur kualitas: lebih tinggi berarti lebih baik. Pada 8-Queens,
+fitness adalah jumlah pasangan queen yang tidak menyerang, dengan maksimum
+\(8\times7/2=28\).
+
+\subsubsection{Langkah Algoritma}
+\begin{enumerate}
+  \item Bangkitkan \(k\) individual acak sebagai initial population.
+  \item Hitung fitness setiap individual.
+  \item Pilih parent secara random berbobot fitness (\emph{fitness-proportional
+  selection}). Misalnya fitness \(24,23,20,11\) memberi peluang sekitar 31\%,
+  29\%, 26\%, dan 14\%.
+  \item Lakukan crossover: pilih titik potong dan gabungkan prefix satu parent
+  dengan suffix parent lain.
+  \item Lakukan mutation kecil pada gen acak untuk mempertahankan keragaman.
+  \item Bentuk generasi baru; ulangi sampai target fitness/batas generasi tercapai.
+\end{enumerate}
+
+\begin{verbatim}
+GENETIC-ALGORITHM(population)
+    repeat
+        new_population <- empty
+        repeat until new_population has k individuals
+            x <- individual selected proportional to FITNESS
+            y <- individual selected proportional to FITNESS
+            child <- CROSSOVER(x, y)
+            child <- MUTATE(child)
+            add child to new_population
+        population <- new_population
+    until termination condition
+    return best individual in population
+\end{verbatim}
+
+Untuk parent \code{32752411} dan \code{24748552}, crossover setelah posisi ke-4
+memberi \code{32748552} dan \code{24752411}. Mutation mengubah satu karakter
+terpilih secara acak. Slide mencatat bahwa implementasi populer dapat menghasilkan
+satu offspring per mating, bukan dua.
+
+\subsubsection{Use Case, Kelebihan, Kekurangan}
+GA sesuai untuk optimization combinatorial, scheduling, VLSI layout, routing,
+design search, dan konfigurasi yang dapat dikodekan sebagai chromosome.
+Kelebihannya: mengeksplorasi banyak kandidat paralel, tidak terkunci pada satu
+basin lokal, dan tidak memerlukan gradient. Kekurangannya: perlu representasi dan
+fitness function baik, tuning parameter population/crossover/mutation, biaya
+evaluasi tinggi, serta tidak menjamin optimum global dalam waktu terbatas.
+
+\subsubsection{Contoh Soal Latihan}
+\begin{enumerate}
+  \item Hitung fitness 8-Queens dari jumlah pasangan tidak menyerang.
+  \item Hitung probabilitas selection proportional fitness; pilih parent untuk
+  angka random yang diberikan.
+  \item Lakukan crossover dan mutation pada dua chromosome dengan titik yang
+  diberikan.
+  \item Jelaskan fungsi selection, crossover, mutation, serta akibat mutation
+  dihilangkan.
+\end{enumerate}
+
+\subsection{Memilih Algoritma}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|L{0.21\textwidth}|Y|Y|Y|}\hline
+ & \textbf{Hill-climbing} & \textbf{Simulated annealing} & \textbf{Genetic algorithm} \\ \hline
+Kandidat aktif & Satu state & Satu state & Populasi \\ \hline
+Move buruk & Tidak diterima & Diterima probabilistik & Bukan move tunggal; offspring dari parent \\ \hline
+Kekuatan & Cepat, ringan & Escape local maximum & Eksplorasi beragam kandidat \\ \hline
+Risiko utama & Plateau/local maximum & Schedule dan waktu tuning & Fitness, parameter, biaya evaluasi \\ \hline
+\end{tabularx}
+\caption{Ringkasan algoritma local search.}
+\end{table}
+
+Gunakan hill-climbing bila evaluasi neighbor murah dan solusi cepat cukup;
+random restart jika masalah utama ialah initial state; SA jika perlu menerima
+langkah buruk agar keluar dari basin lokal; dan GA jika encoding chromosome serta
+populasi kandidat memberikan keuntungan.
+
+\begin{warningbox}{Pelengkap di Luar Slide}
+Penjelasan kelebihan, kekurangan, use case, dan pseudocode tekstual ditambahkan
+agar section mandiri dibaca. Terminologi, formula, alur utama, dan contoh
+8-Queens tetap mengikuti materi 03a.
+\end{warningbox}
+

@@ -1,0 +1,101 @@
+\section{Pengantar Inteligensi Artifisial}
+
+\subsection{Apa Itu AI?}
+
+Artificial Intelligence (AI) mempelajari pembangunan sistem yang menunjukkan
+perilaku cerdas. Slide mengelompokkan definisi AI melalui dua dimensi:
+\emph{thinking} vs. \emph{acting}, serta \emph{humanly} vs. \emph{rationally}.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|L{0.21\textwidth}|Y|Y|}\hline
+ & \textbf{Humanly} & \textbf{Rationally} \\ \hline
+\textbf{Thinking} & Meniru proses berpikir manusia; diuji melalui introspeksi,
+eksperimen psikologi, atau pencitraan otak. & Menggunakan kaidah penalaran yang
+benar (\emph{laws of thought}). \\ \hline
+\textbf{Acting} & Menghasilkan perilaku eksternal yang tidak dapat dibedakan dari
+manusia. & Memilih tindakan yang memberikan hasil terbaik atau expected outcome
+terbaik. \\ \hline
+\end{tabularx}
+\end{table}
+
+\begin{cmt}{Inti yang Harus Dibedakan}
+\utama{Humanly} mengukur kemiripan dengan manusia; \utama{rationally} mengukur
+kesesuaian tindakan atau penalaran terhadap tujuan. Sistem dapat bertindak
+rasional tanpa meniru cara manusia berpikir.
+\end{cmt}
+
+\subsection{Acting Humanly dan Turing Test}
+
+Pada Turing Test, interrogator berkomunikasi melalui teks dan mencoba menentukan
+apakah lawan bicaranya manusia atau komputer. Mesin lulus jika jawabannya tidak
+dapat dibedakan secara andal dari manusia. Kemampuan pendukungnya ialah:
+
+\begin{itemize}
+  \item \utama{Natural language processing} untuk berkomunikasi;
+  \item \utama{knowledge representation} untuk menyimpan pengetahuan;
+  \item \utama{automated reasoning} untuk menyimpulkan dan menjawab;
+  \item \utama{machine learning} untuk beradaptasi.
+\end{itemize}
+
+Total Turing Test menambahkan persepsi dan manipulasi fisik, sehingga memerlukan
+\emph{computer vision} dan robotika. Fokus ilmiah AI tidak harus sekadar membuat
+mesin lulus Turing Test; prinsip dasar kecerdasan juga penting.
+
+\subsection{Thinking Humanly dan Thinking Rationally}
+
+Pendekatan \emph{thinking humanly} membangun model komputasional yang cocok dengan
+proses mental manusia. Teorinya perlu dapat diuji menggunakan observasi manusia.
+Pendekatan \emph{thinking rationally} berangkat dari logika: premis dan kaidah
+inferensi digunakan untuk menghasilkan kesimpulan yang benar.
+
+\begin{warningbox}{Batasan Penalaran Saja}
+Inferensi yang benar bukan seluruh rasionalitas. Dalam situasi tidak pasti atau
+ketika tidak ada aksi yang dapat dibuktikan paling benar, agent tetap harus
+bertindak.
+\end{warningbox}
+
+\subsection{Acting Rationally}
+
+\begin{definition}{Rational agent}
+Agent yang memilih tindakan untuk mencapai hasil terbaik, atau dalam keadaan
+tidak pasti, hasil harapan (\emph{expected outcome}) terbaik berdasarkan bukti dan
+pengetahuan yang dimiliki.
+\end{definition}
+
+Pendekatan ini menggabungkan goal, knowledge, persepsi, dan kemampuan bertindak.
+Ia menjadi dasar pembahasan agent pada materi berikutnya.
+
+\subsection{AI dan Automation}
+
+Automation mengulang pekerjaan yang telah ditentukan dengan pola relatif tetap.
+AI merespons perubahan informasi atau kebutuhan lingkungan secara dinamis dan
+menghasilkan keputusan interpretatif. Karena itu, keberadaan sensor atau aturan
+otomatis saja tidak langsung menjadikan sistem sebuah AI.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|Y|Y|}\hline
+\textbf{Automation} & \textbf{AI} \\ \hline
+Alur dan respons telah ditetapkan. & Respons menyesuaikan informasi lingkungan. \\
+Cocok untuk tugas stabil dan berulang. & Cocok untuk keputusan yang relatif kompleks. \\
+Tidak selalu memerlukan interpretasi. & Melakukan inferensi, pencarian, atau pembelajaran. \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsection{Latihan Identifikasi Pendekatan}
+
+\begin{enumerate}
+  \item Model yang meniru neocortex untuk pengenalan gambar: \emph{thinking humanly}.
+  \item Sistem menggunakan knowledge dan goal untuk mencari aksi terbaik:
+        \emph{acting rationally}.
+  \item Sistem pakar meniru perilaku pakar: \emph{acting humanly}.
+  \item Logic puzzle dengan backtracking untuk memperoleh solusi: umumnya
+        \emph{acting rationally}.
+  \item Teka-teki dengan modus ponens/tollens: \emph{thinking rationally}.
+\end{enumerate}
+
+\tambahan{Contoh aplikasi pada slide} mencakup biometric verification,
+recommender system, traffic intelligence, fraud detection, robot gudang,
+healthcare, manufacturing, pendidikan, kendaraan otonom, dan chatbot.
+

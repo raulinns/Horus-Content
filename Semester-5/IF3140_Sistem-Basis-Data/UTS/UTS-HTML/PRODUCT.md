@@ -1,0 +1,1 @@
+Buku belajar UTS IF3140 dalam Bahasa Indonesia untuk ujian besok. Pembaca memerlukan pemahaman mandiri seluruh enam materi, jalur Pareto, referensi soal, latihan dengan pembahasan, dan simulasi. Berjalan lokal tanpa build atau jaringan. Materi kelas menentukan istilah; hitung cost query dikecualikan.

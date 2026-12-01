@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Contoh Sederhana XMLHttpRequest</title>
+        <style>
+            body {
+                max-width: 760px;
+                margin: 40px auto;
+                padding: 0 20px;
+                font:
+                    16px/1.5 Arial,
+                    sans-serif;
+                color: #18212f;
+            }
+            h1 {
+                margin-bottom: 8px;
+            }
+            .box {
+                margin: 20px 0;
+                padding: 18px;
+                border: 1px solid #ccd5e0;
+                border-radius: 12px;
+            }
+            label {
+                display: block;
+                margin: 12px 0 5px;
+                font-weight: bold;
+            }
+            input,
+            select,
+            textarea {
+                width: 100%;
+                box-sizing: border-box;
+                padding: 9px;
+                font: inherit;
+            }
+            textarea {
+                min-height: 90px;
+                font-family: monospace;
+            }
+            button {
+                margin: 14px 6px 0 0;
+                padding: 9px 14px;
+                cursor: pointer;
+            }
+            button:disabled {
+                cursor: not-allowed;
+                opacity: 0.5;
+            }
+            pre {
+                min-height: 100px;
+                padding: 12px;
+                overflow: auto;
+                background: #f3f5f7;
+                white-space: pre-wrap;
+            }
+            #log {
+                padding-left: 24px;
+            }
+            #log li {
+                margin: 5px 0;
+                font-family: monospace;
+            }
+            .info {
+                color: #566579;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Contoh Sederhana XMLHttpRequest</h1>
+        <p class="info">
+            Coba GET atau POST, lalu perhatikan status dan urutan event-nya.
+        </p>
+
+        <form id="form" class="box">
+            <label for="method">Method</label>
+            <select id="method">
+                <option value="GET">GET</option>
+                <option value="POST">POST</option>
+            </select>
+
+            <label for="url">URL</label>
+            <input id="url" value="https://httpbin.org/get?name=Ayu" required />
+
+            <label for="body">Body POST</label>
+            <textarea id="body" disabled>{"name":"Ayu"}</textarea>
+
+            <button id="send" type="submit">Kirim Request</button>
+            <button id="abort" type="button" disabled>Batalkan</button>
+        </form>
+
+        <section class="box">
+            <p>
+                <strong>Status:</strong>
+                <span id="status">Belum ada request</span>
+            </p>
+            <p>
+                <strong>readyState:</strong>
+                <span id="ready-state">0 — UNSENT</span>
+            </p>
+            <h2>Response</h2>
+            <pre id="response">Belum ada response.</pre>
+        </section>
+
+        <section class="box">
+            <h2>Urutan event</h2>
+            <ol id="log">
+                <li>Tekan “Kirim Request” untuk memulai.</li>
+            </ol>
+        </section>
+
+        <script>
+            const form = document.querySelector("#form");
+            const methodInput = document.querySelector("#method");
+            const urlInput = document.querySelector("#url");
+            const bodyInput = document.querySelector("#body");
+            const sendButton = document.querySelector("#send");
+            const abortButton = document.querySelector("#abort");
+            const statusOutput = document.querySelector("#status");
+            const readyStateOutput = document.querySelector("#ready-state");
+            const responseOutput = document.querySelector("#response");
+            const logOutput = document.querySelector("#log");
+
+            const stateNames = [
+                "UNSENT",
+                "OPENED",
+                "HEADERS_RECEIVED",
+                "LOADING",
+                "DONE",
+            ];
+            let xhr;
+
+            function log(name, detail = "") {
+                const item = document.createElement("li");
+                item.textContent = detail ? `${name}: ${detail}` : name;
+                logOutput.append(item);
+            }
+
+            methodInput.addEventListener("change", () => {
+                const isPost = methodInput.value === "POST";
+                urlInput.value = isPost
+                    ? "https://httpbin.org/post"
+                    : "https://httpbin.org/get?name=Ayu";
+                bodyInput.disabled = !isPost;
+            });
+
+            form.addEventListener("submit", (event) => {
+                event.preventDefault();
+
+                const method = methodInput.value;
+                const body = method === "POST" ? bodyInput.value : null;
+
+                xhr = new XMLHttpRequest();
+                sendButton.disabled = true;
+                abortButton.disabled = false;
+                logOutput.replaceChildren();
+                responseOutput.textContent = "Menunggu response...";
+                statusOutput.textContent = "Request sedang berjalan...";
+
+                // 1. Menentukan method, URL, dan mode asynchronous.
+                xhr.open(method, urlInput.value, true);
+                log("open", `${method} ${urlInput.value}`);
+
+                if (method === "POST") {
+                    xhr.setRequestHeader("Content-Type", "application/json");
+                }
+
+                // 2. Memantau perubahan tahap request.
+                xhr.onreadystatechange = () => {
+                    const name = stateNames[xhr.readyState];
+                    readyStateOutput.textContent = `${xhr.readyState} — ${name}`;
+                    log("readystatechange", name);
+                };
+
+                xhr.addEventListener("load", () => {
+                    statusOutput.textContent = `HTTP ${xhr.status} ${xhr.statusText}`;
+
+                    if (xhr.status >= 200 && xhr.status < 300) {
+                        responseOutput.textContent = xhr.responseText;
+                        log("load", "response berhasil diterima");
+                    } else {
+                        responseOutput.textContent =
+                            "Server mengembalikan error HTTP.";
+                        log("load", `HTTP ${xhr.status}`);
+                    }
+                });
+
+                xhr.addEventListener("error", () => {
+                    statusOutput.textContent = "Network error atau CORS error";
+                    responseOutput.textContent = "Request gagal dikirim.";
+                    log("error");
+                });
+
+                xhr.addEventListener("abort", () => {
+                    statusOutput.textContent = "Request dibatalkan";
+                    responseOutput.textContent =
+                        "Tidak ada response karena request dibatalkan.";
+                    log("abort");
+                });
+
+                xhr.addEventListener("loadend", () => {
+                    sendButton.disabled = false;
+                    abortButton.disabled = true;
+                    log("loadend", "proses XHR selesai");
+                });
+
+                // 3. Mengirim request. GET tidak memiliki body, POST mengirim JSON.
+                xhr.send(body);
+                log("send");
+            });
+
+            abortButton.addEventListener("click", () => {
+                if (xhr && xhr.readyState !== XMLHttpRequest.DONE) {
+                    xhr.abort();
+                }
+            });
+        </script>
+    </body>
+</html>

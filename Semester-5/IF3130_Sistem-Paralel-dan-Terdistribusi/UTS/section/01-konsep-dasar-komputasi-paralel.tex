@@ -1,0 +1,588 @@
+\section{Konsep Dasar Komputasi Paralel}
+\label{sec:konsep-dasar-komputasi-paralel}
+
+Materi ini menjawab tiga pertanyaan besar. Pertama, mengapa peningkatan kinerja
+tidak lagi dapat mengandalkan satu core yang semakin cepat? Kedua, bentuk
+paralelisme apa yang tersedia pada hardware dan algoritma? Ketiga, bagaimana
+pekerjaan dipecah, dikoordinasikan, lalu digabungkan kembali tanpa menciptakan
+\textit{bottleneck} baru? Sumber utama pembahasan adalah slide 2--54 materi kelas
+``Konsep Dasar Komputasi Paralel''.
+
+\subsection{Motivasi dan Evolusi Komputasi Paralel}
+
+\subsubsection{Motivasi Komputasi Paralel dan Terdistribusi}
+\label{concept:f1-1}
+
+Komputasi paralel memanfaatkan beberapa sumber daya pemrosesan untuk mengerjakan
+bagian-bagian suatu masalah secara bersamaan. Motivasi utamanya bukan sekadar
+``memiliki banyak core'', melainkan adanya jarak antara \emph{kemampuan satu jalur
+eksekusi} dan \emph{kebutuhan komputasi aplikasi}. Ketika satu jalur serial tidak
+lagi bertambah cepat secara drastis, peningkatan kinerja harus diperoleh dengan
+mengekspos pekerjaan yang memang dapat berlangsung bersamaan.
+
+Komputasi terdistribusi muncul ketika komponen yang bekerja sama tidak berada
+dalam satu ruang memori atau bahkan tidak berada pada satu mesin. Pemisahan ini
+memungkinkan kapasitas, data, dan layanan tersebar, tetapi komunikasi menjadi
+eksplisit dan kegagalan satu komponen tidak selalu identik dengan kegagalan
+komponen lain. Pada materi pertama, fokusnya adalah hubungan dasar tersebut;
+protokol dan algoritma terdistribusi rinci dibahas pada materi lanjutan.
+
+Kebutuhan kinerja tumbuh karena masalah yang ingin diselesaikan juga membesar.
+Slide memberi contoh pemodelan cuaca, \textit{protein folding}, pencarian obat,
+riset energi, dan analisis data masif. Kelima contoh itu mempunyai pola yang sama:
+ruang data atau ruang pencarian besar, banyak operasi berulang, dan tuntutan waktu
+selesai yang membuat pemrosesan serial tidak memadai.
+
+\begin{notetable}{P{0.25\textwidth}P{0.31\textwidth}P{0.32\textwidth}}
+\toprule
+\textbf{Kebutuhan} & \textbf{Makna} & \textbf{Contoh Konsekuensi} \\
+\midrule
+Kecepatan & Menyelesaikan masalah yang sama dalam waktu lebih singkat & Prediksi cuaca harus tersedia sebelum kondisi yang diprediksi berlalu. \\
+Ukuran masalah & Menyelesaikan data atau model yang sebelumnya terlalu besar & Simulasi memakai resolusi ruang/waktu lebih halus. \\
+Efisiensi energi & Mendapatkan hasil per satuan energi yang lebih baik & Menambah frekuensi clock tidak boleh dibayar dengan panas yang tak terkendali. \\
+\bottomrule
+\end{notetable}
+
+\subsubsection{Tren Kinerja Prosesor dan Batas Penskalaan}
+\label{concept:f1-2}
+
+Slide menunjukkan perubahan penting dalam tren prosesor. Pada 1986--2002,
+peningkatan kinerja prosesor disebut berada di sekitar 50\% per tahun; setelah
+2002, lajunya turun menjadi sekitar 20\% per tahun. Angka tersebut perlu dibaca
+sebagai ringkasan tren historis pada sumber kelas, bukan hukum yang berlaku sama
+untuk setiap prosesor.
+
+Ada dua batas yang saling berhubungan.
+
+\begin{description}[style=nextline,leftmargin=3.2cm,labelwidth=2.8cm]
+  \item[\textit{ILP wall}.]
+  Pipelining, eksekusi spekulatif, dan teknik lain berusaha mengeksekusi lebih
+  dari satu instruksi dari satu aliran program. Namun, dependensi data, cabang,
+  dan jumlah instruksi independen yang terbatas membuat tambahan hardware tidak
+  selalu menghasilkan tambahan instruksi selesai yang sebanding.
+
+  \item[\textit{Power/thermal wall}.]
+  Transistor yang lebih kecil pernah memungkinkan clock lebih tinggi. Akan
+  tetapi, frekuensi dan aktivitas switching yang meningkat menaikkan konsumsi
+  daya dan panas. Panas yang tidak terkendali menurunkan reliabilitas dan
+  memerlukan pendinginan lebih besar.
+\end{description}
+
+Rantai sebab-akibatnya dapat diringkas sebagai berikut:
+\[
+\text{clock lebih tinggi}
+\Rightarrow \text{daya meningkat}
+\Rightarrow \text{panas meningkat}
+\Rightarrow \text{batas reliabilitas dan pendinginan}.
+\]
+
+Karena satu core tidak dapat terus dipercepat dengan pola lama, industri beralih
+ke multicore: beberapa unit pemrosesan ditempatkan pada satu chip. Pergeseran ini
+memindahkan sebagian tanggung jawab peningkatan kinerja dari hardware menuju
+algoritma, runtime, dan developer. Program serial tetap hanya memiliki satu jalur
+kerja utama walaupun mesin menyediakan banyak core.
+
+\subsubsection{Evolusi Advanced Computing dan HPC}
+\label{concept:f1-3}
+
+\textit{High-performance computing} (HPC) berevolusi melalui beberapa platform.
+Periodisasi pada slide berguna untuk melihat perubahan dominan, tetapi bukan
+batas yang mutlak: teknologi lama dapat tetap digunakan ketika teknologi baru
+muncul.
+
+\begin{longtable}{H{0.25\textwidth}P{0.18\textwidth}P{0.45\textwidth}}
+\toprule
+\textbf{Platform Dominan} & \textbf{Periode pada Slide} & \textbf{Gagasan Utama} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Platform Dominan} & \textbf{Periode pada Slide} & \textbf{Gagasan Utama} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Mainframe & 1965--1977 & Komputasi terpusat pada mesin besar dengan sumber daya mahal. \\
+Vector computer & 1977--1990 & Satu instruksi mengoperasikan vektor berisi banyak elemen data. \\
+Massively parallel dan shared-memory multiprocessor & 1990--2000 & Banyak prosesor bekerja dalam satu sistem, melalui interkoneksi dan organisasi memori tertentu. \\
+Berbasis mikroprosesor & 2000--2005 & Komponen komoditas memberi rasio harga/kinerja yang menarik. \\
+Mikroprosesor + accelerator & 2005--sekarang & CPU dipadukan dengan GPU atau akselerator khusus untuk bagian kerja tertentu. \\
+Berbasis cloud & 2005--sekarang & Sumber daya komputasi disediakan elastis sebagai layanan pada skala pusat data. \\
+\end{longtable}
+
+Perubahan ini menunjukkan dua pola. Pertama, paralelisme berpindah dari mesin
+khusus ke perangkat sehari-hari. Kedua, sistem modern bersifat heterogen: tidak
+semua pekerjaan paling efisien dijalankan pada jenis prosesor yang sama.
+
+\subsubsection{Kapasitas Paralel pada Prosesor Multicore}
+\label{concept:f1-4}
+
+Slide memberikan contoh mesin dengan 16 core, dua hardware thread per core, dan
+unit vektor selebar 256 bit. Jika setiap elemen adalah bilangan \texttt{double}
+64 bit, perkiraan kapasitas paralel teoretisnya adalah
+\[
+16\ \text{core}
+\times 2\ \frac{\text{thread}}{\text{core}}
+\times \frac{256\ \text{bit}}{64\ \text{bit/elemen}}
+=128\ \text{operasi elemen secara serempak}.
+\]
+
+Satu jalur skalar serial memakai satu dari 128 slot teoretis tersebut, yaitu
+\[
+\frac{1}{128}=0{,}0078125 \approx 0{,}78\%.
+\]
+
+\begin{tcolorbox}[breakable,colback=kuning!18,colframe=kuning!55!black,title={Interpretasi yang Tepat}]
+Angka 128 bukan jaminan \textit{speedup} 128 kali. Perhitungan ini mengalikan
+kapasitas struktural. Kinerja aktual masih dibatasi oleh bagian serial,
+dependensi, lebar vektor yang benar-benar terpakai, bandwidth memori, komunikasi,
+sinkronisasi, dan overhead penjadwalan. Selain itu, dua hardware thread tidak
+selalu setara dengan dua core fisik.
+\end{tcolorbox}
+
+\subsubsection{Kebutuhan Kinerja dan Contoh Aplikasi}
+\label{concept:f1-5}
+
+Ukuran keberhasilan program paralel tidak tunggal. \textbf{Speed} menilai waktu
+untuk masalah tetap; \textbf{size of the problem} menilai apakah sumber daya lebih
+besar memungkinkan resolusi atau data lebih besar; sedangkan \textbf{energy
+efficiency} menilai hasil yang diperoleh per energi. Sebuah implementasi dapat
+lebih cepat tetapi kurang efisien energi, atau dapat menangani data lebih besar
+tanpa banyak mengurangi waktu eksekusi. Karena itu, klaim ``lebih baik'' harus
+selalu menyebut metrik dan kondisi pengukuran.
+
+\subsection{Terminologi dan Tujuan Komputasi Paralel}
+
+\subsubsection{Concurrent, Parallel, dan Distributed Computing}
+\label{concept:f2-1}
+
+Ketiga istilah berikut berhubungan, tetapi tidak sinonim.
+
+\begin{longtable}{H{0.18\textwidth}P{0.25\textwidth}P{0.24\textwidth}P{0.22\textwidth}}
+\toprule
+\textbf{Istilah} & \textbf{Ciri Pembeda} & \textbf{Tujuan Utama} & \textbf{Contoh} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Istilah} & \textbf{Ciri Pembeda} & \textbf{Tujuan Utama} & \textbf{Contoh} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Concurrent computing & Beberapa task berada dalam keadaan maju selama interval waktu yang sama; eksekusinya dapat diselingi pada satu core. & Mengelola banyak aktivitas yang tumpang tindih dan responsif. & Event loop menangani beberapa koneksi secara bergantian. \\
+Parallel computing & Beberapa operasi benar-benar berlangsung serempak dan bekerja erat menyelesaikan satu masalah. & Mempercepat atau memperbesar komputasi. & Delapan core menghitung delapan partial sum. \\
+Distributed computing & Komponen pada proses atau mesin terpisah berkoordinasi melalui komunikasi. & Berbagi sumber daya, data, layanan, kapasitas, atau toleransi lokasi/kegagalan. & Proses pada beberapa node bertukar pesan. \\
+\end{longtable}
+
+Miskonsepsi pentingnya adalah bahwa concurrency tidak selalu berarti paralelisme
+fisik. Dua task dapat sama-sama ``berlangsung'' karena CPU berganti di antara
+keduanya, tanpa pernah mengeksekusi keduanya pada saat yang persis sama.
+Sebaliknya, program paralel biasanya juga concurrent karena beberapa aktivitasnya
+maju bersama. Program terdistribusi dapat paralel, tetapi dapat pula hanya
+berkoordinasi untuk fungsi atau lokasi data yang berbeda. Perbedaan concurrency
+sebagai komposisi dan parallelism sebagai eksekusi simultan juga ditegaskan oleh
+dokumentasi resmi Go, sedangkan model proses dengan address space terpisah dan
+komunikasi eksplisit dirumuskan dalam standar MPI.\cite{go-concurrency,mpi41}
+
+\subsubsection{Parallel Computing sebagai Praktik Developer}
+\label{concept:f2-2}
+
+Slide mendefinisikan parallel computing sebagai praktik untuk:
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{mengidentifikasi paralelisme} dalam algoritma, yaitu menemukan
+  operasi yang tidak saling menunggu;
+  \item \textbf{mengekspos paralelisme}, yaitu memilih dekomposisi data atau task
+  yang cukup besar untuk menutupi overhead;
+  \item \textbf{mengekspresikannya dalam software}, menggunakan thread, task,
+  vektor, message passing, atau model lain; dan
+  \item \textbf{memahami biaya, manfaat, serta batasannya}, termasuk komunikasi,
+  sinkronisasi, load imbalance, dan bagian serial.
+\end{enumerate}
+
+Multicore tidak otomatis mempercepat aplikasi. Hardware hanya menyediakan
+kesempatan; algoritma dan implementasi menentukan apakah kesempatan itu dapat
+dipakai dengan benar dan efisien.
+
+\subsection{Bentuk Paralelisme}
+
+\subsubsection{Paralelisme pada Tingkat Instruksi, Data, Thread, dan Request}
+\label{concept:f3-1}
+
+\begin{longtable}{H{0.20\textwidth}P{0.25\textwidth}P{0.24\textwidth}P{0.20\textwidth}}
+\toprule
+\textbf{Tingkat} & \textbf{Unit yang Diparalelkan} & \textbf{Pihak yang Banyak Berperan} & \textbf{Contoh} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Tingkat} & \textbf{Unit yang Diparalelkan} & \textbf{Pihak yang Banyak Berperan} & \textbf{Contoh} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Instruction-level parallelism (ILP) & Instruksi independen dari satu aliran instruksi & Prosesor dan compiler & Pipelining dan speculative execution \\
+Data-level parallelism (DLP) & Operasi serupa pada banyak elemen data & ISA vektor, compiler, GPU, dan programmer & SIMD/AVX2 atau kernel GPU \\
+Thread-level parallelism & Thread yang dapat berjalan pada core berbeda & Programmer, runtime, dan OS & Pthreads atau OpenMP \\
+Request-level parallelism & Request independen pada layanan atau sistem & Aplikasi, runtime, OS, dan infrastruktur & Banyak request web ditangani worker berbeda \\
+\end{longtable}
+
+Tingkat-tingkat tersebut dapat bertumpuk. Sebuah server dapat memproses banyak
+request; setiap request menjalankan beberapa thread; dan setiap thread memakai
+instruksi vektor. Karena itu, klasifikasi bukan pilihan yang saling meniadakan.
+Manual Intel, panduan CUDA, dan dokumentasi Intel Advisor menggunakan tingkat
+yang berbeda sesuai unit kerja dan konteks eksekusinya.\cite{intel-opt,cuda-guide,intel-advisor}
+
+\subsubsection{Data Parallelism}
+\label{concept:f3-2}
+
+Data parallelism membagi kumpulan data menjadi beberapa bagian, lalu menjalankan
+operasi yang sama atau sangat mirip pada setiap bagian. Pada analogi slide, 300
+lembar ujian dibagi kepada tiga asisten, masing-masing 100 lembar, dan setiap
+asisten memeriksa seluruh pertanyaan pada bagian datanya.
+
+Pola ini cocok bila operasi antar-elemen relatif seragam dan dependensi antarbagian
+rendah. Tantangannya adalah distribusi data, ukuran bagian yang tidak selalu habis
+dibagi, serta biaya yang mungkin berbeda walaupun jumlah elemen sama.
+
+\subsubsection{Task Parallelism}
+\label{concept:f3-3}
+
+Task parallelism membagi jenis pekerjaan. Dalam analogi yang sama, asisten pertama
+memeriksa pertanyaan 1--5, asisten kedua pertanyaan 6--10, dan asisten ketiga
+pertanyaan 11--15. Setiap asisten mengerjakan task berbeda pada seluruh kumpulan
+ujian. Pada contoh reduksi, menerima data dan menjumlahkan data juga dapat dipandang
+sebagai dua jenis task.
+
+Task parallelism efektif bila task dapat berjalan independen atau disusun sebagai
+pipeline. Jika keluaran task A harus tersedia sebelum task B, dependensi tersebut
+membentuk urutan dan membatasi bagian yang dapat berjalan bersamaan. Data dan task
+parallelism juga dapat digabung: data dibagi antarkelompok, lalu dalam setiap
+kelompok dijalankan beberapa task berbeda.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/data-vs-task-parallelism.pdf}
+  \caption{Data parallelism mempertahankan operasi yang sama pada partisi data,
+  sedangkan task parallelism mempertahankan objek kerja tetapi membagi jenis
+  operasinya. Perbedaan ini menentukan dependensi dan strategi load balancing.}
+  \label{fig:data-vs-task}
+\end{figure}
+
+\subsection{Dekomposisi dan Reduksi Paralel}
+
+\subsubsection{Keterbatasan Solusi Serial dan Paralelisasi Otomatis}
+\label{concept:f4-1}
+
+Menjalankan banyak instance program serial menyelesaikan banyak masalah terpisah,
+bukan mempercepat satu masalah. Menjalankan delapan salinan sebuah gim, misalnya,
+tidak membuat satu sesi gim selesai delapan kali lebih cepat.
+
+Pendekatan lain adalah meminta compiler atau alat translasi mengubah program serial
+menjadi paralel. Beberapa pola loop dapat dikenali, tetapi alat harus membuktikan
+bahwa operasi aman dijalankan bersama. Dependensi yang ambigu, akses memori, dan
+granularitas kerja dapat membuat hasil paralelisasi benar tetapi tidak efisien.
+Sering kali solusi terbaik adalah merancang ulang algoritma sehingga struktur
+paralelnya eksplisit.
+
+\subsubsection{Dekomposisi Data dan Partial Sum Privat}
+\label{concept:f4-2}
+
+Misalkan tersedia $n$ nilai $x_0,x_1,\ldots,x_{n-1}$ dan $p$ core, dengan
+$p\ll n$. Algoritma serial menghitung
+\[
+S=\sum_{i=0}^{n-1}x_i.
+\]
+
+Pada dekomposisi blok, setiap core memperoleh sekitar $n/p$ nilai dan menyimpan
+hasil lokal pada variabel privat:
+
+\begin{lstlisting}[language=C,caption={Pseudocode partial sum pada setiap core}]
+my_sum = 0;
+for each x in my_local_block:
+    my_sum = my_sum + x;
+\end{lstlisting}
+
+Untuk contoh $n=24$ dan $p=8$, setiap core menerima tiga nilai.
+
+\begin{longtable}{H{0.10\textwidth}P{0.23\textwidth}P{0.18\textwidth}P{0.35\textwidth}}
+\toprule
+\textbf{Core} & \textbf{Data Lokal} & \textbf{Partial Sum} & \textbf{Interpretasi} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Core} & \textbf{Data Lokal} & \textbf{Partial Sum} & \textbf{Interpretasi} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+0 & 1, 4, 3 & 8 & $1+4+3=8$ \\
+1 & 9, 2, 8 & 19 & $9+2+8=19$ \\
+2 & 5, 1, 1 & 7 & $5+1+1=7$ \\
+3 & 5, 2, 7 & 14 & $5+2+7=14$ \\
+4 & 2, 5, 0 & 7 & $2+5+0=7$ \\
+5 & 4, 1, 8 & 13 & $4+1+8=13$ \\
+6 & 6, 5, 1 & 12 & $6+5+1=12$ \\
+7 & 2, 3, 9 & 14 & $2+3+9=14$ \\
+\end{longtable}
+
+\begin{tcolorbox}[breakable,colback=merah!7,colframe=merahtua,title={Koreksi Aritmetika pada Slide}]
+Slide 34 menuliskan partial sum core 3 sebagai 15 dan jumlah global sebagai 95.
+Berdasarkan data pada slide 31, $5+2+7=14$, sehingga jumlah yang benar adalah
+\[
+8+19+7+14+7+13+12+14=94.
+\]
+Koreksi ini tidak mengubah pelajaran algoritmiknya, tetapi penting saat menelusuri
+contoh.
+\end{tcolorbox}
+
+Jika $n$ tidak habis dibagi $p$, beberapa core menerima satu elemen lebih banyak,
+atau implementasi menggunakan partisi lain. Yang penting adalah seluruh elemen
+diproses tepat satu kali dan pembagian tidak menciptakan ketimpangan besar.
+
+\clearpage
+\subsubsection{Reduksi Terpusat dan Bottleneck Master}
+\label{concept:f4-3}
+
+Setelah partial sum tersedia, semua hasil harus digabungkan. Cara paling langsung
+adalah menunjuk core 0 sebagai master. Tujuh core lain mengirim hasilnya dan master
+menambahkan semua nilai.
+
+\begin{lstlisting}[language=C,caption={Skema konseptual reduksi terpusat}]
+if (rank == 0) {
+    global_sum = my_sum;
+    for each worker:
+        receive(value, worker);
+        global_sum = global_sum + value;
+} else {
+    send(my_sum, 0);
+}
+\end{lstlisting}
+
+Untuk $p$ core, master melakukan $p-1$ receive dan $p-1$ penjumlahan secara
+berurutan. Semua worker selesai relatif cepat, tetapi master menjadi jalur kritis.
+Pada $p=8$, master melakukan tujuh receive dan tujuh penjumlahan; pada $p=1000$,
+jumlahnya 999 masing-masing.
+
+\subsubsection{Reduksi Pohon dan Biaya Logaritmik}
+\label{concept:f4-4}
+
+Reduksi pohon mendistribusikan pekerjaan penggabungan. Pada tahap pertama, core
+berpasangan: 1 mengirim ke 0, 3 ke 2, 5 ke 4, dan 7 ke 6. Pada tahap kedua, 2
+mengirim hasil kelompoknya ke 0 dan 6 ke 4. Pada tahap ketiga, 4 mengirim hasil
+terakhir ke 0.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/tree-reduction.pdf}
+  \caption{Reduksi pohon untuk delapan partial sum. Jumlah pesan total tetap tujuh,
+  tetapi pekerjaan tersebar dalam tiga tahap sehingga jalur kritis core 0 hanya
+  memuat tiga receive dan tiga penjumlahan.}
+  \label{fig:tree-reduction}
+\end{figure}
+
+Untuk $p$ yang merupakan pangkat dua, banyak tahap adalah $\log_2 p$. Secara umum,
+jalur kritis memerlukan sekitar $\lceil\log_2 p\rceil$ tahap. Dengan delapan core,
+$\log_2 8=3$; dengan 1000 core, $\lceil\log_2 1000\rceil=10$.
+
+\begin{tcolorbox}[breakable,colback=biru!8,colframe=birutua,title={Jumlah Pesan vs. Jalur Kritis}]
+Reduksi pohon tidak menghilangkan kebutuhan menggabungkan $p$ nilai: jumlah pesan
+dan penjumlahan total tetap sekitar $p-1$. Keuntungannya adalah operasi tersebut
+dikerjakan oleh banyak core pada tahap yang sama. Karena itu, biaya pada jalur
+kritis turun dari linear, $O(p)$, menjadi logaritmik, $O(\log p)$, dengan asumsi
+komunikasi per tahap dapat berlangsung paralel dan biayanya sebanding.
+\end{tcolorbox}
+
+Standar MPI membedakan semantik operasi reduksi dari algoritma implementasinya:
+\texttt{MPI\_Reduce} menentukan hasil pada root, tetapi implementasi bebas memilih
+pohon atau algoritma lain. Standar tersebut juga menampilkan reduksi pohon
+logaritmik sebagai alternatif yang lebih efisien daripada penggabungan
+sekuensial.\cite{mpi41}
+
+Untuk $p$ yang bukan pangkat dua, sebagian core tidak memiliki pasangan pada
+suatu tahap dan meneruskan nilainya ke tahap berikutnya. Implementasi nyata juga
+harus mempertimbangkan latensi pesan, ukuran data, topologi interkoneksi, serta
+apakah operasi reduksi bersifat asosiatif. Penjumlahan floating-point hanya
+asosiatif secara matematis; urutan penjumlahan yang berubah dapat menghasilkan
+perbedaan pembulatan kecil.
+
+\subsection{Koordinasi dan Organisasi Memori}
+
+\subsubsection{Communication}
+\label{concept:f5-1}
+
+Communication memindahkan data atau status yang dibutuhkan bagian lain. Pada
+contoh reduksi, partial sum harus berpindah dari penghasilnya menuju core yang
+menggabungkan. Komunikasi berguna, tetapi tidak gratis: ada biaya menyiapkan,
+mengirim, menerima, dan kadang menyalin data. Dekomposisi yang menghasilkan kerja
+sangat kecil tetapi sering berkomunikasi dapat lebih lambat daripada program
+serial.
+
+\subsubsection{Load Balancing}
+\label{concept:f5-2}
+
+Load balancing berusaha membagi kerja agar waktu selesai tiap worker relatif
+seimbang. Jika satu worker menerima bagian terberat, worker lain akan menunggu dan
+jumlah core tambahan tidak memberi manfaat. Pembagian 300 ujian menjadi 100 lembar
+per asisten tampak seimbang berdasarkan jumlah, tetapi belum tentu berdasarkan
+waktu bila sebagian lembar atau pertanyaan lebih sulit.
+
+\begin{tcolorbox}[breakable,colback=hijau!8,colframe=hijautua,title={Prinsip Praktis}]
+Keseimbangan harus diukur dengan \emph{biaya kerja}, bukan hanya jumlah item.
+Partisi statis cocok jika biaya dapat diprediksi; pembagian dinamis lebih adaptif,
+tetapi menambah overhead penjadwalan dan komunikasi.
+\end{tcolorbox}
+
+\subsubsection{Synchronization}
+\label{concept:f5-3}
+
+Synchronization menetapkan kondisi kapan sebuah aktivitas boleh melanjutkan.
+Pada reduksi, penerima tidak boleh menggunakan partial sum sebelum pengirim
+menyelesaikannya. Barrier, lock, event, atau operasi komunikasi dapat membentuk
+hubungan tersebut. Sinkronisasi yang kurang dapat menyebabkan pembacaan data yang
+belum siap atau race condition; sinkronisasi berlebihan membuat core sering
+menunggu dan mengurangi paralelisme efektif. Barrier OpenMP, misalnya, menahan
+setiap thread sampai seluruh thread dalam team mencapai titik tersebut. Sebaliknya,
+selesainya sebuah collective MPI pada satu proses tidak otomatis berarti semua
+proses telah selesai; communication dan synchronization bukan sinonim.\cite{openmp52,mpi41}
+
+\subsubsection{Shared-Memory dan Distributed-Memory}
+\label{concept:f5-4}
+
+\begin{longtable}{H{0.22\textwidth}P{0.32\textwidth}P{0.34\textwidth}}
+\toprule
+\textbf{Dimensi} & \textbf{Shared-Memory} & \textbf{Distributed-Memory} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Dimensi} & \textbf{Shared-Memory} & \textbf{Distributed-Memory} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Ruang memori & Core dapat mengakses ruang alamat yang dibagi. & Setiap proses/node memiliki memori privat. \\
+Komunikasi & Membaca dan memperbarui data bersama. & Mengirim dan menerima pesan secara eksplisit. \\
+Koordinasi utama & Lock, atomic operation, barrier, dan konsistensi memori. & Pencocokan pesan, urutan komunikasi, dan pertukaran data. \\
+Risiko umum & Race condition, contention, false sharing. & Latensi jaringan, deadlock komunikasi, pembagian dan replikasi data. \\
+Skala tipikal & Dalam satu node atau mesin multiprosesor. & Antarnode dalam cluster atau sistem terdistribusi. \\
+\end{longtable}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/memory-models.pdf}
+  \caption{Pada shared-memory, beberapa core berkoordinasi melalui ruang memori
+  bersama. Pada distributed-memory, setiap node memiliki memori privat dan data
+  berpindah melalui message passing.}
+  \label{fig:memory-models}
+\end{figure}
+
+Keduanya dapat digabung dalam sistem hybrid: thread berbagi memori di dalam satu
+node, sedangkan proses pada node berbeda bertukar pesan. Istilah \emph{core},
+\emph{processor}, \emph{process}, dan \emph{node} tidak boleh dipertukarkan tanpa
+konteks; satu node dapat memiliki banyak prosesor/core dan menjalankan banyak
+process. Shared-memory dan distributed-memory adalah model akses data, bukan batas
+fisik mutlak ``satu mesin'' versus ``banyak mesin''; MPI bahkan dapat memakai
+mekanisme shared memory, sedangkan mesin NUMA mempunyai biaya akses yang tidak
+seragam.\cite{openmp52,mpi41}
+
+\subsection{Pendekatan dan Sarana Pemrograman Paralel}
+
+\subsubsection{Pemrograman Paralel Eksplisit dan Perancangan Ulang Algoritma}
+\label{concept:f6-1}
+
+Ada tiga tingkat usaha yang dapat dilakukan. Pertama, compiler mengenali pola aman
+dan menghasilkan instruksi paralel. Kedua, programmer menambahkan konstruksi
+paralel pada algoritma yang ada. Ketiga, algoritma dirancang ulang sehingga
+komunikasi, dependensi, dan jalur kritisnya lebih baik. Contoh reduksi menunjukkan
+mengapa tingkat ketiga kadang diperlukan: kedua algoritma menghasilkan jumlah
+yang sama, tetapi bentuk pohon menghindari master melakukan seluruh kerja secara
+serial.
+
+Pemrograman eksplisit memberi kontrol lebih besar, tetapi juga memperkenalkan
+kelas kesalahan baru: race condition, deadlock, pembagian data salah, hasil yang
+tidak deterministik, dan asumsi performa yang keliru. Karena itu, pengujian
+kebenaran dan pengukuran kinerja sama pentingnya.
+
+\subsubsection{Ekosistem MPI, Pthreads, OpenMP/TBB/Cilk, dan CUDA}
+\label{concept:f6-2}
+
+Slide memperkenalkan beberapa sarana yang akan dipelajari. Daftar tersebut adalah
+peta awal, bukan pernyataan bahwa semua sarana berada pada tingkat abstraksi yang
+sama.
+
+\begin{longtable}{H{0.18\textwidth}P{0.25\textwidth}P{0.25\textwidth}P{0.20\textwidth}}
+\toprule
+\textbf{Sarana} & \textbf{Model Utama} & \textbf{Cara Mengekspresikan Kerja} & \textbf{Konteks Tipikal} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Sarana} & \textbf{Model Utama} & \textbf{Cara Mengekspresikan Kerja} & \textbf{Konteks Tipikal} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+MPI & Message passing & Proses bertukar pesan dan operasi kolektif & Distributed-memory/cluster \\
+Pthreads & Thread eksplisit & Membuat dan menyinkronkan thread & Shared-memory pada sistem POSIX \\
+OpenMP & Directive dan runtime & Menandai region, loop, task, dan pembagian data & Shared-memory; juga memiliki dukungan offload \\
+TBB/Cilk & Task parallelism dan runtime & Menyatakan task/parallel pattern untuk dijadwalkan runtime & Shared-memory multicore \\
+CUDA & Kernel dan hierarki thread GPU & Menjalankan banyak thread pada accelerator NVIDIA & Komputasi data-parallel/heterogen \\
+\end{longtable}
+
+Pemilihan sarana mengikuti organisasi memori, bentuk paralelisme, kebutuhan
+portabilitas, dan biaya koordinasi. Materi ini hanya membangun peta konsep;
+sintaks, primitive, dan pola optimasi masing-masing sarana dibahas pada materi
+berikutnya.\cite{mpi41,openmp52,cuda-guide}
+
+\subsection{Ringkasan Hubungan Antarkonsep}
+
+Alur penalaran materi dapat diringkas sebagai berikut:
+\begin{enumerate}[leftmargin=*]
+  \item Batas clock, ILP, daya, dan panas mengurangi manfaat mempercepat satu core.
+  \item Multicore serta sistem terdistribusi menyediakan lebih banyak sumber daya,
+  tetapi program harus mengekspos pekerjaan yang independen.
+  \item Pekerjaan dapat dibagi berdasarkan data atau task dan diekspresikan pada
+  beberapa tingkat, dari instruksi sampai request.
+  \item Dekomposisi saja belum cukup; hasil harus dikomunikasikan dan digabungkan.
+  Struktur reduksi menentukan jalur kritis: master terpusat berskala linear,
+  sedangkan pohon memberi jalur kritis logaritmik.
+  \item Kinerja akhir bergantung pada communication, load balancing,
+  synchronization, organisasi memori, serta overhead implementasi.
+\end{enumerate}
+
+\begin{tcolorbox}[colback=ungu!7,colframe=birutua,title={Uji Pemahaman Cepat}]
+Sebuah program belum dapat disebut memanfaatkan mesin paralel hanya karena berjalan
+pada komputer multicore. Tunjukkan bagian kerja yang dapat berlangsung bersama,
+jelaskan data yang dimiliki setiap worker, sebutkan titik komunikasi dan
+sinkronisasinya, lalu identifikasi jalur kritis serta kemungkinan load imbalance.
+Jika empat hal ini belum jelas, desain paralelnya belum lengkap.
+\end{tcolorbox}
+
+\begin{thebibliography}{9}
+\bibitem{go-concurrency}
+The Go Authors.
+\textit{Concurrency is not Parallelism}.
+\url{https://go.dev/blog/waza-talk}.
+
+\bibitem{mpi41}
+MPI Forum.
+\textit{MPI: A Message-Passing Interface Standard, Version 4.1}.
+\url{https://www.mpi-forum.org/docs/mpi-4.1/mpi41-report.pdf}.
+
+\bibitem{openmp52}
+OpenMP Architecture Review Board.
+\textit{OpenMP Application Programming Interface, Version 5.2}.
+\url{https://www.openmp.org/wp-content/uploads/OpenMP-API-Specification-5-2.pdf}.
+
+\bibitem{intel-opt}
+Intel Corporation.
+\textit{Intel 64 and IA-32 Architectures Optimization Reference Manual}.
+\url{https://www.intel.com/content/dam/doc/manual/64-ia-32-architectures-optimization-manual.pdf}.
+
+\bibitem{intel-advisor}
+Intel Corporation.
+\textit{Data and Task Parallelism -- Intel Advisor User Guide}.
+\url{https://www.intel.com/content/www/us/en/docs/advisor/user-guide/2024-1/data-and-task-parallelism.html}.
+
+\bibitem{cuda-guide}
+NVIDIA Corporation.
+\textit{CUDA C++ Programming Guide}.
+\url{https://docs.nvidia.com/cuda/pdf/CUDA_C_Programming_Guide.pdf}.
+\end{thebibliography}

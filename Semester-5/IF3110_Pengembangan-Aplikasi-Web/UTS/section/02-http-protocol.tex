@@ -1,0 +1,329 @@
+% Material ID: 02-
+% Modular section; source mapping in OUTLINE_TRACEABILITY.md.
+
+\section{HTTP Protocol}
+
+\subsection{Fondasi Web Dan Posisi HTTP}
+
+\subsubsection{Apa Itu HTTP?}
+HTTP adalah protokol application layer yang menjadi bahan dasar komunikasi World
+Wide Web. Materi kuliah menekankan dua karakteristik penting: HTTP relatif sederhana,
+dan transaksi HTTP bersifat stateless. Kesederhanaan membuat implementasi dan
+interoperabilitas lebih mudah, tetapi state aplikasi tidak dipelihara otomatis oleh
+protokolnya.
+
+HTTP menggunakan paradigma \textbf{request--response}. Client, umumnya browser,
+mengirim request kepada server. Server memproses request tersebut dan mengirim satu
+response. Satu transaksi dasar terdiri atas satu request dan satu response; data
+session atau identitas pengguna perlu dibangun menggunakan mekanisme tambahan seperti
+cookie, session identifier, atau authentication.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=1.9cm,
+  box/.style={draw, rounded corners, align=center, minimum width=3.7cm, minimum height=0.9cm},
+  arrow/.style={->, thick, >=stealth}
+]
+  \node[box, fill=blue!8] (client) {Client\\browser};
+  \node[box, fill=green!8, below=of client] (server) {Server\\application};
+  \draw[arrow] (client.south) .. controls +(1.15,-0.65) and +(1.15,0.65) ..
+    node[right, align=left, font=\scriptsize]{HTTP request\\method + target\\headers + body} (server.north);
+  \draw[arrow] (server.north) .. controls +(-1.15,0.65) and +(-1.15,-0.65) ..
+    node[left, align=right, font=\scriptsize]{HTTP response\\status + headers\\+ body} (client.south);
+\end{tikzpicture}
+\caption{Model request--response HTTP.}
+\end{figure}
+
+\subsubsection{HTTP Berada Di Atas Koneksi Transport}
+Pada materi dasar, HTTP dijelaskan sebagai protokol aplikasi yang dibangun di atas
+TCP. Untuk HTTPS, hubungan tersebut menjadi HTTP over TLS over TCP: TCP melakukan
+pembentukan koneksi, TLS melakukan negosiasi kriptografis dan pertukaran sertifikat,
+kemudian data aplikasi HTTP dikirim melalui kanal TLS. HTTP/3 mengubah bagian
+transport menjadi QUIC over UDP, tetapi semantik HTTP seperti method, status, header,
+dan body tetap dipertahankan.
+
+\subsection{Anatomi Pesan HTTP}
+
+\subsubsection{Struktur Umum}
+Request dan response memiliki pola umum berupa baris awal, beberapa header, baris
+kosong sebagai delimiter, lalu message body bila diperlukan.
+
+\begin{lstlisting}[caption={Bentuk umum request HTTP}]
+METHOD /resource?query=value HTTP/1.1
+Host: example.com
+Accept: text/html
+
+(optional request body)
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Bentuk umum response HTTP}]
+HTTP/1.1 200 OK
+Content-Type: text/html
+Content-Length: 42
+
+<html>...</html>
+\end{lstlisting}
+
+Pada request, baris pertama disebut request line. Pada response, baris pertama
+memuat versi HTTP dan status response. CRLF serta baris kosong memisahkan header dari
+body. Tidak semua request memiliki body; GET, misalnya, biasanya menyampaikan
+parameter melalui query string, sedangkan POST lazim memakai request body.
+
+\subsubsection{Komponen Header}
+
+\begin{table}[H]
+\centering\small
+\caption{Kelompok header dan contoh kegunaannya.}
+\begin{tabular}{P{0.21\textwidth}P{0.28\textwidth}P{0.39\textwidth}}
+\toprule
+\textbf{Kelompok} & \textbf{Contoh} & \textbf{Kegunaan} \\
+\midrule
+General & \texttt{Date}, \texttt{Connection} & Informasi yang berkaitan dengan pesan atau koneksi. \\
+Request & \texttt{Host}, \texttt{User-Agent}, \texttt{Referer} & Informasi dari client dan resource yang diminta. \\
+Response & \texttt{Location}, \texttt{Server} & Informasi dari server, termasuk redirect dan identitas server. \\
+Representation/entity & \texttt{Content-Type}, \texttt{Content-Length}, \texttt{Last-Modified} & Menjelaskan isi body dan waktu perubahan resource. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Status Code}
+Status code membantu browser atau proxy mengetahui hasil request.
+
+\begin{table}[H]
+\centering\small
+\caption{Kelas status response HTTP.}
+\begin{tabular}{P{0.18\textwidth}P{0.30\textwidth}P{0.38\textwidth}}
+\toprule
+\textbf{Kelas} & \textbf{Makna} & \textbf{Pertanyaan yang dijawab} \\
+\midrule
+1xx & Informational & Apakah proses masih memberikan informasi sementara? \\
+2xx & Success & Apakah request berhasil diproses? \\
+3xx & Redirection & Apakah client perlu mengikuti lokasi atau cache policy lain? \\
+4xx & Client error & Apakah request client tidak valid atau tidak diizinkan? \\
+5xx & Server error & Apakah server gagal memenuhi request yang valid? \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Contoh paling umum adalah \texttt{200 OK}. Status tidak menggantikan body atau
+header: client perlu membaca ketiga bagian response untuk mengetahui hasil secara
+lengkap.
+
+\subsection{HTTP Methods Dan Pengiriman Data}
+
+\subsubsection{Sifat Method}
+Method menyatakan tujuan operasi terhadap resource. Tiga sifat yang sering dipakai
+untuk membandingkan method adalah safe, idempotent, dan cacheable. Safe berarti
+operasi dimaksudkan untuk retrieval tanpa perubahan state server; idempotent berarti
+pengulangan request menghasilkan efek akhir yang sama seperti satu request, walaupun
+response dapat berbeda.
+
+\begin{table}[H]
+\centering\small
+\caption{Ringkasan method yang muncul pada materi.}
+\begin{tabular}{P{0.15\textwidth}P{0.31\textwidth}P{0.38\textwidth}}
+\toprule
+\textbf{Method} & \textbf{Tujuan} & \textbf{Catatan} \\
+\midrule
+GET & Mengambil resource & Parameter lazim berada pada query string; tidak ditujukan untuk modifikasi. \\
+HEAD & Meminta header seperti GET & Server tidak mengembalikan message body. \\
+POST & Mengirim data untuk diproses resource & Body cocok untuk form atau data API; bukan idempotent secara umum. \\
+PUT & Menyimpan atau mengganti resource pada URI & Jika resource ada, operasi dapat bermakna update. \\
+DELETE & Menghapus resource & Efek ditentukan oleh server dan otorisasi. \\
+OPTIONS & Meminta method yang didukung server & Berguna untuk mengetahui kemampuan endpoint. \\
+TRACE & Meminta server memantulkan request & Membantu melihat informasi yang ditambahkan sepanjang jalur. \\
+CONNECT & Membentuk tunnel transparan TCP/IP & Digunakan pada skenario proxy dan HTTPS. \\
+PATCH & Mengubah sebagian resource & Cocok untuk partial modification. \\
+QUERY & Varian retrieval dengan request body & Dicantumkan sebagai method baru pada materi. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{GET Versus POST}
+
+\begin{table}[H]
+\centering\small
+\caption{Perbandingan praktis GET dan POST berdasarkan materi kuliah.}
+\begin{tabular}{P{0.20\textwidth}P{0.34\textwidth}P{0.34\textwidth}}
+\toprule
+& \textbf{GET} & \textbf{POST} \\
+\midrule
+Lokasi data & Query string pada URL & Request body \\
+Visibility & Data tampak pada URL & Data tidak diletakkan pada URL \\
+History/bookmark & Dapat masuk history dan di-bookmark & Tidak diperlakukan seperti URL retrieval biasa \\
+Caching & Lazim dicache & Cacheability bergantung pada response dan freshness information \\
+Kegunaan utama & Retrieval & Submit/process data \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Perbedaan visibility bukan mekanisme keamanan. Data POST tetap dapat terlihat oleh
+server, proxy yang berwenang, logging, atau pihak lain bila koneksi tidak diamankan.
+Kerahasiaan membutuhkan HTTPS dan pengelolaan data yang tepat.
+
+\subsubsection{Format Body}
+Untuk form, materi menunjukkan tiga pola penting:
+
+\begin{enumerate}[leftmargin=*]
+  \item \texttt{application/x-www-form-urlencoded}: pasangan nama dan nilai dikodekan
+  sebagai data form.
+  \item \texttt{multipart/form-data}: setiap bagian memiliki boundary; cocok untuk
+  upload file dan field yang berbeda tipe.
+  \item \texttt{application/json}: body berisi representasi JSON yang biasanya
+  diproses endpoint API.
+\end{enumerate}
+
+\begin{lstlisting}[caption={Contoh body form URL-encoded}]
+licenseID=string&content=string&paramsXML=string
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Contoh request JSON}]
+POST /api/users HTTP/1.1
+Host: example.com
+Content-Type: application/json
+Content-Length: 53
+
+{"name": "Alex", "email": "alex@example.com"}
+\end{lstlisting}
+
+\subsection{Session, Authentication, Virtual Hosting, Dan Caching}
+
+\subsubsection{State Di Atas HTTP Yang Stateless}
+Karena transaksi HTTP dasar tidak menyimpan state aplikasi, aplikasi web menambahkan
+mekanisme identitas. Session management biasanya mengaitkan client dengan session
+identifier. Cookie dapat dikirim kembali oleh browser pada request berikutnya,
+sehingga server dapat menghubungkan beberapa transaksi HTTP dengan session yang sama.
+Cookie bukan session itu sendiri; cookie adalah salah satu media untuk membawa
+identifier atau data kecil antar-request.
+
+Basic authentication membawa kredensial dalam mekanisme header yang didefinisikan
+oleh skema tersebut. Bearer authentication membawa token pembawa. Token bearer
+harus diperlakukan sebagai credential: siapa pun yang memilikinya dapat memperoleh
+hak sesuai token. Detail keamanan dan expiry perlu ditentukan oleh aplikasi.
+
+\subsubsection{Virtual Hosting}
+Virtual hosting memungkinkan beberapa subdomain atau website menggunakan IP yang
+sama. Header \texttt{Host} membantu server menentukan virtual host yang harus
+menangani request.
+
+\subsubsection{Caching}
+Browser memeriksa header response untuk memutuskan apakah resource dapat digunakan
+kembali tanpa mengambil representasi baru. Header yang dibahas pada materi meliputi
+\texttt{Cache-Control}, \texttt{ETag}, \texttt{Expires}, dan
+\texttt{Last-Modified}.
+
+\begin{table}[H]
+\centering\small
+\caption{Directive Cache-Control yang dibahas.}
+\begin{tabular}{P{0.23\textwidth}P{0.56\textwidth}}
+\toprule
+\textbf{Directive} & \textbf{Makna praktis} \\
+\midrule
+\texttt{public} & Resource boleh disimpan oleh cache mana pun. \\
+\texttt{private} & Resource bersifat user-specific dan hanya layak dicache pada client. \\
+\texttt{no-cache} & Response boleh disimpan, tetapi harus divalidasi ke origin sebelum dipakai kembali. \\
+\texttt{no-store} & Cache tidak boleh menyimpan response. \\
+\texttt{max-age=N} & Response dianggap fresh selama N detik sejak dibuat. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\texttt{ETag} mengidentifikasi versi tertentu dari resource. \texttt{Last-Modified}
+menyatakan waktu terakhir resource diubah menurut origin. \texttt{Expires}
+menyatakan waktu setelah response dianggap kedaluwarsa. Header tersebut menyediakan
+informasi berbeda: usia, identitas versi, dan waktu kedaluwarsa tidak boleh
+diperlakukan sebagai sinonim.
+
+\subsection{Evolusi Koneksi HTTP/1.x Dan HTTPS}
+
+HTTP/1.0 pada materi digambarkan menggunakan koneksi TCP terpisah untuk setiap
+request. Setup koneksi dan slow start membuat pola ini mahal. HTTP/1.1 menambahkan
+persistent connection sehingga beberapa request dapat memakai koneksi yang sama,
+serta menambahkan method, header, transfer coding, dan request pipelining.
+
+Persistent connection mengurangi setup berulang, tetapi HTTP/1.x tetap menghadapi
+head-of-line blocking pada aliran byte: request berikutnya dapat tertahan oleh
+request sebelumnya. Browser dapat membuka beberapa koneksi per origin; domain
+sharding, CDN, image spriting, concatenation, dan resource inlining muncul sebagai
+workaround historis, bukan solusi semantik utama.
+
+HTTPS adalah HTTP yang dibawa di atas TLS dan TCP. Sebelum application data HTTP
+dikirim, TCP handshake dan pertukaran/negosiasi TLS harus dilakukan. TLS memberi
+perlindungan kanal, tetapi tidak otomatis membuat input aplikasi valid atau aman dari
+seluruh kelas serangan.
+
+\subsection{HTTP/2}
+
+\subsubsection{Masalah Yang Hendak Diperbaiki}
+HTTP/2 dirancang untuk mengurangi dampak latency. Materi menekankan binary protocol,
+multiplexing, flow control, stream prioritization, dan header compression.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners, align=center, minimum width=3.3cm, minimum height=0.75cm},
+  arrow/.style={->, thick, >=stealth},
+  node distance=0.7cm
+]
+  \node[box, fill=orange!12] (tcp) {1 TCP connection};
+  \node[box, fill=blue!10, below left=of tcp] (s1) {Stream 1};
+  \node[box, fill=blue!10, below=of tcp] (s2) {Stream 2};
+  \node[box, fill=blue!10, below right=of tcp] (s3) {Stream 3};
+  \draw[arrow] (tcp) -- (s1);
+  \draw[arrow] (tcp) -- (s2);
+  \draw[arrow] (tcp) -- (s3);
+\end{tikzpicture}
+\caption{Model satu koneksi TCP dengan beberapa stream HTTP/2. Berdasarkan HTTP, hlm.~35--41.}
+\end{figure}
+
+Pada HTTP/2, request direpresentasikan sebagai stream yang dapat dimultiplex di
+satu koneksi TCP. Frame dari stream berbeda dapat disisipkan. Namun karena TCP tetap
+mengirim byte secara berurutan, packet loss pada koneksi dapat menunda stream lain.
+
+\subsubsection{HPACK Dan Reliability}
+HPACK mengurangi pengulangan header menggunakan static table dan dynamic table.
+Header dapat direpresentasikan sebagai indexed field atau literal field. Literal
+dapat merujuk nama pada table atau menyimpan nama/value baru; kebijakan indexing
+menentukan apakah entry ditambahkan ke dynamic table.
+
+Materi juga membahas \texttt{GOAWAY} dan \texttt{REFUSED\_STREAM}. Keduanya membantu
+client membedakan kondisi ketika request belum atau tidak diproses sehingga retry
+tidak dilakukan secara sembarangan. Mengulang request yang memiliki efek samping
+harus mempertimbangkan idempotency dan kemungkinan pemrosesan sebagian.
+
+\subsection{HTTP/3 Dan QUIC}
+
+HTTP/3 mempertahankan semantic HTTP tetapi menggunakan QUIC over UDP. QUIC
+menggabungkan negosiasi transport dengan TLS 1.3 dan menyediakan multiplexing serta
+flow control per-stream.
+
+\begin{table}[H]
+\centering\small
+\caption{Perbandingan HTTP/2 dan HTTP/3 dari materi.}
+\begin{tabular}{P{0.28\textwidth}P{0.29\textwidth}P{0.29\textwidth}}
+\toprule
+\textbf{Aspek} & \textbf{HTTP/2} & \textbf{HTTP/3} \\
+\midrule
+Transport & TCP + TLS & QUIC over UDP; TLS 1.3 terintegrasi \\
+Multiplexing & Pada HTTP layer & Dikelola oleh transport QUIC \\
+Packet loss & Dapat menahan banyak stream karena TCP ordered delivery & Dampak terutama pada stream yang terkena \\
+Header compression & HPACK & QPACK \\
+Perubahan alamat & Terikat IP/port koneksi & Connection ID mendukung path migration \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+QPACK menyesuaikan field compression dengan kemungkinan kedatangan stream yang
+berbeda urutan. Static table menyimpan field umum, dynamic table berkembang selama
+koneksi, dan encoder/decoder stream membawa instruksi kompresi. Referensi dynamic
+yang belum diterima dapat menahan stream tertentu.
+
+QUIC dapat mengurangi waktu handshake dan mendukung 0-RTT pada koneksi yang telah
+dikenali. Data 0-RTT dapat direplay, sehingga hanya operasi yang aman diulang yang
+boleh menggunakannya. Connection ID memungkinkan koneksi bertahan ketika alamat IP
+atau port berubah. Deployment tetap membutuhkan fallback ke HTTP/2 atau HTTP/1.1
+karena sebagian jaringan membatasi UDP; dukungan HTTP/3 dapat diumumkan melalui
+mekanisme seperti Alt-Svc.
+
+\clearpage

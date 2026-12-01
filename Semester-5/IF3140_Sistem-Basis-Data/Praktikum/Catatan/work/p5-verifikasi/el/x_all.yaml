@@ -1,0 +1,13 @@
+source: POSTGRES_OLTP
+target: DUCKDB_DWH
+defaults:
+  object: 'raw.{stream_table}'
+  mode: incremental
+  update_key: updated_at
+streams:
+  public.products:
+    primary_key: [product_id]
+  public.order_items:
+    primary_key: [order_item_id, order_date]
+  public.payments:
+    primary_key: [payment_id]

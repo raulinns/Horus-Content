@@ -1,0 +1,79 @@
+== append run1
+[90m9:29AM[0m [32mINF[0m inserted 50001 rows into "raw"."orders_append" in 7 secs [6,599 r/s] [3.5 MB]
+UPDATE 1
+== append run2
+[90m9:29AM[0m [32mINF[0m inserted 1 rows into "raw"."orders_append" in 0 secs [1 r/s] [66 B]
+┌──────────────┬──────────────────────────────────────────────────┐
+│ count_star() │ count(DISTINCT main."row"(order_id, order_date)) │
+│    int64     │                      int64                       │
+├──────────────┼──────────────────────────────────────────────────┤
+│        50002 │                                            50001 │
+└──────────────┴──────────────────────────────────────────────────┘
+┌──────────┬───────────┐
+│ order_id │  status   │
+│  int64   │  varchar  │
+├──────────┼───────────┤
+│        2 │ DELIVERED │
+│        2 │ CANCELLED │
+└──────────┴───────────┘
+== inc after order 2 change
+[90m9:29AM[0m [32mINF[0m inserted 0 rows into "raw"."customers" in 0 secs [0 r/s] 
+[90m9:30AM[0m [32mINF[0m inserted 1 rows into "raw"."orders" in 0 secs [1 r/s] [66 B]
+[90m9:30AM[0m [32mINF[0m Sling Replication Completed in 3s | POSTGRES_OLTP -> DUCKDB_DWH | [32m2 Successes[0m | [32m0 Failures[0m
+┌──────────────┐
+│ count_star() │
+│    int64     │
+├──────────────┤
+│        50001 │
+└──────────────┘
+┌──────────┬───────────┐
+│ order_id │  status   │
+│  int64   │  varchar  │
+├──────────┼───────────┤
+│        2 │ CANCELLED │
+└──────────┴───────────┘
+== star
+[90m9:30AM[0m [32mINF[0m inserted 500 rows into "raw"."products" in 0 secs [513 r/s] [39 kB]
+[90m9:30AM[0m [32mINF[0m inserted 100000 rows into "raw"."order_items" in 1 secs [71,854 r/s] [7.5 MB]
+[90m9:30AM[0m [32mINF[0m inserted 50000 rows into "raw"."payments" in 1 secs [44,626 r/s] [4.9 MB]
+[90m9:30AM[0m [32mINF[0m Sling Replication Completed in 5s | POSTGRES_OLTP -> DUCKDB_DWH | [32m3 Successes[0m | [32m0 Failures[0m
+┌──────────────┐
+│ count_star() │
+│    int64     │
+├──────────────┤
+│       100000 │
+└──────────────┘
+┌──────────────┐
+│ count_star() │
+│    int64     │
+├──────────────┤
+│          365 │
+└──────────────┘
+┌─────────────────┬────────────────────┐
+│    category     │        rev         │
+│     varchar     │   decimal(38,6)    │
+├─────────────────┼────────────────────┤
+│ Electronics     │ 12712976640.000000 │
+│ Groceries       │ 12599372980.000000 │
+│ Health & Beauty │ 12363912380.000000 │
+│ Fashion         │  8455334030.000000 │
+│ Home & Living   │  8383505480.000000 │
+│ Sports          │  8182072490.000000 │
+└─────────────────┴────────────────────┘
+┌───────┬────────────────────────────┐
+│ month │ count(DISTINCT f.order_id) │
+│ int64 │           int64            │
+├───────┼────────────────────────────┤
+│     1 │                       4246 │
+│     2 │                       3836 │
+│     3 │                       4247 │
+└───────┴────────────────────────────┘
+== delete test
+DELETE 1
+[90m9:30AM[0m [32mINF[0m inserted 0 rows into "raw"."payments" in 0 secs [0 r/s] 
+┌──────────────┐
+│ count_star() │
+│    int64     │
+├──────────────┤
+│            1 │
+└──────────────┘

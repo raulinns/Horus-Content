@@ -1,0 +1,95 @@
+{
+  "schema_version": "learning-references/v1",
+  "sources": [
+    {
+      "id": "slide-08",
+      "type": "slides",
+      "title": "Pokok Bahasan Bab 9: Estimasi Parameter Populasi (08-Estimasi-Parameter-Populasi)",
+      "authors": [
+        "Judhi Santoso",
+        "Harlili",
+        "Dwi H. Widyantoro"
+      ],
+      "year": null,
+      "url": null,
+      "source_path": null,
+      "content_hash": "sha256:288386a697fdb7d60183a7c7961c866475acf321c676b74f6ccd493966132767",
+      "accessed_at": "2026-11-06",
+      "inspected_locations": [
+        "hlm 1-44 (teks)",
+        "hlm 21, 24, 27-30, 35, 38 (gambar)"
+      ],
+      "notes": "Berkas kuliah Materi/08-Estimasi-Parameter-Populasi.pdf, STEI ITB. Hlm 13 memuat tafsiran selang kepercayaan yang dikoreksi di catatan."
+    },
+    {
+      "id": "walpole-9e",
+      "type": "book",
+      "title": "Probability & Statistics for Engineers & Scientists, 9th Edition",
+      "authors": [
+        "Ronald E. Walpole",
+        "Raymond H. Myers",
+        "Sharon L. Myers",
+        "Keying Ye"
+      ],
+      "year": 2012,
+      "url": null,
+      "source_path": null,
+      "content_hash": "sha256:1185f084b76430005f7123219d0d4b177137c6d352392aa4e7d90d2470665e27",
+      "accessed_at": "2026-11-06",
+      "inspected_locations": [
+        "Bab 9.1-9.13 (hlm 265-307)",
+        "Tabel A.3-A.7 (hlm 735-745)",
+        "Latihan 9.20-9.80"
+      ],
+      "notes": "Berkas kuliah Materi/ProbabilityStatistics_for_EngineersScientists(9th_Edition)_Walpole.pdf; halaman buku = halaman PDF - 21. Tahun 2012 dari halaman hak cipta (Copyright 2012, Pearson Education)."
+    },
+    {
+      "id": "rencana-kuliah",
+      "type": "notes",
+      "title": "Rencana Perkuliahan IF2120 Probabilitas dan Statistika",
+      "authors": [],
+      "year": null,
+      "url": null,
+      "source_path": null,
+      "content_hash": null,
+      "accessed_at": "2026-11-06",
+      "inspected_locations": [
+        "jadwal minggu 9-16"
+      ],
+      "notes": "Berkas Materi/00-Rencana-Perkuliahan.pdf bertanggal TA 2025/2026; dipakai untuk batas cakupan Bab 9.1-9.13 dan nomor PR lama (9.27, 9.49, 9.53, 9.77)."
+    },
+    {
+      "id": "pr4-2026",
+      "type": "exam",
+      "title": "PR 4 IF2120 Probabilitas dan Statistika (Soal PR 4)",
+      "authors": [],
+      "year": 2026,
+      "url": "https://docs.google.com/document/d/1HbNWouEuoWWlTbNYJCN6IzGg3PynxYNvGJkWkcF296g/edit",
+      "source_path": null,
+      "content_hash": null,
+      "accessed_at": "2026-11-06",
+      "inspected_locations": [
+        "teks dokumen; butir soal berupa gambar tidak dibaca"
+      ],
+      "notes": "Catatan dokumen menyebut soal diambil dari buku acuan Bab 8 nomor 23, 41 dan Bab 9 nomor 41, 53."
+    },
+    {
+      "id": "bundel-hmif",
+      "type": "exam",
+      "title": "Bundel Soal IF2120 Probabilitas dan Statistika (UTS/UAS 2007–2025)",
+      "authors": [
+        "Divisi Akademik HMIF ITB"
+      ],
+      "year": 2026,
+      "url": "https://docs.google.com/document/d/1b_0px-bfwHNL36640_Gd49bbvoypdJCocABawZx-J_o/edit",
+      "source_path": null,
+      "content_hash": null,
+      "accessed_at": "2026-11-07",
+      "inspected_locations": [
+        "teks UAS 2008/2009–2021/2022 (ekspor teks)",
+        "gambar UAS 2013/2014, 2016/2017, 2017/2018, 2018/2019 hlm 2, 2024/2025 hlm 1–6"
+      ],
+      "notes": "Kompilasi mahasiswa (HMIF), bukan dokumen resmi; kunci jawaban tidak tersedia. Rumus berbentuk gambar hilang pada ekspor teks. UAS 2018/2019 hanya halaman 2 yang ada. Soal ujian lama memakai kode IF2122/IF2220."
+    }
+  ]
+}

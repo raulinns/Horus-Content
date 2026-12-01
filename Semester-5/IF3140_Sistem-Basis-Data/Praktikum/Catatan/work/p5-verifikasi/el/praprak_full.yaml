@@ -1,0 +1,10 @@
+source: POSTGRES_OLTP
+target: DUCKDB_DWH
+
+defaults:
+  mode: full-refresh
+  object: 'raw.{stream_table}'
+
+streams:
+  public.customers:
+  public.orders:

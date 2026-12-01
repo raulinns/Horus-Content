@@ -1,0 +1,871 @@
+\section{JavaScript Modern (ES6+) \& TypeScript}
+
+\textit{JavaScript} adalah bahasa pemrograman utama pengembangan web front-end. Sejak rilis ES6 (ECMAScript 2015), bahasa ini memperoleh fitur-fitur modern seperti \texttt{let}/\texttt{const}, arrow function, modul, dan destructuring yang membuat kode lebih ringkas dan aman. \textit{TypeScript} adalah superset JavaScript yang menambahkan sistem tipe statis, sehingga kesalahan dapat terdeteksi sebelum kode dijalankan. Kedua teknologi ini menjadi fondasi penting dalam pengembangan aplikasi web dan framework seperti React.
+
+\subsection{Outline Lengkap}
+
+Berikut adalah daftar konsep yang dibahas dalam bagian ini, dikelompokkan berdasarkan topik logis:
+
+\begin{enumerate}[label=\textbf{Kelompok \arabic*:}, leftmargin=*]
+  \item \textbf{JavaScript Fundamentals}
+  \begin{itemize}[label=$\bullet$]
+    \item [F] J1 Variabel \& Scope (\texttt{let}, \texttt{const}, \texttt{var})
+    \item [F] J2 Tipe Data Dasar
+  \end{itemize}
+
+  \item \textbf{JavaScript Data \& Functions}
+  \begin{itemize}[label=$\bullet$]
+    \item [F] J3 Object \& Array
+    \item [F] J4 Function \& Arrow Functions
+    \item [F] J5 Destructuring (Object \& Array)
+    \item [F] J6 Template Literals
+    \item [F] J7 Spread \& Rest Operator (\texttt{...})
+  \end{itemize}
+
+  \item \textbf{JavaScript Modules \& Asynchronous}
+  \begin{itemize}[label=$\bullet$]
+    \item [F] J8 ES6 Modules (\texttt{import} / \texttt{export})
+    \item [F] J9 Array Methods (\texttt{map}, \texttt{filter}, \texttt{reduce}, \texttt{forEach})
+    \item [F] J10 Optional Chaining (\texttt{?}.) \& Nullish Coalescing (\texttt{??})
+    \item [F] J11 Asynchronous JS (Promises \& \texttt{async}/\texttt{await})
+    \item [F] J12 Error Handling (\texttt{try} / \texttt{catch})
+  \end{itemize}
+
+  \item \textbf{JavaScript Tambahan}
+  \begin{itemize}[label=$\bullet$]
+    \item [T] J13 DOM Manipulation Dasar
+    \item [T] J14 Object-Oriented Programming (Classes, \texttt{this})
+  \end{itemize}
+
+  \item \textbf{TypeScript Fundamentals}
+  \begin{itemize}[label=$\bullet$]
+    \item [F] TS1 Pengenalan Type Annotations (Primitif)
+    \item [F] TS2 Interface \& Type Aliases
+    \item [F] TS3 Union Types
+    \item [F] TS4 Optional Properties (\texttt{?}) \& Readonly
+  \end{itemize}
+
+  \item \textbf{TypeScript Advanced}
+  \begin{itemize}[label=$\bullet$]
+    \item [F] TS5 Generics
+    \item [F] TS6 Typing React Hooks (\texttt{useState}, \texttt{useReducer}, \texttt{useRef})
+    \item [F] TS7 Typing Events \& DOM Elements
+  \end{itemize}
+
+  \item \textbf{TypeScript Tambahan}
+  \begin{itemize}[label=$\bullet$]
+    \item [T] TS8 Enums \& Tuples
+    \item [T] TS9 Utility Types (\texttt{Pick}, \texttt{Omit}, \texttt{Partial})
+    \item [T] TS10 Type Assertion / Casting (\texttt{as})
+  \end{itemize}
+\end{enumerate}
+
+\subsection{Outline Materi Fundamental}
+
+Konsep-konsep berikut masuk ke dalam kategori \textbf{Fundamental} dan menjadi prioritas utama untuk dipelajari:
+
+\begin{itemize}[label=$\bullet$]
+  \item \textbf{JavaScript Fundamentals}
+  \begin{itemize}[label=$\circ$]
+    \item [F] J1 Variabel \& Scope (\texttt{let}, \texttt{const}, \texttt{var})
+    \item [F] J2 Tipe Data Dasar
+  \end{itemize}
+  \item \textbf{JavaScript Data \& Functions}
+  \begin{itemize}[label=$\circ$]
+    \item [F] J3 Object \& Array
+    \item [F] J4 Function \& Arrow Functions
+    \item [F] J5 Destructuring (Object \& Array)
+    \item [F] J6 Template Literals
+    \item [F] J7 Spread \& Rest Operator (\texttt{...})
+  \end{itemize}
+  \item \textbf{JavaScript Modules \& Asynchronous}
+  \begin{itemize}[label=$\circ$]
+    \item [F] J8 ES6 Modules (\texttt{import} / \texttt{export})
+    \item [F] J9 Array Methods (\texttt{map}, \texttt{filter}, \texttt{reduce}, \texttt{forEach})
+    \item [F] J10 Optional Chaining (\texttt{?}.) \& Nullish Coalescing (\texttt{??})
+    \item [F] J11 Asynchronous JS (Promises \& \texttt{async}/\texttt{await})
+    \item [F] J12 Error Handling (\texttt{try} / \texttt{catch})
+  \end{itemize}
+  \item \textbf{TypeScript Fundamentals}
+  \begin{itemize}[label=$\circ$]
+    \item [F] TS1 Pengenalan Type Annotations (Primitif)
+    \item [F] TS2 Interface \& Type Aliases
+    \item [F] TS3 Union Types
+    \item [F] TS4 Optional Properties (\texttt{?}) \& Readonly
+  \end{itemize}
+  \item \textbf{TypeScript Advanced}
+  \begin{itemize}[label=$\circ$]
+    \item [F] TS5 Generics
+    \item [F] TS6 Typing React Hooks (\texttt{useState}, \texttt{useReducer}, \texttt{useRef})
+    \item [F] TS7 Typing Events \& DOM Elements
+  \end{itemize}
+\end{itemize}
+
+\subsection{Outline Materi Tambahan}
+
+Konsep-konsep berikut masuk ke dalam kategori \textbf{Tambahan} untuk melengkapi pemahaman:
+
+\begin{itemize}[label=$\bullet$]
+  \item \textbf{JavaScript Tambahan}
+  \begin{itemize}[label=$\circ$]
+    \item [T] J13 DOM Manipulation Dasar
+    \item [T] J14 Object-Oriented Programming (Classes, \texttt{this})
+  \end{itemize}
+  \item \textbf{TypeScript Tambahan}
+  \begin{itemize}[label=$\circ$]
+    \item [T] TS8 Enums \& Tuples
+    \item [T] TS9 Utility Types (\texttt{Pick}, \texttt{Omit}, \texttt{Partial})
+    \item [T] TS10 Type Assertion / Casting (\texttt{as})
+  \end{itemize}
+\end{itemize}
+
+\subsection{Tabel Prioritas Konsep}
+
+Tabel berikut merangkum prioritas konsep berdasarkan kategori dan kedalaman pembelajaran.
+
+\begin{table}[H]
+\centering
+\caption{Tabel Prioritas Konsep Fundamental}
+\begin{tabularx}{\textwidth}{|c|R|c|R|}
+\hline
+\textbf{Kode} & \textbf{Nama Konsep} & \textbf{Kedalaman} & \textbf{Prasyarat} \\
+\hline
+J1 & Variabel \& Scope (\texttt{let}, \texttt{const}, \texttt{var}) & Singkat & --- \\
+\hline
+J2 & Tipe Data Dasar & Singkat & J1 \\
+\hline
+J3 & Object \& Array & Detail & J1, J2 \\
+\hline
+J4 & Function \& Arrow Functions & Detail & J1, J3 \\
+\hline
+J5 & Destructuring (Object \& Array) & Detail & J3 \\
+\hline
+J6 & Template Literals & Singkat & J1, J2 \\
+\hline
+J7 & Spread \& Rest Operator (\texttt{...}) & Detail & J3, J4 \\
+\hline
+J8 & ES6 Modules (\texttt{import} / \texttt{export}) & Sedang & J4 \\
+\hline
+J9 & Array Methods (\texttt{map}, \texttt{filter}, \texttt{reduce}, \texttt{forEach}) & Detail & J3, J4 \\
+\hline
+J10 & Optional Chaining (\texttt{?}.) \& Nullish Coalescing (\texttt{??}) & Sedang & J3 \\
+\hline
+J11 & Asynchronous JS (Promises \& \texttt{async}/\texttt{await}) & Detail & J4 \\
+\hline
+J12 & Error Handling (\texttt{try} / \texttt{catch}) & Sedang & J11 \\
+\hline
+TS1 & Pengenalan Type Annotations (Primitif) & Singkat & J2 \\
+\hline
+TS2 & Interface \& Type Aliases & Detail & TS1, J3 \\
+\hline
+TS3 & Union Types & Sedang & TS1 \\
+\hline
+TS4 & Optional Properties (\texttt{?}) \& Readonly & Singkat & TS2 \\
+\hline
+TS5 & Generics & Detail & TS2, J4 \\
+\hline
+TS6 & Typing React Hooks (\texttt{useState}, \texttt{useReducer}, \texttt{useRef}) & Detail & TS2, TS5 \\
+\hline
+TS7 & Typing Events \& DOM Elements & Sedang & TS2, J4 \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Tabel Prioritas Konsep Tambahan}
+\begin{tabularx}{\textwidth}{|c|R|c|R|}
+\hline
+\textbf{Kode} & \textbf{Nama Konsep} & \textbf{Kedalaman} & \textbf{Prasyarat} \\
+\hline
+J13 & DOM Manipulation Dasar & Singkat & J3, J4 \\
+\hline
+J14 & Object-Oriented Programming (Classes, \texttt{this}) & Singkat & J3, J4 \\
+\hline
+TS8 & Enums \& Tuples & Singkat & TS1 \\
+\hline
+TS9 & Utility Types (\texttt{Pick}, \texttt{Omit}, \texttt{Partial}) & Sedang & TS2 \\
+\hline
+TS10 & Type Assertion / Casting (\texttt{as}) & Singkat & TS1 \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{[F] Variabel \& Scope (\texttt{let}, \texttt{const}, \texttt{var})}
+
+\begin{jawab}[Inti Konsep.]
+Dalam JavaScript, variabel digunakan untuk menyimpan data dan dapat dideklarasikan secara fundamental menggunakan \texttt{var}, \texttt{let}, atau \texttt{const}. Sejak pembaruan ES6, pengembang sangat disarankan menggunakan \texttt{let} untuk variabel dengan lingkup blok (block-scoped) guna meminimalisasi masalah hoisting, serta \texttt{const} untuk mendeklarasikan nilai konstan yang tidak boleh ditugaskan ulang (reassignment).
+\end{jawab}
+
+\subsection{[F] Tipe Data Dasar}
+
+\begin{jawab}[Inti Konsep.]
+Dalam JavaScript, tipe data dasar berfungsi untuk merepresentasikan jenis nilai spesifik yang dapat disimpan dan dikelola di dalam sebuah variabel. Beberapa tipe data utama yang paling sering digunakan meliputi \texttt{String} untuk data berupa teks, \texttt{Number} untuk nilai numerik, \texttt{Boolean} untuk nilai logika \texttt{true} atau \texttt{false}, serta \texttt{Object} untuk menyimpan kumpulan pasangan kunci-nilai (key-value pairs).
+\end{jawab}
+
+\subsection{[F] Object \& Array}
+
+\begin{jawab}[Inti Konsep.]
+\texttt{Array} adalah struktur data berurutan yang menampung kumpulan nilai, sedangkan \texttt{Object} merepresentasikan data sebagai pasangan kunci-nilai. Keduanya menjadi fondasi penting untuk mengelompokkan dan memanipulasi data di JavaScript.
+\end{jawab}
+
+\textbf{Definisi.} \texttt{Array} adalah struktur yang menampung daftar variabel atau nilai secara berurutan. \texttt{Object} adalah tipe data yang direpresentasikan sebagai sekumpulan pasangan kunci-nilai (key-value pairs); hampir semua hal di dalam JavaScript pada dasarnya adalah objek.
+
+\textbf{Kegunaan.} Array digunakan untuk menyimpan kumpulan data secara berurutan dan menyediakan properti serta metode bawaan untuk memanipulasi data di dalamnya. Object digunakan untuk mengelompokkan data (properti) dan fungsi (metode) yang saling terkait menjadi satu kesatuan yang terstruktur, termasuk menyarangkan objek lain maupun array di dalamnya.
+
+\textbf{Cara Menggunakan.} Array dideklarasikan menggunakan tanda kurung siku \texttt{[...]}; elemen diakses dengan sintaks indeks \texttt{array[i]}. Object paling umum dibuat dengan literal objek menggunakan tanda kurung kurawal \texttt{\{...\}}; properti diakses dengan sintaks titik \texttt{obj.properti} atau kurung siku \texttt{obj["properti"]}.
+
+\begin{lstlisting}[language=JavaScript]
+// Array
+let daftarBuah = ["Apel", "Pisang", "Ceri"];
+let buahPertama = daftarBuah[0];
+daftarBuah[2] = "Mangga";
+daftarBuah.push("Jeruk");
+
+// Object
+let pengguna = {
+    nama: "Budi",
+    umur: 25,
+    hobi: ["Membaca", "Coding"]
+};
+let namaPengguna = pengguna.nama;
+let umurPengguna = pengguna["umur"];
+\end{lstlisting}
+
+\textbf{Penjelasan Kode.} Pada bagian array, \texttt{daftarBuah} dibuat dengan tiga elemen awal. Variabel \texttt{buahPertama} mengambil nilai pada indeks \texttt{0} ("Apel"), elemen indeks \texttt{2} diganti menjadi "Mangga", dan \texttt{push("Jeruk")} menambahkan elemen baru di akhir array. Pada bagian objek, \texttt{pengguna} berisi pasangan kunci-nilai termasuk array bersarang pada properti \texttt{hobi}. Properti diakses dengan sintaks titik untuk \texttt{nama} dan kurung siku untuk \texttt{umur}.
+
+\textbf{Sintaks/Template.}
+\begin{itemize}[label=$\circ$]
+  \item Deklarasi array: \texttt{const arr = [a, b, c];}
+  \item Akses array: \texttt{array[i]}
+  \item Modifikasi array: \texttt{array[i] = nilaiBaru;}
+  \item Literal objek: \texttt{const obj = \{ kunci: nilai \};}
+  \item Akses objek: \texttt{obj.kunci} atau \texttt{obj["kunci"]}
+\end{itemize}
+
+\subsection{[F] Function \& Arrow Functions}
+
+\begin{jawab}[Inti Konsep.]
+\texttt{Function} adalah blok kode yang dapat dipanggil berulang kali untuk mengerjakan tugas tertentu, sedangkan \texttt{Arrow Function} adalah sintaks ringkas ES6 untuk menulis fungsi anonim dengan \texttt{=>}. Arrow function juga mengikat \texttt{this} secara leksikal sehingga cocok untuk callback dan fungsi pendek.
+\end{jawab}
+
+\textbf{Definisi.} \texttt{Function} adalah blok kode yang dapat digunakan kembali (reusable blocks of code) yang dirancang untuk dipanggil dan dieksekusi saat dibutuhkan. \texttt{Arrow Function} adalah fitur sintaks modern ES6 yang memberikan cara lebih ringkas untuk menulis fungsi anonim menggunakan operator panah \texttt{=>}.
+
+\textbf{Kegunaan.} Function berguna untuk memecah program menjadi modul-modul kecil agar kode tidak berulang, menerima argumen, memprosesnya, dan mengembalikan nilai. Arrow Function menyederhanakan penulisan fungsi pendek dan secara otomatis mengikat nilai \texttt{this} dari konteks di sekitarnya (lexical scoping).
+
+\textbf{Cara Menggunakan.} Function reguler dideklarasikan dengan kata kunci \texttt{function}, diikuti nama fungsi (opsional), parameter dalam tanda kurung, dan blok kode dalam kurung kurawal. Arrow Function ditulis tanpa kata kunci \texttt{function}; parameter diikuti \texttt{=>} dan blok kode atau ekspresi langsung.
+
+\begin{lstlisting}[language=JavaScript]
+// Regular Function
+function hitungLuas(panjang, lebar) {
+    return panjang * lebar;
+}
+
+// Arrow Function standar
+const hitungKeliling = (panjang, lebar) => {
+    return 2 * (panjang + lebar);
+};
+
+// Arrow Function one-liner (return implisit)
+const sapaPengguna = nama => `Halo, ${nama}!`;
+
+console.log(hitungLuas(5, 3));      // 15
+console.log(hitungKeliling(5, 3));  // 16
+console.log(sapaPengguna("Budi"));  // Halo, Budi!
+\end{lstlisting}
+
+\textbf{Penjelasan Kode.} \texttt{hitungLuas} adalah fungsi reguler yang menerima dua parameter dan mengembalikan hasil perkalian. \texttt{hitungKeliling} menggunakan arrow function dengan blok kode eksplisit dan kata kunci \texttt{return}. \texttt{sapaPengguna} adalah arrow function satu baris yang mengembalikan string secara implisit; karena hanya ada satu parameter, tanda kurung pada parameter boleh dihilangkan.
+
+\textbf{Sintaks/Template.}
+\begin{itemize}[label=$\circ$]
+  \item Fungsi standar: \texttt{function namaFungsi(param1, param2) \{ return hasil; \}}
+  \item Arrow function standar: \texttt{const fn = (p1, p2) => \{ return hasil; \};}
+  \item Arrow function ringkas: \texttt{const fn = p => ekspresi;}
+\end{itemize}
+
+\subsection{[F] Destructuring (Object \& Array)}
+
+\begin{jawab}[Inti Konsep.]
+\texttt{Destructuring} adalah fitur ES6 yang memungkinkan ekstraksi nilai dari array atau properti dari objek ke dalam variabel secara ringkas. Fitur ini mengurangi penulisan akses manual dan membuat kode lebih bersih.
+\end{jawab}
+
+\textbf{Definisi.} \texttt{Destructuring} adalah fitur sintaksis ES6 yang memungkinkan pengembang mengekstrak atau membongkar nilai dari array maupun properti dari object ke dalam variabel-variabel yang berbeda secara ringkas.
+
+\textbf{Kegunaan.} Destructuring mengurangi kebutuhan mengakses properti objek atau indeks array secara manual dan berulang-ulang, sehingga kode menjadi lebih efisien, bersih, dan mudah dibaca.
+
+\textbf{Cara Menggunakan.} Untuk array, letakkan variabel baru di dalam tanda kurung siku \texttt{[...]} di sisi kiri operator penugasan; JavaScript akan memetakan nilai berdasarkan urutan posisi. Untuk object, letakkan variabel di dalam kurung kurawal \texttt{\{...\}}; nilai diekstrak berdasarkan nama kunci yang sama persis dengan properti objek.
+
+\begin{lstlisting}[language=JavaScript]
+// Array Destructuring
+const keranjang = ["Apel", "Pisang", "Ceri"];
+const [buahPertama, buahKedua] = keranjang;
+
+// Object Destructuring
+const pengguna = {
+    nama: "Budi",
+    umur: 25,
+    hobi: "Coding"
+};
+const { nama, umur } = pengguna;
+
+console.log(buahPertama); // Apel
+console.log(nama);        // Budi
+\end{lstlisting}
+
+\textbf{Penjelasan Kode.} Variabel \texttt{buahPertama} menyerap elemen indeks \texttt{0} ("Apel") dan \texttt{buahKedua} menyerap elemen indeks \texttt{1} ("Pisang") dari array \texttt{keranjang}. Pada object \texttt{pengguna}, variabel \texttt{nama} dan \texttt{umur} mengekstrak properti dengan kunci yang identik, sehingga tidak perlu menulis \texttt{const nama = pengguna.nama;} secara manual.
+
+\textbf{Sintaks/Template.}
+\begin{itemize}[label=$\circ$]
+  \item Array: \texttt{const [v1, v2] = namaArray;}
+  \item Object: \texttt{const \{ kunciA, kunciB \} = namaObjek;}
+\end{itemize}
+
+\subsection{[F] Template Literals}
+
+\begin{jawab}[Inti Konsep.]
+Template Literals adalah fitur JavaScript yang menggunakan tanda backticks (\texttt{\`}) untuk membungkus teks, menawarkan cara yang lebih bersih dan rapi dalam memanipulasi string. Fitur ini memungkinkan pembuatan teks multi-baris (multiline) serta mendukung interpolasi untuk menyisipkan variabel secara langsung ke dalam teks menggunakan sintaks \texttt{\$\{variabel\}}. Penggunaannya membuat proses penggabungan string (concatenation) menjadi jauh lebih sederhana dan kode menjadi lebih mudah dibaca.
+\end{jawab}
+
+\subsection{[F] Spread \& Rest Operator (\texttt{...})}
+
+\begin{jawab}[Inti Konsep.]
+\texttt{Spread} dan \texttt{Rest} operator menggunakan sintaks tiga titik \texttt{...} dengan tujuan berbeda. Spread membuka elemen struktur data, sedangkan Rest mengumpulkan beberapa nilai menjadi satu array, biasanya sebagai parameter fungsi terakhir.
+\end{jawab}
+
+\textbf{Definisi.} \texttt{Spread} dan \texttt{Rest} operator adalah fitur JavaScript ES6 yang menggunakan sintaks tiga titik \texttt{...}, namun memiliki tujuan fungsional yang berkebalikan. Spread digunakan untuk membuka/menyebar elemen struktur data, sedangkan Rest digunakan untuk mengumpulkan beberapa nilai menjadi satu array.
+
+\textbf{Kegunaan.} Spread operator sangat serbaguna untuk menyalin, menggabungkan, atau menambahkan elemen baru ke array secara ringkas. Rest parameter berguna dalam penulisan fungsi yang menerima jumlah argumen bervariasi; rest parameter harus ditempatkan sebagai parameter terakhir dan tidak boleh memiliki nilai bawaan.
+
+\textbf{Cara Menggunakan.} Letakkan \texttt{...} tepat di depan nama variabel array saat mendefinisikan array baru atau memanggil argumen fungsi untuk spread. Letakkan \texttt{...} sebagai awalan parameter terakhir dalam definisi fungsi untuk rest.
+
+\begin{lstlisting}[language=JavaScript]
+// Spread Operator
+const items = ["Apel", "Jeruk"];
+const newItems = [...items, "Mangga"];
+
+// Rest Operator
+function tampilkanSkor(peserta, ...sisaSkor) {
+    console.log("Nama:", peserta);
+    console.log("Skor riwayat:", sisaSkor);
+}
+
+tampilkanSkor("Budi", 80, 90, 100);
+\end{lstlisting}
+
+\textbf{Penjelasan Kode.} Pada contoh spread, \texttt{[...items, "Mangga"]} membongkar seluruh isi \texttt{items} ke dalam \texttt{newItems} lalu menambahkan "Mangga" di akhir. Pada contoh rest, argumen pertama "Budi" diserap oleh \texttt{peserta}, sedangkan sisa argumen \texttt{80, 90, 100} ditangkap oleh \texttt{...sisaSkor} dan digabungkan menjadi array.
+
+\textbf{Sintaks/Template.}
+\begin{itemize}[label=$\circ$]
+  \item Spread array: \texttt{const arrayBaru = [...arrayLama, elemenBaru];}
+  \item Rest parameter: \texttt{function fn(paramUtama, ...sisa) \{ ... \}}
+\end{itemize}
+
+\subsection{[F] ES6 Modules (\texttt{import} / \texttt{export})}
+
+\begin{jawab}[Inti Konsep.]
+ES6 Modules adalah sistem modul bawaan JavaScript untuk memecah kode ke dalam berkas terpisah agar lebih terstruktur dan dapat digunakan kembali. \texttt{export} membuat anggota tersedia untuk file lain, sedangkan \texttt{import} menarik anggota tersebut ke file pengguna.
+\end{jawab}
+
+\textbf{Definisi.} ES6 Modules adalah sistem modul bawaan (built-in module system) yang diperkenalkan pada ECMAScript 6 untuk menstruktur dan mengorganisasi kode JavaScript dengan memecahnya ke dalam beberapa berkas yang terpisah.
+
+\textbf{Kegunaan.} Modul memungkinkan pembagian kode program yang besar menjadi modul-modul terpisah sehingga lebih mudah dipelihara (maintainable) dan dapat digunakan kembali (reusable). Dalam ekosistem modern seperti React, fitur ini sangat krusial untuk membagikan komponen antarberkas.
+
+\textbf{Cara Menggunakan.} Sistem ini bekerja menggunakan dua kata kunci utama: \texttt{export} untuk menjadikan fungsi/objek/variabel tersedia bagi file lain (terdapat named export dan default export), dan \texttt{import} untuk menarik kode yang telah diekspor menggunakan sintaks \texttt{import ... from ...}.
+
+\begin{lstlisting}[language=JavaScript]
+// File: utilitas.js
+export const hitungLuas = (p, l) => p * l;
+
+export default function sapaPengguna(nama) {
+    return `Halo, ${nama}!`;
+}
+
+// File: app.js
+import sapaPengguna, { hitungLuas } from './utilitas.js';
+
+console.log(sapaPengguna("Budi")); // Halo, Budi!
+console.log(hitungLuas(5, 3));     // 15
+\end{lstlisting}
+
+\textbf{Penjelasan Kode.} File \texttt{utilitas.js} mengekspor \texttt{hitungLuas} sebagai named export dan \texttt{sapaPengguna} sebagai default export. File \texttt{app.js} mengimpor default tanpa kurung kurawal dan named export dengan kurung kurawal, lalu memanggil keduanya.
+
+\textbf{Sintaks/Template.}
+\begin{itemize}[label=$\circ$]
+  \item Named export: \texttt{export const nama = ...;}
+  \item Default export: \texttt{export default function Nama() \{...\}}
+  \item Import named: \texttt{import \{ nama \} from './file.js';}
+  \item Import default: \texttt{import Nama from './file.js';}
+  \item Gabungan: \texttt{import Nama, \{ x \} from './file.js';}
+\end{itemize}
+
+\subsection{[F] Array Methods (\texttt{map}, \texttt{filter}, \texttt{reduce}, \texttt{forEach})}
+
+\begin{jawab}[Inti Konsep.]
+Metode array lanjutan seperti \texttt{map}, \texttt{filter}, \texttt{reduce}, dan \texttt{forEach} menyediakan cara deklaratif untuk memproses data tanpa perlu menulis loop manual. Masing-masing metode memiliki tujuan spesifik: transformasi, seleksi, agregasi, atau iterasi efek samping.
+\end{jawab}
+
+\textbf{Definisi.} Dalam JavaScript, metode array lanjutan seperti \texttt{map}, \texttt{filter}, \texttt{reduce}, dan \texttt{forEach} adalah fungsi bawaan yang disediakan untuk memanipulasi, memproses, dan berinteraksi dengan daftar nilai di dalam array.
+
+\textbf{Kegunaan.} Masing-masing metode memiliki tujuan berbeda: \texttt{map()} mentransformasi data array menjadi array baru; \texttt{filter()} menyeleksi item berdasarkan kondisi; \texttt{reduce()} melakukan kalkulasi terhadap seluruh elemen untuk menghasilkan satu nilai akhir; dan \texttt{forEach()} melakukan iterasi murni tanpa menghasilkan array baru.
+
+\textbf{Cara Menggunakan.} Panggil metode langsung pada variabel array menggunakan sintaks titik, misalnya \texttt{array.map()}. Semua metode menerima fungsi callback yang sering ditulis dengan arrow function. JavaScript mengeksekusi callback tersebut secara berurutan pada setiap elemen array.
+
+\begin{lstlisting}[language=JavaScript]
+const angka = [1, 2, 3, 4, 5];
+
+// map(): mentransformasi data
+const dikaliSepuluh = angka.map(item => item * 10);
+// Hasil: [10, 20, 30, 40, 50]
+
+// filter(): menyeleksi item genap
+const angkaGenap = angka.filter(item => item % 2 === 0);
+// Hasil: [2, 4]
+
+// reduce(): menjumlahkan menjadi satu nilai
+const totalAngka = angka.reduce((akum, item) => akum + item, 0);
+// Hasil: 15
+
+// forEach(): iterasi per elemen
+angka.forEach(item => {
+    console.log("Angka saat ini:", item);
+});
+\end{lstlisting}
+
+\textbf{Penjelasan Kode.} \texttt{map()} mengambil setiap nilai, mengalikannya dengan 10, lalu merakit hasilnya menjadi array baru tanpa mengubah array asli. \texttt{filter()} mengevaluasi setiap nilai dengan kondisi \texttt{item \% 2 === 0}; jika benar, nilai dimasukkan ke array baru. \texttt{reduce()} menggunakan akumulator yang dimulai dari 0 dan menjumlahkan elemen satu per satu hingga menghasilkan 15. \texttt{forEach()} hanya menjalankan efek samping (di sini \texttt{console.log}) untuk setiap elemen tanpa mengembalikan nilai.
+
+\textbf{Sintaks/Template.}
+\begin{lstlisting}[language=JavaScript, numbers=none, frame=none]
+const baru = arr.map(item => modifikasi);
+const baru = arr.filter(item => kondisi);
+const hasil = arr.reduce((akum, item) => akum + item, nilaiAwal);
+arr.forEach(item => { efekSamping; });
+\end{lstlisting}
+
+\subsection{[F] Optional Chaining (\texttt{?}.) \& Nullish Coalescing (\texttt{??})}
+
+\begin{jawab}[Inti Konsep.]
+\texttt{Optional Chaining (?.)} dan \texttt{Nullish Coalescing (??)} adalah operator untuk menangani nilai nullable. Optional chaining mengembalikan \texttt{undefined} saat mengakses properti dari \texttt{null}/\texttt{undefined}, sedangkan nullish coalescing memberikan nilai pengganti hanya untuk \texttt{null} atau \texttt{undefined}.
+\end{jawab}
+
+\textbf{Definisi.} \texttt{Optional Chaining (?.)} dan \texttt{Nullish Coalescing (??)} adalah operator ekspresi dalam JavaScript (dan TypeScript) yang dirancang khusus untuk menangani nilai data yang bersifat nullable (memiliki kemungkinan bernilai \texttt{null} atau \texttt{undefined}).
+
+\textbf{Kegunaan.} Kombinasi kedua operator ini menjaga keamanan aplikasi dari kerusakan (crash) akibat error \texttt{undefined} saat mengakses properti atau metode yang mungkin tidak ada. Operator \texttt{??} juga mempermudah pemberian nilai pengganti (fallback) jika data asli tidak tersedia.
+
+\textbf{Cara Menggunakan.} Letakkan \texttt{?.} sebelum memanggil properti atau metode dari sebuah objek; jika objek bernilai \texttt{null}/\texttt{undefined}, JavaScript akan mengembalikan \texttt{undefined} tanpa melempar error. Letakkan \texttt{??} di antara dua nilai; jika nilai kiri adalah \texttt{null} atau \texttt{undefined}, nilai kanan digunakan.
+
+\begin{lstlisting}[language=JavaScript]
+const profile = {};
+
+console.log(profile.name?.toUpperCase() ?? "Nama tidak tersedia");
+// Output: "Nama tidak tersedia"
+\end{lstlisting}
+
+\textbf{Penjelasan Kode.} \texttt{profile.name?.toUpperCase()} tidak error meskipun \texttt{profile.name} tidak ada, karena optional chaining mengembalikan \texttt{undefined}. Kemudian \texttt{??} menggantikan \texttt{undefined} dengan string fallback.
+
+\textbf{Sintaks/Template.}
+\begin{lstlisting}[language=JavaScript, numbers=none, frame=none]
+const x = obj?.property?.method();
+const y = value ?? "default";
+const z = arr?.[0] ?? [];
+\end{lstlisting}
+
+\subsection{[F] Asynchronous JS (Promises \& \texttt{async}/\texttt{await})}
+
+\begin{jawab}[Inti Konsep.]
+\texttt{Promise} merepresentasikan operasi yang belum selesai dengan status \texttt{pending}, \texttt{fulfilled}, atau \texttt{rejected}. \texttt{async}/\texttt{await} adalah sintaks di atas Promise yang membuat kode asinkron terlihat seperti kode sinkron dan lebih mudah dibaca.
+\end{jawab}
+
+\textbf{Definisi.} \texttt{Promise} adalah objek yang merepresentasikan status operasi yang belum tentu selesai, dengan tiga kemungkinan status: \texttt{pending}, \texttt{fulfilled}, dan \texttt{rejected}. \texttt{async}/\texttt{await} adalah kata kunci sintaksis yang menjadi lapisan di atas Promise, memungkinkan penulisan kode asinkron terlihat seperti kode sinkron.
+
+\textbf{Kegunaan.} Pemrograman asinkron menghindari \textit{callback hell}, memusatkan penanganan error melalui \texttt{.catch()} atau \texttt{try...catch}, serta mencegah pemblokiran aplikasi saat melakukan operasi berat seperti pengambilan data jaringan. Metode seperti \texttt{Promise.all()} memungkinkan menjalankan banyak operasi asinkron secara paralel.
+
+\textbf{Cara Menggunakan.} Dengan Promise chaining, panggil fungsi asinkron lalu sambungkan \texttt{.then()} untuk menangani sukses dan \texttt{.catch()} untuk menangani kegagalan. Dengan \texttt{async}/\texttt{await}, tambahkan \texttt{async} di depan fungsi dan \texttt{await} di depan pemanggilan fungsi asinkron untuk menjeda eksekusi hingga Promise selesai.
+
+\begin{lstlisting}[language=JavaScript]
+// Promise chaining
+const fetchPromise = fetch('https://api.example.com/products.json');
+
+fetchPromise
+  .then((response) => {
+    if (!response.ok) {
+      throw new Error(`HTTP error: ${response.status}`);
+    }
+    return response.json();
+  })
+  .then((data) => console.log("Data:", data))
+  .catch((error) => console.error("Gagal:", error));
+
+// async/await
+async function fetchProducts() {
+  try {
+    const response = await fetch('https://api.example.com/products.json');
+    if (!response.ok) {
+      throw new Error(`HTTP error: ${response.status}`);
+    }
+    const data = await response.json();
+    console.log("Data:", data);
+  } catch (error) {
+    console.error("Gagal:", error);
+  }
+}
+
+fetchProducts();
+\end{lstlisting}
+
+\textbf{Penjelasan Kode.} Pada blok Promise, \texttt{fetch()} langsung mengembalikan objek Promise. \texttt{.then()} pertama memeriksa status respons; jika sukses, \texttt{response.json()} (juga Promise) di-\texttt{return} ke \texttt{.then()} berikutnya. Jika terjadi kegagalan, \texttt{.catch()} menangkap error. Pada blok \texttt{async}/\texttt{await}, kata kunci \texttt{await} membuat kode menunggu Promise selesai tanpa memblokir thread, dan \texttt{try...catch} menangani error dengan gaya sinkron.
+
+\textbf{Sintaks/Template.}
+\begin{lstlisting}[language=JavaScript, numbers=none, frame=none]
+// Promise chaining
+fn().then(h => ...).catch(e => ...);
+
+// Async/await
+async function fn() {
+  try {
+    const x = await asyncFn();
+  } catch (e) { ... }
+}
+
+// Paralel
+Promise.all([p1, p2]).then(([r1, r2]) => ...);
+\end{lstlisting}
+
+\subsection{[F] Error Handling (\texttt{try} / \texttt{catch})}
+
+\begin{jawab}[Inti Konsep.]
+\texttt{try...catch} adalah mekanisme \textit{exception handling} bawaan JavaScript untuk mengeksekusi kode berisiko dan menangkap error agar program tidak berhenti secara paksa. Saat dikombinasikan dengan \texttt{async}/\texttt{await}, penanganan error menjadi lebih mudah dibaca seperti kode sinkron.
+\end{jawab}
+
+\textbf{Definisi.} Pernyataan \texttt{try...catch} adalah mekanisme kontrol aliran bawaan JavaScript untuk \textit{exception handling}. Fitur ini bertindak sebagai jaring pengaman yang mengeksekusi sekumpulan instruksi dan menangkap kesalahan yang terlempar agar tidak menghentikan seluruh program secara paksa.
+
+\textbf{Kegunaan.} \texttt{try...catch} mencegah aplikasi rusak (crash) dengan menangkap kesalahan seperti kegagalan jaringan atau input tidak valid, lalu melakukan tindakan pemulihan. Ketika digabungkan dengan \texttt{async}/\texttt{await}, mekanisme ini memungkinkan penanganan error pada kode asinkron dengan gaya sinkron.
+
+\textbf{Cara Menggunakan.} Bungkus kode yang berpotensi gagal di dalam blok \texttt{try}. Jika terjadi error atau instruksi \texttt{throw} dijalankan, eksekusi di dalam \texttt{try} dihentikan dan aliran melompat ke blok \texttt{catch}, yang menerima objek error untuk ditampilkan atau diproses lebih lanjut.
+
+\begin{lstlisting}[language=JavaScript]
+async function fetchProducts() {
+  try {
+    const response = await fetch('https://example.com/products.json');
+
+    if (!response.ok) {
+      throw new Error(`HTTP error: ${response.status}`);
+    }
+
+    const data = await response.json();
+    console.log("Data berhasil diambil:", data);
+  } catch (error) {
+    console.error("Gagal mengambil data:", error);
+  }
+}
+
+fetchProducts();
+\end{lstlisting}
+
+\textbf{Penjelasan Kode.} Blok \texttt{try} berisi kode yang berpotensi gagal. Jika respons tidak \texttt{ok}, \texttt{throw} melempar error yang langsung ditangkap oleh \texttt{catch}. Blok \texttt{catch} menerima objek error dan dapat menampilkan pesan atau melakukan tindakan pemulihan.
+
+\textbf{Sintaks/Template.}
+\begin{lstlisting}[language=JavaScript, numbers=none, frame=none]
+try {
+  // kode berisiko
+  throw new Error("Pesan error");
+} catch (error) {
+  // penanganan error
+} finally {
+  // opsional, selalu dijalankan
+}
+\end{lstlisting}
+
+\subsection{[T] DOM Manipulation Dasar}
+
+Document Object Model (DOM) adalah antarmuka pemrograman yang merepresentasikan dokumen web sebagai hierarki objek, sehingga JavaScript dapat mengubah struktur, gaya, dan konten elemen HTML secara dinamis. Metode dasar seperti \texttt{getElementById()} atau \texttt{querySelector()} digunakan untuk menyeleksi elemen, lalu mengubah isi teks, atribut, atau gaya CSS-nya.
+
+\subsection{[T] Object-Oriented Programming (Classes, \texttt{this})}
+
+\texttt{Classes} di JavaScript berfungsi sebagai cetakan untuk menciptakan objek yang membungkus data dan metode secara terstruktur, meskipun secara internal masih dibangun di atas mekanisme prototype. Kata kunci \texttt{this} merepresentasikan cakupan objek saat ini, dan nilainya dapat menjadi \texttt{undefined} jika metode dipanggil tanpa pengikatan yang tepat.
+
+\subsection{[F] Pengenalan Type Annotations (Primitif)}
+
+\begin{jawab}[Inti Konsep.]
+Type Annotations dalam TypeScript memungkinkan pengembang menambahkan tipe data secara eksplisit pada variabel, parameter fungsi, dan nilai kembalian. Tipe primitif yang paling umum digunakan meliputi \texttt{string} untuk teks, \texttt{number} untuk nilai numerik, \texttt{boolean} untuk logika \texttt{true}/\texttt{false}, serta \texttt{any} untuk nilai yang tipe-nya tidak dibatasi. Dengan anotasi tipe, TypeScript dapat mendeteksi kesalahan penggunaan nilai sejak tahap pengembangan, sebelum kode dijalankan di browser.
+\end{jawab}
+
+\subsection{[F] Interface \& Type Aliases}
+
+\begin{jawab}[Inti Konsep.]
+\texttt{Interface} dan \texttt{type aliases} adalah cara TypeScript untuk mendefinisikan bentuk objek atau tipe data secara eksplisit. \texttt{interface} umumnya untuk struktur objek, sedangkan \texttt{type} lebih fleksibel karena dapat merepresentasikan union, tuple, dan alias primitif.
+\end{jawab}
+
+\textbf{Definisi.} \texttt{Interface} dan \texttt{type aliases} adalah cara dalam TypeScript untuk mendefinisikan bentuk (shape) dari sebuah objek atau tipe data secara eksplisit. \texttt{interface} umumnya digunakan untuk mendeskripsikan struktur objek, sedangkan \texttt{type} lebih fleksibel karena dapat merepresentasikan union, tuple, alias primitif, dan bentuk objek.
+
+\textbf{Kegunaan.} Keduanya membuat kontrak tipe yang jelas untuk objek, sehingga TypeScript dapat memeriksa apakah properti yang dibutuhkan ada dan bertipe benar. Ini meningkatkan keamanan tipe, keterbacaan kode, dan dukungan auto-complete di editor.
+
+\textbf{Cara Menggunakan.} Deklarasikan \texttt{interface Nama \{ ... \}} atau \texttt{type Nama = \{ ... \};}, lalu gunakan nama tersebut sebagai anotasi tipe untuk variabel, parameter fungsi, atau nilai kembalian.
+
+\begin{lstlisting}[language=TypeScript]
+// Interface
+interface Pengguna {
+  nama: string;
+  umur: number;
+  aktif: boolean;
+}
+
+// Type Alias
+type Koordinat = {
+  x: number;
+  y: number;
+};
+
+const user: Pengguna = {
+  nama: "Budi",
+  umur: 25,
+  aktif: true
+};
+
+function jarak(k: Koordinat): number {
+  return Math.sqrt(k.x ** 2 + k.y ** 2);
+}
+\end{lstlisting}
+
+\textbf{Penjelasan Kode.} \texttt{interface Pengguna} mendefinisikan bahwa objek \texttt{user} harus memiliki properti \texttt{nama} bertipe \texttt{string}, \texttt{umur} bertipe \texttt{number}, dan \texttt{aktif} bertipe \texttt{boolean}. \texttt{type Koordinat} membuat alias untuk objek dengan properti \texttt{x} dan \texttt{y} bertipe \texttt{number}, yang kemudian digunakan sebagai tipe parameter dan untuk menghitung jarak.
+
+\textbf{Sintaks/Template.}
+\begin{itemize}[label=$\circ$]
+  \item Interface: \texttt{interface Nama \{ kunci: tipe; \}}
+  \item Type alias: \texttt{type Nama = \{ kunci: tipe; \};}
+\end{itemize}
+
+\subsection{[F] Union Types}
+
+\begin{jawab}[Inti Konsep.]
+\texttt{Union Type} memungkinkan sebuah variabel atau parameter memiliki lebih dari satu tipe yang diperbolehkan menggunakan operator pipa \texttt{|}. Fitur ini tetap menjaga \textit{type safety} dengan cara melakukan \textit{type narrowing} saat menangani nilai.
+\end{jawab}
+
+\textbf{Definisi.} \texttt{Union Type} adalah fitur TypeScript yang memungkinkan sebuah variabel atau parameter memiliki lebih dari satu tipe yang diperbolehkan, menggunakan operator pipa \texttt{|}.
+
+\textbf{Kegunaan.} Union types sangat berguna untuk merepresentasikan nilai yang dapat berupa beberapa kemungkinan, seperti status komponen (\texttt{"idle" | "loading" | "success"}) atau parameter yang dapat menerima \texttt{string} maupun \texttt{number}. Fitur ini tetap menjaga type safety karena TypeScript akan memeriksa operasi yang diizinkan untuk setiap tipe anggota.
+
+\textbf{Cara Menggunakan.} Tulis tipe yang diperbolehkan dipisahkan dengan \texttt{|}, misalnya \texttt{type Status = "idle" | "loading" | "success";}. Gunakan \textit{type narrowing} (misalnya \texttt{typeof} atau \texttt{if}) untuk menangani setiap tipe secara spesifik.
+
+\begin{lstlisting}[language=TypeScript]
+type ID = string | number;
+
+function cetakID(id: ID): void {
+  if (typeof id === "string") {
+    console.log("ID string:", id.toUpperCase());
+  } else {
+    console.log("ID number:", id.toFixed(0));
+  }
+}
+
+cetakID("abc-123");
+cetakID(42);
+\end{lstlisting}
+
+\textbf{Penjelasan Kode.} \texttt{type ID = string | number} mengizinkan parameter \texttt{id} menerima string atau number. Di dalam fungsi, \texttt{typeof id === "string"} melakukan \textit{type narrowing} sehingga TypeScript tahu bahwa di cabang tersebut \texttt{id} adalah string dan \texttt{toUpperCase()} aman dipanggil.
+
+\textbf{Sintaks/Template.}
+\begin{lstlisting}[language=TypeScript, numbers=none, frame=none]
+type Status = "idle" | "loading" | "success";
+function fn(x: string | number) {
+  if (typeof x === "string") { /* x adalah string */ }
+}
+\end{lstlisting}
+
+\subsection{[F] Optional Properties (\texttt{?}) \& Readonly}
+
+\begin{jawab}[Inti Konsep.]
+Dalam TypeScript, \texttt{Optional Properties} (\texttt{?}) menandai properti yang tidak wajib diisi, sedangkan \texttt{readonly} membuat properti hanya-baca setelah inisialisasi. Kedua fitur memberikan fleksibilitas sekaligus mencegah mutasi data yang tidak disengaja.
+\end{jawab}
+
+\textbf{Definisi.} \texttt{Optional Properties} (\texttt{?}) digunakan untuk mendefinisikan bahwa sebuah properti di dalam struktur objek atau tipe data bersifat opsional (tidak wajib diisi). Sementara itu, kata kunci \texttt{readonly} berfungsi untuk membuat suatu properti menjadi hanya-baca, sehingga nilainya secara ketat tidak dapat dimodifikasi atau ditugaskan ulang setelah proses inisialisasi awal.
+
+\textbf{Kegunaan.} Fitur ini memberikan fleksibilitas dalam mendefinisikan struktur data sekaligus menjaga integritas data dengan mencegah perubahan nilai yang tidak diinginkan.
+
+\textbf{Cara Menggunakan.} Tambahkan \texttt{?} setelah nama properti untuk membuatnya opsional, dan gunakan \texttt{readonly} sebelum nama properti untuk membuatnya hanya-baca.
+
+\begin{lstlisting}[language=TypeScript]
+interface Pengguna {
+  nama: string;
+  umur?: number;
+  readonly id: string;
+}
+
+const user: Pengguna = { nama: "Budi", id: "u-123" };
+// user.id = "u-456"; // Error: tidak bisa mengubah readonly
+\end{lstlisting}
+
+\textbf{Penjelasan Kode.} Properti \texttt{umur?} boleh diisi atau tidak, sehingga objek \texttt{user} tetap valid tanpa properti tersebut. Properti \texttt{readonly id} hanya dapat diisi saat inisialisasi dan tidak boleh diubah setelahnya.
+
+\textbf{Sintaks/Template.}
+\begin{lstlisting}[language=TypeScript, numbers=none, frame=none]
+interface Tipe {
+  wajib: string;
+  opsional?: number;
+  readonly tetap: boolean;
+}
+\end{lstlisting}
+
+\subsection{[F] Generics}
+
+\begin{jawab}[Inti Konsep.]
+\texttt{Generics} memungkinkan pembuatan fungsi, komponen, atau struktur data yang bekerja dengan berbagai tipe secara fleksibel namun tetap \textit{type-safe}. Generics direpresentasikan dengan parameter tipe seperti \texttt{<T>} yang ditentukan saat penggunaan.
+\end{jawab}
+
+\textbf{Definisi.} \texttt{Generics} di TypeScript adalah fitur yang memungkinkan pembuatan komponen, fungsi, atau struktur data yang dapat bekerja dengan berbagai macam tipe data secara fleksibel, namun tetap mempertahankan keamanan tipe (type safety). Generics bertindak seperti variabel atau parameter untuk tipe data, umumnya direpresentasikan dengan simbol \texttt{<T>}, di mana tipe spesifik ditentukan saat fungsi atau komponen digunakan.
+
+\textbf{Kegunaan.} Generics membuat kode lebih fleksibel dan dapat digunakan kembali (reusable) untuk berbagai tipe tanpa kehilangan konsistensi dan keamanan pengetikan statis. Fitur ini sangat krusial dalam pustaka modern seperti React untuk mengamankan tipe pada \texttt{useState}, \texttt{useRef}, dan \texttt{useContext}.
+
+\textbf{Cara Menggunakan.} Definisikan parameter tipe di dalam tanda kurung sudut \texttt{<T>} tepat setelah nama fungsi atau variabel. Kemudian gunakan \texttt{T} tersebut sebagai representasi tipe di dalam parameter atau nilai kembalian. Saat dipanggil, tipe dapat disuntikkan secara eksplisit atau diinferensi oleh TypeScript.
+
+\begin{lstlisting}[language=TypeScript]
+// Fungsi generic
+function identity<T>(value: T): T {
+  return value;
+}
+
+const result = identity<string>("Hello");
+
+// React Hooks dengan generic
+import { useState, useRef } from "react";
+
+function KomponenSaya() {
+  const [count, setCount] = useState<number>(0);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  return <input ref={inputRef} placeholder="Ketik di sini..." />;
+}
+\end{lstlisting}
+
+\textbf{Penjelasan Kode.} Deklarasi \texttt{<T>} pada \texttt{identity} memberitahu TypeScript bahwa fungsi menerima tipe apa pun (diwakili \texttt{T}) dan mengembalikan tipe \texttt{T} yang sama. Pada \texttt{useState<number>(0)}, anotasi \texttt{<number>} memastikan state \texttt{count} hanya dapat menerima nilai angka. Pada \texttt{useRef<HTMLInputElement>(null)}, tipe tersebut memastikan \texttt{inputRef} hanya mengarah ke elemen \texttt{<input>} HTML.
+
+\textbf{Sintaks/Template.}
+\begin{itemize}[label=$\circ$]
+  \item Fungsi generic: \texttt{function fn<T>(arg: T): T \{ return arg; \}}
+  \item Hook dengan generic: \texttt{const [s, setS] = useState<Tipe>(nilaiAwal);}
+  \item Ref dengan generic: \texttt{const ref = useRef<TipeElemen>(null);}
+\end{itemize}
+
+\subsection{[F] Typing React Hooks (\texttt{useState}, \texttt{useReducer}, \texttt{useRef})}
+
+\begin{jawab}[Inti Konsep.]
+Pengetikan React Hooks dengan TypeScript memastikan \texttt{useState}, \texttt{useReducer}, dan \texttt{useRef} memiliki kontrak tipe yang jelas. Generic memungkinkan state, action, dan referensi elemen tetap \textit{type-safe} sekaligus fleksibel.
+\end{jawab}
+
+\textbf{Definisi.} \texttt{Typing React Hooks} dalam TypeScript adalah praktik mendefinisikan struktur dan tipe data secara eksplisit pada fitur Hooks bawaan React seperti \texttt{useState}, \texttt{useReducer}, dan \texttt{useRef}. Dengan parameter tipe generic atau inferensi otomatis, state, aksi, dan referensi elemen memiliki kontrak tipe data yang jelas dan ketat.
+
+\textbf{Kegunaan.} Pengetikan Hooks mendeteksi kesalahan sejak dini, memastikan hanya aksi yang valid dapat dipicu pada \texttt{useReducer}, dan memberikan dokumentasi mandiri serta auto-complete yang akurat di editor kode seperti VS Code.
+
+\textbf{Cara Menggunakan.}
+\begin{lstlisting}[language=TypeScript, numbers=none, frame=none]
+// useState dengan tipe eksplisit
+const [nilai, setNilai] = useState<Tipe>(nilaiAwal);
+
+// useReducer dengan tipe state dan action
+function reducer(state: State, action: Action): State { ... }
+
+// useRef dengan tipe elemen HTML
+const inputRef = useRef<HTMLInputElement>(null);
+\end{lstlisting}
+
+\begin{lstlisting}[language=TypeScript]
+import { useState, useReducer, useRef, useEffect } from "react";
+
+// useState
+function StatusKomponen() {
+  const [status, setStatus] = useState<"idle" | "loading" | "success">("idle");
+  const [count, setCount] = useState<number>(0);
+}
+
+// useReducer
+type CounterState = { count: number };
+type CounterAction = { type: "increment" } | { type: "decrement" };
+
+function reducer(state: CounterState, action: CounterAction): CounterState {
+  switch (action.type) {
+    case "increment":
+      return { count: state.count + 1 };
+    case "decrement":
+      return { count: state.count - 1 };
+    default:
+      return state;
+  }
+}
+
+function CounterApp() {
+  const [state, dispatch] = useReducer(reducer, { count: 0 });
+  return <button onClick={() => dispatch({ type: "increment" })}>Tambah</button>;
+}
+
+// useRef
+function InputFocus() {
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    inputRef.current?.focus();
+  }, []);
+
+  return <input ref={inputRef} placeholder="Ketik di sini..." />;
+}
+\end{lstlisting}
+
+\textbf{Penjelasan Kode.} \texttt{useState<number>(0)} memastikan \texttt{count} hanya menerima angka. \texttt{useState<"idle" | "loading" | "success">} menggunakan union type untuk membatasi nilai \texttt{status}. \texttt{CounterState} dan \texttt{CounterAction} memastikan reducer hanya menerima state dengan properti \texttt{count: number} dan action dengan tipe \texttt{"increment"} atau \texttt{"decrement"}. \texttt{useRef<HTMLInputElement>(null)} memastikan \texttt{inputRef} hanya mengarah ke elemen input, sehingga \texttt{.focus()} dapat diakses dengan aman.
+
+\textbf{Sintaks/Template.}
+\begin{itemize}[label=$\circ$]
+  \item \texttt{useState}: \texttt{const [s, setS] = useState<Tipe>(nilaiAwal);}
+  \item \texttt{useReducer}: \texttt{const [s, d] = useReducer(reducer, stateAwal);} dengan reducer bertanda tangan \texttt{(state: TState, action: TAction): TState}
+  \item \texttt{useRef}: \texttt{const ref = useRef<TipeElemenHTML>(null);}
+\end{itemize}
+
+\subsection{[F] Typing Events \& DOM Elements}
+
+\begin{jawab}[Inti Konsep.]
+Pengetikan event dan elemen DOM di TypeScript memberikan definisi tipe yang spesifik pada objek event dan referensi elemen HTML. Pada React, tipe event seperti \texttt{React.ChangeEvent<T>} memberikan \textit{auto-complete} yang akurat dan menjaga keamanan tipe saat handler diekstrak dari elemen.
+\end{jawab}
+
+\textbf{Definisi.} \texttt{Typing Events \& DOM Elements} adalah praktik memberikan definisi tipe data yang spesifik pada objek event (seperti klik atau pengetikan keyboard) dan referensi elemen HTML. Pada React, tipe event didasarkan pada event DOM, dan \texttt{React.SyntheticEvent} dapat digunakan untuk event yang tidak termasuk dalam daftar standar.
+
+\textbf{Kegunaan.} Pengetikan event secara eksplisit menjaga keamanan tipe saat fungsi event handler diekstrak ke luar elemen, serta memberikan auto-complete yang akurat sehingga editor dapat menyarankan properti yang tepat seperti \texttt{event.currentTarget.value}.
+
+\textbf{Cara Menggunakan.} Tentukan tipe event dari React (misal \texttt{React.ChangeEvent}), lalu gunakan parameter generic \texttt{<HTMLInputElement>} untuk menyuntikkan tipe elemen DOM secara spesifik pada parameter fungsi.
+
+\begin{lstlisting}[language=TypeScript]
+import { useState } from 'react';
+
+export default function Form() {
+  const [value, setValue] = useState("Ubah saya");
+
+  function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
+    setValue(event.currentTarget.value);
+  }
+
+  return (
+    <>
+      <input value={value} onChange={handleChange} />
+      <p>Value: {value}</p>
+    </>
+  );
+}
+\end{lstlisting}
+
+\textbf{Penjelasan Kode.} \texttt{React.ChangeEvent<HTMLInputElement>} memberitahu TypeScript bahwa \texttt{event} berasal dari elemen \texttt{<input>}, sehingga \texttt{event.currentTarget.value} tersedia tanpa error. Generic \texttt{<HTMLInputElement>} memastikan handler hanya digunakan pada elemen yang sesuai.
+
+\textbf{Sintaks/Template.}
+\begin{lstlisting}[language=TypeScript, numbers=none, frame=none]
+function handleClick(event: React.MouseEvent<HTMLButtonElement>) { ... }
+function handleChange(event: React.ChangeEvent<HTMLInputElement>) { ... }
+const inputRef = useRef<HTMLInputElement>(null);
+\end{lstlisting}
+
+\subsection{[T] Enums \& Tuples}
+
+\texttt{Enums} di TypeScript digunakan untuk mendefinisikan sekumpulan nilai bernama yang berfungsi sebagai tipe sekaligus nilai aktual. \texttt{Tuples} memungkinkan pembuatan array dengan panjang tetap dan tipe spesifik pada setiap posisi elemennya. Kedua fitur ini memperluas struktur data JavaScript bawaan sehingga kode menjadi lebih ketat dan dapat diprediksi.
+
+\subsection{[T] Utility Types (\texttt{Pick}, \texttt{Omit}, \texttt{Partial})}
+
+\texttt{Utility Types} adalah tipe generik bawaan TypeScript untuk mentransformasi tipe yang sudah ada tanpa menulis ulang struktur. \texttt{Partial<T>} mengubah semua properti menjadi opsional, \texttt{Pick<T, K>} memilih properti tertentu, dan \texttt{Omit<T, K>} mengecualikan properti tertentu. Fitur ini mendukung prinsip DRY saat bekerja dengan tipe yang hampir serupa.
+
+\subsection{[T] Type Assertion / Casting (\texttt{as})}
+
+\texttt{Type Assertion} memungkinkan pengembang menimpa inferensi TypeScript dan memperlakukan sebuah nilai sebagai tipe lain menggunakan kata kunci \texttt{as}. Fitur ini berguna untuk kasus-kasus dinamis yang tidak dapat ditangkap oleh inferensi otomatis, tetapi penggunaan yang berlebihan dapat mengurangi keamanan tipe sehingga disarankan digunakan dengan hati-hati.
+

@@ -1,0 +1,611 @@
+\section{Routing \& State Management}
+
+\textit{Routing} dan \textit{state management} adalah dua pilar ekosistem React modern. Routing mengatur pemetaan URL ke tampilan komponen sehingga aplikasi Single Page Application (SPA) tetap responsif, dapat dibagikan, dan mendukung navigasi tanpa pemuatan ulang halaman. State management menangani data yang berubah dalam UI, mulai dari state lokal komponen, distribusi antar komponen, hingga sinkronisasi data dari server. Penguasaan keduanya memungkinkan pengembang membangun aplikasi React yang terstruktur, skalabel, dan mudah dipelihara. Pada bagian ini, konsep dibagi menjadi materi fundamental yang wajib dikuasai dan materi tambahan yang memperluas cakupan.
+
+\subsection{Outline Lengkap}
+
+\begin{enumerate}
+    \item State Lokal dan Aliran Data antar Komponen
+    \begin{enumerate}
+        \item RS1 -- [F] State Lokal Dasar (\texttt{useState})
+        \item RS2 -- [F] Prop Drilling \& Lifting State Up
+        \item RS8 -- [T] State Lokal Kompleks (\texttt{useReducer})
+        \item RS15 -- [T] Form \& Action State (React 19 Hooks)
+        \item RS16 -- [T] Optimistic Updates (React 19 \texttt{useOptimistic})
+    \end{enumerate}
+    \item Routing pada Single Page Application
+    \begin{enumerate}
+        \item RS3 -- [F] Dasar Routing (\texttt{react-router-dom})
+        \item RS4 -- [F] Navigasi Programmatis \& URL State
+        \item RS5 -- [F] Dynamic Routing (\texttt{useParams})
+        \item RS6 -- [F] Nested Routes \& Layouts (\texttt{<Outlet>})
+        \item RS11 -- [F] Autentikasi \& Protected Routes
+        \item RS12 -- [T] Data Loading \& Actions (React Router v7 / Data Mode)
+    \end{enumerate}
+    \item Distribusi State Global
+    \begin{enumerate}
+        \item RS7 -- [F] Context API untuk State Sederhana
+        \item RS10 -- [F] Global State Ringan (Zustand)
+        \item RS13 -- [T] State Management Enterprise (Redux Toolkit)
+        \item RS14 -- [T] Atomic State Management (Jotai / Recoil)
+    \end{enumerate}
+    \item Sinkronisasi State dari Server
+    \begin{enumerate}
+        \item RS9 -- [F] Server State Management (TanStack Query / SWR)
+    \end{enumerate}
+\end{enumerate}
+
+\subsection{Outline Materi Fundamental}
+
+\begin{enumerate}
+    \item State Lokal dan Aliran Data antar Komponen
+    \begin{enumerate}
+        \item RS1 -- [F] State Lokal Dasar (\texttt{useState})
+        \item RS2 -- [F] Prop Drilling \& Lifting State Up
+    \end{enumerate}
+    \item Routing pada Single Page Application
+    \begin{enumerate}
+        \item RS3 -- [F] Dasar Routing (\texttt{react-router-dom})
+        \item RS4 -- [F] Navigasi Programmatis \& URL State
+        \item RS5 -- [F] Dynamic Routing (\texttt{useParams})
+        \item RS6 -- [F] Nested Routes \& Layouts (\texttt{<Outlet>})
+        \item RS11 -- [F] Autentikasi \& Protected Routes
+    \end{enumerate}
+    \item Distribusi State Global
+    \begin{enumerate}
+        \item RS7 -- [F] Context API untuk State Sederhana
+        \item RS10 -- [F] Global State Ringan (Zustand)
+    \end{enumerate}
+    \item Sinkronisasi State dari Server
+    \begin{enumerate}
+        \item RS9 -- [F] Server State Management (TanStack Query / SWR)
+    \end{enumerate}
+\end{enumerate}
+
+\subsection{Outline Materi Tambahan}
+
+\begin{enumerate}
+    \item State Lokal dan Aliran Data antar Komponen
+    \begin{enumerate}
+        \item RS8 -- [T] State Lokal Kompleks (\texttt{useReducer})
+        \item RS15 -- [T] Form \& Action State (React 19 Hooks)
+        \item RS16 -- [T] Optimistic Updates (React 19 \texttt{useOptimistic})
+    \end{enumerate}
+    \item Routing pada Single Page Application
+    \begin{enumerate}
+        \item RS12 -- [T] Data Loading \& Actions (React Router v7 / Data Mode)
+    \end{enumerate}
+    \item Distribusi State Global
+    \begin{enumerate}
+        \item RS13 -- [T] State Management Enterprise (Redux Toolkit)
+        \item RS14 -- [T] Atomic State Management (Jotai / Recoil)
+    \end{enumerate}
+\end{enumerate}
+
+\subsection{Tabel Prioritas Konsep}
+
+\begin{table}[H]
+\centering
+\caption{Prioritas Konsep Routing \& State Management -- Fundamental}
+\small
+\begin{tabularx}{\textwidth}{|c|R|c|R|}
+\hline
+\textbf{Kode} & \textbf{Konsep} & \textbf{Kedalaman} & \textbf{Prasyarat} \\
+\hline
+RS1 & State Lokal Dasar (\texttt{useState}) & Detail & - \\
+RS2 & Prop Drilling \& Lifting State Up & Detail & RS1 \\
+RS3 & Dasar Routing (\texttt{react-router-dom}) & Detail & - \\
+RS4 & Navigasi Programmatis \& URL State & Sedang & RS3 \\
+RS5 & Dynamic Routing (\texttt{useParams}) & Sedang & RS3 \\
+RS6 & Nested Routes \& Layouts (\texttt{<Outlet>}) & Detail & RS3 \\
+RS7 & Context API untuk State Sederhana & Detail & RS2 \\
+RS9 & Server State Management (TanStack Query / SWR) & Detail & RS1 \\
+RS10 & Global State Ringan (Zustand) & Detail & RS7 \\
+RS11 & Autentikasi \& Protected Routes & Sedang & RS6, RS7 \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Prioritas Konsep Routing \& State Management -- Tambahan}
+\small
+\begin{tabularx}{\textwidth}{|c|R|c|R|}
+\hline
+\textbf{Kode} & \textbf{Konsep} & \textbf{Kedalaman} & \textbf{Prasyarat} \\
+\hline
+RS8 & State Lokal Kompleks (\texttt{useReducer}) & Sedang & RS1 \\
+RS12 & Data Loading \& Actions (React Router v7 / Data Mode) & Detail & RS3 \\
+RS13 & State Management Enterprise (Redux Toolkit) & Detail & RS7 \\
+RS14 & Atomic State Management (Jotai / Recoil) & Singkat & RS7 \\
+RS15 & Form \& Action State (React 19 Hooks) & Sedang & RS1 \\
+RS16 & Optimistic Updates (React 19 \texttt{useOptimistic}) & Singkat & RS1 \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{[F] State Lokal Dasar (\texttt{useState})}
+
+\begin{jawab}[Inti Konsep.]
+\texttt{useState} adalah Hook bawaan React yang menambahkan dan mengelola state pada komponen fungsional. Hook ini mengembalikan pasangan nilai state saat ini dan fungsi updater yang memicu re-render saat state berubah.
+\end{jawab}
+
+\textbf{Definisi.} \texttt{useState} adalah Hook React sejak versi 16.8 yang memungkinkan komponen fungsional menyimpan data internal yang dapat berubah. Pemanggilan \texttt{useState} mengembalikan dua nilai: nilai state terkini dan fungsi untuk memperbaruinya.
+
+\textbf{Kegunaan.} Hook ini digunakan untuk menyimpan data interaktif sementara dalam satu komponen, seperti nilai input, status toggle, atau penghitung. Perubahan state melalui fungsi updater akan mengantrekan re-render agar UI selalu sinkron dengan data terbaru.
+
+\textbf{Cara Menggunakan.} Impor \texttt{useState} dari \texttt{react}, panggil di tingkat teratas komponen, berikan nilai awal, lalu tangkap hasilnya dengan destrukturisasi array \texttt{[state, setState]}. Ikuti aturan Hooks: jangan dipanggil di dalam loop, kondisi, atau fungsi bersarang.
+
+\begin{lstlisting}[language=JavaScript, caption={Counter sederhana dengan \texttt{useState}}]
+import { useState } from 'react';
+
+export default function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <div>
+      <p>Anda menekan tombol sebanyak {count} kali</p>
+      <button onClick={() => setCount(count + 1)}>
+        Tekan Saya
+      </button>
+    </div>
+  );
+}
+\end{lstlisting}
+
+\textbf{Penjelasan Kode.} \texttt{const [count, setCount] = useState(0)} mendeklarasikan state \texttt{count} dengan nilai awal 0. Saat tombol ditekan, \texttt{setCount(count + 1)} dipanggil untuk mengubah state. React kemudian menjalankan kembali fungsi \texttt{Counter} dengan nilai terbaru, sehingga UI diperbarui tanpa manipulasi DOM manual.
+
+\textbf{Sintaks/Template.} Bentuk umum:
+\begin{lstlisting}[language=JavaScript, numbers=none, frame=none]
+const [namaState, setNamaState] = useState(nilaiAwal);
+// TypeScript: const [nilai, setNilai] = useState<Tipe>(nilaiAwal);
+\end{lstlisting}
+
+\subsection{[F] Prop Drilling \& Lifting State Up}
+
+\begin{jawab}[Inti Konsep.]
+\textit{Prop drilling} adalah meneruskan data melalui rantai komponen perantara yang tidak membutuhkannya, sedangkan \textit{lifting state up} memindahkan state ke induk bersama agar beberapa komponen anak dapat berbagi data secara sinkron.
+\end{jawab}
+
+\textbf{Definisi.} Prop drilling adalah proses meneruskan props secara manual dari komponen induk ke anak yang jauh di bawahnya melalui komponen perantara. Lifting state up adalah pola desain React yang memindahkan state lokal dari beberapa komponen anak ke komponen induk bersama terdekat, sehingga tercipta satu sumber kebenaran.
+
+\textbf{Kegunaan.} Pola ini mencegah duplikasi state, menjaga sinkronisasi antar komponen, dan mengurangi risiko inkonsistensi data. Pada aplikasi berskala besar, prop drilling yang terlalu dalam dapat diatasi dengan Context API atau pustaka state global.
+
+\textbf{Cara Menggunakan.} Hapus state lokal dari komponen anak, pindahkan ke induk bersama, lalu teruskan nilai state beserta fungsi pengubahnya ke anak melalui props. Komponen anak kemudian menjadi komponen terkontrol yang menerima data dan callback dari induk.
+
+\begin{lstlisting}[language=JavaScript, caption={Lifting state up dan prop drilling}]
+import { useState } from 'react';
+
+export default function MyApp() {
+  const [count, setCount] = useState(0);
+
+  function handleClick() {
+    setCount(count + 1);
+  }
+
+  return (
+    <div>
+      <h1>Penghitung Bersama</h1>
+      <MyButton count={count} onClick={handleClick} />
+      <MyButton count={count} onClick={handleClick} />
+    </div>
+  );
+}
+
+function MyButton({ count, onClick }) {
+  return (
+    <button onClick={onClick}>
+      Diklik {count} kali
+    </button>
+  );
+}
+\end{lstlisting}
+
+\textbf{Penjelasan Kode.} State \texttt{count} diangkat dari \texttt{MyButton} ke \texttt{MyApp}. \texttt{MyApp} menjadi sumber kebenaran dan meneruskan \texttt{count} serta \texttt{handleClick} ke setiap tombol melalui props. Ketika salah satu tombol diklik, state induk berubah dan kedua tombol menerima nilai baru secara bersamaan.
+
+\textbf{Sintaks/Template.}
+\begin{lstlisting}[language=JavaScript, numbers=none, frame=none]
+// Induk
+const [state, setState] = useState(...);
+
+// Anak
+function Child({ state, onChange }) { ... }
+
+// Induk merender anak
+<Child state={state} onChange={setState} />
+\end{lstlisting}
+Gunakan Context atau Zustand jika rantai prop drilling sudah terlalu dalam.
+
+\subsection{[F] Dasar Routing (\texttt{react-router-dom})}
+
+\begin{jawab}[Inti Konsep.]
+\texttt{react-router-dom} adalah pustaka standar untuk mengelola navigasi di aplikasi React web. Pustaka ini memetakan URL ke komponen tertentu tanpa memuat ulang seluruh halaman, sehingga memberikan pengalaman SPA yang responsif.
+\end{jawab}
+
+\textbf{Definisi.} React Router adalah pustaka routing untuk ekosistem React yang menyediakan pendekatan deklaratif maupun berbasis data. Pada pendekatan deklaratif, perubahan URL di peramban secara otomatis dirender ke komponen yang sesuai tanpa \textit{full page reload}.
+
+\textbf{Kegunaan.} Pustaka ini memungkinkan navigasi halaman yang mulus, pemetaan URL ke komponen, penanganan parameter dinamis, serta pendukung layout bersarang. Aplikasi tetap cepat karena hanya konten yang berubah, bukan seluruh dokumen.
+
+\textbf{Cara Menggunakan.} Instal \texttt{react-router-dom}, bungkus aplikasi dengan \texttt{BrowserRouter}, susun rute di dalam \texttt{Routes}, dan gunakan \texttt{Route} dengan atribut \texttt{path} dan \texttt{element}. Gunakan \texttt{Link} sebagai pengganti tag \texttt{<a>} agar tidak terjadi pemuatan ulang.
+
+\begin{lstlisting}[language=JavaScript, caption={Routing dasar dengan React Router}]
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+
+const Home = () => <h2>Halaman Home</h2>;
+const About = () => <h2>Halaman About</h2>;
+
+export default function App() {
+  return (
+    <Router>
+      <nav>
+        <Link to="/">Home</Link> | <Link to="/about">About</Link>
+      </nav>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="*" element={<h2>404</h2>} />
+      </Routes>
+    </Router>
+  );
+}
+\end{lstlisting}
+
+\textbf{Penjelasan Kode.} \texttt{<Router>} menyediakan konteks routing ke seluruh aplikasi. \texttt{<Link>} mengubah URL tanpa permintaan dokumen baru. \texttt{<Routes>} mengevaluasi URL saat ini dan hanya merender \texttt{<Route>} pertama yang cocok. Rute \texttt{*} menangani URL yang tidak dikenali.
+
+\textbf{Sintaks/Template.} Deklaratif: \texttt{<Route path="/path" element={<Komponen />} />}. Data mode modern: gunakan \texttt{createBrowserRouter} dan \texttt{RouterProvider} untuk memisahkan konfigurasi rute dari JSX.
+
+\subsection{[F] Navigasi Programmatis \& URL State}
+
+\begin{jawab}[Inti Konsep.]
+Navigasi programmatis memindahkan pengguna melalui kode logika, sedangkan URL State menyimpan status UI di parameter URL sehingga tampilan dapat dibagikan dan tidak hilang saat refresh.
+\end{jawab}
+
+\textbf{Definisi.} Navigasi programmatis adalah perpindahan rute yang dipicu oleh kode JavaScript, bukan dari klik tautan langsung. URL State adalah paradigma menyimpan state UI seperti pencarian, filter, atau tab aktif di \textit{search params} URL.
+
+\textbf{Kegunaan.} Navigasi programmatis berguna untuk redirect setelah login, logout, atau aksi bisnis. URL State membuat halaman dapat di-bookmark, dibagikan, serta otomatis mendukung tombol kembali/maju peramban.
+
+\textbf{Cara Menggunakan.} Gunakan hook \texttt{useNavigate} dari \texttt{react-router-dom} untuk navigasi programmatis. Gunakan \texttt{useSearchParams} untuk membaca dan menulis URL state, atau pustaka seperti \texttt{nuqs} untuk pengalaman yang lebih dekat dengan \texttt{useState}.
+
+\begin{lstlisting}[language=JavaScript, caption={Navigasi programmatis dan URL state}]
+import { useNavigate, useSearchParams } from 'react-router-dom';
+
+export default function ProductDashboard() {
+  const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const q = searchParams.get('q') || '';
+
+  const handleLogout = () => {
+    // logout logic
+    navigate('/login');
+  };
+
+  return (
+    <div>
+      <input
+        value={q}
+        onChange={(e) => setSearchParams({ q: e.target.value })}
+        placeholder="Cari produk..."
+      />
+      <button onClick={handleLogout}>Keluar</button>
+    </div>
+  );
+}
+\end{lstlisting}
+
+\subsection{[F] Dynamic Routing (\texttt{useParams})}
+
+\begin{jawab}[Inti Konsep.]
+Dynamic routing memungkinkan satu rute melayani banyak URL yang nilainya berubah-ubah, misalnya \texttt{/user/:id}. Hook \texttt{useParams} digunakan komponen untuk membaca nilai parameter tersebut dari URL.
+\end{jawab}
+
+\textbf{Definisi.} Dynamic routing adalah konfigurasi rute dengan segmen variabel yang ditandai titik dua, seperti \texttt{/user/:id}. \texttt{useParams} adalah Hook \texttt{react-router-dom} yang mengembalikan objek berisi nilai segmen dinamis dari URL yang aktif.
+
+\textbf{Kegunaan.} Pola ini mencegah duplikasi rute untuk ribuan entitas dan memudahkan pengambilan data spesifik berdasarkan identifier unik, seperti ID pengguna, produk, atau artikel.
+
+\textbf{Cara Menggunakan.} Tetapkan parameter di atribut \texttt{path} rute, misalnya \texttt{path="/user/:id"}\allowbreak, lalu di komponen target panggil \texttt{useParams()} dan destrukturisasi nama parameter sesuai rute.
+
+\begin{lstlisting}[language=TypeScript, caption={Dynamic routing dengan \texttt{useParams}}]
+import { BrowserRouter as Router, Routes, Route, useParams } from 'react-router-dom';
+
+type UserParams = { id: string };
+
+function UserDetail() {
+  const { id } = useParams<UserParams>();
+  return <h2>Detail User ID: {id}</h2>;
+}
+
+export default function App() {
+  return (
+    <Router>
+      <Routes>
+        <Route path="/user/:id" element={<UserDetail />} />
+      </Routes>
+    </Router>
+  );
+}
+\end{lstlisting}
+
+\subsection{[F] Nested Routes \& Layouts (\texttt{<Outlet>})}
+
+\begin{jawab}[Inti Konsep.]
+\textit{Nested routes} memungkinkan rute-rute dibuat bersarang sehingga satu komponen layout induk dapat membungkus beberapa halaman anak. \texttt{<Outlet>} adalah placeholder di dalam layout tempat komponen anak dirender.
+\end{jawab}
+
+\textbf{Definisi.} Nested routes adalah pola di mana rute anak ditempatkan di dalam rute induk, mencerminkan hierarki UI. \texttt{<Outlet />} adalah komponen bawaan React Router yang menentukan lokasi render konten rute anak di dalam komponen layout induk.
+
+\textbf{Kegunaan.} Pola ini sangat cocok untuk membangun UI konsisten seperti dashboard dengan sidebar, header, atau footer bersama. Dengan demikian, kode layout tidak perlu ditulis ulang di setiap halaman dan komponen anak hanya mengisi bagian konten.
+
+\textbf{Cara Menggunakan.} Buat komponen layout yang menyisipkan \texttt{<Outlet />}, lalu definisikan rute induk dengan \texttt{element=\{<Layout />\}} dan rute anak di dalamnya. Gunakan atribut \texttt{index} untuk menentukan tampilan default rute induk.
+
+\begin{lstlisting}[language=JavaScript, caption={Nested routes dan layout dengan Outlet}]
+import { BrowserRouter as Router, Routes, Route, Outlet, Link } from 'react-router-dom';
+
+function DashboardLayout() {
+  return (
+    <div style={{ display: 'flex' }}>
+      <aside style={{ width: '200px', background: '#eee' }}>
+        <h3>Menu</h3>
+        <nav>
+          <Link to="/dashboard">Ringkasan</Link>
+          <Link to="/dashboard/settings">Pengaturan</Link>
+        </nav>
+      </aside>
+      <main style={{ padding: '20px' }}>
+        <Outlet />
+      </main>
+    </div>
+  );
+}
+
+const Overview = () => <h2>Ringkasan</h2>;
+const Settings = () => <h2>Pengaturan</h2>;
+
+export default function App() {
+  return (
+    <Router>
+      <Routes>
+        <Route path="/dashboard" element={<DashboardLayout />}>
+          <Route index element={<Overview />} />
+          <Route path="settings" element={<Settings />} />
+        </Route>
+      </Routes>
+    </Router>
+  );
+}
+\end{lstlisting}
+
+\textbf{Penjelasan Kode.} \texttt{DashboardLayout} selalu dirender untuk URL \texttt{/dashboard}. Sidebar tetap ada, sementara \texttt{<Outlet />} diisi oleh \texttt{Overview} pada \texttt{/dashboard} dan \texttt{Settings} pada \texttt{/dashboard/settings}. Rute \texttt{index} menandakan halaman default ketika tidak ada sub-path.
+
+\textbf{Sintaks/Template.} Layout: \texttt{<main><Outlet /></main>}. Rute:
+\begin{lstlisting}[language=JavaScript, numbers=none, frame=none]
+<Route path="/base" element={<Layout />}>
+  <Route index element={<Default />} />
+  <Route path="sub" element={<Sub />} />
+</Route>
+\end{lstlisting}
+
+\subsection{[F] Context API untuk State Sederhana}
+
+\begin{jawab}[Inti Konsep.]
+Context API adalah fitur bawaan React untuk mendistribusikan data global ke seluruh pohon komponen tanpa prop drilling. Context terdiri dari Provider yang menyediakan nilai dan konsumen yang membaca nilai tersebut.
+\end{jawab}
+
+\textbf{Definisi.} Context API terdiri dari objek konteks yang dibuat dengan \texttt{createContext}, komponen \texttt{Provider} yang menyuplai nilai melalui prop \texttt{value}, serta hook \texttt{useContext} yang membaca nilai terdekat di atas komponen.
+
+\textbf{Kegunaan.} Sangat berguna untuk data global yang jarang berubah, seperti tema, bahasa, atau status autentikasi. Context API tanpa biaya bundle tambahan dan cukup untuk aplikasi kecil hingga menengah. Hindari untuk data yang sangat sering berubah karena dapat memicu re-render pada banyak konsumen.
+
+\textbf{Cara Menggunakan.} Buat konteks, buat komponen Provider yang mengelola state, bungkus aplikasi dengan Provider, lalu panggil \texttt{useContext(NamaContext)} di komponen yang membutuhkan data.
+
+\begin{lstlisting}[language=TypeScript, caption={Context API untuk tema}]
+import { createContext, useContext, useState, useMemo } from 'react';
+
+type Theme = 'light' | 'dark';
+type ThemeContextType = { theme: Theme; toggleTheme: () => void };
+
+const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
+
+export function ThemeProvider({ children }: { children: React.ReactNode }) {
+  const [theme, setTheme] = useState<Theme>('light');
+  const toggleTheme = () => setTheme(t => t === 'light' ? 'dark' : 'light');
+  const value = useMemo(() => ({ theme, toggleTheme }), [theme]);
+
+  return (
+    <ThemeContext.Provider value={value}>
+      {children}
+    </ThemeContext.Provider>
+  );
+}
+
+export function useTheme() {
+  const ctx = useContext(ThemeContext);
+  if (!ctx) throw new Error('useTheme harus di dalam ThemeProvider');
+  return ctx;
+}
+\end{lstlisting}
+
+\textbf{Penjelasan Kode.} \texttt{createContext} membuat wadah kosong. \texttt{ThemeProvider} mengelola state tema dan membungkus anak dengan \texttt{Provider}. \texttt{useTheme} adalah custom hook yang membaca konteks dan memberikan pesan error jika digunakan di luar Provider. \texttt{useMemo} menstabilkan objek \texttt{value} agar tidak memicu re-render konsumen yang tidak perlu.
+
+\textbf{Sintaks/Template.}
+\begin{lstlisting}[language=TypeScript, numbers=none, frame=none]
+const Ctx = createContext<T | undefined>(undefined);
+<Ctx.Provider value={value}>{children}</Ctx.Provider>
+const x = useContext(Ctx);
+// React 19: <Ctx value={value}>{children}</Ctx>
+\end{lstlisting}
+
+\subsection{[T] State Lokal Kompleks (\texttt{useReducer})}
+
+\texttt{useReducer} adalah Hook alternatif \texttt{useState} untuk mengelola state lokal yang kompleks. State diperbarui melalui fungsi \texttt{reducer} yang menerima state dan action, lalu mengembalikan state baru secara immutable. Pola ini cocok digunakan ketika state memiliki banyak sub-nilai yang saling terkait atau logika pembaruan yang rumit.
+
+\subsection{[F] Server State Management (TanStack Query / SWR)}
+
+\begin{jawab}[Inti Konsep.]
+Server state management menangani data yang berasal dari server: asinkron, dapat usang, dan bersumber kebenarannya di backend. Pustaka seperti TanStack Query dan SWR mengelola caching, refetching, dan mutasi secara otomatis.
+\end{jawab}
+
+\textbf{Definisi.} Server state adalah data yang dimiliki server sebagai satu-satunya sumber kebenaran dan diakses melalui API. TanStack Query dan SWR menyediakan abstraction berupa hook yang mengelola siklus hidup data: loading, error, caching, refetching, dan invalidasi.
+
+\textbf{Kegunaan.} Pustaka ini menghindari penulisan ulang logika cache, staleness, retry, dan deduplikasi. Mereka juga mendukung sinkronisasi latar belakang, optimistic updates, serta pemisahan yang jelas antara UI state dan server state.
+
+\textbf{Cara Menggunakan.} Pasang \texttt{QueryClientProvider}, baca data dengan \texttt{useQuery} menggunakan \texttt{queryKey} dan \texttt{queryFn}, lalu ubah data dengan \texttt{useMutation}. Setelah mutasi sukses, panggil \texttt{queryClient.invalidateQueries} agar cache diperbarui.
+
+\begin{lstlisting}[language=TypeScript, caption={Fetching dan mutasi dengan TanStack Query}]
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+
+async function fetchUsers() {
+  const res = await fetch('/api/users');
+  if (!res.ok) throw new Error('Gagal memuat');
+  return res.json();
+}
+
+async function createUser(user: { name: string }) {
+  const res = await fetch('/api/users', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(user),
+  });
+  return res.json();
+}
+
+export default function UserList() {
+  const queryClient = useQueryClient();
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ['users'],
+    queryFn: fetchUsers,
+  });
+
+  const mutation = useMutation({
+    mutationFn: createUser,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['users'] }),
+  });
+
+  if (isLoading) return <p>Memuat...</p>;
+  if (isError) return <p>Terjadi kesalahan</p>;
+
+  return (
+    <div>
+      <ul>{data.map((u: any) => <li key={u.id}>{u.name}</li>)}</ul>
+      <button onClick={() => mutation.mutate({ name: 'Baru' })}>
+        Tambah Pengguna
+      </button>
+    </div>
+  );
+}
+\end{lstlisting}
+
+\textbf{Penjelasan Kode.} \texttt{useQuery} menangani pengambilan data dan statusnya. \texttt{queryKey} berperan sebagai indeks cache. \texttt{useMutation} menangani penulisan data. \texttt{invalidateQueries} memberi tahu pustaka bahwa data \texttt{users} sudah usang sehingga perlu di-fetch ulang.
+
+\textbf{Sintaks/Template.}
+\begin{lstlisting}[language=JavaScript, numbers=none, frame=none]
+const { data, isLoading } = useQuery({
+  queryKey: ['key'],
+  queryFn: fn,
+});
+
+const m = useMutation({
+  mutationFn: fn,
+  onSuccess: () => invalidateQueries(...),
+});
+m.mutate(data);
+\end{lstlisting}
+
+\subsection{[F] Global State Ringan (Zustand)}
+
+\begin{jawab}[Inti Konsep.]
+Zustand adalah pustaka state management global yang sangat ringan dan berbasis hook. Store dibuat di luar komponen React, tidak memerlukan Provider, dan komponen hanya subscribe pada bagian state yang mereka butuhkan.
+\end{jawab}
+
+\textbf{Definisi.} Zustand menyediakan fungsi \texttt{create} untuk membuat store berisi state dan aksi. Store tersebut menghasilkan custom hook yang dapat dipanggil di komponen mana pun dengan selector, sehingga tidak ada prop drilling dan tidak perlu pembungkus Provider.
+
+\textbf{Kegunaan.} Sangat cocok untuk state global yang sering diakses banyak komponen, seperti keranjang belanja, tema, atau status login. Bundle kecil, minim boilerplate, dan mendukung selective subscription untuk mencegah re-render tidak perlu.
+
+\textbf{Cara Menggunakan.} Impor \texttt{create}, definisikan state awal dan aksi di dalam fungsi \texttt{set}, lalu panggil \texttt{useStore(selector)} dari komponen.
+
+\begin{lstlisting}[language=JavaScript, caption={Global store dengan Zustand}]
+import { create } from 'zustand';
+
+const useStore = create((set) => ({
+  bears: 0,
+  increasePopulation: () => set((state) => ({ bears: state.bears + 1 })),
+  removeAllBears: () => set({ bears: 0 }),
+}));
+
+function BearCounter() {
+  const bears = useStore((state) => state.bears);
+  return <h1>Terdapat {bears} beruang</h1>;
+}
+
+function Controls() {
+  const increase = useStore((state) => state.increasePopulation);
+  return <button onClick={increase}>Tambah Beruang</button>;
+}
+\end{lstlisting}
+
+\textbf{Penjelasan Kode.} \texttt{create} membuat store dan hook \texttt{useStore}. Parameter \texttt{set} digunakan untuk memperbarui state. Dengan selector \texttt{(state) => state.bears}, komponen hanya re-render ketika \texttt{bears} berubah.
+
+\textbf{Sintaks/Template.}
+\begin{lstlisting}[language=JavaScript, numbers=none, frame=none]
+const useStore = create((set) => ({
+  state: ...,
+  action: () => set(...),
+}));
+
+const value = useStore((state) => state.value);
+// TypeScript: create<Tipe>((set) => (...))
+\end{lstlisting}
+
+\subsection{[F] Autentikasi \& Protected Routes}
+
+\begin{jawab}[Inti Konsep.]
+Protected routes membatasi akses halaman tertentu hanya untuk pengguna yang terautentikasi. Pada React Router, hal ini dapat diimplementasikan dengan komponen pembungkus yang memeriksa status login dan mengarahkan pengguna yang tidak sah ke halaman login.
+\end{jawab}
+
+\textbf{Definisi.} Autentikasi adalah proses verifikasi identitas pengguna, biasanya melalui login. Protected route adalah rute yang memeriksa kondisi autentikasi sebelum merender konten; jika gagal, pengguna dialihkan ke rute lain.
+
+\textbf{Kegunaan.} Melindungi data sensitif seperti profil pengguna, dashboard, atau halaman admin. Pendekatan modern juga memvalidasi sesi di sisi server melalui loader sebelum data rahasia dikirim ke klien.
+
+\textbf{Cara Menggunakan.} Buat custom hook \texttt{useAuth} atau Context yang menyediakan status pengguna. Buat komponen \texttt{ProtectedRoute} yang mengembalikan \texttt{<Navigate to="/login" />} jika belum login, atau \texttt{<Outlet />} jika sudah login.
+
+\begin{lstlisting}[language=JavaScript, caption={Protected route sederhana}]
+import { Navigate, Outlet } from 'react-router-dom';
+import { useAuth } from './hooks/useAuth';
+
+export default function ProtectedRoute() {
+  const { user } = useAuth();
+
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return <Outlet />;
+}
+
+// Penggunaan dalam Routes
+<Routes>
+  <Route path="/login" element={<Login />} />
+  <Route element={<ProtectedRoute />}>
+    <Route path="/dashboard" element={<Dashboard />} />
+    <Route path="/profile" element={<Profile />} />
+  </Route>
+</Routes>
+\end{lstlisting}
+
+\subsection{[T] Data Loading \& Actions (React Router v7 / Data Mode)}
+
+Data mode di React Router v7 memisahkan pengambilan dan pengubahan data dari siklus render komponen melalui \texttt{loader} dan \texttt{action}. Pendekatan ini memungkinkan data di-\textit{fetch} lebih awal sebelum komponen dirender dan mutasi ditangani secara deklaratif melalui komponen \texttt{<Form>}.
+
+\subsection{[T] State Management Enterprise (Redux Toolkit)}
+
+Redux Toolkit (RTK) menyederhanakan Redux klasik dengan API minimalis, penyusunan slice terstruktur, dan middleware bawaan untuk aplikasi berskala besar. RTK menyediakan \texttt{createSlice} untuk membuat reducer dan action sekaligus, serta \texttt{configureStore} untuk membuat store dengan konfigurasi default yang direkomendasikan.
+
+\subsection{[T] Atomic State Management (Jotai / Recoil)}
+
+Atomic state management memecah state global menjadi unit-unit kecil yang disebut atom, yang dapat dibaca dan diperbarui secara independen oleh komponen. Jotai dan Recoil menawarkan pendekatan ini dengan API hook yang ringan, sehingga cocok untuk aplikasi dengan banyak state terisolasi namun tetap konsisten.
+
+\subsection{[T] Form \& Action State (React 19 Hooks)}
+
+React 19 memperkenalkan \texttt{useActionState} dan \texttt{useFormStatus} untuk menangani state form dan aksi server secara deklaratif. \texttt{useActionState} membungkus fungsi aksi dan menyediakan state hasil serta flag \texttt{pending}, sedangkan \texttt{useFormStatus} memberikan informasi status pengiriman form dari komponen di dalam \texttt{<form>}.
+
+\subsection{[T] Optimistic Updates (React 19 \texttt{useOptimistic})}
+
+\texttt{useOptimistic} memperbarui UI secara instan sebelum mutasi ke server selesai, lalu menyesuaikan kembali dengan respons server jika terjadi kegagalan. Hook ini meningkatkan \textit{perceived performance} pada operasi seperti menambah item atau menyukai konten.

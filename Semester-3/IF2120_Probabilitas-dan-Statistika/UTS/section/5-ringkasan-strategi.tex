@@ -1,0 +1,125 @@
+
+\section{Ringkasan Strategi UTS}
+
+\subsection{Peta Memilih Rumus}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{|L{0.28\textwidth}|L{0.30\textwidth}|X|}
+\hline
+\textbf{Kalimat Soal} & \textbf{Rumus/Konsep} & \textbf{Tindakan Cepat} \\
+\hline
+``Semua kemungkinan'' & Ruang sampel $S$ & Daftar outcome atau pakai pencacahan. \\
+\hline
+``Tepat kejadian $A$'' & $P(A)$ & Jika sama mungkin, hitung $n/N$. Jika tidak, jumlahkan bobot titik sampel. \\
+\hline
+``$A$ atau $B$'' & $P(A\cup B)$ & Pakai $P(A)+P(B)-P(A\cap B)$. Jika saling lepas, irisan nol. \\
+\hline
+``Minimal satu'' & Komplemen & Biasanya hitung $1-P(\text{tidak ada})$. \\
+\hline
+``Diketahui $A$'' & $P(B\mid A)$ & Jadikan $A$ denominator: $P(A\cap B)/P(A)$. \\
+\hline
+``$A$ dan $B$ berurutan'' & Aturan perkalian & Pakai $P(A)P(B\mid A)$; update peluang jika tanpa pengembalian. \\
+\hline
+``Independen'' & $P(A\cap B)=P(A)P(B)$ & Jangan update peluang antar tahap. \\
+\hline
+``Berasal dari mesin/penyebab mana setelah evidence'' & Bayes & Numerator penyebab itu; denominator total probability evidence. \\
+\hline
+``Jumlah/cacah'' & PMF diskrit & Buat tabel $x$ dan $f(x)$; jumlah untuk peluang. \\
+\hline
+``Ukuran kontinu'' & PDF kontinu & Integralkan $f(x)$ pada interval. \\
+\hline
+``Paling banyak/tidak lebih dari'' & CDF $F(x)$ & Pakai $F(x)=P(X\le x)$ dan selisih CDF. \\
+\hline
+``Dua variabel sekaligus'' & Distribusi gabungan & Diskrit: jumlahkan sel. Kontinu: integral ganda pada daerah. \\
+\hline
+``Distribusi X saja dari gabungan'' & Marginal $g(x)$ & Jumlahkan/integralkan terhadap $y$. \\
+\hline
+``Diberikan $Y=y$'' & Conditional distribution $f(x\mid y)$ & Bagi gabungan dengan marginal $h(y)$. \\
+\hline
+``Apakah $X,Y$ independen'' & $f(x,y)=g(x)h(y)$ & Cek seluruh domain; satu counterexample cukup untuk tidak independen. \\
+\hline
+``Rataan/expected value'' & $E(X)$ atau $E[g(X)]$ & Kalikan setiap nilai fungsi dengan peluang/densitas, lalu jumlahkan atau integralkan. \\
+\hline
+``Variansi/simpangan baku'' & $E(X^2)-[E(X)]^2$ & Hitung $E(X)$ dan $E(X^2)$; akar variansi hanya jika diminta simpangan baku. \\
+\hline
+``Bergerak bersama'' & $\operatorname{Cov}(X,Y)$ & Hitung $E(XY)-E(X)E(Y)$; tanda menunjukkan arah asosiasi linear. \\
+\hline
+``Korelasi'' & $\rho_{XY}$ & Bagi kovariansi dengan $\sigma_X\sigma_Y$; hasil harus berada pada $[-1,1]$. \\
+\hline
+``Kombinasi linear'' & Linearitas dan variansi gabungan & Pada rataan, koefisien tetap linear; pada variansi, kuadratkan koefisien dan sertakan kovariansi. \\
+\hline
+``Distribusi tidak diketahui'' & Teorema Chebyshev & Ubah jarak dari rataan menjadi $k$ simpangan baku, lalu gunakan batas $1/k^2$. \\
+\hline
+\end{tabularx}
+\caption{Peta cepat pemilihan konsep dan rumus}
+\end{table}
+
+\subsection{Urutan Menjawab Soal Hitungan}
+
+\begin{enumerate}
+    \item \textbf{Tulis definisi kejadian/variabel random.} Jangan mulai dari angka mentah.
+    \item \textbf{Identifikasi tipe:} diskrit atau kontinu; satu variabel atau gabungan; peluang, rataan, penyebaran, atau batas.
+    \item \textbf{Tentukan ruang sampel atau domain.} Banyak kesalahan terjadi karena domain salah.
+    \item \textbf{Pilih operasi:} jumlah, integral, komplemen, total probability, Bayes, ekspektasi, atau Chebyshev.
+    \item \textbf{Cek hasil masuk akal:} peluang berada pada $[0,1]$; total PMF/PDF sama dengan 1; variansi nonnegatif; korelasi berada pada $[-1,1]$; batas Chebyshev bukan peluang eksak.
+\end{enumerate}
+
+\subsection{Latihan Kilat Campuran}
+
+\begin{jawab}[Latihan 1: Bayes diagnosis]
+Penyakit memiliki prevalensi $P(D)=0{,}05$. Tes positif jika sakit dengan peluang $P(+\mid D)=0{,}90$, dan false positive $P(+\mid D^c)=0{,}10$. Peluang benar sakit jika tes positif:
+\[
+P(D\mid +)=\frac{0{,}05(0{,}90)}{0{,}05(0{,}90)+0{,}95(0{,}10)}=\frac{0{,}045}{0{,}140}=0{,}3214.
+\]
+Interpretasi: meskipun sensitivitas tinggi, prevalensi rendah membuat posterior hanya sekitar 32,14\%.
+\end{jawab}
+
+\begin{jawab}[Latihan 2: PMF dan CDF]
+Sebuah kotak memiliki 4 baik dan 2 cacat. Diambil 2 tanpa pengembalian. $X=$ banyak cacat. Maka
+\[
+f(0)=\frac{\binom{2}{0}\binom{4}{2}}{\binom{6}{2}}=\frac{6}{15},\quad
+f(1)=\frac{\binom{2}{1}\binom{4}{1}}{\binom{6}{2}}=\frac{8}{15},\quad
+f(2)=\frac{1}{15}.
+\]
+Peluang minimal satu cacat:
+\[
+P(X\ge1)=1-f(0)=\frac{9}{15}=\frac35.
+\]
+\end{jawab}
+
+\begin{jawab}[Latihan 3: PDF kontinu]
+Misal $f(x)=2x$ untuk $0<x<1$. Cek valid:
+\[
+\int_0^1 2x\,dx=1.
+\]
+Peluang $0{,}25<X<0{,}75$:
+\[
+\int_{1/4}^{3/4}2x\,dx=\left[x^2\right]_{1/4}^{3/4}=\frac{9}{16}-\frac{1}{16}=\frac12.
+\]
+\end{jawab}
+
+\begin{jawab}[Latihan 4: gabungan dan marginal]
+Misal PMF gabungan diberikan oleh tabel:
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+$f(x,y)$ & $x=0$ & $x=1$ \\
+\hline
+$y=0$ & $0{,}2$ & $0{,}3$ \\
+\hline
+$y=1$ & $0{,}1$ & $0{,}4$ \\
+\hline
+\end{tabular}
+\end{center}
+Marginal $g(0)=0{,}2+0{,}1=0{,}3$, $g(1)=0{,}7$, $h(0)=0{,}5$, $h(1)=0{,}5$. Peluang $X=1$ diberikan $Y=0$:
+\[
+f(1\mid0)=\frac{f(1,0)}{h(0)}=\frac{0{,}3}{0{,}5}=0{,}6.
+\]
+Cek independensi pada $(0,0)$: $g(0)h(0)=0{,}15\ne f(0,0)=0{,}2$, jadi tidak independen.
+\end{jawab}
+
+\subsection{Tidak Ada Tabel Nilai Khusus}
+
+Pada cakupan Bab 2--4 ini tidak diperlukan tabel normal, $t$, $\chi^2$, atau tabel lookup lain. Peluang dihitung dari aturan probabilitas, penjumlahan PMF, integral PDF, atau CDF. Rataan, variansi, kovariansi, korelasi, kombinasi linear, dan batas Chebyshev dihitung langsung dari rumus serta distribusi yang diberikan.

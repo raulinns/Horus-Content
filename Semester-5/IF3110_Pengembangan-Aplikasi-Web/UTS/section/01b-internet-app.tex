@@ -1,0 +1,201 @@
+% Material ID: 01b
+% Modular section; source mapping in OUTLINE_TRACEABILITY.md.
+
+\section{Internet App}
+
+\subsection{Konsep Internet App dan Web App}
+
+\subsubsection{Internet App}
+Internet application adalah aplikasi yang komponennya tersebar secara geografis dan
+menggunakan Internet sebagai sarana komunikasi. Dua kata kunci dari definisi ini ialah
+\textbf{distributed system} dan komunikasi melalui Internet. Client dan server tidak
+harus berada pada mesin atau jaringan yang sama; karena itu delay, kegagalan jaringan,
+dan konkurensi menjadi bagian dari masalah aplikasi.
+
+\begin{cmt}
+\textbf{Definisi.} Aplikasi terdistribusi yang berkomunikasi melalui Internet
+menggunakan protokol yang disepakati antara komponen-komponennya.
+\end{cmt}
+
+\subsubsection{Internet-Based dan Web-Based Application}
+Internet-based application dapat memakai protokol aplikasi Internet yang sudah ada atau
+mendefinisikan protokol sendiri. Aplikasi server dapat berkomunikasi langsung dengan
+client dan dapat berjalan sebagai aplikasi mandiri atau menjadi komponen aplikasi lain.
+Web-based application adalah kasus yang lebih khusus: komunikasi client dilakukan melalui
+web server menggunakan HTTP, dan client umumnya berjalan di web browser.
+
+\begin{table}[H]
+\centering\small
+\caption{Perbedaan Internet-based dan Web-based application.}
+\begin{tabular}{P{0.22\textwidth}P{0.34\textwidth}P{0.34\textwidth}}
+\toprule
+ & \textbf{Internet-based} & \textbf{Web-based} \\
+\midrule
+Protokol & Protokol Internet atau protokol khusus & HTTP \\
+Jalur komunikasi & Aplikasi server dapat berkomunikasi langsung dengan client & Client berkomunikasi melalui web server \\
+Client & Standalone atau bagian aplikasi lain & Umumnya web browser \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Karakteristik Aplikasi Terdistribusi}
+
+\begin{description}[style=nextline,leftmargin=2.7cm,labelindent=0cm]
+  \item[Concurrency] Sistem menangani banyak pekerjaan secara bersamaan, misalnya
+  menerima request dari banyak client sambil mengirim data dan memproses pekerjaan lain.
+  \item[Sinkronisasi] Aktivitas dan waktu perlu dikoordinasikan. Tanpa koordinasi,
+  urutan pesan atau akses bersama dapat menghasilkan state yang tidak konsisten.
+  \item[Exception handling] Kegagalan saat melayani satu pengguna harus diisolasi agar
+  tidak menghentikan layanan bagi pengguna lain.
+\end{description}
+
+\subsection{Distributed System dan Client--Server}
+
+\subsubsection{Kelas Distributed System}
+Pada model \textbf{client--server}, client meminta layanan dan server menyediakan
+layanan. Tanggung jawab berbeda membuat komponen dapat dikembangkan serta diskalakan
+secara terpisah, tetapi komunikasi jaringan menambah delay dan kemungkinan gagal.
+
+Pada model \textbf{peer-to-peer}, setiap komponen berada pada tingkat yang setara dan
+dapat sekaligus meminta serta menyediakan layanan. Peran client dan server tidak melekat
+pada satu jenis mesin.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=1.4cm,
+  box/.style={draw,rounded corners,align=center,minimum width=2.8cm,minimum height=0.8cm},
+  arrow/.style={->,thick,>=stealth}
+]
+  \node[box,fill=blue!8] (c1) {Client 1};
+  \node[box,fill=blue!8,below=of c1] (c2) {Client 2};
+  \node[box,fill=green!10,right=2.1cm of c1, yshift=-0.65cm] (s) {Server};
+  \draw[arrow] (c1) -- node[above,font=\scriptsize]{request} (s);
+  \draw[arrow] (c2) -- node[below,font=\scriptsize]{request} (s);
+  \node[box,fill=orange!12,right=4.0cm of c2] (p1) {Peer 1};
+  \node[box,fill=orange!12,above=of p1] (p2) {Peer 2};
+  \draw[arrow,<->] (p1) -- node[right,font=\scriptsize]{request/service} (p2);
+\end{tikzpicture}
+\caption{Client--server memusatkan penyedia layanan; peer-to-peer membagi kedua peran.}
+\end{figure}
+
+\subsubsection{Stateless dan Stateful Client--Server}
+Pada sistem \textbf{stateless}, setiap interaksi berdiri sendiri. Client dan server tidak
+menyimpan status interaksi sebelumnya sebagai prasyarat pesan berikutnya; informasi yang
+diperlukan harus dikirim kembali pada request. Keuntungannya, request lebih mudah
+dialihkan ke server mana pun, tetapi aplikasi perlu membawa atau mencari konteks.
+
+Pada sistem \textbf{stateful}, informasi interaksi disimpan. Pesan berikutnya dapat
+merujuk konteks yang sudah ada sehingga tidak semua informasi perlu dikirim ulang.
+Konsekuensinya, penyimpanan state, sinkronisasi, kegagalan, dan pemilihan server menjadi
+lebih rumit. HTTP sendiri bersifat stateless; session dan cookie adalah mekanisme aplikasi
+untuk membangun state di atas transaksi HTTP.
+
+\subsubsection{RPC dan N-Tier}
+\textbf{Remote Procedure Call (RPC)} menyajikan komunikasi client--server seolah-olah
+client memanggil prosedur pada mesin lokal, padahal pemanggilan dikirim melalui jaringan.
+Abstraksi ini mengurangi detail pesan bagi pemanggil, tetapi latency dan kegagalan jaringan
+tetap ada.
+
+Pada arsitektur \textbf{N-tier}, server logis dipecah menjadi beberapa tier. Pembagian
+klasik pada materi adalah presentation tier, business tier, dan database tier. Pemisahan
+ini mengisolasi tanggung jawab, tetapi menambah hop komunikasi dan kebutuhan kontrak
+antartier.
+
+\subsection{Protokol Komunikasi dan Web Stack}
+
+\subsubsection{Application Protocol dan Transport Protocol}
+Protokol adalah kumpulan aturan yang disepakati komponen komunikasi. \textbf{Application
+protocol} menentukan format, sintaks, serta urutan pesan yang dipahami aplikasi, misalnya
+HTTP untuk web, DNS untuk penamaan, SMTP untuk pengiriman email, dan FTP untuk transfer
+file. \textbf{Transport protocol} memecah pesan menjadi paket, mengirimkannya melalui
+jaringan, lalu membantu menyusun kembali pesan di tujuan. TCP bersifat connection-oriented,
+sedangkan UDP bersifat datagram-oriented.
+
+Web programming biasanya memakai HTTP sebagai application protocol dan HTML atau XML
+sebagai format pesan. Jika aplikasi membutuhkan kontrol lebih langsung atas transport atau
+network protocol, komunikasi dapat menggunakan TCP/UDP tanpa abstraksi web biasa. Mode
+komunikasi yang dicantumkan materi adalah unicast, multicast, dan broadcast.
+
+\subsubsection{Komponen Teknologi Web}
+\begin{description}[style=nextline,leftmargin=3.1cm,labelindent=0cm]
+  \item[Web client] Software pada komputer pengguna yang menavigasi web dan merender
+  halaman, contohnya Chrome, Firefox, Safari, dan browser berbasis teks seperti lynx.
+  \item[Web server] Software pada server yang menyimpan atau menyajikan dokumen web,
+  contohnya Apache, Nginx, IIS, dan Tomcat.
+  \item[URL] Uniform Resource Locator untuk menunjuk resource dan memuat tipe protokol,
+  host, path, serta bagian opsional seperti port dan query.
+  \item[HTTP] Protokol komunikasi standar web.
+  \item[HTML] Markup untuk struktur dokumen web.
+  \item[CSS] Mekanisme untuk menentukan presentasi seperti font, tata letak, dan warna.
+\end{description}
+
+Contoh URL berikut menunjuk path dan query pada host tertentu:
+\begin{lstlisting}[caption={Contoh URL web}]
+http://www.google.com/search?hl=en&q=URL+RFC
+\end{lstlisting}
+
+\subsection{Web Programming dan Arsitektur Aplikasi}
+
+\subsubsection{Lokasi Eksekusi Program}
+\begin{table}[H]
+\centering\small
+\caption{Teknik web programming menurut lokasi eksekusi.}
+\begin{tabular}{P{0.22\textwidth}P{0.31\textwidth}P{0.35\textwidth}}
+\toprule
+\textbf{Teknik} & \textbf{Eksekusi} & \textbf{Hasil utama} \\
+\midrule
+CGI & Program dipanggil web server & Output program dialirkan ke HTTP response. \\
+Server-side scripting & Server mengenali dan menjalankan script & Output disisipkan ke dokumen web sebelum dikirim. \\
+Client-side scripting & Browser menjalankan script & Dokumen diubah atau browser melakukan aksi seperti XHR. \\
+Plug-in & Browser menjalankan program dengan bantuan plugin & Output ditempatkan pada bagian tertentu dokumen. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Web Stack dan Request Context}
+Web stack adalah kumpulan seluruh software untuk mengembangkan dan menjalankan web
+application, bukan sekadar web framework. Lapisan yang disebut materi meliputi operating
+system, web server, bahasa pemrograman frontend/backend, framework frontend/backend, dan
+database server. LAMP, MEAN, dan MERN adalah contoh kombinasi stack.
+
+Browser mengirim request melalui HTTP. \textbf{Request context} adalah informasi yang
+tersedia untuk pemrosesan request, termasuk URL, query string, request headers, request
+body, dan informasi session. Server memakai konteks ini untuk routing, autentikasi,
+validasi, pemrosesan business logic, akses persistent store, lalu membentuk response.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=0.7cm,
+  box/.style={draw,rounded corners,align=center,minimum width=3.1cm,minimum height=0.72cm},
+  arrow/.style={->,thick,>=stealth}
+]
+  \node[box,fill=blue!8] (b) {Browser};
+  \node[box,fill=green!8,right=of b] (w) {Web server};
+  \node[box,fill=yellow!15,right=of w] (a) {Application logic};
+  \node[box,fill=orange!12,right=of a] (d) {Persistent store};
+  \draw[arrow] (b) -- node[above,font=\scriptsize]{HTTP request} (w);
+  \draw[arrow] (w) -- node[above,font=\scriptsize]{route/context} (a);
+  \draw[arrow] (a) -- node[above,font=\scriptsize]{read/write} (d);
+  \draw[arrow] (d) to[bend right=35] node[below,font=\scriptsize]{data} (a);
+  \draw[arrow] (a) to[bend right=35] node[below,font=\scriptsize]{HTTP response} (b);
+\end{tikzpicture}
+\caption{Alur ringkas request context dari browser menuju pemrosesan aplikasi dan kembali.}
+\end{figure}
+
+\subsubsection{Aspek Umum Web Application}
+Selain alur request, web application perlu menangani autentikasi, otorisasi, session
+management, caching, validation, exception management, logging dan instrumentation,
+navigation, page layout/rendering, internationalization, serta user experience. Daftar ini
+adalah concern lintas aplikasi: detail implementasi dapat berbeda, tetapi kegagalan pada
+salah satunya memengaruhi keamanan, keandalan, atau pengalaman pengguna.
+
+\begin{cmt}
+Inti S1: Internet App adalah aplikasi terdistribusi; Web App adalah Internet App yang
+umumnya memakai HTTP, web server, dan browser. Pahami batas tiap lapisan: application
+protocol mengatur makna pesan, transport protocol mengatur pengiriman paket, dan web stack
+menggabungkan software yang menjalankan seluruh aplikasi.
+\end{cmt}
+
+\clearpage

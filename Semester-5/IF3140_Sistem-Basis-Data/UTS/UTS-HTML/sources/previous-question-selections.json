@@ -1,0 +1,231 @@
+[
+  {
+    "id": "bundel-M1-1",
+    "material": "M1",
+    "exam": "UAS",
+    "year": "2019/2020",
+    "number": "4a",
+    "title": "Distributed dan Parallel Database",
+    "text": "Untuk masing-masing pasangan istilah berikut ini, jelaskan 1 (satu) aspek/sudut pandang yang membedakan keduanya:\na. Distributed vs parallel database system",
+    "crops": [
+      {
+        "page": 25,
+        "box": [
+          0.09,
+          0.317,
+          0.92,
+          0.357
+        ],
+        "path": "figures/bundel/bundel-M1-1-1.png"
+      }
+    ],
+    "analysis": "Soal ini menguji dasar pembedaan arsitektur berdasarkan penyebaran data dan cara sistem bekerja bersama. Ini merupakan pendalaman arsitektur dari UAS; bundel tidak memiliki lima soal UTS tentang komponen pengantar DBMS.",
+    "note": "",
+    "pages": [
+      25
+    ]
+  },
+  {
+    "id": "bundel-M1-2",
+    "material": "M1",
+    "exam": "UAS",
+    "year": "2020/2021",
+    "number": "6a",
+    "title": "Arsitektur untuk Bank Bercabang",
+    "text": "Untuk setiap kasus di bawah ini, berikan saran arsitektur basis data terbaik yang bisa diterapkan, tuliskan alasan mengapa arsitektur tersebut dianggap paling sesuai.\na. Sebuah bank memiliki banyak cabang di berbagai wilayah. Untuk melayani proses transaksi, telah dibangun sistem perbankan yang harus dapat diakses oleh semua cabang. Setiap kantor cabang hanya perlu melihat nasabah dari wilayahnya sendiri, namun kantor pusat perlu memiliki akses untuk melihat keseluruhan data nasabah.",
+    "crops": [
+      {
+        "page": 28,
+        "box": [
+          0.09,
+          0.595,
+          0.92,
+          0.704
+        ],
+        "path": "figures/bundel/bundel-M1-2-1.png"
+      }
+    ],
+    "analysis": "Kebutuhan akses lokal dan akses gabungan menjadi alasan memilih arsitektur. Kasus bank ini muncul kembali pada UAS 2021/2022 no. 1a, sehingga ada bukti pengulangan kasus yang konkret.",
+    "note": "Pendalaman UAS; jangan dihitung sebagai kemunculan soal pengantar pada UTS.",
+    "pages": [
+      28
+    ]
+  },
+  {
+    "id": "bundel-M5-1",
+    "material": "M5",
+    "exam": "UTS",
+    "year": "2017/2018",
+    "number": "3a",
+    "title": "Empat Properti Transaksi",
+    "text": "Jelaskan 4 properti yang harus dipenuhi oleh transaksi. Lengkapi dengan contoh yang memperlihatkan pentingnya keempat properti tersebut.",
+    "crops": [
+      {
+        "page": 5,
+        "box": [
+          0.09,
+          0.758,
+          0.92,
+          0.802
+        ],
+        "path": "figures/bundel/bundel-M5-1-1.png"
+      }
+    ],
+    "analysis": "ACID muncul di ketiga UTS. Gunakan satu kasus utuh lalu jelaskan masalah yang dicegah oleh setiap properti, sehingga contoh tidak sekadar mengulang definisi.",
+    "note": "",
+    "pages": [
+      5
+    ]
+  },
+  {
+    "id": "bundel-M6-1",
+    "material": "M6",
+    "exam": "UTS",
+    "year": "2017/2018",
+    "number": "4b(i–ii)",
+    "title": "Multiple-Granularity Locking",
+    "text": "Sebuah basis data diorganisasi ke dalam bentuk hirarki objek berikut: basis data adalah sebuah objek (D), dan terdiri dari 2 buah file (F1 dan F2), yang masing-masing terdiri dari 1000 page (P1..P1000 dan P1001..P2000). Setiap page terdiri dari 100 record, setiap record diidentifikasi dengan p:I, dengan p adalah id dari page dan I adalah nomorslot record pada page.\nProtokol yang digunakan adalah multiple-granularity locking, dengan locks S,X,IS,IX, dan SIX terhadap basis data, file, page, dan record. Tuliskanlah urutan lock yang harus diperoleh sebuah transaksi yang akan melakukan hal berikut ini (secara terpisah):\ni. Baca records P1200:98 hingga P1205:2.\nii. Baca semua records pada file F1, kemudian lakukan modifikasi terhadap records pada 10 page pertama.",
+    "crops": [
+      {
+        "page": 6,
+        "box": [
+          0.09,
+          0.336,
+          0.92,
+          0.6
+        ],
+        "path": "figures/bundel/bundel-M6-1-1.png"
+      }
+    ],
+    "analysis": "Soal membedakan membaca sebagian rentang record dengan membaca seluruh file sambil menulis sebagian isinya. Telusuri ancestor lebih dahulu dan gunakan SIX ketika hak baca luas digabung niat write di bawah.",
+    "note": "",
+    "pages": [
+      6
+    ]
+  },
+  {
+    "id": "bundel-M6-2",
+    "material": "M6",
+    "exam": "UTS",
+    "year": "2019/2020",
+    "number": "4a",
+    "title": "Automatic Acquisition of Locks",
+    "text": "Tuliskan schedule eksekusi urutan instruksi tersebut jika menggunakan protokol kontrol konkurensi berikut. Schedule harus memuat urutan pemberian lock (jika menggunakan protokol berbasis lock, termasuk jenis lock yang diperoleh – SL atau XL), eksekusi instruksi (R atau W atau C), penanda aborted (jika ada transaksi yang harus di-rollback – RB). Beri penjelasan untuk jawaban Anda.\na. Two phase locking dengan automatic acquisition of locks.",
+    "crops": [
+      {
+        "page": 8,
+        "box": [
+          0.09,
+          0.504,
+          0.92,
+          0.777
+        ],
+        "path": "figures/bundel/bundel-M6-2-1.png"
+      }
+    ],
+    "analysis": "Periksa lock setiap akses dan bedakan instruksi datang dari instruksi berhasil dijalankan. Sebuah transaksi blocked mengantrekan operasi berikutnya, sementara transaksi lain tetap dapat maju.",
+    "note": "Cuplikan memuat urutan R1(B); R2(A); W2(C); R3(C); R3(B); W1(B); C1; R3(A); C3; W2(A); C2 dan aturan antrean/restart lengkap. Timestamp yang tercantum pada konteks berlaku untuk varian yang memerlukannya.",
+    "pages": [
+      8
+    ]
+  },
+  {
+    "id": "bundel-M2-1",
+    "material": "M2",
+    "exam": "UTS",
+    "year": "2017/2018",
+    "number": "1c",
+    "title": "Kapan Indeks Digunakan",
+    "text": "Jelaskan pada situasi apa indeks sebaiknya digunakan dan pada situasi apa sebaiknya tidak digunakan (sebutkan masing-masing 2 situasi)",
+    "crops": [
+      {
+        "page": 3,
+        "box": [
+          0.09,
+          0.823,
+          0.92,
+          0.868
+        ],
+        "path": "figures/bundel/bundel-M2-1-1.png"
+      }
+    ],
+    "analysis": "Ini bentuk soal alasan pemilihan indeks. Jawaban perlu menghubungkan selectivity dan jenis akses dengan manfaat read serta beban maintenance saat write.",
+    "note": "",
+    "pages": [
+      3
+    ]
+  },
+  {
+    "id": "bundel-M2-2",
+    "material": "M2",
+    "exam": "UTS",
+    "year": "2017/2018",
+    "number": "1d",
+    "title": "Desain Indeks E-Commerce",
+    "text": "Perhatikan skema basisdata untuk sebuah sistem e-commerce berikut ini (yang digaris bawah adalah primary key).\nDefinisikan indeks-indeks yang tepat untuk sistem ini (asumsikan tidak ada indeks yang didefinisikan secara otomatis).",
+    "crops": [
+      {
+        "page": 3,
+        "box": [
+          0.09,
+          0.868,
+          0.92,
+          0.911
+        ],
+        "path": "figures/bundel/bundel-M2-2-1.png"
+      },
+      {
+        "page": 4,
+        "box": [
+          0.09,
+          0.088,
+          0.92,
+          0.558
+        ],
+        "path": "figures/bundel/bundel-M2-2-2.png"
+      }
+    ],
+    "analysis": "Soal menguji kemampuan mengubah daftar transaksi menjadi usulan indeks. Jelaskan tabel, kolom, urutan komposit, dan operasi yang akan terbantu.",
+    "note": "Skema dan daftar transaksi lengkap berada pada cuplikan asli. Bundel menulis Customer = (itemid, name, description, price) tetapi foreign key merujuk Item; kejanggalan sumber dipertahankan dan perlu diberi asumsi saat menjawab.",
+    "pages": [
+      3,
+      4
+    ]
+  },
+  {
+    "id": "bundel-M1-3",
+    "material": "M1",
+    "exam": "UAS",
+    "year": "2020/2021",
+    "number": "6b",
+    "title": "Arsitektur untuk Komputasi Saintifik",
+    "text": "Untuk setiap kasus di bawah ini, berikan saran arsitektur basis data terbaik yang bisa diterapkan, tuliskan alasan mengapa arsitektur tersebut dianggap paling sesuai.\nb. Sebagai upaya mitigasi terhadap ancaman gempa bumi, perlu dibuat pemodelan untuk prediksi gempa. Pemodelan ini menggunakan perhitungan data analisis saintifik yang sangat besar sehingga dalam pemrosesannya dibutuhkan kekuatan komputasi yang besar selain digunakan untuk menyimpan data dalam jumlah besar.",
+    "crops": [
+      {
+        "page": 28,
+        "box": [
+          0.09,
+          0.595,
+          0.92,
+          0.634
+        ],
+        "path": "figures/bundel/bundel-M1-3-1.png"
+      },
+      {
+        "page": 28,
+        "box": [
+          0.09,
+          0.703,
+          0.92,
+          0.776
+        ],
+        "path": "figures/bundel/bundel-M1-3-2.png"
+      }
+    ],
+    "analysis": "Soal meminta hubungan antara kebutuhan komputasi besar dan arsitektur yang dipilih. Kasus yang sama muncul kembali pada UAS 2021/2022 no. 1b.",
+    "note": "Pendalaman UAS. Data dan instruksi kasus a tidak diperlukan untuk menjawab kasus b.",
+    "pages": [
+      28
+    ]
+  }
+]
