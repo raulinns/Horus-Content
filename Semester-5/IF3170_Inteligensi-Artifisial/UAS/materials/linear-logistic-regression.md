@@ -61,6 +61,8 @@ $$
 
 MAE dan MSE yang lebih kecil menandakan prediksi lebih dekat ke nilai sebenarnya, sedangkan $R^2$ yang lebih dekat ke 1 menandakan model menjelaskan lebih banyak variasi data.
 
+Metrik evaluasi perlu dibedakan dari metode estimasi. SSE, MAE, MSE, dan $R^2$ adalah angka untuk mengukur hasil regression. Sebaliknya, least squares adalah metode untuk mencari parameter dengan meminimalkan SSE, sehingga least squares bukan metrik.
+
 ## Dari regression ke klasifikasi
 
 Regression juga dapat dipakai untuk klasifikasi. Pada contoh slide, dataset 200 siswa memiliki target `hon` (1 bila siswa masuk kelas honors, 0 bila tidak). Model linear memprediksi nilai pada sumbu $Y$, lalu aturannya: bila nilai prediksi lebih dari 0,5, siswa diprediksi masuk honors, selain itu tidak. Model semacam ini disebut linear model, linear discriminant function, atau linear classifier.
@@ -98,6 +100,8 @@ Logistic regression adalah linear model, melakukan binary classification, dan me
 
 > [!warning] Miskonsepsi umum
 > Logistic regression bukan regression untuk memprediksi angka bebas. Walaupun namanya regression, tugasnya adalah klasifikasi biner, dan keluarannya baru menjadi label setelah dibandingkan dengan ambang 0,5.
+
+Model yang disimpan setelah training adalah vektor bobot $b$ dari discriminant function $b^{T}x$. Probabilitas $p$ dan label bukan bagian model, karena keduanya dihitung ulang untuk setiap input.
 
 ## Training dengan Stochastic Gradient Ascent
 

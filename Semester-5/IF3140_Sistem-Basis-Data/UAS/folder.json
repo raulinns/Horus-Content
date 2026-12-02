@@ -2,11 +2,15 @@
   "version": 1,
   "order": {
     "materials": [
-      "pengantar",
+      "guide",
       "timestamp-validation",
       "multiversion-snapshot",
       "recovery-system",
-      "database-security"
+      "database-security",
+      "laboratory",
+      "question-map",
+      "gallery",
+      "sources"
     ],
     "demos": [
       "timestamp-ordering",

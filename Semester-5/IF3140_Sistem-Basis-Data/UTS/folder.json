@@ -2,11 +2,17 @@
   "version": 1,
   "order": {
     "materials": [
+      "guide",
+      "pengantar",
       "storage-indeks",
       "performance-tuning",
       "query-sql",
       "transaksi",
-      "concurrency"
+      "concurrency",
+      "laboratory",
+      "question-map",
+      "gallery",
+      "sources"
     ],
     "demos": [
       "bplus-tree",

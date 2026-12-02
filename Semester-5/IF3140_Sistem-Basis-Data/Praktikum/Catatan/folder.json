@@ -1,10 +1,11 @@
 {
   "id": "if3140-sistem-basis-data-praktikum",
   "name": "IF3140 Sistem Basis Data - Praktikum",
-  "version": 4,
+  "version": 5,
   "noteIdPrefix": "sbdp",
   "order": {
     "materials": [
+      "guide",
       "siklus-transaksi-acid",
       "isolation-level-anomali",
       "lock-based-protocol",
@@ -17,7 +18,11 @@
       "latency-batch-cdc",
       "arsitektur-integrasi-data",
       "pipeline-elt-sling-duckdb",
-      "cheat-sheet-sql"
+      "cheat-sheet-sql",
+      "laboratory",
+      "question-map",
+      "gallery",
+      "sources"
     ],
     "demos": [
       "lock-schedule",

@@ -15,3 +15,4 @@ title: Sumber
 | [15-Data-Integration-dan-Interoperability.pdf](sources/15-Data-Integration-dan-Interoperability.pdf) | Slide IF3140 Data Integration and Interoperability: ETL, tantangan desain ETL, ELT, mapping, latency, batch, CDC, interaction model, dan arsitektur DII. |
 | [P5-Worksheet-Data-Integration-2026.pdf](sources/P5-Worksheet-Data-Integration-2026.pdf) | Worksheet Praktikum 5 IF3140 2026, 10 halaman, Bagian I prapraktikum pipeline ELT PostgreSQL ke DuckDB dengan Sling. |
 | [Praktikum-DI-IF3140-2026-1.zip](sources/Praktikum-DI-IF3140-2026-1.zip) | Starter kit prapraktikum Praktikum 5: docker-compose, Dockerfile elt-runner, skrip SQL sumber, skrip helper, dan templat Sling serta transformasi. |
+| [PostgreSQL-18-Docs-Rujukan.txt](../../Materi/PostgreSQL-18-Docs-Rujukan.txt) | Daftar halaman dokumentasi resmi PostgreSQL 18 yang dipakai untuk Cheat Sheet SQL. |

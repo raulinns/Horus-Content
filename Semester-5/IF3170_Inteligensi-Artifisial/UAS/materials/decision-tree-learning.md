@@ -159,6 +159,15 @@ Mengubah pohon menjadi aturan memiliki tiga keuntungan menurut slide: setiap jal
 
 [Buka demo reduced-error pruning](reduced-error-pruning.js). Pangkas pohon Play Tennis yang overfit karena D15 dengan tiga validation set buatan penulis, lalu amati kapan pemangkasan diterima atau ditolak.
 
+### Memilih pre-pruning atau post-pruning
+
+Kedua pendekatan dibedakan oleh waktu pemangkasan, sehingga keunggulannya juga berbeda. Pre-pruning menghasilkan pohon lebih cepat karena pertumbuhan dihentikan lebih awal, tetapi dapat menyebabkan underfitting bila pohon berhenti sebelum pola penting teridentifikasi. Post-pruning menumbuhkan pohon penuh terlebih dahulu, sehingga seluruh pola sempat ditangkap sebelum cabang yang tidak berguna dibuang.
+
+Ukuran data memengaruhi pilihan teknik. Reduced-error pruning menyisihkan sebagian data sebagai validation set, sehingga kurang menguntungkan ketika data sedikit. Sebaliknya, rule post-pruning pada C4.5 mengestimasi akurasi dari training data sendiri.
+
+> [!warning] Miskonsepsi umum
+> Overfitting tidak hanya terjadi pada data yang ber-noise atau pada data dengan feature lebih banyak daripada contoh. Data bebas noise pun dapat menghasilkan overfitting, terutama bila datanya sedikit atau kedalaman pohon tidak dibatasi.
+
 ## Attribute continuous
 
 Isu kedua adalah attribute continuous. Pohon membutuhkan nilai discrete, sehingga attribute continuous $A$ diubah menjadi attribute boolean yang bernilai benar bila $A<c$ dan salah bila $A\ge c$. Pertanyaannya adalah bagaimana menentukan threshold $c$ terbaik. Jawabannya adalah menghitung information gain untuk setiap kandidat threshold.

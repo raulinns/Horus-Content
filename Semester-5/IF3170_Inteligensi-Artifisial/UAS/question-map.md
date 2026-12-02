@@ -118,11 +118,205 @@ Bila missing value $A_1$ diisi `v1_1` dan keenam instance semuanya berkelas $Y$,
 >
 > Pohonnya hanya satu leaf `Y` tanpa pengujian atribut.
 
+### UTS 2015/2016: 5-NN, Naive Bayes, dan ID3
+
+Soal berikut berasal dari bundel soal IF3170. Jawaban adalah turunan penulis, bukan kunci resmi.
+
+#### Soal 1: tiga metode pada satu dataset
+
+Dataset berisi data berikut.
+
+| Data | Atr1 | Atr2 | Atr3 | Atr4 | Kelas |
+| --- | --- | --- | --- | --- | --- |
+| 1 | yellow | small | stretch | adult | T |
+| 2 | yellow | small | stretch | child | F |
+| 3 | yellow | small | dip | adult | F |
+| 4 | yellow | small | dip | child | F |
+| 5 | yellow | large | stretch | child | F |
+| 6 | yellow | large | dip | adult | F |
+| 7 | yellow | large | dip | child | F |
+| 8 | purple | small | stretch | adult | T |
+| 9 | purple | small | stretch | child | F |
+| 10 | purple | small | dip | child | F |
+| 11 | purple | large | stretch | adult | T |
+| 12 | purple | large | stretch | child | F |
+| 13 | purple | large | dip | adult | F |
+| 14 | purple | large | dip | child | F |
+
+Bentuk model 5-NN, Naive Bayes, dan ID3, lalu tentukan kelas (yellow,large,stretch,adult) dan (purple,small,dip,adult).
+
+> [!example]- Jawaban
+> **ID3**
+>
+> Entropy root adalah 0,750. Gain Atr4 terbesar (0,321), diikuti Atr3 (0,257), sedangkan Atr1 dan Atr2 masing-masing 0,022.
+>
+> Cabang `child` seluruhnya F. Cabang `adult` dipisah oleh Atr3: `stretch` memberi T dan `dip` memberi F.
+>
+> **Naive Bayes**
+>
+> | Query | Skor T | Skor F | Prediksi |
+> | --- | --- | --- | --- |
+> | pertama | 0,0238 | 0,0232 | T |
+> | kedua | 0 | 0,0282 | F |
+>
+> **5-NN**
+>
+> 5-NN hanya menyimpan data. Bila distance sama, data lebih awal didahulukan.
+>
+> Tetangga query pertama adalah data 1, 5, 6, 11, dan 2, sehingga prediksinya F.
+>
+> Tetangga query kedua adalah data 3, 8, 10, 13, dan 1, sehingga prediksinya F.
+>
+> **Hasil**
+>
+> ID3 memberi T lalu F, Naive Bayes memberi T lalu F, dan 5-NN memberi F lalu F.
+
+### UTS 2017/2018: konsep dan data artikel
+
+Soal berikut berasal dari bundel soal IF3170. Jawaban adalah turunan penulis, bukan kunci resmi.
+
+#### Soal 1: benar atau salah
+
+Tentukan benar atau salah.
+
+**(a)** Pada pembelajaran induktif, fungsi target disebut hypothesis dan pembelajaran menghasilkan fungsi estimasinya.
+
+**(b)** Hypothesis yang konsisten memberi hasil sama dengan label untuk sebagian besar training data.
+
+**(c)** Pembelajaran induktif dapat menghasilkan model klasifikasi atau regression.
+
+**(d)** Pada decision tree learning, bila tidak ada attribute tersisa, leaf diberi kelas acak.
+
+**(e)** Sebagai lazy learner, kNN menghasilkan hypothesis berupa distance antardata.
+
+> [!example]- Jawaban
+> **(a)**
+>
+> Salah. Fungsi sebenarnya disebut target function, sedangkan hypothesis adalah estimasinya.
+>
+> **(b)**
+>
+> Salah. Konsisten berarti sama dengan label untuk seluruh training data.
+>
+> **(c)**
+>
+> Benar.
+>
+> **(d)**
+>
+> Salah. Leaf diberi kelas mayoritas.
+>
+> **(e)**
+>
+> Salah. kNN tidak membentuk hypothesis eksplisit.
+
+#### Soal 2: artikel dibaca atau dilewati
+
+Dataset 18 instance (Author, Thread, Length, WhereRead, Kelas), dengan K = known, U = unknown, N = new, F = follow up, L = long, S = short, H = home, W = work.
+
+| e | Data | Kelas | e | Data | Kelas |
+| --- | --- | --- | --- | --- | --- |
+| 1 | K N L H | skips | 10 | K N L W | skips |
+| 2 | U N S W | reads | 11 | U F S H | skips |
+| 3 | U F L W | skips | 12 | K N L W | skips |
+| 4 | K F L H | skips | 13 | K F S H | skips |
+| 5 | K N S H | reads | 14 | K N S W | reads |
+| 6 | K F L W | skips | 15 | K N S H | reads |
+| 7 | U F S W | skips | 16 | K F S W | skips |
+| 8 | U N S W | reads | 17 | K N S H | reads |
+| 9 | K F L H | skips | 18 | U N S W | reads |
+
+Bentuk model Naive Bayes, ID3, dan 3-NN, lalu tentukan kelas e19 = (U, N, L, W). Bila distance sama, indeks terkecil didahulukan.
+
+> [!example]- Jawaban
+> **ID3**
+>
+> Entropy root 0,964. Gain Thread terbesar (0,475). Cabang follow up seluruhnya skips.
+>
+> Cabang new dipisah oleh Length: long memberi skips dan short memberi reads.
+>
+> Prediksi e19: skips.
+>
+> **Naive Bayes**
+>
+> Skor reads nol karena tidak ada artikel long yang dibaca.
+>
+> $$
+> P(skips)\prod_i P(a_i\mid skips)=\tfrac{11}{18}\cdot\tfrac3{11}\cdot\tfrac3{11}\cdot\tfrac7{11}\cdot\tfrac6{11}\approx0{,}0158
+> $$
+>
+> Prediksi e19: skips.
+>
+> **3-NN**
+>
+> Tiga data pertama yang berjarak 1 adalah e2 (reads), e3 (skips), dan e8 (reads).
+>
+> Prediksi e19: reads.
+
+### UTS 2024/2025: Bayesian Network penyakit X
+
+Soal berikut berasal dari bundel soal IF3170. Kunci bertanda pada bundel dipakai bila ada, sedangkan penjelasannya adalah turunan penulis.
+
+#### Soal 1: struktur dan inferensi
+
+Penyakit $X$ disebabkan infeksi bakteri $b$ atau virus $v$, dan memunculkan gejala $g$. $P(b_3)=0{,}4$, $P(v_1)=0{,}1$, $P(v_2)=0{,}4$, $P(v_3)=0{,}5$, $P(x\mid b_3,v_1)=0{,}3$, $P(x\mid b_3,v_2)=0{,}9$, $P(x\mid b_3,v_3)=0{,}15$, $P(g_1\mid x)=0{,}25$, $P(g_1\mid\neg x)=0{,}05$.
+
+**(a)** Gambarkan strukturnya.
+
+**(b)** Tentukan koneksi bakteri, penyakit, dan gejala serta kapan d-separated.
+
+**(c)** Apakah orang yang terpapar $b_3$ dan mengalami $g_1$ diprediksi sakit $X$?
+
+> [!example]- Jawaban
+> **(a)**
+>
+> Struktur: $b\to X\leftarrow v$ dan $X\to g$.
+>
+> **(b)**
+>
+> Serial. Bakteri dan gejala d-separated bila status $X$ diketahui.
+>
+> **(c)**
+>
+> Rumus:
+>
+> $$
+> P(X,b_3,g_1)=P(g_1\mid X)P(b_3)\sum_v P(X\mid b_3,v)P(v)
+> $$
+>
+> Substitusi:
+>
+> $$
+> \begin{aligned}
+> x&:\ 0{,}25(0{,}4)(0{,}465)=0{,}0465\\
+> \neg x&:\ 0{,}05(0{,}4)(0{,}535)=0{,}0107
+> \end{aligned}
+> $$
+>
+> Setelah normalisasi, $P(x\mid b_3,g_1)\approx0{,}813$, sehingga orang tersebut diprediksi sakit.
+
 ## UAS
+
+### Cakupan bundel soal
+
+Tabel berikut menunjukkan tempat soal setiap ujian pada bundel yang topiknya dibahas pada folder ini.
+
+| Ujian | Topik yang dibahas |
+| --- | --- |
+| UAS 2015/2016 | istilah pembelajaran, K-Means, Bayesian Network |
+| UAS 2017/2018 | evaluasi tiga model, K-Means, Bayesian Network |
+| UAS 2019/2020 | kNN, Naive Bayes, K-Means, Bayesian Network |
+| UAS 2020/2021 | Naive Bayes, kNN, K-Means, Bayesian Network |
+| UAS 2021/2022 (dua naskah) | kNN, Naive Bayes, K-Means, Bayesian Network |
+| UAS 2024/2025 | kNN, Decision Tree, regression, Naive Bayes, evaluasi, SVM, clustering |
+| UAS 2025/2026 | SVM, Logistic Regression, Decision Tree, Bayesian Network, DBSCAN |
+| UTS 2015/2016, 2017/2018, 2024/2025 | Decision Tree, kNN, Naive Bayes, Bayesian Network |
+
+Topik multilayer perceptron, reinforcement learning, concept learning (Find-S dan Candidate Elimination), rule-based system, search, CSP, dan planning tidak dibahas pada folder ini.
 
 ### UAS 2024/2025: kNN dan Decision Tree
 
-Soal berikut dari Bundel Soal HMIF. Jawaban adalah turunan penulis, bukan kunci resmi. Soal tentang Naive Bayes, SVM, clustering, Bayesian Network, dan metrik evaluasi tidak dimasukkan karena belum ada Material-nya.
+Soal berikut berasal dari bundel soal IF3170. Jawaban adalah turunan penulis, bukan kunci resmi.
 
 #### Soal 1: kNN pilihan ganda
 
@@ -976,6 +1170,986 @@ Tentukan (a) struktur Bayesian Network, (b) apakah perenang berenang ketika cuac
 >
 > $$
 > P(K=b)=P(K=b\mid C=b)P(C=b)+P(K=b\mid C=\neg b)P(C=\neg b)=0{,}99\cdot0{,}2+0{,}6\cdot0{,}8=0{,}678
+> $$
+
+### UAS 2024/2025: Clustering
+
+Soal berikut berasal dari bundel soal IF3170. Jawaban pilihan ganda bertanda pada bundel dipakai bila ada, sedangkan perhitungan esai adalah turunan penulis.
+
+#### Soal 1: pilihan ganda konsep clustering
+
+**(a)** Manakah yang bukan kegunaan clustering: memvalidasi hipotesis dengan data berlabel, mengelompokkan data menurut kesamaan, menemukan pola pada data tanpa label, atau segmentasi pelanggan?
+
+**(b)** Apa istilah untuk pengelompokan yang membuat setiap data hanya menjadi anggota satu cluster?
+
+**(c)** Apa kelemahan utama hierarchical clustering?
+
+**(d)** Apa arti silhouette score yang mendekati 1?
+
+> [!example]- Jawaban
+> **(a)**
+>
+> Memvalidasi hipotesis dengan data berlabel, karena clustering bekerja tanpa label.
+>
+> **(b)**
+>
+> Hard clustering.
+>
+> **(c)**
+>
+> Kompleksitas komputasinya tinggi untuk dataset besar.
+>
+> **(d)**
+>
+> Titik data dikelompokkan dengan baik di dalam cluster-nya.
+
+#### Soal 2: pernyataan tentang agglomerative clustering
+
+Manakah pernyataan yang salah: (i) iterasi pertama memiliki cluster sebanyak jumlah data; (ii) untuk $n$ data, jumlah perhitungan distance pada iterasi pertama sama dengan $n^2-n$; (iii) setiap iterasi menghitung ulang distance untuk semua cluster; (iv) iterasi berlanjut sampai semua data berada dalam satu cluster.
+
+> [!example]- Jawaban
+> Pernyataan (iii) adalah jawaban yang paling kuat. Setelah penggabungan, hanya distance antara cluster baru dan cluster lain yang perlu diperbarui.
+>
+> Pernyataan (ii) juga dapat diperdebatkan, karena pasangan unik hanya berjumlah:
+>
+> $$
+> \frac{n(n-1)}{2}
+> $$
+>
+> Nilai $n^2-n$ benar hanya bila kedua arah pasangan dihitung terpisah. Bundel tidak menandai kunci untuk soal ini.
+
+#### Soal 3: matriks distance delapan titik
+
+Delapan data memiliki `Atr1` bernilai 1 dan `Atr2` sebagai berikut: A=1, B=2, C=3, D=10, E=23, F=24, G=25, H=35. Tuliskan rumus distance Euclidean A dan B, lalu lengkapi matriks distance.
+
+> [!example]- Jawaban
+> Rumus:
+>
+> $$
+> d(A,B)=\sqrt{(1-1)^2+(1-2)^2}=1
+> $$
+>
+> Karena `Atr1` sama untuk semua data, distance sama dengan selisih mutlak `Atr2`.
+>
+> Matriks:
+>
+> | | A | B | C | D | E | F | G | H |
+> | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+> | A | 0 | 1 | 2 | 9 | 22 | 23 | 24 | 34 |
+> | B | 1 | 0 | 1 | 8 | 21 | 22 | 23 | 33 |
+> | C | 2 | 1 | 0 | 7 | 20 | 21 | 22 | 32 |
+> | D | 9 | 8 | 7 | 0 | 13 | 14 | 15 | 25 |
+> | E | 22 | 21 | 20 | 13 | 0 | 1 | 2 | 12 |
+> | F | 23 | 22 | 21 | 14 | 1 | 0 | 1 | 11 |
+> | G | 24 | 23 | 22 | 15 | 2 | 1 | 0 | 10 |
+> | H | 34 | 33 | 32 | 25 | 12 | 11 | 10 | 0 |
+
+#### Soal 4: DBSCAN delapan titik
+
+Pada data Soal 3, lakukan DBSCAN dengan $\varepsilon=1$ dan $MinPts=3$. Tuliskan lingkungan, jenis titik, dan cluster.
+
+> [!example]- Jawaban
+> Aturan: titik itu sendiri ikut dihitung, sehingga core point memerlukan sedikitnya tiga anggota lingkungan.
+>
+> | Titik | Lingkungan | Jenis |
+> | --- | --- | --- |
+> | A | A, B | border |
+> | B | A, B, C | core |
+> | C | B, C | border |
+> | D | D | noise |
+> | E | E, F | border |
+> | F | E, F, G | core |
+> | G | F, G | border |
+> | H | H | noise |
+>
+> Hasil: cluster pertama berisi A, B, C; cluster kedua berisi E, F, G; D dan H adalah outlier.
+
+#### Soal 5: K-Means delapan titik
+
+Pada data Soal 3, lakukan K-Means dengan $k=2$, centroid awal B dan F, distance Euclidean, dan maksimum tiga iterasi.
+
+> [!example]- Jawaban
+> **Iterasi pertama**
+>
+> Centroid awal adalah B$(1,2)$ dan F$(1,24)$. A, B, C, D lebih dekat ke B, sedangkan E, F, G, H lebih dekat ke F.
+>
+> Centroid baru:
+>
+> $$
+> \begin{aligned}
+> c_1&=\left(1,\tfrac{1+2+3+10}{4}\right)=(1,\,4)\\
+> c_2&=\left(1,\tfrac{23+24+25+35}{4}\right)=(1,\,26{,}75)
+> \end{aligned}
+> $$
+>
+> **Iterasi kedua**
+>
+> | Titik | Distance ke $c_1$ | Distance ke $c_2$ | Cluster |
+> | --- | --- | --- | --- |
+> | A | 3 | 25,75 | pertama |
+> | B | 2 | 24,75 | pertama |
+> | C | 1 | 23,75 | pertama |
+> | D | 6 | 16,75 | pertama |
+> | E | 19 | 3,75 | kedua |
+> | F | 20 | 2,75 | kedua |
+> | G | 21 | 1,75 | kedua |
+> | H | 31 | 8,25 | kedua |
+>
+> Keanggotaan tidak berubah, sehingga K-Means konvergen pada iterasi kedua. Iterasi ketiga tidak diperlukan.
+
+### UAS 2025/2026: Clustering
+
+Soal berikut berasal dari bundel soal IF3170. Jawaban adalah turunan penulis, bukan kunci resmi.
+
+Soal K-Means kategorikal pada ujian yang sama (feature hobi, waktu, dan minuman) tidak dapat dibahas, karena nilai feature waktu dan minuman untuk data d1 sampai d5 tidak tercantum pada bundel.
+
+#### Soal 1: DBSCAN dari matriks distance
+
+Matriks distance delapan titik beserta labelnya diberikan berikut. Terapkan DBSCAN dengan $\varepsilon=0{,}2$ dan $MinPts=3$, lalu hitung purity. Noise dianggap satu cluster tersendiri.
+
+| | A | B | C | D | E | F | G | H | Label |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| A | 0 | 1 | 1,41 | 8,60 | 9,22 | 99,09 | 1 | 1 | Z |
+| B | 1 | 0 | 1 | 7,81 | 8,49 | 87,32 | 1,41 | 2 | Z |
+| C | 1,41 | 1 | 0 | 7,28 | 8,06 | 86,62 | 1 | 2,24 | Y |
+| D | 8,60 | 7,81 | 7,28 | 0 | 1 | 74,53 | 8,06 | 9,22 | X |
+| E | 9,22 | 8,49 | 8,06 | 1 | 0 | 73,81 | 8,6 | 9,89 | X |
+| F | 99,09 | 87,32 | 86,62 | 74,53 | 73,81 | 0 | 87,68 | 89,22 | W |
+| G | 1 | 1,41 | 1 | 8,06 | 8,6 | 87,68 | 0 | 1,41 | Y |
+| H | 1 | 2 | 2,24 | 9,22 | 9,89 | 89,22 | 1,41 | 0 | Z |
+
+> [!example]- Jawaban
+> **(a)**
+>
+> Distance terkecil antartitik berbeda adalah 1, lebih besar dari 0,2. Jadi lingkungan setiap titik hanya berisi dirinya sendiri.
+>
+> **(b)**
+>
+> Tidak ada core point, sehingga tidak ada cluster dan kedelapan titik adalah noise.
+>
+> **(c)**
+>
+> Noise menjadi satu cluster dengan komposisi Z tiga, Y dua, X dua, dan W satu.
+>
+> $$
+> Purity=\frac{3}{8}=0{,}375
+> $$
+
+> [!warning]- Catatan nilai Eps
+> Nilai 0,2 membuat soal menjadi sangat sederhana, sehingga mungkin terdapat salah ketik. Ikuti angka pada lembar soal, kecuali pengawas meralatnya.
+>
+> Sebagai variasi latihan, $\varepsilon=1$ menghasilkan cluster A, B, C, G, H dan noise D, E, F.
+>
+> Purity cluster tersebut adalah $3/5$, purity cluster noise adalah $2/3$, dan purity keseluruhannya:
+>
+> $$
+> Purity=\frac{3+2}{8}=0{,}625
+> $$
+
+### UAS 2021/2022: K-Means empat titik
+
+Soal berikut berasal dari bundel soal dan berkas latihan UAS. Perhitungan adalah turunan penulis dan cocok dengan jawaban yang bertanda pada bundel.
+
+#### Soal 1: K-Means dengan dua cluster
+
+Data: A$(3,2)$, B$(4,2)$, C$(1,4)$, D$(5,4)$. Lakukan K-Means dengan $k=2$, seed B untuk $C_1$ dan C untuk $C_2$, serta distance Euclidean.
+
+**(a)** Apa isi cluster pada iterasi pertama?
+
+**(b)** Pada iterasi ke berapa proses berhenti?
+
+**(c)** Di mana centroid akhir?
+
+**(d)** Pernyataan mana tentang purity yang pasti benar?
+
+**(e)** Pernyataan mana tentang K-Means yang benar: memakai data berlabel, $k$ bermakna terkecil adalah 1, dapat berhenti pada iterasi maksimum, WSS besar berarti baik, atau purity selalu dapat dihitung?
+
+> [!example]- Jawaban
+> **(a)**
+>
+> Distance A ke B adalah 1 dan ke C adalah 2,83. Distance D ke B adalah 2,24 dan ke C adalah 4.
+>
+> Hasil: $C_1=\{A,B,D\}$ dan $C_2=\{C\}$.
+>
+> **(b)**
+>
+> Pada iterasi kedua keanggotaan tidak berubah, sehingga proses berhenti pada iterasi 2.
+>
+> **(c)**
+>
+> Rumus centroid adalah mean anggota:
+>
+> $$
+> c_1=\left(\tfrac{3+4+5}{3},\tfrac{2+2+4}{3}\right)\approx(4,\;2{,}67)
+> $$
+>
+> Cluster kedua hanya berisi C, sehingga $c_2=(1,4)$.
+>
+> **(d)**
+>
+> $C_2$ memiliki purity sempurna, karena cluster dengan satu anggota selalu bernilai 1.
+>
+> Tabel label kelas tidak tercantum pada sumber, sehingga pernyataan lain tidak dapat diperiksa.
+>
+> **(e)**
+>
+> K-Means dapat berhenti saat iterasi maksimum tercapai.
+
+### UAS 2021/2022: K-Means tiga cluster
+
+Soal berikut berasal dari bundel soal IF3170. Jawaban adalah turunan penulis.
+
+#### Soal 1: centroid dan iterasi kedua
+
+Pengelompokan awal tujuh data adalah $C_1=\{(2,2),(4,4),(6,6)\}$, $C_2=\{(0,4),(4,0)\}$, dan $C_3=\{(5,5),(9,9)\}$. Tentukan centroid setiap cluster dan hasil pengelompokan pada iterasi kedua.
+
+> [!example]- Jawaban
+> Centroid adalah mean anggota:
+>
+> $$
+> c_1=(4,4),\qquad c_2=(2,2),\qquad c_3=(7,7)
+> $$
+>
+> Setiap data lalu ditetapkan ke centroid terdekat.
+>
+> | Data | ke $c_1$ | ke $c_2$ | ke $c_3$ | Cluster |
+> | --- | --- | --- | --- | --- |
+> | $(2,2)$ | 2,83 | 0 | 7,07 | kedua |
+> | $(4,4)$ | 0 | 2,83 | 4,24 | pertama |
+> | $(6,6)$ | 2,83 | 5,66 | 1,41 | ketiga |
+> | $(0,4)$ | 4 | 2,83 | 7,62 | kedua |
+> | $(4,0)$ | 4 | 2,83 | 7,62 | kedua |
+> | $(5,5)$ | 1,41 | 4,24 | 2,83 | pertama |
+> | $(9,9)$ | 7,07 | 9,90 | 2,83 | ketiga |
+>
+> Hasil iterasi kedua: $C_1=\{(4,4),(5,5)\}$, $C_2=\{(2,2),(0,4),(4,0)\}$, dan $C_3=\{(6,6),(9,9)\}$.
+
+### UAS 2020/2021: K-Means empat attribute
+
+Soal berikut berasal dari bundel soal IF3170. Jawaban adalah turunan penulis.
+
+#### Soal 1: dua iterasi K-Means
+
+Data: A$(1,2,3,4)$, B$(3,2,3,1)$, C$(1,4,3,3)$, D$(2,2,5,4)$, E$(5,4,3,2)$. Lakukan K-Means dengan dua cluster, seed A dan E, distance Euclidean, selama dua iterasi.
+
+> [!example]- Jawaban
+> Rumus:
+>
+> $$
+> d(x,y)=\sqrt{\sum_i (x_i-y_i)^2}
+> $$
+>
+> **Iterasi pertama**
+>
+> | Data | ke A | ke E | Cluster |
+> | --- | --- | --- | --- |
+> | A | 0 | 4,90 | pertama |
+> | B | 3,61 | 3,00 | kedua |
+> | C | 2,24 | 4,12 | pertama |
+> | D | 2,24 | 4,58 | pertama |
+> | E | 4,90 | 0 | kedua |
+>
+> Centroid baru adalah mean anggota:
+>
+> $$
+> \begin{aligned}
+> c_1&=\left(\tfrac43,\tfrac83,\tfrac{11}{3},\tfrac{11}{3}\right)\\
+> c_2&=(4,\;3,\;3,\;1{,}5)
+> \end{aligned}
+> $$
+>
+> **Iterasi kedua**
+>
+> | Data | ke $c_1$ | ke $c_2$ | Cluster |
+> | --- | --- | --- | --- |
+> | A | 1,05 | 4,03 | pertama |
+> | B | 3,28 | 1,50 | kedua |
+> | C | 1,67 | 3,50 | pertama |
+> | D | 1,67 | 3,91 | pertama |
+> | E | 4,30 | 1,50 | kedua |
+>
+> Hasil: cluster pertama A, C, D dan cluster kedua B, E. Keanggotaan tidak berubah, sehingga sudah konvergen.
+
+### UAS 2017/2018: algoritma dan evaluasi
+
+Soal berikut berasal dari bundel soal IF3170. Jawaban adalah turunan penulis.
+
+#### Soal 1: K-Means dan kualitas cluster
+
+**(a)** Tuliskan algoritma K-Means secara lengkap.
+
+**(b)** Jelaskan kelemahan K-Means.
+
+**(c)** Jelaskan cara mengevaluasi kualitas cluster beserta formulanya.
+
+> [!example]- Jawaban
+> **(a)**
+>
+> 1. Pilih $k$ objek sebagai pusat awal.
+> 2. Tetapkan setiap objek ke pusat terdekat.
+> 3. Hitung ulang pusat sebagai mean anggota.
+> 4. Ulangi dua langkah terakhir sampai keanggotaan stabil atau iterasi maksimum tercapai.
+>
+> **(b)**
+>
+> Nilai $k$ harus ditentukan, hasil bergantung pada pusat awal dan dapat berhenti di optimum lokal.
+>
+> Selain itu, mean sensitif terhadap outlier dan hanya terdefinisi untuk data numerik.
+>
+> **(c)**
+>
+> Internal measure, misalnya WSS dan silhouette:
+>
+> $$
+> WSS=\sum_i\sum_{x\in C_i}(x-m_i)^2
+> $$
+>
+> $$
+> s=\frac{b-a}{\max(a,b)}
+> $$
+>
+> External measure bila label tersedia, misalnya purity:
+>
+> $$
+> Purity=\frac1n\sum_i\max_j n_{ij}
+> $$
+
+### UAS 2015/2016: istilah clustering
+
+Soal berikut berasal dari bundel soal IF3170. Jawaban adalah turunan penulis.
+
+#### Soal 1: melengkapi pernyataan
+
+**(a)** Proses utama pembelajaran K-Means adalah apa?
+
+**(b)** Apa yang diukur oleh accuracy dan purity?
+
+> [!example]- Jawaban
+> **(a)**
+>
+> Menetapkan setiap data ke centroid terdekat dan memperbarui centroid secara berulang sampai stabil.
+>
+> **(b)**
+>
+> Accuracy mengukur porsi prediksi klasifikasi yang benar, sedangkan purity mengukur porsi data yang termasuk kelas dominan pada cluster-nya.
+
+### UAS 2024/2025: pruning dan regression
+
+Soal berikut berasal dari bundel soal IF3170. Kunci bertanda pada bundel dipakai bila ada, sedangkan penjelasannya adalah turunan penulis.
+
+#### Soal 1: pernyataan tentang pruning
+
+Pernyataan mana yang salah: (a) pre-pruning dapat menghasilkan pohon lebih cepat daripada post-pruning; (b) pre-pruning dapat menyebabkan underfitting karena pohon berhenti terlalu awal; (c) untuk data kecil, post-pruning lebih tepat daripada pre-pruning; (d) post-pruning dapat lebih efektif karena pola ditangkap dahulu sebelum dipangkas.
+
+> [!example]- Jawaban
+> Jawaban bertanda pada bundel adalah (c).
+>
+> Post-pruning dengan validation set menyisihkan sebagian data, sehingga pada data kecil pilihan itu tidak otomatis lebih tepat.
+>
+> Rule post-pruning pada C4.5 tidak memerlukan validation set terpisah, sehingga konteks teknik perlu disebut bila soal meminta alasan.
+
+#### Soal 2: pernyataan tentang post-pruning
+
+Pernyataan mana yang salah: (a) reduced-error pruning memangkas cabang bila akurasi pada validation set tidak berkurang; (b) Minimum Description Length Principle menyeimbangkan kompleksitas model dan kecocokannya dengan data; (c) rule post-pruning mengubah setiap jalur menjadi rule lalu menghapus rule yang tidak meningkatkan generalisasi; (d) rule post-pruning juga menghasilkan rule yang lebih mudah dipahami.
+
+> [!example]- Jawaban
+> Bundel tidak menandai kunci untuk soal ini.
+>
+> Jawaban yang paling kuat adalah (c), karena yang dibuang pada rule post-pruning adalah precondition di dalam rule, bukan rule utuh.
+>
+> Rule hasil pemangkasan kemudian diurutkan menurut estimasi akurasinya.
+
+#### Soal 3: pilihan ganda regression
+
+**(a)** Mana yang bukan metrik hasil regression: sum of squared errors, coefficient of determination, mean absolute error, atau least square error?
+
+**(b)** Apa yang dimaksud klasifikasi dengan linear regression?
+
+**(c)** Apa itu discriminant function pada regression?
+
+**(d)** Pernyataan mana yang benar tentang linear regression?
+
+**(e)** Pernyataan mana yang benar tentang logistic regression?
+
+**(f)** Apa bentuk model yang dibangun logistic regression?
+
+**(g)** Apa fungsi stochastic gradient ascent pada logistic regression?
+
+> [!example]- Jawaban
+> **(a)**
+>
+> Least square error, karena least squares adalah metode estimasi parameter.
+>
+> **(b)**
+>
+> Menentukan kelas input dari hasil regression dan sebuah aturan batas.
+>
+> **(c)**
+>
+> Fungsi berupa kombinasi linear komponen variabel input.
+>
+> **(d)**
+>
+> Linear regression mengestimasi nilai variabel target.
+>
+> **(e)**
+>
+> Logistic regression memakai maximum likelihood estimator.
+>
+> **(f)**
+>
+> Vektor koefisien atau bobot dari discriminant function.
+>
+> **(g)**
+>
+> Teknik training untuk memperoleh bobot yang optimal.
+
+### UAS 2021/2022: kNN dan Naive Bayes
+
+Soal berikut berasal dari bundel soal IF3170. Kunci bertanda pada bundel dipakai bila ada, sedangkan penjelasannya adalah turunan penulis.
+
+#### Soal 1: 5-NN pada feature simbolik
+
+Dataset 14 data memiliki empat attribute dan kelas T atau F, seperti tabel berikut.
+
+| Data | Atr1 | Atr2 | Atr3 | Atr4 | Kelas |
+| --- | --- | --- | --- | --- | --- |
+| 1 | v1-1 | v2-1 | v3-2 | v4-1 | T |
+| 2 | v1-1 | v2-1 | v3-2 | v4-2 | F |
+| 3 | v1-1 | v2-1 | v3-1 | v4-1 | F |
+| 4 | v1-1 | v2-1 | v3-1 | v4-2 | F |
+| 5 | v1-1 | v2-2 | v3-2 | v4-2 | F |
+| 6 | v1-1 | v2-2 | v3-1 | v4-1 | F |
+| 7 | v1-1 | v2-2 | v3-1 | v4-2 | F |
+| 8 | v1-2 | v2-1 | v3-2 | v4-1 | T |
+| 9 | v1-2 | v2-1 | v3-2 | v4-2 | F |
+| 10 | v1-2 | v2-1 | v3-1 | v4-2 | F |
+| 11 | v1-2 | v2-2 | v3-2 | v4-1 | T |
+| 12 | v1-2 | v2-2 | v3-2 | v4-2 | F |
+| 13 | v1-2 | v2-2 | v3-1 | v4-1 | F |
+| 14 | v1-2 | v2-2 | v3-1 | v4-2 | F |
+
+**(a)** Apa bentuk hypothesis yang dihasilkan kNN?
+
+**(b)** Untuk query (v1-1, v2-2, v3-2, v4-1), tentukan lima tetangga terdekat dengan distance banyaknya attribute berbeda. Bila seri, ambil data yang lebih awal.
+
+**(c)** Tentukan kelas query dengan 5-NN.
+
+> [!example]- Jawaban
+> **(a)**
+>
+> kNN tidak membentuk hypothesis eksplisit.
+>
+> **(b)**
+>
+> Data 1, 5, 6, dan 11 berjarak 1.
+>
+> Tetangga kelima berjarak 2, dan data yang paling awal adalah data 2.
+>
+> Hasil: data 1, 2, 5, 6, dan 11.
+>
+> **(c)**
+>
+> Kelas tetangga adalah T, F, F, F, T, sehingga prediksinya F.
+
+#### Soal 2: Naive Bayes pada dataset yang sama
+
+**(a)** Apa bentuk hypothesis Naive Bayes?
+
+**(b)** Apakah ada $P(attribute\mid kelas)$ bernilai nol di antara $P(v3\text{-}1\mid T)$, $P(v3\text{-}1\mid F)$, $P(v4\text{-}1\mid F)$, dan $P(v4\text{-}2\mid T)$?
+
+**(c)** Tentukan kelas query (v1-1, v2-2, v3-2, v4-1).
+
+> [!example]- Jawaban
+> **(a)**
+>
+> Tabel prior kelas dan conditional probability setiap nilai attribute untuk setiap kelas.
+>
+> **(b)**
+>
+> $P(v3\text{-}1\mid T)$ dan $P(v4\text{-}2\mid T)$ bernilai nol, karena ketiga data kelas T bernilai v3-2 dan v4-1.
+>
+> **(c)**
+>
+> Rumus:
+>
+> $$
+> P(c)\prod_i P(a_i\mid c)
+> $$
+>
+> Substitusi:
+>
+> $$
+> \begin{aligned}
+> T&:\ \tfrac{3}{14}\cdot\tfrac13\cdot\tfrac13\cdot1\cdot1\approx0{,}0238\\
+> F&:\ \tfrac{11}{14}\cdot\tfrac6{11}\cdot\tfrac6{11}\cdot\tfrac4{11}\cdot\tfrac3{11}\approx0{,}0232
+> \end{aligned}
+> $$
+>
+> Hasil: prediksi T, berbeda dengan hasil 5-NN.
+
+#### Soal 3: Naive Bayes dan 1-NN pada konsep tiga attribute
+
+Training data (A1, A2, A3, C): (L,M,M,Yes), (H,M,M,Yes), (M,M,M,No), (M,H,H,No). Tentukan kelas (L,H,M) dan (M,L,M) dengan Naive Bayes tanpa smoothing (seri menjadi No) dan dengan 1-NN berjarak banyaknya attribute berbeda.
+
+> [!example]- Jawaban
+> **Naive Bayes**
+>
+> Untuk (L,H,M), Yes bernilai nol karena H tidak pernah muncul pada A2 kelas Yes, dan No bernilai nol karena L tidak pernah muncul pada A1 kelas No.
+>
+> Untuk (M,L,M), kedua skor juga nol karena L tidak pernah muncul pada A2.
+>
+> Kedua data seri, sehingga keduanya diprediksi No.
+>
+> **1-NN**
+>
+> Tetangga terdekat (L,H,M) adalah (L,M,M) berjarak 1, sehingga prediksinya Yes.
+>
+> Tetangga terdekat (M,L,M) adalah (M,M,M) berjarak 1, sehingga prediksinya No.
+
+#### Soal 4: tiga jenis pembelajaran
+
+Jelaskan perbedaan supervised, unsupervised, dan reinforcement learning dari segi data dan cara belajar.
+
+> [!example]- Jawaban
+> | Jenis | Data | Cara belajar |
+> | --- | --- | --- |
+> | Supervised | pasangan input dan label | mencari fungsi yang memetakan input ke label |
+> | Unsupervised | input tanpa label | menemukan struktur, misalnya cluster |
+> | Reinforcement | reward atau punishment dari aksi | mencari aksi yang memaksimalkan reward |
+
+### UAS 2021/2022: Bayesian Network seleksi mahasiswa
+
+Soal berikut berasal dari bundel soal IF3170. Kunci bertanda pada bundel dipakai bila ada, sedangkan penjelasannya adalah turunan penulis.
+
+#### Soal 1: struktur dan parameter
+
+Variabel biner: $A$ ujian tulis sulit, $B$ IQ tinggi, $C$ nilai ujian tulis tinggi, $D$ nilai tes minat tinggi. $C$ dipengaruhi $A$ dan $B$, sedangkan $D$ dipengaruhi $B$.
+
+**(a)** Gambarkan struktur Bayesian network.
+
+**(b)** Pernyataan peluang mana yang tidak diketahui dari cerita bila soal hanya memberi $P(c\mid \neg b,a)$, $P(c\mid b,\neg a)$, dan $P(c\mid\neg b,\neg a)$?
+
+> [!example]- Jawaban
+> **(a)**
+>
+> Struktur: $A\to C\leftarrow B\to D$.
+>
+> **(b)**
+>
+> $P(c\mid a,b)$ tidak diketahui.
+
+#### Soal 2: jenis koneksi, jumlah parameter, dan inferensi
+
+Struktur lain: $A\to B$, $B\to C$, $B\to D$ dengan $P(a)=0{,}4$, $P(b\mid a)=0{,}8$, $P(b\mid\neg a)=0{,}5$, $P(c\mid b)=0{,}2$, $P(c\mid\neg b)=0{,}3$, $P(d\mid b)=0{,}8$, $P(d\mid\neg b)=0{,}5$.
+
+**(a)** Apa jenis koneksi C-B-D?
+
+**(b)** Berapa peluang yang diperlukan joint probability distribution penuh dan Bayesian network?
+
+**(c)** Hitung $P(\neg c)$.
+
+**(d)** Tentukan kelas $A$ bila diketahui $\neg c$ dan $d$.
+
+> [!example]- Jawaban
+> **(a)**
+>
+> Diverging.
+>
+> **(b)**
+>
+> Joint probability distribution penuh memiliki $2^4=16$ entri.
+>
+> Bayesian network memerlukan 7 angka bebas, atau 14 entri bila komplemennya ditulis.
+>
+> **(c)**
+>
+> $$
+> P(b)=0{,}8(0{,}4)+0{,}5(0{,}6)=0{,}62
+> $$
+>
+> $$
+> P(\neg c)=0{,}8(0{,}62)+0{,}7(0{,}38)=0{,}762
+> $$
+>
+> **(d)**
+>
+> Rumus:
+>
+> $$
+> P(A,\neg c,d)=P(A)\sum_B P(B\mid A)P(\neg c\mid B)P(d\mid B)
+> $$
+>
+> Substitusi:
+>
+> $$
+> \begin{aligned}
+> a&:\ 0{,}4\,[0{,}8(0{,}8)(0{,}8)+0{,}2(0{,}7)(0{,}5)]=0{,}2328\\
+> \neg a&:\ 0{,}6\,[0{,}5(0{,}8)(0{,}8)+0{,}5(0{,}7)(0{,}5)]=0{,}2970
+> \end{aligned}
+> $$
+>
+> Hasil: $\neg a$, dengan $P(a\mid\neg c,d)\approx0{,}439$.
+>
+> Cetakan bundel menulis jawaban `a`; kemungkinan tanda negasinya hilang, karena hitungan menghasilkan $\neg a$.
+
+#### Soal 3: membangun Bayesian network dari data
+
+Pernyataan apa yang benar tentang membangun struktur Bayesian network dari data?
+
+> [!example]- Jawaban
+> Urutan variabel sangat memengaruhi struktur yang dihasilkan.
+
+### UAS 2020/2021: Naive Bayes, kNN, dan Bayesian Network
+
+Soal berikut berasal dari bundel soal IF3170. Jawaban adalah turunan penulis, bukan kunci resmi.
+
+#### Soal 1: data hobi
+
+Training data berisi data berikut.
+
+| Data | Hobi | Umur | Pendidikan | Kelas |
+| --- | --- | --- | --- | --- |
+| 1 | nonton | remaja | sma | 1 |
+| 2 | nonton | dewasa | s1 | 2 |
+| 3 | nonton | dewasa | diploma | 3 |
+| 4 | baca | dewasa | s1 | 3 |
+| 5 | olahraga | dewasa-muda | s1 | 2 |
+| 6 | olahraga | dewasa-muda | diploma | 3 |
+| 7 | nonton | dewasa-muda | sma | 1 |
+| 8 | olahraga | dewasa-muda | sma | 1 |
+| 9 | baca | dewasa-muda | sma | 1 |
+| 10 | nonton | dewasa-muda | s1 | 3 |
+| 11 | baca | remaja | diploma | 1 |
+| 12 | nonton | remaja | diploma | 2 |
+| 13 | nonton | dewasa | sma | 3 |
+
+Tentukan kelas (olahraga, dewasa, s1) dengan Naive Bayes dan kNN.
+
+> [!example]- Jawaban
+> **Naive Bayes**
+>
+> Kelas 1 bernilai nol karena tidak pernah berumur dewasa.
+>
+> $$
+> \begin{aligned}
+> 2&:\ \tfrac3{13}\cdot\tfrac13\cdot\tfrac13\cdot\tfrac23\approx0{,}0171\\
+> 3&:\ \tfrac5{13}\cdot\tfrac15\cdot\tfrac35\cdot\tfrac25\approx0{,}0185
+> \end{aligned}
+> $$
+>
+> Hasil: kelas 3.
+>
+> **kNN**
+>
+> Distance adalah banyaknya attribute berbeda. Data 2, 4, dan 5 berjarak 1.
+>
+> Soal tidak menyebut $k$. Dengan $k=3$, kelasnya 2, 3, 2 sehingga prediksinya 2.
+>
+> Dengan $k=5$, data 3 dan 6 ikut masuk (data lebih awal didahulukan), sehingga prediksinya 3.
+
+#### Soal 2: Bayesian network cita-cita
+
+$B$ berpikiran positif dengan $P(b)=0{,}9$. $A$ bekerja keras dipengaruhi $B$: $P(a\mid\neg b)=0{,}3$ dan $P(a\mid b)=0{,}99$. $C$ cita-cita tercapai dipengaruhi $A$ dan $B$: $P(c\mid a,b)=0{,}95$, $P(c\mid\neg a,\neg b)=0{,}45$, $P(c\mid a,\neg b)=0{,}75$, $P(c\mid\neg a,b)=0{,}5$.
+
+**(a)** Tentukan jenis koneksi pada jalur A-B-C, A-C-B, dan B-A-C.
+
+**(b)** Hitung $P(\neg b)$ dan $P(\neg a)$.
+
+**(c)** Hitung $P(c\mid b)$.
+
+> [!example]- Jawaban
+> **(a)**
+>
+> A-B-C diverging, A-C-B converging, dan B-A-C serial.
+>
+> **(b)**
+>
+> $$
+> P(\neg b)=1-0{,}9=0{,}1
+> $$
+>
+> $$
+> P(\neg a)=0{,}01(0{,}9)+0{,}7(0{,}1)=0{,}079
+> $$
+>
+> **(c)**
+>
+> Rumus:
+>
+> $$
+> P(c\mid b)=\sum_A P(c\mid A,b)P(A\mid b)
+> $$
+>
+> Hasil:
+>
+> $$
+> P(c\mid b)=0{,}95(0{,}99)+0{,}5(0{,}01)=0{,}9455
+> $$
+
+### UAS 2019/2020: kNN, Naive Bayes, dan Bayesian Network
+
+Soal berikut berasal dari bundel soal IF3170. Jawaban adalah turunan penulis, bukan kunci resmi. Soal K-Means pada ujian ini ditulis pada blok tersendiri di bawahnya.
+
+#### Soal 1: 3-NN bio-tissue
+
+Data (acid durability, strength, class): (7,7,Bad), (7,4,Bad), (3,4,Good), (1,4,Good). Tentukan kelas data $(3,7)$ dengan 3-NN dan distance Euclidean.
+
+> [!example]- Jawaban
+> | Data | Distance | Class |
+> | --- | --- | --- |
+> | (7,7) | 4 | Bad |
+> | (7,4) | 5 | Bad |
+> | (3,4) | 3 | Good |
+> | (1,4) | 3,61 | Good |
+>
+> Tiga tetangga terdekat memberi Good, Good, Bad, sehingga prediksinya Good.
+
+#### Soal 2: Naive Bayes pada frequency table
+
+Frequency table (Yellow, Sweet, Long, Total): Mangga (350, 450, 0, 650), Pisang (400, 300, 350, 400), Others (50, 100, 50, 150), total 1200 buah. Buah apa yang memiliki Yellow, Sweet, dan Long?
+
+> [!example]- Jawaban
+> Rumus:
+>
+> $$
+> P(buah)\,P(Yellow\mid buah)\,P(Sweet\mid buah)\,P(Long\mid buah)
+> $$
+>
+> Mangga bernilai nol karena tidak pernah Long.
+>
+> $$
+> \begin{aligned}
+> Pisang&:\ \tfrac{400}{1200}\cdot1\cdot0{,}75\cdot0{,}875\approx0{,}2188\\
+> Others&:\ \tfrac{150}{1200}\cdot\tfrac13\cdot\tfrac23\cdot\tfrac13\approx0{,}0093
+> \end{aligned}
+> $$
+>
+> Hasil: Pisang.
+
+#### Soal 3: Bayesian network tujuh variabel
+
+Struktur: $A\to B$, $A\to C$, $A\to D\leftarrow E$, $D\to F$, $D\to G$. $P(a)=0{,}05$, $P(e)=0{,}2$, $P(d\mid a,e)=0{,}99$, $P(d\mid\neg a,e)=0{,}7$, $P(d\mid a,\neg e)=0{,}9$, $P(d\mid\neg a,\neg e)=0{,}0001$, $P(g\mid d)=0{,}6$, $P(g\mid\neg d)=0{,}001$.
+
+**(a)** Apakah $C$ dan $E$ d-separated bila $F$ diketahui?
+
+**(b)** Tuliskan formula $P(a,\neg b,c,d,f,\neg g)$.
+
+**(c)** Hitung $P(d)$.
+
+**(d)** Hitung $P(g)$.
+
+> [!example]- Jawaban
+> **(a)**
+>
+> Tidak, keduanya d-connected. Jalur C-A-D-E melewati collider $D$, dan $F$ sebagai keturunan $D$ diketahui, sehingga jalur terbuka.
+>
+> **(b)**
+>
+> Variabel $E$ tidak disebut, sehingga dimarginalkan.
+>
+> $$
+> P(a)P(\neg b\mid a)P(c\mid a)P(f\mid d)P(\neg g\mid d)\sum_E P(E)P(d\mid a,E)
+> $$
+>
+> **(c)**
+>
+> $$
+> \begin{aligned}
+> P(d)&=0{,}05(0{,}2)(0{,}99)+0{,}95(0{,}2)(0{,}7)\\
+> &\quad+0{,}05(0{,}8)(0{,}9)+0{,}95(0{,}8)(0{,}0001)\\
+> &=0{,}178976
+> \end{aligned}
+> $$
+>
+> **(d)**
+>
+> $$
+> P(g)=0{,}6(0{,}178976)+0{,}001(0{,}821024)\approx0{,}1082
+> $$
+
+### UAS 2019/2020: K-Means enam sampel
+
+Soal berikut berasal dari bundel soal IF3170. Jawaban adalah turunan penulis, bukan kunci resmi.
+
+#### Soal 1: K-Means dua cluster
+
+Sampel (X, Y): 1 (185,72), 2 (170,56), 3 (168,60), 4 (179,68), 5 (182,72), 6 (188,77). Gunakan sampel 1 dan 2 sebagai centroid awal, distance Euclidean, sampai stabil.
+
+> [!example]- Jawaban
+> **Iterasi pertama**
+>
+> | Sampel | ke sampel 1 | ke sampel 2 | Cluster |
+> | --- | --- | --- | --- |
+> | 1 | 0 | 21,93 | pertama |
+> | 2 | 21,93 | 0 | kedua |
+> | 3 | 20,81 | 4,47 | kedua |
+> | 4 | 7,21 | 15 | pertama |
+> | 5 | 3 | 20 | pertama |
+> | 6 | 5,83 | 27,66 | pertama |
+>
+> Centroid baru:
+>
+> $$
+> c_1=(183{,}5;\,72{,}25),\qquad c_2=(169;\,58)
+> $$
+>
+> **Iterasi kedua**
+>
+> | Sampel | ke $c_1$ | ke $c_2$ | Cluster |
+> | --- | --- | --- | --- |
+> | 1 | 1,52 | 21,26 | pertama |
+> | 2 | 21,13 | 2,24 | kedua |
+> | 3 | 19,76 | 2,24 | kedua |
+> | 4 | 6,19 | 14,14 | pertama |
+> | 5 | 1,52 | 19,10 | pertama |
+> | 6 | 6,54 | 26,87 | pertama |
+>
+> Keanggotaan tidak berubah, sehingga hasilnya cluster pertama {1, 4, 5, 6} dan cluster kedua {2, 3}.
+
+### UAS 2017/2018: evaluasi tiga model
+
+Soal berikut berasal dari bundel soal IF3170. Jawaban adalah turunan penulis, bukan kunci resmi.
+
+#### Soal 1: Naive Bayes, decision tree, dan perceptron
+
+Model Naive Bayes: prior kelas $-1$ adalah $1/4$ dan kelas $1$ adalah $3/4$ (kelas default). Untuk kelas $-1$: $P(A_1=-1)=1$, $P(A_2=1)=1$, $P(A_3=1)=1$, dan peluang nilai lainnya 0. Untuk kelas $1$: $P(A_1=1)=1$, $P(A_2=-1)=1/3$, $P(A_2=1)=2/3$, $P(A_3=-1)=2/3$, $P(A_3=1)=1/3$.
+
+Decision tree: $A_1=-1$ memberi $-1$, dan $A_1=1$ memberi $1$. Single perceptron: bias 0,2 serta bobot 0,2; $-0{,}2$; $-0{,}2$.
+
+Data uji $(A_1,A_2,A_3,kelas)$: $(-1,-1,-1,1)$, $(-1,1,1,-1)$, $(1,1,-1,-1)$. Hitung accuracy, precision, dan recall kelas 1 setiap model.
+
+> [!example]- Jawaban
+> Asumsi: perceptron memberi kelas $1$ bila net lebih besar dari nol.
+>
+> **Naive Bayes**
+>
+> Data pertama bernilai nol pada kedua kelas, sehingga masuk kelas default 1. Data kedua diprediksi $-1$ dan data ketiga diprediksi $1$.
+>
+> **Decision tree**
+>
+> Prediksinya $-1$, $-1$, dan $1$.
+>
+> **Perceptron**
+>
+> Nilai net adalah 0,4; $-0{,}4$; dan 0,4, sehingga prediksinya $1$, $-1$, $1$.
+>
+> **Metrik**
+>
+> | Model | Accuracy | Precision | Recall |
+> | --- | --- | --- | --- |
+> | Naive Bayes | 2/3 | 1/2 | 1 |
+> | Decision tree | 1/3 | 0 | 0 |
+> | Perceptron | 2/3 | 1/2 | 1 |
+
+### UAS 2017/2018: Bayesian Network komplikasi
+
+Soal berikut berasal dari bundel soal IF3170. Jawaban adalah turunan penulis, bukan kunci resmi.
+
+#### Soal 1: penyakit dan paparan
+
+Paparan kimia $C$ ($P(c)=0{,}03$) menyebabkan penyakit $D$: $P(d\mid c)=0{,}8$ dan $P(d\mid\neg c)=0{,}001$. Komplikasi $A$ disebabkan $D$ dan penyakit $B$ ($P(b)=0{,}1$): $P(a\mid d,\neg b)=0{,}6$, $P(a\mid\neg d,b)=0{,}6$, $P(a\mid d,b)=0{,}9$, $P(a\mid\neg d,\neg b)=0{,}02$.
+
+**(a)** Gambarkan strukturnya.
+
+**(b)** Tentukan jenis koneksi dan kondisi conditional independence.
+
+**(c)** Hitung $P(d,\neg c,b)$.
+
+> [!example]- Jawaban
+> **(a)**
+>
+> Struktur: $C\to D\to A\leftarrow B$.
+>
+> **(b)**
+>
+> C-D-A serial, sehingga $C$ dan $A$ independen bila $D$ diketahui.
+>
+> D-A-B converging, sehingga $D$ dan $B$ independen bila $A$ tidak diketahui.
+>
+> **(c)**
+>
+> $B$ independen terhadap $C$ dan $D$ selama $A$ tidak diketahui.
+>
+> $$
+> P(d,\neg c,b)=P(\neg c)P(d\mid\neg c)P(b)
+> $$
+>
+> $$
+> P(d,\neg c,b)=0{,}97(0{,}001)(0{,}1)=0{,}000097
+> $$
+
+### UAS 2015/2016: istilah pembelajaran dan Bayesian Network
+
+Soal berikut berasal dari bundel soal IF3170. Jawaban adalah turunan penulis, bukan kunci resmi.
+
+#### Soal 1: melengkapi pernyataan
+
+**(a)** Apa itu knowledge acquisition bottleneck?
+
+**(b)** Apa itu pembelajaran induktif?
+
+**(c)** Apa proses utama pembelajaran Naive Bayes, ID3, dan kNN?
+
+> [!example]- Jawaban
+> **(a)**
+>
+> Hambatan memperoleh pengetahuan dari pakar: prosesnya lambat dan pakar sulit mengungkapkan pengetahuannya.
+>
+> **(b)**
+>
+> Mempelajari fungsi atau rule umum, yang mungkin keliru, dari pasangan input dan output tertentu.
+>
+> **(c)**
+>
+> Naive Bayes menghitung prior kelas dan conditional probability setiap nilai attribute.
+>
+> ID3 memilih attribute dengan information gain terbesar secara rekursif.
+>
+> kNN hanya menyimpan training data; perhitungan distance ditunda sampai prediksi.
+
+#### Soal 2: rumput basah
+
+Hujan $R$ memiliki $P(r)=0{,}2$ dan memengaruhi sprinkler $S$: $P(s\mid r)=0{,}01$ dan $P(s\mid\neg r)=0{,}4$. Halaman basah $W$: $P(w\mid\neg r,\neg s)=0$, $P(w\mid r,\neg s)=0{,}8$, $P(w\mid\neg r,s)=0{,}9$, $P(w\mid r,s)=0{,}99$.
+
+**(a)** Gambarkan strukturnya.
+
+**(b)** Hitung $P(s)$.
+
+**(c)** Apakah $S$ conditionally independent terhadap $R$ bila $W$ diketahui?
+
+**(d)** Hitung $P(w)$.
+
+**(e)** Hitung $P(r\mid w)$.
+
+> [!example]- Jawaban
+> **(a)**
+>
+> Busur: $R\to S$, $R\to W$, dan $S\to W$.
+>
+> **(b)**
+>
+> $$
+> P(s)=0{,}01(0{,}2)+0{,}4(0{,}8)=0{,}322
+> $$
+>
+> **(c)**
+>
+> Tidak. $R$ dan $S$ terhubung langsung, dan $W$ adalah anak bersama keduanya.
+>
+> **(d)**
+>
+> $$
+> \begin{aligned}
+> P(w)&=0{,}2(0{,}01)(0{,}99)+0{,}2(0{,}99)(0{,}8)+0{,}8(0{,}4)(0{,}9)+0\\
+> &=0{,}00198+0{,}1584+0{,}288=0{,}44838
+> \end{aligned}
+> $$
+>
+> **(e)**
+>
+> $$
+> P(r\mid w)=\frac{0{,}00198+0{,}1584}{0{,}44838}\approx0{,}358
 > $$
 
 ## Kuis
@@ -3159,3 +4333,207 @@ Dengan CPT contoh ikan, hitung $P(a_3,b_1,x_2,c_3,d_2)$.
 > $$
 >
 > Slide menuliskan 0,012. Periksa kembali CPT pada slide bila hasilnya berbeda.
+
+## Latihan Dasar Clustering
+
+### Latihan tambahan
+
+#### Soal 1: dua sifat cluster yang baik
+
+Jelaskan intra-cluster similarity dan inter-cluster similarity yang diharapkan.
+
+> [!example]- Jawaban
+> Intra-cluster similarity harus tinggi dan inter-cluster similarity harus rendah.
+
+#### Soal 2: tahapan clustering
+
+Sebutkan tiga tahapan utama dan dua tahapan opsional clustering.
+
+> [!example]- Jawaban
+> Tahapan utama: feature selection atau extraction, penentuan ukuran similarity, dan grouping.
+>
+> Tahapan opsional: data abstraction dan assessment of output.
+
+#### Soal 3: memilih kategori metode
+
+Data berbentuk dua cincin konsentris dengan sedikit noise. Kategori metode mana yang sesuai, dan mengapa?
+
+> [!example]- Jawaban
+> Density-based, misalnya DBSCAN, karena cluster mengikuti daerah padat dengan bentuk bebas dan noise dapat dipisahkan.
+
+## Latihan Partitional Clustering
+
+### Soal penerapan
+
+#### Soal 1: K-Means satu dimensi
+
+Kelompokkan $\{2,4,10,12\}$ dengan $k=2$ dan pusat awal 4 dan 10.
+
+> [!example]- Jawaban
+> Penetapan pertama: 2 dan 4 ke pusat 4, sedangkan 10 dan 12 ke pusat 10.
+>
+> Pusat baru:
+>
+> $$
+> c_1=3,\qquad c_2=11
+> $$
+>
+> Penetapan berikutnya tidak berubah, sehingga hasilnya $\{2,4\}$ dan $\{10,12\}$.
+
+#### Soal 2: outlier pada mean dan medoid
+
+Sebuah cluster berisi $\{1,2,3,4,100\}$. Bandingkan mean dengan medoid yang memakai absolute error.
+
+> [!example]- Jawaban
+> Mean:
+>
+> $$
+> \bar X=\frac{110}{5}=22
+> $$
+>
+> Absolute error bila medoid 3:
+>
+> $$
+> E=2+1+0+1+97=101
+> $$
+>
+> Nilai 3 memberi error terkecil di antara semua objek, sehingga menjadi medoid dan tidak tertarik oleh 100.
+
+#### Soal 3: potong MST
+
+MST sembilan titik memiliki sisi berbobot 2, 2, 6, 2,3, 4,5, 2, 2, dan 2. Sisi mana yang diputus untuk membentuk tiga cluster?
+
+> [!example]- Jawaban
+> Putus $k-1=2$ sisi terpanjang, yaitu sisi berbobot 6 dan 4,5.
+
+## Latihan Density-based Clustering
+
+### Soal dari berkas latihan UAS
+
+Dataset latihan: titik 1 $(6,8)$ kelas A, titik 2 $(7,4)$ kelas B, titik 3 $(8,3)$ kelas A, titik 4 $(2,1)$ kelas B, dan titik 5 $(1,2)$ kelas A.
+
+#### Soal 1: matriks distance dan DBSCAN
+
+Hitung matriks distance Euclidean, lalu terapkan DBSCAN dengan $\varepsilon=3$ dan $MinPts=2$. Tentukan jenis setiap titik dan anggota clusternya.
+
+> [!example]- Jawaban
+> Matriks distance:
+>
+> | | 1 | 2 | 3 | 4 | 5 |
+> | --- | --- | --- | --- | --- | --- |
+> | 1 | 0 | 4,12 | 5,39 | 8,06 | 7,81 |
+> | 2 | 4,12 | 0 | 1,41 | 5,83 | 6,32 |
+> | 3 | 5,39 | 1,41 | 0 | 6,32 | 7,07 |
+> | 4 | 8,06 | 5,83 | 6,32 | 0 | 1,41 |
+> | 5 | 7,81 | 6,32 | 7,07 | 1,41 | 0 |
+>
+> Titik 2, 3, 4, dan 5 memiliki dua anggota lingkungan, sehingga semuanya core point. Titik 1 hanya berisi dirinya, sehingga outlier.
+>
+> Hasil: cluster pertama berisi titik 2 dan 3, sedangkan cluster kedua berisi titik 4 dan 5.
+
+### Latihan tambahan
+
+#### Soal 2: border point
+
+Apakah border point dapat memperluas cluster? Jelaskan.
+
+> [!example]- Jawaban
+> Tidak. Hanya core point yang lingkungannya ditambahkan, karena directly density-reachable mensyaratkan titik asal berupa core point.
+
+## Latihan Hierarchical Clustering
+
+### Soal dari berkas latihan UAS
+
+#### Soal 1: single linkage lima titik
+
+Pada dataset latihan lima titik di Latihan Density-based Clustering, bentuk cluster dengan single linkage. Bila distance sama, id lebih kecil didahulukan.
+
+> [!example]- Jawaban
+> | Iterasi | Distance gabung | Cluster |
+> | --- | --- | --- |
+> | 0 | - | (1), (2), (3), (4), (5) |
+> | 1 | 1,41 | (1), (2,3), (4), (5) |
+> | 2 | 1,41 | (1), (2,3), (4,5) |
+> | 3 | 4,12 | (1,(2,3)), (4,5) |
+> | 4 | 5,83 | ((1,(2,3)),(4,5)) |
+
+### Latihan tambahan
+
+#### Soal 2: complete linkage lima titik
+
+Ulangi soal sebelumnya dengan complete linkage.
+
+> [!example]- Jawaban
+> Dua penggabungan pertama sama, yaitu (2,3) lalu (4,5) pada distance 1,41.
+>
+> Distance (1) ke (2,3) adalah maksimum 5,39. Nilai ini lebih kecil daripada distance (1) ke (4,5), yaitu 8,06, dan (2,3) ke (4,5), yaitu 7,07.
+>
+> Iterasi ketiga membentuk (1,(2,3)) pada 5,39, dan iterasi keempat menggabungkan semuanya pada 8,06.
+
+#### Soal 3: banyak cara membagi
+
+Berapa cara membagi cluster berisi 5 objek menjadi dua himpunan bagian tak kosong?
+
+> [!example]- Jawaban
+> $$
+> 2^{5-1}-1=15
+> $$
+
+## Latihan Evaluasi Cluster
+
+### Soal dari berkas latihan UAS
+
+#### Soal 1: entropy dan purity hasil DBSCAN
+
+Pada hasil DBSCAN dataset latihan lima titik, anggap outlier sebagai cluster tersendiri. Hitung entropy dan purity setiap cluster dan keseluruhan.
+
+> [!example]- Jawaban
+> Komposisi cluster:
+>
+> | Cluster | Anggota | Kelas A | Kelas B | Total | Entropy | Purity |
+> | --- | --- | --- | --- | --- | --- | --- |
+> | 1 | 2, 3 | 1 | 1 | 2 | 1 | 0,5 |
+> | 2 | 4, 5 | 1 | 1 | 2 | 1 | 0,5 |
+> | 3 | 1 | 1 | 0 | 1 | 0 | 1 |
+>
+> Entropy total diberi bobot ukuran cluster:
+>
+> $$
+> e=\tfrac25(1)+\tfrac25(1)+\tfrac15(0)=0{,}8
+> $$
+>
+> Purity total:
+>
+> $$
+> Purity=\frac{1+1+1}{5}=0{,}6
+> $$
+
+### Latihan tambahan
+
+#### Soal 2: WSS dan BSS
+
+Untuk data $\{1,2,4,5\}$ dengan cluster $\{1\}$ dan $\{2,4,5\}$, hitung WSS dan BSS.
+
+> [!example]- Jawaban
+> Mean cluster adalah 1 dan $11/3$, sedangkan mean total adalah 3.
+>
+> $$
+> WSS=0+\left(\tfrac53\right)^2+\left(\tfrac13\right)^2+\left(\tfrac43\right)^2=\tfrac{14}{3}
+> $$
+>
+> $$
+> BSS=1(3-1)^2+3\left(3-\tfrac{11}{3}\right)^2=\tfrac{16}{3}
+> $$
+>
+> Jumlahnya 10, sama dengan total pada pembagian lain. WSS lebih besar daripada pembagian $\{1,2\}$ dan $\{4,5\}$, sehingga pembagian ini lebih buruk.
+
+#### Soal 3: silhouette negatif
+
+Sebuah titik memiliki $a=4$ dan $b=2$. Hitung silhouette dan tafsirkan.
+
+> [!example]- Jawaban
+> $$
+> s=\frac{2-4}{4}=-0{,}5
+> $$
+>
+> Nilai negatif menunjukkan titik lebih dekat ke cluster lain, sehingga kemungkinan salah cluster.

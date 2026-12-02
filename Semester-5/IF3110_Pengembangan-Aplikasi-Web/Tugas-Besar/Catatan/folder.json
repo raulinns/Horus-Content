@@ -1,17 +1,22 @@
 {
   "id": "if3110-pengembangan-aplikasi-web-demonstrasi-tugas-besar",
   "name": "IF3110 Pengembangan Aplikasi Web - Demonstrasi Tugas Besar",
-  "version": 3,
+  "version": 4,
   "noteIdPrefix": "if3110",
   "order": {
     "materials": [
+      "guide",
       "approval",
       "database-integritas-data",
       "asinkron-konkurensi",
       "api-arsitektur-backend",
       "frontend",
       "observability",
-      "pengujian-pengiriman"
+      "pengujian-pengiriman",
+      "laboratory",
+      "question-map",
+      "gallery",
+      "sources"
     ],
     "demos": []
   }

@@ -40,6 +40,8 @@ Untuk lima variabel biner dengan struktur $A\to X\leftarrow B$, $X\to C$, dan $X
 > Dari slide.
 > $P(a_2,b_1,x_2,c_2,d_1)=P(a_2)P(b_1)P(x_2\mid a_2,b_1)P(c_2\mid x_2)P(d_1\mid x_2)=0{,}75\cdot0{,}6\cdot0{,}4\cdot0{,}4\cdot0{,}6=0{,}0432$.
 
+Banyak parameter dapat dinyatakan dengan dua cara, sehingga soal perlu dibaca dengan teliti. Untuk variabel biner, sebuah simpul dengan $m$ induk memerlukan $2^m$ angka bebas, atau $2^{m+1}$ entri bila komplemennya ikut ditulis. JPD penuh untuk $n$ variabel memiliki $2^n$ entri, dengan $2^n-1$ di antaranya bebas.
+
 ## Jenis koneksi dan d-separation
 
 Ada tiga jenis koneksi antara dua variabel $C$ dan $A$ melalui variabel tengah $B$, dan setiap jenis memiliki aturan independensi sendiri.
@@ -56,6 +58,8 @@ Aturan ini dirangkum dalam d-separation. Dua variabel $A$ dan $B$ d-separated ji
 
 > [!warning] Miskonsepsi umum
 > Mengetahui variabel tengah tidak selalu memutus ketergantungan. Pada koneksi converging, mengetahui $B$ justru membuka ketergantungan antara kedua induknya.
+
+Aturan converging berlaku juga untuk keturunan variabel tengah. Pada jalur $C\leftarrow A\to D\leftarrow E$ dengan $D\to F$, variabel $C$ dan $E$ d-separated selama $D$ dan $F$ tidak diketahui. Begitu $F$ diketahui, collider $D$ terbuka, sehingga $C$ dan $E$ menjadi d-connected.
 
 ## Inferensi pada Bayesian network
 
@@ -104,6 +108,8 @@ $$
 > [!example] Contoh
 > Dari slide.
 > Data Play Tennis berisi 9 Yes dan 5 No. Untuk instance $\langle$Sunny, Cool, High, True$\rangle$, skor Yes adalah $\frac{9}{14}\cdot\frac29\cdot\frac39\cdot\frac39\cdot\frac39=0{,}0053$ dan skor No adalah $\frac5{14}\cdot\frac35\cdot\frac15\cdot\frac45\cdot\frac35=0{,}0206$. Prediksinya No.
+
+Bila skor semua kelas sama, termasuk sama-sama nol, Naive Bayes tidak dapat memutuskan. Dalam soal ujian, kelas default atau aturan seri yang disebut pada soal dipakai untuk keadaan ini.
 
 ### Laplace smoothing
 

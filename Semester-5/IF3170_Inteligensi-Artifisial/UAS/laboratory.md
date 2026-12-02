@@ -16,6 +16,10 @@ Laboratorium berisi demo interaktif yang berjalan mandiri di browser tanpa konek
 | [knn-numerik.js](knn-numerik.js) | kNN dua dimensi dengan titik data, query, jenis distance, dan k yang dapat diubah, serta akurasi leave-one-out untuk tiap k. |
 | [linear-regression.js](linear-regression.js) | Pencocokan garis dengan rumus least squares atau gradient descent, lengkap dengan residual, MAE, MSE, dan $R^2$ pada data yang dapat diubah. |
 | [logistic-regression-sga.js](logistic-regression-sga.js) | Pelatihan logistic regression satu contoh demi satu dengan learning rate, epoch, dan urutan contoh yang dapat diubah. |
+| [kmeans.js](kmeans.js) | Penelusuran K-Means per iterasi dengan titik, centroid awal, dan iterasi maksimum yang dapat diubah, termasuk contoh optimum lokal. |
+| [kmedoids.js](kmedoids.js) | Uji satu penukaran medoid dengan distance Manhattan, lengkap dengan total cost dan penukaran terbaik. |
+| [dbscan.js](dbscan.js) | DBSCAN dengan Eps dan MinPts yang dapat diubah, menampilkan lingkungan, jenis titik, dan cluster. |
+| [agglomerative.js](agglomerative.js) | Penggabungan agglomerative langkah demi langkah dengan single, complete, atau average linkage. |
 
 ## ID3: entropy dan information gain
 
@@ -36,3 +40,11 @@ Laboratorium berisi demo interaktif yang berjalan mandiri di browser tanpa konek
 ## Linear regression: least squares
 
 ## Logistic regression: stochastic gradient ascent
+
+## K-Means per iterasi
+
+## K-Medoids: penukaran medoid
+
+## DBSCAN: jenis titik dan cluster
+
+## Agglomerative clustering dan linkage
