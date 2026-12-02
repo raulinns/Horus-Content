@@ -2,13 +2,18 @@
   "version": 1,
   "order": {
     "materials": [
+      "guide",
       "decision-tree-knn",
       "decision-tree-learning",
       "knn",
       "linear-logistic-regression",
       "support-vector-machine",
       "pengukuran-kinerja-model",
-      "bayesnet-naive-bayes"
+      "bayesnet-naive-bayes",
+      "laboratory",
+      "question-map",
+      "gallery",
+      "sources"
     ],
     "demos": [
       "id3-entropy-gain",

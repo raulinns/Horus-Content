@@ -1,1 +1,0 @@
-{"schema_version":"learning-content-package/v1","id":"decision-tree-knn-dtl","entry":"index.md","references":"references.json","graph":"graph.json","diagrams":[{"id":"pohon-tenis","manifest":"diagrams/pohon-tenis/diagram.json"}],"demos":[{"id":"knn-satu-dimensi","manifest":"demos/knn-satu-dimensi/demo.json"}],"media":[]}
