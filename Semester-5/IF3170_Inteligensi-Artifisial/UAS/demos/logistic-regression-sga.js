@@ -1,4 +1,4 @@
-export const meta = { title: "Logistic regression: stochastic gradient ascent" };
+export const meta = { title: "Logistic Regression - Stochastic Gradient Ascent" };
 
 const PRESETS = {
   slide: { label: "Contoh slide (dua data)", data: "52,41,0; 62,58,1", eta: "0,1", epochs: "1", order: "reverse" },
@@ -40,10 +40,53 @@ function train(rows, eta, epochs, reverse) {
 }
 const accuracy = (rows, b) => rows.filter((r) => (sigmoid(b[0] * r.x[0] + b[1] * r.x[1] + b[2] * r.x[2]) >= 0.5 ? 1 : 0) === r.y).length;
 
+function logisticSteps(rows, frame, eta) {
+  const sections = [];
+  if (frame.row) {
+    const x = frame.row.x;
+    const old = frame.before;
+    const error = frame.row.y - frame.p;
+    const lines = [
+      `z = b0 x0 + b1 x1 + b2 x2 = (${fmt(old[0])})(1) + (${fmt(old[1])})(${num(x[1])}) + (${fmt(old[2])})(${num(x[2])}) = ${fmt(frame.z)}`,
+      `p = 1 / (1 + e^(-z)) = 1 / (1 + e^(${fmt(-frame.z)})) = ${fmt(frame.p)}`,
+      `y - p = ${frame.row.y} - ${fmt(frame.p)} = ${fmt(error)}`,
+    ];
+    for (let j = 0; j < 3; j += 1) {
+      lines.push(`b${j} = b${j} + eta (y - p) x${j} = ${fmt(old[j])} + ${num(eta)} x (${fmt(error)}) x (${num(x[j])}) = ${fmt(frame.b[j])}`);
+    }
+    sections.push({ title: `Pembaruan dengan contoh ${frame.row.id}`, lines });
+  }
+  const check = [];
+  let correct = 0;
+  for (const r of rows) {
+    const z = frame.b[0] + frame.b[1] * r.x[1] + frame.b[2] * r.x[2];
+    const p = sigmoid(z);
+    const label = p >= 0.5 ? 1 : 0;
+    correct += label === r.y ? 1 : 0;
+    check.push(`Contoh ${r.id}: z = ${fmt(z)}, p = ${fmt(p)}, prediksi ${label}, target ${r.y}`);
+  }
+  check.push(`Akurasi latih = ${correct}/${rows.length}`);
+  sections.push({ title: "Prediksi ulang semua contoh dengan b saat ini", lines: check });
+  return sections;
+}
+
+// Panel langkah hitung tangan: setiap bagian berisi judul dan baris rumus, substitusi, hasil.
+function manualBlock(h, sections) {
+  const nodes = [h("h3", { text: "Perhitungan manual" })];
+  for (const section of sections) {
+    const items = [];
+    for (const line of section.lines) {
+      items.push(h("li", { text: line }));
+    }
+    nodes.push(h("h4", { text: section.title }), h("ol", null, ...items));
+  }
+  return nodes;
+}
+
 export function mount(root, ctx) {
   const { h, s } = ctx;
   const body = ctx.shell(root, {
-    title: "Logistic regression: stochastic gradient ascent",
+    title: "Logistic Regression - Stochastic Gradient Ascent",
     summary: "Latih logistic regression dua feature satu contoh demi satu dan amati koefisien serta garis keputusannya.",
     purpose: "Memahami bahwa setiap contoh menggeser koefisien sebesar eta * (y - p) * x, dan bahwa learning rate dan skala feature menentukan stabilitas pelatihan.",
     algorithm: [
@@ -73,6 +116,7 @@ export function mount(root, ctx) {
   const epochs = h("input", { type: "text", inputmode: "numeric", value: "1" });
   const order = h("select", null, h("option", { value: "same", text: "Sesuai urutan input" }), h("option", { value: "reverse", text: "Terbalik", selected: true }));
   const error = ctx.errorBox();
+  const manual = h("div");
   const status = ctx.status();
   const detail = h("div");
   const empty = () => s("svg", { viewBox: "0 0 320 40" });
@@ -119,15 +163,16 @@ export function mount(root, ctx) {
     }
     const [svg, text] = draw(state.rows, b);
     diagram.set(svg, text);
+    manual.replaceChildren(...manualBlock(h, logisticSteps(state.rows, frame, state.eta)));
   });
-  const clear = (text) => { stepper.clear(); error.hide(); status.set(text); detail.replaceChildren(); diagram.set(empty(), ""); state = null; };
+  const clear = (text) => { manual.replaceChildren(); stepper.clear(); error.hide(); status.set(text); detail.replaceChildren(); diagram.set(empty(), ""); state = null; };
   const run = () => ctx.guard(error, () => {
     const rows = parse(dataInput.value);
     const e = toNumber(eta.value), t = Number(epochs.value);
     if (eta.value.trim() === "" || !Number.isFinite(e) || e < 0.0001 || e > 10) throw new Error("Masukkan eta antara 0,0001 dan 10.");
     if (epochs.value.trim() === "" || !Number.isInteger(t) || t < 1 || t > 20) throw new Error("Masukkan epoch bilangan bulat 1–20.");
     const frames = train(rows, e, t, order.value === "reverse");
-    state = { rows };
+    state = { rows, eta: e };
     stepper.load(frames, frames.length - 1);
   });
   preset.addEventListener("change", () => {
@@ -141,5 +186,5 @@ export function mount(root, ctx) {
   );
   form.addEventListener("input", (event) => { if (event.target !== preset) clear("Input berubah. Hitung kembali."); });
   form.addEventListener("submit", (event) => { event.preventDefault(); run(); });
-  body.append(form, error.el, h("section", { "aria-label": "Hasil" }, h("h3", { text: "Hasil" }), status.el, stepper.el, detail, diagram.el));
+  body.append(form, error.el, h("section", { "aria-label": "Hasil" }, h("h3", { text: "Hasil" }), status.el, stepper.el, detail, diagram.el), manual);
 }

@@ -1,4 +1,4 @@
-export const meta = { title: "kNN pada feature numeric" };
+export const meta = { title: "k-Nearest Neighbor - Feature Numeric" };
 
 const PRESETS = {
   clusters: { label: "Dua kelompok", pts: "1,1,A; 1,2,A; 2,1,A; 2,2,A; 6,6,B; 6,7,B; 7,6,B; 7,7,B", q: "3,3", k: "3", metric: "euclid" },
@@ -35,8 +35,8 @@ const neighborsOf = (points, q, k, metric) =>
 export function mount(root, ctx) {
   const { h, s } = ctx;
   const body = ctx.shell(root, {
-    title: "kNN pada feature numeric",
-    summary: "Ubah titik data, query, jarak, dan k untuk melihat tetangga serta prediksinya pada bidang dua dimensi.",
+    title: "k-Nearest Neighbor - Feature Numeric",
+    summary: "Tidak masuk UAS IF3170 2026/2027. Ubah titik data, query, jarak, dan k untuk melihat tetangga serta prediksinya pada bidang dua dimensi.",
     purpose: "Memahami bahwa pilihan distance dan nilai k memengaruhi tetangga dan prediksi, dan bahwa k dipilih lewat validasi (di sini leave-one-out), bukan lewat aturan ganjil atau genap.",
     algorithm: [
       "Hitung distance query ke setiap titik: Euclidean = akar((x1-x2)^2 + (y1-y2)^2) atau Manhattan = |x1-x2| + |y1-y2|.",

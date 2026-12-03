@@ -4,6 +4,9 @@ title: Decision Tree
 
 ## Klasifikasi dan jenis atribut
 
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.*
+
 Banyak keputusan sehari-hari dapat dirumuskan sebagai klasifikasi, yaitu menentukan kelas suatu objek berdasarkan ciri-cirinya. Pada supervised learning, ciri tersebut disebut attribute (atau feature), sedangkan kelas yang ingin diprediksi disebut label. Model belajar dari training example, yaitu data yang labelnya sudah diketahui, lalu dipakai untuk memprediksi label pada data baru.
 
 Dua metode yang dibahas pada seri materi ini mengerjakan tugas yang sama dengan cara berbeda. Decision Tree Learning (DTL) merangkum training example menjadi aturan berbentuk pohon, sedangkan k-Nearest Neighbor (kNN) membandingkan data baru langsung dengan contoh yang tersimpan. Karena DTL bekerja dengan menguji nilai attribute, kita perlu mengenali tipe attribute terlebih dahulu: tipe menentukan pengujian dan operasi apa yang bermakna pada suatu nilai.
@@ -13,6 +16,9 @@ Slide membagi attribute menjadi numeric, nominal, binary, dan ordinal, lalu memb
 ![Taksonomi tipe attribute: numeric, nominal, binary, dan ordinal, serta pembagian discrete dan continuous](diagrams/tipe-attribute.svg)
 
 ## Attribute numeric
+
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.*
 
 Attribute numeric adalah besaran yang dapat diukur, baik berupa bilangan bulat maupun bilangan real. Karena berupa besaran, nilainya boleh dibandingkan dan dihitung selisihnya. Slide membedakan dua jenis, yaitu interval-scaled dan ratio-scaled.
 
@@ -26,6 +32,9 @@ Attribute numeric adalah besaran yang dapat diukur, baik berupa bilangan bulat m
 > Berat 40 kg dapat dikatakan dua kali berat 20 kg karena 0 kg berarti tidak ada berat. Sebaliknya, 40 °C tidak dapat dikatakan dua kali lebih panas daripada 20 °C, sebab 0 °C bukan berarti suhu tidak ada. Itulah sebabnya weight bersifat ratio-scaled, sedangkan temperature bersifat interval-scaled.
 
 ## Attribute nominal, binary, dan ordinal
+
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.*
 
 Tidak semua attribute berupa besaran. Attribute nominal (disebut juga categorical) berisi simbol atau nama sesuatu dan tidak memiliki urutan yang bermakna. Contohnya occupation type, zip code, dan student ID. Nominal boleh dikodekan dengan angka, tetapi angka tersebut hanya berfungsi sebagai nama, sehingga tidak dipakai secara kuantitatif.
 
@@ -41,17 +50,26 @@ Berbeda dari nominal, attribute ordinal memiliki urutan atau ranking yang bermak
 
 ## Discrete dan continuous
 
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.*
+
 Selain berdasarkan skalanya, nilai attribute dapat dibedakan menurut banyaknya nilai yang mungkin. Attribute discrete memiliki himpunan nilai yang terbatas atau dapat dihitung (countably infinite), misalnya drink size, age, dan customer ID. Attribute continuous dapat mengambil nilai real pada suatu rentang, misalnya temperature atau weight yang diukur teliti.
 
 Perbedaan ini penting karena decision tree menyediakan satu cabang untuk setiap nilai yang mungkin. Attribute discrete dengan sedikit nilai mudah dijadikan cabang, sedangkan attribute continuous harus diubah menjadi beberapa kelompok nilai terlebih dahulu. Proses tersebut, yang disebut discretization, dibahas pada materi Decision Tree Learning.
 
 ## Apa itu Decision Tree Learning
 
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.*
+
 Setelah mengenali attribute, kita dapat membahas model yang dipelajari. Decision Tree Learning (DTL) adalah metode untuk mengaproksimasi target function yang bernilai discrete. Target function di sini adalah pemetaan dari nilai-nilai attribute ke label, misalnya dari keadaan cuaca ke keputusan bermain tenis atau tidak.
 
 Hasil belajar DTL direpresentasikan sebagai decision tree. Pohon yang sama dapat ditulis ulang sebagai himpunan aturan if-then, sehingga hasilnya mudah dibaca manusia. Halaman berikutnya menjelaskan bentuk pohon tersebut.
 
 ## Representasi decision tree
+
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.*
 
 Sebuah decision tree tersusun dari tiga bagian. Setiap internal node menguji satu attribute. Setiap branch yang keluar dari node tersebut sesuai dengan salah satu nilai yang mungkin dari attribute itu. Setiap leaf (terminal node) menyatakan hasil klasifikasi.
 
@@ -69,6 +87,9 @@ Untuk memprediksi data baru, kita mulai dari root, mengikuti branch yang cocok d
 > Decision tree tidak mengharuskan semua attribute diuji pada setiap prediksi. Tiap jalur hanya menguji attribute yang ada di jalur itu: pada branch Overcast, prediksi `Yes` langsung diperoleh tanpa menguji Humidity maupun Wind.
 
 ## Mengapa dan kapan memakai DTL
+
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.*
 
 DTL merupakan salah satu algoritma inductive inference yang paling populer, dan telah berhasil dipakai pada berbagai tugas, seperti mendiagnosis kasus medis dan menilai risiko kredit pemohon pinjaman. Hasilnya dapat berupa decision tree atau aturan if-then. Selain itu, DTL robust terhadap noisy data dan mampu mempelajari ekspresi disjunctive, yaitu konsep yang terdiri dari beberapa kondisi alternatif.
 

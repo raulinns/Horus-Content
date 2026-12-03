@@ -1,4 +1,4 @@
-export const meta = { title: "Gain ratio dan biaya attribute" };
+export const meta = { title: "Decision Tree Learning - Gain Ratio dan Biaya Attribute" };
 
 const NAMES = ["Outlook", "Temperature", "Humidity", "Wind"];
 const ROWS = [
@@ -59,10 +59,71 @@ function evaluate(useDate, onlyAbove, costs, w) {
   return { base, average, stats, bestGain: pick("gain", false), bestRatio: pick("ratio", true), bestS1: pick("s1", false), bestS2: pick("s2", false) };
 }
 
+function measureSteps(info, useDate, w) {
+  const labels = [];
+  for (const row of ROWS) {
+    labels.push(row[4]);
+  }
+  const sections = [{ title: "Entropy root", lines: [`H(S) = -(9/14) log2(9/14) -(5/14) log2(5/14) = ${fmt(info.base)}`] }];
+  for (let a = 0; a < info.stats.length; a += 1) {
+    const st = info.stats[a];
+    const column = [];
+    for (let i = 0; i < ROWS.length; i += 1) {
+      column.push(a < NAMES.length ? ROWS[i][a] : `D${i + 1}`);
+    }
+    const groups = new Map();
+    for (let i = 0; i < column.length; i += 1) {
+      if (!groups.has(column[i])) {
+        groups.set(column[i], []);
+      }
+      groups.get(column[i]).push(labels[i]);
+    }
+    const lines = [];
+    const remainder = [];
+    const split = [];
+    for (const [value, list] of groups) {
+      let yes = 0;
+      for (const label of list) {
+        yes += label === "Yes" ? 1 : 0;
+      }
+      if (groups.size <= 4) {
+        lines.push(`${value}: Yes ${yes}, No ${list.length - yes}, H = ${fmt(entropy(list))}`);
+      }
+      remainder.push(`(${list.length}/14)(${fmt(entropy(list))})`);
+      split.push(`-(${list.length}/14) log2(${list.length}/14)`);
+    }
+    if (groups.size > 4) {
+      lines.push(`${groups.size} cabang berisi satu contoh, sehingga setiap H = 0`);
+    }
+    const shownRemainder = groups.size <= 4 ? remainder.join(" - ") : "14 x (1/14)(0)";
+    const shownSplit = groups.size <= 4 ? split.join(" ") : "14 x [-(1/14) log2(1/14)]";
+    lines.push(`Gain = ${fmt(info.base)} - ${shownRemainder} = ${fmt(st.gain)}`);
+    lines.push(`SplitInfo = ${shownSplit} = ${fmt(st.split)}`);
+    lines.push(`GainRatio = ${fmt(st.gain)} / ${fmt(st.split)} = ${fmt(st.ratio)}`);
+    lines.push(`Gain^2/Cost = ${fmt(st.gain)}^2 / ${fmt(st.cost)} = ${fmt(st.s1)}`);
+    lines.push(`(2^Gain - 1)/(Cost + 1)^w = (2^${fmt(st.gain)} - 1)/(${fmt(st.cost)} + 1)^${fmt(w)} = ${fmt(st.s2)}`);
+    sections.push({ title: st.name, lines });
+  }
+  return sections;
+}
+
+// Panel langkah hitung tangan: setiap bagian berisi judul dan baris rumus, substitusi, hasil.
+function manualBlock(h, sections) {
+  const nodes = [h("h3", { text: "Perhitungan manual" })];
+  for (const section of sections) {
+    const items = [];
+    for (const line of section.lines) {
+      items.push(h("li", { text: line }));
+    }
+    nodes.push(h("h4", { text: section.title }), h("ol", null, ...items));
+  }
+  return nodes;
+}
+
 export function mount(root, ctx) {
   const { h, s } = ctx;
   const body = ctx.shell(root, {
-    title: "Gain ratio dan biaya attribute",
+    title: "Decision Tree Learning - Gain Ratio dan Biaya Attribute",
     summary: "Bandingkan empat ukuran pemilihan attribute pada data Play Tennis, termasuk attribute Date yang bercabang banyak.",
     purpose: "Memahami mengapa information gain bias terhadap attribute dengan banyak nilai, bagaimana gain ratio mengoreksinya, bagaimana gain ratio mengoreksinya (nilai Date turun tajam, tetapi pada data kecil ini Date tetap tertinggi), dan bagaimana biaya attribute mengubah pilihan.",
     algorithm: [
@@ -93,6 +154,7 @@ export function mount(root, ctx) {
   const labels = [...NAMES, "Date"];
   const costInputs = labels.map(() => h("input", { type: "text", inputmode: "decimal", value: "1" }));
   const error = ctx.errorBox();
+  const manual = h("div");
   const status = ctx.status();
   const results = h("div");
   const empty = () => s("svg", { viewBox: "0 0 320 40" });
@@ -117,7 +179,7 @@ export function mount(root, ctx) {
     return [s("svg", { viewBox: `0 0 ${width} ${groupH * 2}`, width, height: groupH * 2, role: "img", "aria-label": "Diagram batang gain dan gain ratio tiap attribute. Rincian ada pada teks di bawah gambar." }, ...parts), text];
   };
 
-  const clear = (text) => { error.hide(); status.set(text); results.replaceChildren(); diagram.set(empty(), ""); };
+  const clear = (text) => { manual.replaceChildren(); error.hide(); status.set(text); results.replaceChildren(); diagram.set(empty(), ""); };
   const run = () => ctx.guard(error, () => {
     const w = parseNum(wInput.value, "w", 0, 1);
     const costs = costInputs.map((input, i) => parseNum(input.value, `Biaya ${labels[i]}`, 0.1, 100));
@@ -128,6 +190,7 @@ export function mount(root, ctx) {
         [info.bestGain === st && "gain", info.bestRatio === st && "gain ratio", info.bestS1 === st && "Gain^2/Cost", info.bestS2 === st && "skor kedua"].filter(Boolean).join(", ")])));
     const [svg, text] = bars(info);
     diagram.set(svg, text);
+    manual.replaceChildren(...manualBlock(h, measureSteps(info, date.checked, w)));
   });
   const applyPreset = () => {
     const p = PRESETS[preset.value];
@@ -144,5 +207,5 @@ export function mount(root, ctx) {
   );
   form.addEventListener("input", (event) => { if (event.target !== preset) clear("Input berubah. Hitung kembali."); });
   form.addEventListener("submit", (event) => { event.preventDefault(); run(); });
-  body.append(form, error.el, h("section", { "aria-label": "Hasil" }, h("h3", { text: "Hasil" }), status.el, results, diagram.el));
+  body.append(form, error.el, h("section", { "aria-label": "Hasil" }, h("h3", { text: "Hasil" }), status.el, results, diagram.el), manual);
 }

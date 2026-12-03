@@ -1,4 +1,4 @@
-export const meta = { title: "Threshold attribute continuous" };
+export const meta = { title: "Decision Tree Learning - Threshold Attribute Continuous" };
 
 const PRESETS = {
   slide: { label: "Temperature dari slide", pairs: "40:No, 48:No, 60:Yes, 72:Yes, 80:Yes, 90:No" },
@@ -58,10 +58,60 @@ function analyse(pairs, all) {
   return { base, classes, groups, rows, best };
 }
 
+function entropyText(labels, classes) {
+  const n = labels.length;
+  if (n === 0) {
+    return "cabang kosong, H = 0";
+  }
+  const terms = [];
+  for (const k of classes) {
+    let count = 0;
+    for (const label of labels) {
+      count += label === k ? 1 : 0;
+    }
+    if (count > 0) {
+      terms.push(`-(${count}/${n}) log2(${count}/${n})`);
+    }
+  }
+  return `${terms.join(" ")} = ${fmt(entropy(labels))}`;
+}
+function thresholdSteps(pairs, info) {
+  const all = [];
+  for (const p of pairs) {
+    all.push(p.label);
+  }
+  const sections = [{ title: "Entropy seluruh data", lines: [`Rumus: H(S) = -jumlah p log2 p`, `H(S) = ${entropyText(all, info.classes)}`] }];
+  for (const r of info.rows) {
+    const n = pairs.length;
+    sections.push({
+      title: `Kandidat c = ${num(r.c)}`,
+      lines: [
+        `H(A < c) = ${entropyText(r.left, info.classes)}`,
+        `H(A >= c) = ${entropyText(r.right, info.classes)}`,
+        `Gain = ${fmt(info.base)} - (${r.left.length}/${n})(${fmt(entropy(r.left))}) - (${r.right.length}/${n})(${fmt(entropy(r.right))}) = ${fmt(r.gain)}`,
+      ],
+    });
+  }
+  return sections;
+}
+
+// Panel langkah hitung tangan: setiap bagian berisi judul dan baris rumus, substitusi, hasil.
+function manualBlock(h, sections) {
+  const nodes = [h("h3", { text: "Perhitungan manual" })];
+  for (const section of sections) {
+    const items = [];
+    for (const line of section.lines) {
+      items.push(h("li", { text: line }));
+    }
+    nodes.push(h("h4", { text: section.title }), h("ol", null, ...items));
+  }
+  return nodes;
+}
+
 export function mount(root, ctx) {
   const { h, s } = ctx;
   const body = ctx.shell(root, {
-    title: "Threshold attribute continuous",
+    title: "Decision Tree Learning - Threshold Attribute Continuous",
     summary: "Cari threshold terbaik untuk mengubah attribute continuous menjadi pengujian boolean.",
     purpose: "Memahami bahwa kandidat threshold hanya perlu dicari di titik tengah antara contoh bersebelahan yang kelasnya berbeda, lalu dipilih lewat information gain.",
     algorithm: [
@@ -87,6 +137,7 @@ export function mount(root, ctx) {
   const pairsInput = h("input", { type: "text", value: PRESETS.slide.pairs });
   const all = h("input", { type: "checkbox" });
   const error = ctx.errorBox();
+  const manual = h("div");
   const status = ctx.status();
   const results = h("div");
   const empty = () => s("svg", { viewBox: "0 0 320 40" });
@@ -114,7 +165,7 @@ export function mount(root, ctx) {
     return [s("svg", { viewBox: `0 0 ${width} 116`, width, height: 116, role: "img", "aria-label": "Garis bilangan berisi titik data dan kandidat threshold. Rincian ada pada teks di bawah gambar." }, ...parts), text];
   };
 
-  const clear = (text) => { error.hide(); status.set(text); results.replaceChildren(); diagram.set(empty(), ""); };
+  const clear = (text) => { manual.replaceChildren(); error.hide(); status.set(text); results.replaceChildren(); diagram.set(empty(), ""); };
   const run = () => ctx.guard(error, () => {
     const pairs = parse(pairsInput.value);
     const info = analyse(pairs, all.checked);
@@ -125,6 +176,7 @@ export function mount(root, ctx) {
     ])));
     const [svg, text] = draw(pairs, info);
     diagram.set(svg, text);
+    manual.replaceChildren(...manualBlock(h, thresholdSteps(pairs, info)));
   });
   preset.addEventListener("change", () => { pairsInput.value = PRESETS[preset.value].pairs; run(); });
   const form = h("form", { novalidate: true },
@@ -133,5 +185,5 @@ export function mount(root, ctx) {
   );
   form.addEventListener("input", (event) => { if (event.target !== preset) clear("Input berubah. Hitung kembali."); });
   form.addEventListener("submit", (event) => { event.preventDefault(); run(); });
-  body.append(form, error.el, h("section", { "aria-label": "Hasil" }, h("h3", { text: "Hasil" }), status.el, results, diagram.el));
+  body.append(form, error.el, h("section", { "aria-label": "Hasil" }, h("h3", { text: "Hasil" }), status.el, results, diagram.el), manual);
 }

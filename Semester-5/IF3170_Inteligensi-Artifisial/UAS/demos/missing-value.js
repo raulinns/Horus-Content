@@ -1,4 +1,4 @@
-export const meta = { title: "Strategi missing value" };
+export const meta = { title: "Decision Tree Learning - Missing Value" };
 
 const NAMES = ["Outlook", "Temperature", "Humidity", "Wind"];
 const ROWS = [
@@ -81,10 +81,60 @@ function run(rowIndex, attr, strategy) {
   return { reference, result, note, rows, fractional: true };
 }
 
+function entropyCounts(counts) {
+  const total = counts[0] + counts[1];
+  const terms = [];
+  for (const c of counts) {
+    if (c > 1e-12) {
+      terms.push(`-(${fmt(c)}/${fmt(total)}) log2(${fmt(c)}/${fmt(total)})`);
+    }
+  }
+  return `${terms.length > 0 ? terms.join(" ") : "0"} = ${fmt(entropyW(counts))}`;
+}
+function missingSteps(info, attrName) {
+  const branches = info.result.branches;
+  const known = [0, 0];
+  for (const b of branches) {
+    known[0] += b.counts[0];
+    known[1] += b.counts[1];
+  }
+  const totalKnown = known[0] + known[1];
+  const lines = [`Contoh yang nilai ${attrName}-nya dipakai untuk entropy: No ${fmt(known[0])}, Yes ${fmt(known[1])}`, `H = ${entropyCounts(known)}`];
+  const parts = [];
+  for (const b of branches) {
+    lines.push(`H(${b.value}) dengan No ${fmt(b.counts[0])}, Yes ${fmt(b.counts[1])}: ${entropyCounts(b.counts)}`);
+    parts.push(`(${fmt(b.w)}/${fmt(totalKnown)})(${fmt(entropyW(b.counts))})`);
+  }
+  lines.push(`Gain = F x [H - jumlah (|Sv|/|S|) H(Sv)], dengan F = ${fmt(info.result.fraction)}`);
+  lines.push(`Gain = ${fmt(info.result.fraction)} x [${fmt(info.result.base)} - ${parts.join(" - ")}] = ${fmt(info.result.gain)}`);
+  const sections = [{ title: "Hitungan gain setelah strategi", lines }];
+  if (info.fractional) {
+    const spread = [];
+    for (const row of info.rows) {
+      spread.push(`Cabang ${row[0]}: bobot total setelah penyebaran ${row[3]} (${row[4]})`);
+    }
+    sections.push({ title: "Bobot untuk pencabangan (instance tersebar)", lines: spread });
+  }
+  return sections;
+}
+
+// Panel langkah hitung tangan: setiap bagian berisi judul dan baris rumus, substitusi, hasil.
+function manualBlock(h, sections) {
+  const nodes = [h("h3", { text: "Perhitungan manual" })];
+  for (const section of sections) {
+    const items = [];
+    for (const line of section.lines) {
+      items.push(h("li", { text: line }));
+    }
+    nodes.push(h("h4", { text: section.title }), h("ol", null, ...items));
+  }
+  return nodes;
+}
+
 export function mount(root, ctx) {
   const { h, s } = ctx;
   const body = ctx.shell(root, {
-    title: "Strategi missing value",
+    title: "Decision Tree Learning - Missing Value",
     summary: "Sembunyikan satu nilai attribute pada data Play Tennis dan bandingkan tiga strategi pengisiannya.",
     purpose: "Memahami bahwa strategi penanganan missing value mengubah jumlah contoh per cabang dan karenanya mengubah information gain.",
     algorithm: [
@@ -112,6 +162,7 @@ export function mount(root, ctx) {
   const attr = h("select", null, ...NAMES.map((name, i) => h("option", { value: String(i), text: name, selected: i === 2 })));
   const strategy = h("select", null, ...Object.entries(STRATEGIES).map(([value, label]) => h("option", { value, text: label, selected: value === "fraction" })));
   const error = ctx.errorBox();
+  const manual = h("div");
   const status = ctx.status();
   const results = h("div");
   const empty = () => s("svg", { viewBox: "0 0 320 40" });
@@ -130,7 +181,7 @@ export function mount(root, ctx) {
     return [s("svg", { viewBox: `0 0 ${width} 84`, width, height: 84, role: "img", "aria-label": "Perbandingan gain data lengkap dan gain setelah strategi missing value. Rincian ada pada teks di bawah gambar." }, ...parts),
       `Gain data lengkap ${fmt(info.reference.gain)}; gain setelah strategi ${fmt(info.result.gain)}.`];
   };
-  const clear = (text) => { error.hide(); status.set(text); results.replaceChildren(); diagram.set(empty(), ""); };
+  const clear = (text) => { manual.replaceChildren(); error.hide(); status.set(text); results.replaceChildren(); diagram.set(empty(), ""); };
   const compute = () => ctx.guard(error, () => {
     const n = Number(rowInput.value);
     if (rowInput.value.trim() === "" || !Number.isInteger(n) || n < 1 || n > 14) throw new Error("Masukkan nomor contoh bilangan bulat 1–14.");
@@ -141,6 +192,7 @@ export function mount(root, ctx) {
     results.replaceChildren(ctx.table(head, info.rows));
     const [svg, text] = draw(info);
     diagram.set(svg, text);
+    manual.replaceChildren(...manualBlock(h, missingSteps(info, NAMES[a])));
   });
   preset.addEventListener("change", () => {
     const p = PRESETS[preset.value];
@@ -153,5 +205,5 @@ export function mount(root, ctx) {
   );
   form.addEventListener("input", (event) => { if (event.target !== preset) clear("Input berubah. Hitung kembali."); });
   form.addEventListener("submit", (event) => { event.preventDefault(); compute(); });
-  body.append(form, error.el, h("section", { "aria-label": "Hasil" }, h("h3", { text: "Hasil" }), status.el, results, diagram.el));
+  body.append(form, error.el, h("section", { "aria-label": "Hasil" }, h("h3", { text: "Hasil" }), status.el, results, diagram.el), manual);
 }

@@ -4,6 +4,9 @@ title: k-Nearest Neighbor
 
 ## Kemiripan sebagai dasar klasifikasi
 
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.*
+
 Kita dapat mengenali sebuah gambar sebagai kucing karena gambar itu memiliki feature yang mirip dengan kucing yang pernah kita lihat. Itulah gagasan dasar k-Nearest Neighbor (kNN): data baru diklasifikasikan berdasarkan kemiripannya dengan data yang sudah dikenal.
 
 Gagasan ini menjawab kelemahan decision tree. Decision tree cocok untuk attribute yang sedikit dan discrete. Bila attribute sangat banyak, pohon yang dihasilkan menjadi terlalu kompleks dan mudah overfit.
@@ -14,12 +17,18 @@ Gagasan ini menjawab kelemahan decision tree. Decision tree cocok untuk attribut
 
 ## Karakteristik kNN
 
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.*
+
 kNN adalah supervised learning yang bekerja sebagai instance-based classifier. Artinya, kNN menyimpan seluruh training data beserta labelnya, bukan merangkumnya menjadi model. Karena itu kNN disebut lazy learner: pekerjaan utamanya baru dilakukan ketika ada data yang harus diprediksi. kNN juga non-parametric, yaitu tidak membentuk hypothesis (model dengan parameter tetap). Untuk unseen data, kNN mencari kelasnya dari data tersimpan yang paling mirip.
 
 > [!warning] Miskonsepsi umum
 > Lazy tidak berarti kNN tidak memerlukan persiapan apa pun. Data tetap perlu disiapkan, dan parameter seperti $k$ serta ukuran jarak tetap perlu dipilih. Yang ditunda hanyalah proses membangun model.
 
 ## Cara kerja klasifikasi dengan kNN
+
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.*
 
 Pada kNN, attribute disebut feature. Proses klasifikasinya terdiri dari tiga langkah. Langkah pertama adalah mengukur distance antara query (unseen data) dan setiap instance pada training data. Langkah kedua adalah memilih $k$ instance dengan distance terkecil, yaitu $k$ nearest neighbor. Langkah ketiga adalah menentukan majority class di antara tetangga tersebut, dan kelas itulah label prediksi.
 
@@ -28,6 +37,9 @@ Pada kNN, attribute disebut feature. Proses klasifikasinya terdiri dari tiga lan
 Cara menghitung distance bergantung pada tipe feature. Untuk feature simbolik, distance bernilai 0 jika nilainya sama dan 1 jika berbeda. Untuk feature numeric, slide memakai Euclidean distance. Pada data yang seluruh featurenya simbolik, distance sebuah instance terhadap query dengan demikian adalah jumlah feature yang nilainya berbeda.
 
 ## Contoh: Play Tennis
+
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.*
 
 Kita terapkan langkah tersebut pada data Play Tennis yang sama seperti pada materi decision tree. Query-nya adalah $\langle Sunny, Cool, High, True\rangle$ (Outlook, Temperature, Humidity, Windy), dan semua feature-nya simbolik. Hasil perhitungan distance terhadap 14 training example adalah sebagai berikut.
 
@@ -46,6 +58,9 @@ Untuk $k=1$, tetangga terdekat adalah D2, sehingga prediksinya `No`. Untuk $k=2$
 > Kita sering menganggap $k$ tetangga terdekat selalu terdefinisi secara tunggal. Pada contoh ini, delapan data sama-sama berjarak 2, tetapi hanya satu atau dua yang masuk sebagai tetangga, dan pemilihannya mengikuti urutan data pada slide, bukan aturan matematis. Karena itu, aturan tie pada batas tetangga harus ditentukan sebelum menghitung. Pada contoh ini hasilnya aman: bila seluruh data berjarak 2 diikutkan, suaranya 5 `No` melawan 4 `Yes` (termasuk D2), dan prediksi tetap `No`.
 
 ## Contoh: data hobi
+
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.*
 
 Slide memberikan contoh kedua dengan feature simbolik yang berbeda. Terdapat 13 training example dengan feature hobi, umur, dan pendidikan, serta kelas 1, 2, atau 3. Query-nya adalah `hobi = olahraga`, `umur = dewasa`, `pendidikan = s1`. Distance dihitung dengan aturan 0 untuk nilai sama dan 1 untuk nilai berbeda.
 
@@ -73,6 +88,9 @@ Slide bertanya kelas data uji untuk $k=5$. Tiga data berjarak 1 (id 2, 4, 5, ber
 
 ## Distance untuk feature numeric
 
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.*
+
 Feature numeric memakai distance yang berbeda dari simbolik karena nilainya adalah besaran. Slide menyebut tiga ukuran, yaitu Minkowski, Manhattan, dan Euclidean distance. Ketiganya berkaitan: Minkowski adalah bentuk umum dengan parameter $p$, sedangkan Manhattan adalah kasus $p=1$ dan Euclidean adalah kasus $p=2$. Untuk vektor $x$ dan $q$ dengan $d$ feature:
 
 $$d_p(x,q)=\left(\sum_{j=1}^{d}|x_j-q_j|^p\right)^{1/p},$$
@@ -89,6 +107,9 @@ Manhattan distance disebut juga $L_1$, dan Euclidean distance disebut juga $L_2$
 > Query $q=(0,0)$. Tiga training example adalah $A=(1,0)$ berkelas merah, $B=(0,2)$ berkelas merah, dan $C=(3,0)$ berkelas biru. Euclidean distance-nya berturut-turut 1, 2, dan 3. Untuk $k=1$, tetangganya $A$ sehingga prediksinya merah. Untuk $k=3$, suaranya 2 merah dan 1 biru, sehingga prediksinya tetap merah.
 
 ## Kelebihan, kekurangan, dan hyperparameter
+
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.*
 
 Setelah memahami cara kerjanya, kita perlu mengetahui kapan kNN layak dipakai. Kelebihannya, aproksimasi target function dapat menjadi kurang kompleks untuk target function yang kompleks, karena kNN hanya memakai tetangga di sekitar query. Kekurangannya ada dua. Pertama, biaya mengklasifikasikan instance baru tinggi karena distance dihitung ke seluruh training data. Kedua, semua feature dipertimbangkan, padahal target function mungkin hanya bergantung pada beberapa feature.
 

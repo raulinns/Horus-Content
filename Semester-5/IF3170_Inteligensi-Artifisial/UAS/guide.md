@@ -31,6 +31,17 @@ Materi ini membahas representasi decision tree, proses Decision Tree Learning (D
 
 ![Hubungan konsep klasifikasi, pohon keputusan, DTL, dan kNN](diagrams/03-knowledge-graph.svg)
 
-## Prioritas
+## Cakupan UAS 2026/2027
 
+UAS dilaksanakan pada Senin, 7 Desember 2026 pukul 09.15. Ujian bersifat tutup buku dan tutup catatan, memperbolehkan alat tulis serta kalkulator, dan melarang smart watch. Lembar soal sekaligus menjadi lembar jawaban dan terdiri atas tiga bagian.
 
+| Materi ujian | Bagian catatan yang dipelajari |
+| --- | --- |
+| Isu Decision Tree Learning | Decision Tree Learning, mulai dari Isu dalam DTL |
+| Linear dan Logistic Regression | Linear Regression dan Logistic Regression |
+| Support Vector Machine | Support Vector Machine |
+| Bayesian Network dan Naive Bayes | Bayesian Network dan Naive Bayes |
+| Clustering | K-Means (termasuk squared error), DBSCAN, dan Evaluasi cluster |
+| Pengukuran Kinerja | Pengukuran Kinerja Model |
+
+Bagian di luar daftar tersebut diberi penanda pada materi. ID3, entropy, dan information gain tetap perlu dipahami sebagai prasyarat isu Decision Tree Learning.

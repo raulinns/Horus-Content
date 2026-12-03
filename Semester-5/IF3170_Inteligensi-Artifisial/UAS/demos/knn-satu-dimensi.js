@@ -1,4 +1,4 @@
-export const meta = { title: "kNN satu dimensi" };
+export const meta = { title: "k-Nearest Neighbor - Distance Satu Dimensi" };
 
 const POINTS = [
   { id: "A", x: 1, label: "Merah" },
@@ -11,8 +11,8 @@ const POINTS = [
 export function mount(root, ctx) {
   const { h } = ctx;
   const body = ctx.shell(root, {
-    title: "kNN satu dimensi",
-    summary: "Amati bagaimana jarak dan jumlah tetangga memengaruhi prediksi kelas.",
+    title: "k-Nearest Neighbor - Distance Satu Dimensi",
+    summary: "Tidak masuk UAS IF3170 2026/2027. Amati bagaimana jarak dan jumlah tetangga memengaruhi prediksi kelas.",
     purpose: "Memahami bagaimana nilai k dan jarak memengaruhi suara tetangga dan prediksi kelas pada kNN.",
     algorithm: [
       "Hitung jarak absolut dari query q ke setiap titik data.",

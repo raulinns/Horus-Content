@@ -1,4 +1,4 @@
-export const meta = { title: "ID3: entropy dan information gain" };
+export const meta = { title: "Decision Tree Learning - ID3" };
 
 const ATTRS_TENNIS = ["Outlook", "Temperature", "Humidity", "Wind"];
 const TENNIS = [
@@ -84,8 +84,8 @@ function build(data, criterion, maxDepth) {
 export function mount(root, ctx) {
   const { h, s } = ctx;
   const body = ctx.shell(root, {
-    title: "ID3: entropy dan information gain",
-    summary: "Telusuri bagaimana ID3 memilih attribute pada setiap node dan membangun pohon langkah demi langkah.",
+    title: "Decision Tree Learning - ID3",
+    summary: "Tidak masuk UAS IF3170 2026/2027 (ID3 tetap prasyarat isu Decision Tree Learning). Telusuri bagaimana ID3 memilih attribute pada setiap node dan membangun pohon langkah demi langkah.",
     purpose: "Memahami bahwa gain dihitung ulang pada setiap node dari contoh yang tiba di node itu, dan bahwa kriteria pemilihan (gain atau gain ratio) memengaruhi bentuk pohon.",
     algorithm: [
       "Pada node, hitung entropy H(S) = -jumlah p log2 p dari kelas contoh yang tiba di node.",

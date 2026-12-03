@@ -1,4 +1,4 @@
-export const meta = { title: "Reduced-error pruning" };
+export const meta = { title: "Decision Tree Learning - Reduced-Error Pruning" };
 
 // Pohon Play Tennis yang overfit karena contoh noisy D15 (Sunny, Hot, Normal, Strong, No).
 const TRAIN = [
@@ -91,10 +91,46 @@ function simulate(rows, allowEqual, maxRounds) {
   return frames;
 }
 
+function pruningSteps(frame, rows) {
+  const lines = [];
+  const wrong = [];
+  for (let i = 0; i < rows.length; i += 1) {
+    const guess = predict(TREE, rows[i], frame.pruned);
+    if (guess !== rows[i][4]) {
+      wrong.push(`V${i + 1} (${rows[i].slice(0, 4).join(", ")}): prediksi ${guess}, target ${rows[i][4]}`);
+    }
+  }
+  lines.push(`Akurasi = benar / banyak contoh = ${frame.acc}/${rows.length} = ${(frame.acc / rows.length).toFixed(3).replace(".", ",")}`);
+  const sections = [{ title: "Akurasi pohon pada langkah ini", lines }];
+  sections.push({ title: "Contoh validation yang salah", lines: wrong.length > 0 ? wrong : ["Tidak ada."] });
+  if (frame.candidates.length > 0) {
+    const compare = [];
+    for (const c of frame.candidates) {
+      compare.push(`Pangkas ${c.id} (leaf ${MAJ[c.id]}): akurasi ${c.acc}/${rows.length}`);
+    }
+    compare.push("Pilih akurasi tertinggi; bila sama, node paling dalam.");
+    sections.push({ title: "Perbandingan kandidat yang menghasilkan langkah ini", lines: compare });
+  }
+  return sections;
+}
+
+// Panel langkah hitung tangan: setiap bagian berisi judul dan baris rumus, substitusi, hasil.
+function manualBlock(h, sections) {
+  const nodes = [h("h3", { text: "Perhitungan manual" })];
+  for (const section of sections) {
+    const items = [];
+    for (const line of section.lines) {
+      items.push(h("li", { text: line }));
+    }
+    nodes.push(h("h4", { text: section.title }), h("ol", null, ...items));
+  }
+  return nodes;
+}
+
 export function mount(root, ctx) {
   const { h, s } = ctx;
   const body = ctx.shell(root, {
-    title: "Reduced-error pruning",
+    title: "Decision Tree Learning - Reduced-Error Pruning",
     summary: "Pangkas pohon yang overfit secara greedy dengan memakai validation set.",
     purpose: "Memahami bahwa pemangkasan diterima hanya bila akurasi pada validation set tidak menurun, sehingga pohon yang kompleks karena noise menjadi lebih sederhana.",
     algorithm: [
@@ -121,6 +157,7 @@ export function mount(root, ctx) {
   const equal = h("input", { type: "checkbox" });
   const rounds = h("input", { type: "text", inputmode: "numeric", value: "4" });
   const error = ctx.errorBox();
+  const manual = h("div");
   const status = ctx.status();
   const detail = h("div");
   const empty = () => s("svg", { viewBox: "0 0 320 40" });
@@ -165,8 +202,9 @@ export function mount(root, ctx) {
     );
     const [svg, text] = draw(frame.pruned, frame.chosen);
     diagram.set(svg, text);
+    manual.replaceChildren(...manualBlock(h, pruningSteps(frame, VALIDATION[preset.value].rows)));
   });
-  const clear = (text) => { stepper.clear(); error.hide(); status.set(text); detail.replaceChildren(); diagram.set(empty(), ""); };
+  const clear = (text) => { manual.replaceChildren(); stepper.clear(); error.hide(); status.set(text); detail.replaceChildren(); diagram.set(empty(), ""); };
   const run = () => ctx.guard(error, () => {
     const rows = VALIDATION[preset.value].rows;
     total = rows.length;
@@ -181,5 +219,5 @@ export function mount(root, ctx) {
   );
   form.addEventListener("input", (event) => { if (event.target !== preset) clear("Input berubah. Hitung kembali."); });
   form.addEventListener("submit", (event) => { event.preventDefault(); run(); });
-  body.append(form, error.el, h("section", { "aria-label": "Hasil" }, h("h3", { text: "Hasil" }), status.el, stepper.el, detail, diagram.el));
+  body.append(form, error.el, h("section", { "aria-label": "Hasil" }, h("h3", { text: "Hasil" }), status.el, stepper.el, detail, diagram.el), manual);
 }

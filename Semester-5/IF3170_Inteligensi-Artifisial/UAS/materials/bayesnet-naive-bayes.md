@@ -83,6 +83,8 @@ $$
 
 Jumlah $\sum_dP(d\mid x)$ selalu bernilai 1. Akibatnya, variabel anak yang tidak teramati tidak memengaruhi hasil klasifikasi.
 
+[Buka demo inferensi Bayesian network](bayesian-network.js). Setiap suku perkalian CPT ditampilkan.
+
 ## Belajar Bayesian network dari data
 
 Bayesian network yang dibangun pakar menghadapi knowledge acquisition bottleneck: prosesnya lambat, pakar sulit mengungkapkan pengetahuannya, dan estimasi peluang sulit diandalkan. Pembagian kerja yang baik adalah manusia memberi struktur, sedangkan data memberi angka.
@@ -129,5 +131,7 @@ Dalam implementasi, perkalian banyak peluang kecil dapat menyebabkan underflow. 
 
 > [!warning] Miskonsepsi umum
 > Naive Bayes tetap dapat mengklasifikasi dengan baik meskipun asumsi independensi dilanggar, tetapi posteriornya cenderung terlalu ekstrem. Feature yang redundan, misalnya total malam yang merupakan jumlah dua feature lain, membuat informasi yang sama dihitung dua kali.
+
+[Buka demo Naive Bayes](naive-bayes.js). Bandingkan hasil dengan dan tanpa Laplace smoothing.
 
 Soal terkait ada pada Peta Soal, bagian Latihan Bayesian Network dan Naive Bayes.

@@ -62,6 +62,8 @@ Model probabilistik menghasilkan peluang, lalu sebuah threshold mengubah peluang
 
 Area Under Curve (AUC) adalah luas di bawah kurva ROC. Nilai 1,0 berarti sempurna, yaitu TPR selalu 1 dengan FPR 0, sedangkan nilai 0,5 setara dengan tebakan acak. Kelebihan AUC adalah menilai model pada semua threshold sekaligus; kekurangannya, AUC lebih sulit ditafsirkan daripada akurasi. Secara setara, AUC adalah peluang model memberi skor lebih tinggi pada contoh positif acak daripada contoh negatif acak.
 
+[Buka demo pengukuran kinerja](evaluasi-klasifikasi.js). Hitung confusion matrix, titik ROC, AUC, dan uji McNemar.
+
 ## Metrik regresi
 
 Untuk regresi, galat diukur dari selisih target $y_i$ dan prediksi $\hat y_i$.

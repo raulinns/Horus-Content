@@ -79,6 +79,8 @@ Slide memperlihatkan bahwa ketiga kernel menghasilkan bentuk batas berbeda pada 
 > Dari slide.
 > Data satu dimensi $x=1,2,4,5,6$ berlabel $1,1,-1,-1,1$ tidak dapat dipisahkan oleh satu threshold, karena kelas $-1$ berada di tengah. Dengan kernel polynomial derajat dua, data ini menjadi terpisah.
 
+[Buka demo SVM](svm.js). Pilih contoh slide atau soal ujian untuk melihat sistem persamaan alpha dan bias.
+
 ## SVM untuk multi-class
 
 SVM pada dasarnya biner, sehingga klasifikasi $k$ kelas dilakukan dengan menggabungkan beberapa SVM biner. Ada tiga metode umum.

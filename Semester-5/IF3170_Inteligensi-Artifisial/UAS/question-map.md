@@ -299,6 +299,8 @@ Penyakit $X$ disebabkan infeksi bakteri $b$ atau virus $v$, dan memunculkan geja
 
 ### Cakupan bundel soal
 
+Soal ujian lama tentang pengantar Decision Tree, kNN, K-Medoids, MST, dan hierarchical clustering berada di luar cakupan UAS IF3170 2026/2027.
+
 Tabel berikut menunjukkan tempat soal setiap ujian pada bundel yang topiknya dibahas pada folder ini.
 
 | Ujian | Topik yang dibahas |
@@ -1401,7 +1403,7 @@ Soal berikut berasal dari bundel soal IF3170. Jawaban adalah turunan penulis.
 
 #### Soal 1: centroid dan iterasi kedua
 
-Pengelompokan awal tujuh data adalah $C_1=\{(2,2),(4,4),(6,6)\}$, $C_2=\{(0,4),(4,0)\}$, dan $C_3=\{(5,5),(9,9)\}$. Tentukan centroid setiap cluster dan hasil pengelompokan pada iterasi kedua.
+Pengelompokan awal tujuh data adalah $C_1=\{(2,2),(4,4),(6,6)\}$, $C_2=\{(0,4),(4,0)\}$, dan $C_3=\{(5,5),(9,9)\}$. Distance yang dipakai adalah Manhattan, dan data yang seri dimasukkan ke cluster bernomor lebih tinggi. Tentukan centroid setiap cluster dan hasil pengelompokan pada iterasi kedua.
 
 > [!example]- Jawaban
 > Centroid adalah mean anggota:
@@ -1410,17 +1412,21 @@ Pengelompokan awal tujuh data adalah $C_1=\{(2,2),(4,4),(6,6)\}$, $C_2=\{(0,4),(
 > c_1=(4,4),\qquad c_2=(2,2),\qquad c_3=(7,7)
 > $$
 >
-> Setiap data lalu ditetapkan ke centroid terdekat.
+> Rumus distance:
+>
+> $$
+> d(p,c)=\sum_i |p_i-c_i|
+> $$
 >
 > | Data | ke $c_1$ | ke $c_2$ | ke $c_3$ | Cluster |
 > | --- | --- | --- | --- | --- |
-> | $(2,2)$ | 2,83 | 0 | 7,07 | kedua |
-> | $(4,4)$ | 0 | 2,83 | 4,24 | pertama |
-> | $(6,6)$ | 2,83 | 5,66 | 1,41 | ketiga |
-> | $(0,4)$ | 4 | 2,83 | 7,62 | kedua |
-> | $(4,0)$ | 4 | 2,83 | 7,62 | kedua |
-> | $(5,5)$ | 1,41 | 4,24 | 2,83 | pertama |
-> | $(9,9)$ | 7,07 | 9,90 | 2,83 | ketiga |
+> | $(2,2)$ | 4 | 0 | 10 | kedua |
+> | $(0,4)$ | 4 | 4 | 10 | kedua (seri, nomor lebih tinggi) |
+> | $(4,0)$ | 4 | 4 | 10 | kedua (seri, nomor lebih tinggi) |
+> | $(4,4)$ | 0 | 4 | 6 | pertama |
+> | $(5,5)$ | 2 | 6 | 4 | pertama |
+> | $(6,6)$ | 4 | 8 | 2 | ketiga |
+> | $(9,9)$ | 10 | 14 | 4 | ketiga |
 >
 > Hasil iterasi kedua: $C_1=\{(4,4),(5,5)\}$, $C_2=\{(2,2),(0,4),(4,0)\}$, dan $C_3=\{(6,6),(9,9)\}$.
 
@@ -3061,6 +3067,8 @@ Kelas $-1$ dipetakan ke 0 karena target $y$ pada rumus pembaruan bernilai 0 atau
 
 ## Latihan Decision Tree
 
+*Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.*
+
 Latihan belum diberikan.
 
 ## Latihan Decision Tree Learning
@@ -3419,6 +3427,8 @@ Data Outlook, Temp, Humidity, Windy, dan Class (Play atau Don't Play) berisi 14 
 > Cabang `≥77,5` didominasi Don't Play sehingga menjadi leaf Don't Play, walaupun tidak sepenuhnya murni karena ada bobot pecahan Play.
 
 ## Latihan k-Nearest Neighbor
+
+*Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.*
 
 ### Soal penerapan dan transfer
 
@@ -4338,6 +4348,8 @@ Dengan CPT contoh ikan, hitung $P(a_3,b_1,x_2,c_3,d_2)$.
 
 ### Dasar clustering
 
+*Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.*
+
 #### Soal 1: dua sifat cluster yang baik
 
 Jelaskan intra-cluster similarity dan inter-cluster similarity yang diharapkan.
@@ -4380,6 +4392,8 @@ Kelompokkan $\{2,4,10,12\}$ dengan $k=2$ dan pusat awal 4 dan 10.
 
 #### Soal 5: outlier pada mean dan medoid
 
+*Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.*
+
 Sebuah cluster berisi $\{1,2,3,4,100\}$. Bandingkan mean dengan medoid yang memakai absolute error.
 
 > [!example]- Jawaban
@@ -4398,6 +4412,8 @@ Sebuah cluster berisi $\{1,2,3,4,100\}$. Bandingkan mean dengan medoid yang mema
 > Nilai 3 memberi error terkecil di antara semua objek, sehingga menjadi medoid dan tidak tertarik oleh 100.
 
 #### Soal 6: potong MST
+
+*Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.*
 
 MST sembilan titik memiliki sisi berbobot 2, 2, 6, 2,3, 4,5, 2, 2, dan 2. Sisi mana yang diputus untuk membentuk tiga cluster?
 
@@ -4435,6 +4451,8 @@ Apakah border point dapat memperluas cluster? Jelaskan.
 > Tidak. Hanya core point yang lingkungannya ditambahkan, karena directly density-reachable mensyaratkan titik asal berupa core point.
 
 ### Hierarchical clustering
+
+*Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.*
 
 #### Soal 9: single linkage lima titik
 

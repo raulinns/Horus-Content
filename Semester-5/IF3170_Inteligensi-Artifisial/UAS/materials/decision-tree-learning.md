@@ -4,6 +4,9 @@ title: Decision Tree Learning
 
 ## Algoritma ID3
 
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.* *Namun, bagian ini tetap menjadi prasyarat untuk memahami isu Decision Tree Learning.*
+
 Materi sebelumnya menjelaskan bentuk decision tree. Pertanyaan berikutnya adalah bagaimana pohon itu dibangun dari training example. ID3 menjawabnya dengan top-down, greedy search: algoritma memulai dari root, memilih attribute terbaik, membagi contoh menurut nilai attribute tersebut, lalu mengulang langkah yang sama pada setiap subset. Kata greedy berarti pada setiap node algoritma hanya memilih yang terbaik saat itu dan tidak meninjau ulang pilihan sebelumnya.
 
 Slide merangkum ID3 dalam empat langkah:
@@ -28,6 +31,9 @@ Agar rekursinya selalu berhenti, versi pseudocode pada slide menambahkan aturan 
 ID3 dasar bekerja pada attribute discrete. Attribute continuous dan missing value membutuhkan penanganan tambahan yang dibahas pada bagian Isu dalam DTL.
 
 ## Contoh: memilih attribute pada data dining out
+
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.* *Namun, bagian ini tetap menjadi prasyarat untuk memahami isu Decision Tree Learning.*
 
 Sebelum membahas cara memilih attribute terbaik, kita perlu merasakan mengapa pilihan itu penting. Slide memakai data keputusan makan di luar (Dine out?) dengan tiga attribute: Food quality, Service speed, dan Price range.
 
@@ -59,6 +65,9 @@ Contoh ini memunculkan pertanyaan yang menjadi inti ID3: attribute mana yang seb
 
 ## Entropy dan information gain
 
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.* *Namun, bagian ini tetap menjadi prasyarat untuk memahami isu Decision Tree Learning.*
+
 ### Entropy
 
 Entropy adalah ukuran impurity, yaitu seberapa campur kelas pada suatu kumpulan contoh $S$. Secara informasi, entropy adalah jumlah bit minimum yang diperlukan untuk mengodekan kelas dari anggota $S$ yang dipilih sembarang. Dengan $c$ adalah banyak kelas dan $p_i$ adalah proporsi contoh di $S$ yang berkelas $i$:
@@ -85,6 +94,9 @@ Attribute terbaik pada sebuah node adalah attribute dengan $Gain(S,A)$ terbesar,
 > Ada dua kekeliruan yang sering muncul. Pertama, entropy cabang dirata-ratakan tanpa bobot; padahal cabang yang memuat lebih banyak contoh harus berpengaruh lebih besar. Kedua, gain yang besar pada training data dianggap menjamin hasil baik pada data baru; padahal gain hanya diukur pada training data.
 
 ## Contoh: membangun pohon Play Tennis
+
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.* *Namun, bagian ini tetap menjadi prasyarat untuk memahami isu Decision Tree Learning.*
 
 Sekarang kita terapkan rumus tersebut pada data Play Tennis (14 contoh: 9 `Yes`, 5 `No`) yang menjadi asal pohon pada slide. Entropy awalnya adalah $H(S)=H(9/14,5/14)\approx0{,}940$.
 

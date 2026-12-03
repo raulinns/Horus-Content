@@ -1,4 +1,4 @@
-export const meta = { title: "Agglomerative clustering dan linkage" };
+export const meta = { title: "Clustering - Agglomerative" };
 
 const PRESETS = {
   lima: { label: "Lima titik latihan, single", pts: "6,8; 7,4; 8,3; 2,1; 1,2", link: "single" },
@@ -98,8 +98,8 @@ function agglomerate(points, link) {
 export function mount(root, ctx) {
   const { h } = ctx;
   const body = ctx.shell(root, {
-    title: "Agglomerative clustering dan linkage",
-    summary: "Bandingkan urutan penggabungan single, complete, dan average linkage.",
+    title: "Clustering - Agglomerative",
+    summary: "Tidak masuk UAS IF3170 2026/2027. Bandingkan urutan penggabungan single, complete, dan average linkage.",
     purpose: "Memahami bahwa linkage menentukan distance antarcluster, sedangkan pasangan yang digabung selalu yang distance-nya terkecil.",
     algorithm: [
       "Mulai dengan setiap titik sebagai cluster tunggal.",

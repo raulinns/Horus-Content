@@ -27,10 +27,15 @@
       "knn-numerik",
       "linear-regression",
       "logistic-regression-sga",
+      "svm",
+      "evaluasi-klasifikasi",
+      "bayesian-network",
+      "naive-bayes",
       "kmeans",
       "kmedoids",
       "dbscan",
-      "agglomerative"
+      "agglomerative",
+      "evaluasi-cluster"
     ]
   }
 }

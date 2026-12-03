@@ -2,49 +2,158 @@
 title: Laboratorium
 ---
 
-Laboratorium berisi demo interaktif yang berjalan mandiri di browser tanpa koneksi internet. Demo memakai data buatan dan model yang disederhanakan, sehingga membantu eksplorasi tetapi tidak membuktikan penguasaan materi.
+Laboratorium berisi demo interaktif yang berjalan mandiri di browser tanpa koneksi internet. Demo untuk materi ujian menampilkan bagian Perhitungan manual berisi rumus, substitusi angka, dan hasil, sehingga hitungan tangan dapat dicocokkan langkah demi langkah.
 
 | Nama file | Deskripsi singkat |
 | --- | --- |
-| [id3-entropy-gain.js](id3-entropy-gain.js) | Penelusuran pembangunan pohon ID3 node demi node pada data Play Tennis atau Dining out, dengan pilihan kriteria gain atau gain ratio dan batas kedalaman. |
-| [reduced-error-pruning.js](reduced-error-pruning.js) | Pemangkasan greedy pohon Play Tennis yang overfit memakai tiga validation set buatan penulis, dengan pilihan menerima akurasi sama. |
-| [threshold-continuous.js](threshold-continuous.js) | Pencarian threshold terbaik dari daftar nilai dan kelas yang dapat diubah, lengkap dengan kandidat dan gainnya. |
-| [ukuran-pemilihan-attribute.js](ukuran-pemilihan-attribute.js) | Perbandingan gain, gain ratio, dan dua skor berbiaya pada data Play Tennis, dengan attribute Date dan biaya yang dapat diubah. |
-| [missing-value.js](missing-value.js) | Perbandingan tiga strategi pengisian nilai yang hilang pada data Play Tennis dan dampaknya pada information gain. |
-| [knn-satu-dimensi.js](knn-satu-dimensi.js) | Demo kNN satu dimensi untuk membandingkan jarak, suara tetangga, dan hasil prediksi pada berbagai nilai k. |
-| [knn-simbolik.js](knn-simbolik.js) | Klasifikasi query pada data Play Tennis dengan distance jumlah feature yang berbeda, nilai k, dan peringatan tie pada batas tetangga. |
-| [knn-numerik.js](knn-numerik.js) | kNN dua dimensi dengan titik data, query, jenis distance, dan k yang dapat diubah, serta akurasi leave-one-out untuk tiap k. |
-| [linear-regression.js](linear-regression.js) | Pencocokan garis dengan rumus least squares atau gradient descent, lengkap dengan residual, MAE, MSE, dan $R^2$ pada data yang dapat diubah. |
-| [logistic-regression-sga.js](logistic-regression-sga.js) | Pelatihan logistic regression satu contoh demi satu dengan learning rate, epoch, dan urutan contoh yang dapat diubah. |
-| [kmeans.js](kmeans.js) | Penelusuran K-Means per iterasi dengan titik, centroid awal, dan iterasi maksimum yang dapat diubah, termasuk contoh optimum lokal. |
-| [kmedoids.js](kmedoids.js) | Uji satu penukaran medoid dengan distance Manhattan, lengkap dengan total cost dan penukaran terbaik. |
-| [dbscan.js](dbscan.js) | DBSCAN dengan Eps dan MinPts yang dapat diubah, menampilkan lingkungan, jenis titik, dan cluster. |
+| [id3-entropy-gain.js](id3-entropy-gain.js) | Penelusuran pembangunan pohon ID3 node demi node pada data Play Tennis atau Dining out, dengan pilihan kriteria gain atau gain ratio. |
+| [reduced-error-pruning.js](reduced-error-pruning.js) | Pemangkasan greedy pohon yang overfit dengan akurasi validation, contoh yang salah, dan perbandingan kandidat per langkah. |
+| [threshold-continuous.js](threshold-continuous.js) | Pencarian threshold attribute continuous dengan substitusi entropy dan gain setiap kandidat. |
+| [ukuran-pemilihan-attribute.js](ukuran-pemilihan-attribute.js) | Hitungan gain, SplitInfo, gain ratio, dan dua skor berbiaya untuk setiap attribute. |
+| [missing-value.js](missing-value.js) | Tiga strategi missing value dengan hitungan entropy per cabang dan gain. |
+| [knn-satu-dimensi.js](knn-satu-dimensi.js) | Demo kNN satu dimensi untuk membandingkan jarak, suara tetangga, dan prediksi. |
+| [knn-simbolik.js](knn-simbolik.js) | Klasifikasi query pada data Play Tennis dengan distance jumlah feature yang berbeda. |
+| [knn-numerik.js](knn-numerik.js) | kNN dua dimensi dengan titik data, query, jenis distance, dan k yang dapat diubah. |
+| [linear-regression.js](linear-regression.js) | Least squares atau gradient descent dengan substitusi rumus, residual, MAE, MSE, RMSE, dan $R^2$. |
+| [logistic-regression-sga.js](logistic-regression-sga.js) | Stochastic gradient ascent per contoh dengan hitungan z, p, setiap bobot, dan akurasi latih. |
+| [svm.js](svm.js) | Sistem persamaan alpha dan bias dari support vector, bobot, margin, kernel polynomial, dan prediksi. |
+| [evaluasi-klasifikasi.js](evaluasi-klasifikasi.js) | Confusion matrix, accuracy, precision, recall, F1, titik ROC, AUC trapesium, dan uji McNemar. |
+| [bayesian-network.js](bayesian-network.js) | Inferensi Bayesian network dengan setiap suku perkalian CPT, marginalisasi, dan normalisasi. |
+| [naive-bayes.js](naive-bayes.js) | Pecahan prior dan conditional probability Naive Bayes, dengan atau tanpa Laplace smoothing. |
+| [kmeans.js](kmeans.js) | K-Means per iterasi dengan substitusi distance, centroid baru, dan square-error, hingga enam dimensi. |
+| [kmedoids.js](kmedoids.js) | Uji satu penukaran medoid dengan distance Manhattan, total cost, dan penukaran terbaik. |
+| [dbscan.js](dbscan.js) | Lingkungan Eps, jenis titik, dan pembentukan cluster dari koordinat atau matriks distance. |
 | [agglomerative.js](agglomerative.js) | Penggabungan agglomerative langkah demi langkah dengan single, complete, atau average linkage. |
+| [evaluasi-cluster.js](evaluasi-cluster.js) | WSS, BSS, silhouette, entropy, dan purity dengan substitusi per cluster. |
 
-## ID3: entropy dan information gain
+## Decision Tree Learning - ID3
 
-## Reduced-error pruning
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.* *Namun, ID3 tetap menjadi prasyarat untuk memahami isu Decision Tree Learning.*
 
-## Threshold attribute continuous
+Penelusuran pembangunan pohon ID3 node demi node pada data Play Tennis atau Dining out, dengan pilihan kriteria gain atau gain ratio.
 
-## Gain ratio dan biaya attribute
+[Buka demo Decision Tree Learning - ID3](id3-entropy-gain.js)
 
-## Strategi missing value
+## Decision Tree Learning - Reduced-Error Pruning
 
-## kNN satu dimensi
+Pemangkasan greedy pohon yang overfit dengan akurasi validation, contoh yang salah, dan perbandingan kandidat per langkah.
 
-## kNN pada feature simbolik
+[Buka demo Decision Tree Learning - Reduced-Error Pruning](reduced-error-pruning.js)
 
-## kNN pada feature numeric
+## Decision Tree Learning - Threshold Attribute Continuous
 
-## Linear regression: least squares
+Pencarian threshold attribute continuous dengan substitusi entropy dan gain setiap kandidat.
 
-## Logistic regression: stochastic gradient ascent
+[Buka demo Decision Tree Learning - Threshold Attribute Continuous](threshold-continuous.js)
 
-## K-Means per iterasi
+## Decision Tree Learning - Gain Ratio dan Biaya Attribute
 
-## K-Medoids: penukaran medoid
+Hitungan gain, SplitInfo, gain ratio, dan dua skor berbiaya untuk setiap attribute.
 
-## DBSCAN: jenis titik dan cluster
+[Buka demo Decision Tree Learning - Gain Ratio dan Biaya Attribute](ukuran-pemilihan-attribute.js)
 
-## Agglomerative clustering dan linkage
+## Decision Tree Learning - Missing Value
+
+Tiga strategi missing value dengan hitungan entropy per cabang dan gain.
+
+[Buka demo Decision Tree Learning - Missing Value](missing-value.js)
+
+## k-Nearest Neighbor - Distance Satu Dimensi
+
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.*
+
+Demo kNN satu dimensi untuk membandingkan jarak, suara tetangga, dan prediksi.
+
+[Buka demo k-Nearest Neighbor - Distance Satu Dimensi](knn-satu-dimensi.js)
+
+## k-Nearest Neighbor - Feature Simbolik
+
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.*
+
+Klasifikasi query pada data Play Tennis dengan distance jumlah feature yang berbeda.
+
+[Buka demo k-Nearest Neighbor - Feature Simbolik](knn-simbolik.js)
+
+## k-Nearest Neighbor - Feature Numeric
+
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.*
+
+kNN dua dimensi dengan titik data, query, jenis distance, dan k yang dapat diubah.
+
+[Buka demo k-Nearest Neighbor - Feature Numeric](knn-numerik.js)
+
+## Linear Regression - Least Squares dan Gradient Descent
+
+Least squares atau gradient descent dengan substitusi rumus, residual, MAE, MSE, RMSE, dan $R^2$.
+
+[Buka demo Linear Regression - Least Squares dan Gradient Descent](linear-regression.js)
+
+## Logistic Regression - Stochastic Gradient Ascent
+
+Stochastic gradient ascent per contoh dengan hitungan z, p, setiap bobot, dan akurasi latih.
+
+[Buka demo Logistic Regression - Stochastic Gradient Ascent](logistic-regression-sga.js)
+
+## Support Vector Machine - Alpha, Bias, dan Prediksi
+
+Sistem persamaan alpha dan bias dari support vector, bobot, margin, kernel polynomial, dan prediksi.
+
+[Buka demo Support Vector Machine - Alpha, Bias, dan Prediksi](svm.js)
+
+## Pengukuran Kinerja - Confusion Matrix, ROC AUC, dan McNemar
+
+Confusion matrix, accuracy, precision, recall, F1, titik ROC, AUC trapesium, dan uji McNemar.
+
+[Buka demo Pengukuran Kinerja - Confusion Matrix, ROC AUC, dan McNemar](evaluasi-klasifikasi.js)
+
+## Bayesian Network - Inferensi dengan Enumerasi
+
+Inferensi Bayesian network dengan setiap suku perkalian CPT, marginalisasi, dan normalisasi.
+
+[Buka demo Bayesian Network - Inferensi dengan Enumerasi](bayesian-network.js)
+
+## Naive Bayes - Klasifikasi dan Laplace Smoothing
+
+Pecahan prior dan conditional probability Naive Bayes, dengan atau tanpa Laplace smoothing.
+
+[Buka demo Naive Bayes - Klasifikasi dan Laplace Smoothing](naive-bayes.js)
+
+## Clustering - K-Means
+
+K-Means per iterasi dengan substitusi distance, centroid baru, dan square-error, hingga enam dimensi.
+
+[Buka demo Clustering - K-Means](kmeans.js)
+
+## Clustering - K-Medoids
+
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.*
+
+Uji satu penukaran medoid dengan distance Manhattan, total cost, dan penukaran terbaik.
+
+[Buka demo Clustering - K-Medoids](kmedoids.js)
+
+## Clustering - DBSCAN
+
+Lingkungan Eps, jenis titik, dan pembentukan cluster dari koordinat atau matriks distance.
+
+[Buka demo Clustering - DBSCAN](dbscan.js)
+
+## Clustering - Agglomerative
+
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.*
+
+Penggabungan agglomerative langkah demi langkah dengan single, complete, atau average linkage.
+
+[Buka demo Clustering - Agglomerative](agglomerative.js)
+
+## Clustering - Evaluasi Cluster
+
+WSS, BSS, silhouette, entropy, dan purity dengan substitusi per cluster.
+
+[Buka demo Clustering - Evaluasi Cluster](evaluasi-cluster.js)

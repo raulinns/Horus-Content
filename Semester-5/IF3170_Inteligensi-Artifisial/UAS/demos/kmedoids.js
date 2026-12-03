@@ -1,4 +1,4 @@
-export const meta = { title: "K-Medoids: uji penukaran medoid" };
+export const meta = { title: "Clustering - K-Medoids" };
 
 const SLIDE_POINTS = "2,6; 3,4; 3,8; 4,7; 6,2; 6,4; 7,3; 7,4; 8,5; 7,6";
 const PRESETS = {
@@ -68,8 +68,8 @@ function swapped(medoids, out, into) {
 export function mount(root, ctx) {
   const { h } = ctx;
   const body = ctx.shell(root, {
-    title: "K-Medoids: uji penukaran medoid",
-    summary: "Bandingkan absolute error sebelum dan sesudah satu penukaran medoid.",
+    title: "Clustering - K-Medoids",
+    summary: "Tidak masuk UAS IF3170 2026/2027. Bandingkan absolute error sebelum dan sesudah satu penukaran medoid.",
     purpose: "Memahami keputusan PAM: penukaran diterima hanya bila total cost S negatif.",
     algorithm: [
       "Tetapkan setiap objek ke medoid terdekat dengan distance Manhattan dan jumlahkan distance-nya.",

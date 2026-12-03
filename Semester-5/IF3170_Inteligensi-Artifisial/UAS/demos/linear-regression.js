@@ -1,4 +1,4 @@
-export const meta = { title: "Linear regression: least squares" };
+export const meta = { title: "Linear Regression - Least Squares dan Gradient Descent" };
 
 const PRESETS = {
   small: { label: "Lima titik (hitungan tangan)", pts: "1,2; 2,3; 3,5; 4,4; 5,6", mode: "exact", eta: "0,05", iter: "100", x: "6" },
@@ -44,15 +44,95 @@ function descent(pts, eta, iterations) {
     const g1 = pts.reduce((a, p) => a - (2 / n) * (p.y - b0 - b1 * p.x) * p.x, 0);
     b0 -= eta * g0; b1 -= eta * g1;
     if (!Number.isFinite(b0) || !Number.isFinite(b1) || Math.abs(b0) > 1e9 || Math.abs(b1) > 1e9) throw new Error(`Pembaruan divergen pada iterasi ${t}. Kecilkan learning rate.`);
-    frames.push({ t, b0, b1 });
+    frames.push({ t, b0, b1, prev: { b0: frames[t - 1].b0, b1: frames[t - 1].b1 } });
   }
   return frames;
+}
+
+function regressionSteps(points, frame, mode, eta, query) {
+  const n = points.length;
+  let sx = 0;
+  let sy = 0;
+  let sxy = 0;
+  let sxx = 0;
+  for (const p of points) {
+    sx += p.x;
+    sy += p.y;
+    sxy += p.x * p.y;
+    sxx += p.x * p.x;
+  }
+  const sections = [];
+  if (mode === "exact") {
+    sections.push({
+      title: "Least squares",
+      lines: [
+        `n = ${n}, jumlah x = ${num(sx)}, jumlah y = ${num(sy)}, jumlah xy = ${num(sxy)}, jumlah x^2 = ${num(sxx)}`,
+        `b1 = (n jumlah xy - jumlah x jumlah y) / (n jumlah x^2 - (jumlah x)^2)`,
+        `b1 = (${n} x ${num(sxy)} - ${num(sx)} x ${num(sy)}) / (${n} x ${num(sxx)} - ${num(sx)}^2) = ${fmt(frame.b1)}`,
+        `b0 = rata y - b1 x rata x = ${fmt(sy / n)} - ${fmt(frame.b1)} x ${fmt(sx / n)} = ${fmt(frame.b0)}`,
+      ],
+    });
+  } else if (frame.t > 0) {
+    let g0 = 0;
+    let g1 = 0;
+    for (const p of points) {
+      const e = p.y - frame.prev.b0 - frame.prev.b1 * p.x;
+      g0 += (-2 / n) * e;
+      g1 += (-2 / n) * e * p.x;
+    }
+    sections.push({
+      title: `Gradient descent iterasi ${frame.t}`,
+      lines: [
+        `dJ/db0 = -(2/n) jumlah e = ${fmt(g0)}`,
+        `dJ/db1 = -(2/n) jumlah e x = ${fmt(g1)}`,
+        `b0 = ${fmt(frame.prev.b0)} - ${num(eta)} x (${fmt(g0)}) = ${fmt(frame.b0)}`,
+        `b1 = ${fmt(frame.prev.b1)} - ${num(eta)} x (${fmt(g1)}) = ${fmt(frame.b1)}`,
+      ],
+    });
+  }
+  const m = metrics(points, frame.b0, frame.b1);
+  const residuals = [];
+  const absolute = [];
+  const squares = [];
+  const totals = [];
+  for (const p of points) {
+    const guess = frame.b0 + frame.b1 * p.x;
+    const e = p.y - guess;
+    residuals.push(`x = ${num(p.x)}: prediksi = ${fmt(frame.b0)} + ${fmt(frame.b1)} x ${num(p.x)} = ${fmt(guess)}, e = ${num(p.y)} - ${fmt(guess)} = ${fmt(e)}`);
+    absolute.push(fmt(Math.abs(e)));
+    squares.push(fmt(e * e));
+    totals.push(fmt((p.y - sy / n) ** 2));
+  }
+  sections.push({ title: "Prediksi dan residual", lines: residuals });
+  sections.push({
+    title: "Metrik",
+    lines: [
+      `MAE = (${absolute.join(" + ")}) / ${n} = ${fmt(m.mae)}`,
+      `SSE = ${squares.join(" + ")} = ${fmt(m.sse)}; MSE = SSE / ${n} = ${fmt(m.mse)}; RMSE = akar(MSE) = ${fmt(Math.sqrt(m.mse))}`,
+      `SST = ${totals.join(" + ")}; R^2 = 1 - SSE/SST = ${fmt(m.r2)}`,
+      `Prediksi x = ${num(query)}: ${fmt(frame.b0)} + ${fmt(frame.b1)} x ${num(query)} = ${fmt(frame.b0 + frame.b1 * query)}`,
+    ],
+  });
+  return sections;
+}
+
+// Panel langkah hitung tangan: setiap bagian berisi judul dan baris rumus, substitusi, hasil.
+function manualBlock(h, sections) {
+  const nodes = [h("h3", { text: "Perhitungan manual" })];
+  for (const section of sections) {
+    const items = [];
+    for (const line of section.lines) {
+      items.push(h("li", { text: line }));
+    }
+    nodes.push(h("h4", { text: section.title }), h("ol", null, ...items));
+  }
+  return nodes;
 }
 
 export function mount(root, ctx) {
   const { h, s } = ctx;
   const body = ctx.shell(root, {
-    title: "Linear regression: least squares",
+    title: "Linear Regression - Least Squares dan Gradient Descent",
     summary: "Cocokkan garis lurus ke titik data dengan rumus least squares atau dengan gradient descent.",
     purpose: "Memahami bahwa garis least squares meminimalkan jumlah kuadrat residual, membaca MAE, MSE, dan R^2, dan melihat gradient descent mendekati solusi analitik.",
     algorithm: [
@@ -84,6 +164,7 @@ export function mount(root, ctx) {
   const iter = h("input", { type: "text", inputmode: "numeric", value: "100" });
   const xq = h("input", { type: "text", inputmode: "decimal", value: "6" });
   const error = ctx.errorBox();
+  const manual = h("div");
   const status = ctx.status();
   const detail = h("div");
   const empty = () => s("svg", { viewBox: "0 0 320 40" });
@@ -113,8 +194,9 @@ export function mount(root, ctx) {
     detail.replaceChildren(ctx.table(["x", "y", "Prediksi", "Residual"], state.points.map((p) => [num(p.x), num(p.y), fmt(frame.b0 + frame.b1 * p.x), fmt(p.y - frame.b0 - frame.b1 * p.x)])));
     const [svg, text] = draw(state.points, frame.b0, frame.b1);
     diagram.set(svg, text);
+    manual.replaceChildren(...manualBlock(h, regressionSteps(state.points, frame, state.mode, state.eta, state.x)));
   });
-  const clear = (text) => { stepper.clear(); error.hide(); status.set(text); detail.replaceChildren(); diagram.set(empty(), ""); state = null; };
+  const clear = (text) => { manual.replaceChildren(); stepper.clear(); error.hide(); status.set(text); detail.replaceChildren(); diagram.set(empty(), ""); state = null; };
   const run = () => ctx.guard(error, () => {
     const points = parse(pts.value);
     const x = toNumber(xq.value);
@@ -128,7 +210,7 @@ export function mount(root, ctx) {
       if (iter.value.trim() === "" || !Number.isInteger(n) || n < 1 || n > 200) throw new Error("Masukkan iterasi bilangan bulat 1–200.");
       frames = descent(points, e, n);
     }
-    state = { points, x, mode: mode.value, ref };
+    state = { points, x, mode: mode.value, ref, eta: toNumber(eta.value) };
     stepper.load(frames, frames.length - 1);
   });
   preset.addEventListener("change", () => {
@@ -142,5 +224,5 @@ export function mount(root, ctx) {
   );
   form.addEventListener("input", (event) => { if (event.target !== preset) clear("Input berubah. Hitung kembali."); });
   form.addEventListener("submit", (event) => { event.preventDefault(); run(); });
-  body.append(form, error.el, h("section", { "aria-label": "Hasil" }, h("h3", { text: "Hasil" }), status.el, stepper.el, detail, diagram.el));
+  body.append(form, error.el, h("section", { "aria-label": "Hasil" }, h("h3", { text: "Hasil" }), status.el, stepper.el, detail, diagram.el), manual);
 }

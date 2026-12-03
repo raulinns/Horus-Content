@@ -1,4 +1,4 @@
-export const meta = { title: "kNN pada feature simbolik" };
+export const meta = { title: "k-Nearest Neighbor - Feature Simbolik" };
 
 const NAMES = ["Outlook", "Temperature", "Humidity", "Windy"];
 const DOMAIN = [["Sunny", "Overcast", "Rain"], ["Hot", "Mild", "Cool"], ["High", "Normal"], ["True", "False"]];
@@ -30,8 +30,8 @@ const verdict = (v) => (v.Yes === v.No ? "imbang (tidak ada prediksi)" : v.Yes >
 export function mount(root, ctx) {
   const { h, s } = ctx;
   const body = ctx.shell(root, {
-    title: "kNN pada feature simbolik",
-    summary: "Klasifikasikan satu query pada data Play Tennis memakai jarak jumlah feature yang berbeda.",
+    title: "k-Nearest Neighbor - Feature Simbolik",
+    summary: "Tidak masuk UAS IF3170 2026/2027. Klasifikasikan satu query pada data Play Tennis memakai jarak jumlah feature yang berbeda.",
     purpose: "Memahami langkah kNN (hitung distance, pilih k tetangga, majority vote) dan melihat bahwa tie distance pada batas tetangga dapat mengubah himpunan tetangga.",
     algorithm: [
       "Untuk setiap training example, distance = jumlah feature yang nilainya berbeda dari query (0 bila sama, 1 bila beda per feature).",

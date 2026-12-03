@@ -4,6 +4,9 @@ title: Clustering
 
 ## Dasar clustering
 
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.*
+
 ### Apa itu clustering
 
 Clustering adalah proses mengelompokkan data ke dalam beberapa cluster berdasarkan kesamaan data. Data masukannya tidak memiliki label, sehingga kelompok harus ditemukan dari data itu sendiri. Karena belajar langsung dari raw data, clustering termasuk unsupervised learning.
@@ -138,12 +141,15 @@ Hasil K-Means bergantung pada pusat awal. Pada data yang sama, satu inisialisasi
 
 K-Modes menggantikan mean dengan mode, yaitu kategori yang paling sering muncul pada setiap attribute. Distance-nya adalah jumlah attribute yang berbeda (Hamming distance).
 
-[Buka demo K-Means](kmeans.js). Ubah titik dan pusat awal, lalu ikuti penetapan anggota dan perpindahan centroid per iterasi. Panel demo dibuka melalui tombol Demo di bagian atas halaman, lalu demo dipilih dari daftar.
+[Buka demo K-Means](kmeans.js). Ubah titik dan pusat awal, lalu ikuti penetapan anggota dan perpindahan centroid per iterasi.
 
 > [!warning] Miskonsepsi umum
 > Kompleksitas $O(nkt)$ tidak berarti K-Means selalu cepat. Nilai $t$ tidak dibatasi oleh rumus tersebut, dan pada kasus terburuk jumlah iterasinya sangat besar.
 
 ### K-Medoids dan Partitioning Around Medoids
+
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.*
 
 K-Medoids mewakili setiap cluster dengan medoid, yaitu objek data nyata yang paling sentral. Karena pusatnya harus berupa objek yang ada, outlier tidak dapat menarik pusat ke posisi yang jauh. Kriteria yang diminimalkan adalah absolute error:
 
@@ -176,6 +182,9 @@ Satu iterasi PAM memerlukan $O\left(k(n-k)^2\right)$ operasi, sehingga PAM jauh 
 > Satu penukaran yang ditolak tidak membuktikan bahwa medoid sudah optimum. Penukaran lain mungkin masih menurunkan error. Bila prosedur yang dipakai hanya mencoba satu $o_{random}$ per iterasi, algoritma boleh berhenti setelah satu penukaran yang tidak lebih baik, tetapi hasilnya belum tentu terbaik.
 
 ### Contoh perhitungan K-Medoids
+
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.*
 
 Sepuluh objek dua dimensi dikelompokkan menjadi dua cluster dengan distance Manhattan. Medoid awal yang dipilih adalah $o_2=(3,4)$ dan $o_8=(7,4)$.
 
@@ -210,9 +219,12 @@ Karena $S=22-20=2>0$, pertukaran ditolak dan $o_8$ tetap menjadi medoid.
 > Dibuat penulis.
 > Pertukaran lain pada data yang sama masih dapat memperbaiki hasil. Menukar $o_2$ dengan $o_4=(4,7)$ menghasilkan $E=18$, sehingga $S=-2$ dan pertukaran itu diterima.
 
-[Buka demo K-Medoids](kmedoids.js). Pilih medoid dan kandidat penukaran untuk melihat error lama, error baru, dan keputusan terima atau tolak. Panel demo dibuka melalui tombol Demo di bagian atas halaman, lalu demo dipilih dari daftar.
+[Buka demo K-Medoids](kmedoids.js). Pilih medoid dan kandidat penukaran untuk melihat error lama, error baru, dan keputusan terima atau tolak.
 
 ### K-Medoids yang lebih cepat
+
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.*
 
 Park dan Jun (2009) mengusulkan K-Medoids yang lebih sederhana dan cepat. Algoritma ini tidak mencoba penukaran acak.
 
@@ -226,6 +238,9 @@ Sebanyak $k$ objek dengan $v_j$ terkecil menjadi medoid awal, kemudian setiap ob
 
 ### Perbandingan K-Means, K-Modes, dan K-Medoids
 
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.*
+
 | Aspek | K-Means | K-Modes | K-Medoids |
 | --- | --- | --- | --- |
 | Tipe data | numerik | kategorikal | numerik, kategorikal, atau campuran |
@@ -237,6 +252,9 @@ Sebanyak $k$ objek dengan $v_j$ terkecil menjadi medoid awal, kemudian setiap ob
 Notasi $O(n)$ dan $O(n^2)$ pada baris terakhir hanya menunjukkan pertumbuhan terhadap jumlah data, dengan faktor lain dianggap tetap.
 
 ### Graph-theoretic clustering
+
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.*
 
 Clustering juga dapat dibangun dari graf. Setiap data menjadi simpul, dan bobot sisi adalah distance antardata. Metode berbasis minimum spanning tree (MST) membangun MST, lalu memutus sisi terpanjang agar graf terpecah menjadi beberapa cluster.
 
@@ -332,9 +350,12 @@ Bila $\varepsilon$ dinaikkan menjadi $\sqrt{10}$, batas distance kuadrat menjadi
 
 ![Hasil DBSCAN delapan titik untuk dua nilai Eps](diagrams/dbscan-eps.svg)
 
-[Buka demo DBSCAN](dbscan.js). Ubah $\varepsilon$ dan $MinPts$ untuk melihat jenis setiap titik dan cluster yang terbentuk. Panel demo dibuka melalui tombol Demo di bagian atas halaman, lalu demo dipilih dari daftar.
+[Buka demo DBSCAN](dbscan.js). Ubah $\varepsilon$ dan $MinPts$ untuk melihat jenis setiap titik dan cluster yang terbentuk.
 
 ## Hierarchical clustering
+
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.*
 
 ### Hirarki cluster
 
@@ -396,7 +417,7 @@ Apa pun linkage yang dipakai, pasangan yang digabung selalu pasangan dengan nila
 > [!warning] Miskonsepsi umum
 > Complete linkage tidak menggabungkan dua cluster yang paling jauh. Ia mengukur setiap pasangan cluster dengan distance anggota terjauhnya, lalu menggabungkan pasangan yang nilai terjauhnya paling kecil.
 
-[Buka demo agglomerative clustering](agglomerative.js). Bandingkan urutan penggabungan single, complete, dan average linkage pada titik yang sama. Panel demo dibuka melalui tombol Demo di bagian atas halaman, lalu demo dipilih dari daftar.
+[Buka demo agglomerative clustering](agglomerative.js). Bandingkan urutan penggabungan single, complete, dan average linkage pada titik yang sama.
 
 ### Perbandingan single dan complete linkage
 
@@ -519,5 +540,7 @@ Hasil K-Means pada kumpulan dokumen berita LA menunjukkan cara membaca kedua uku
 | Total | 354 | 555 | 341 | 943 | 273 | 738 | 1,1450 | 0,7203 |
 
 Cluster 3 hampir seluruhnya berisi dokumen Sports, sehingga entropy-nya paling kecil dan purity-nya paling tinggi. Sebaliknya, cluster 4 mencampur Financial, Metro, dan National, sehingga entropy-nya paling besar.
+
+[Buka demo evaluasi cluster](evaluasi-cluster.js). Hitung WSS, BSS, silhouette, entropy, dan purity.
 
 Soal terkait tersedia pada Peta Soal, bagian Latihan Clustering.
