@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 516" width="720" height="516" role="img" aria-labelledby="t d">
+  <title id="t">Alur WAL antarkomponen untuk satu perubahan data</title>
+  <desc id="d">Enam langkah berurutan dari atas ke bawah. QP menghitung before-image dan after-image, dan untuk INSERT lebih dahulu meminta SM mereservasi RID. CCM menerima requestWrite dan memutuskan izin, menunggu, atau membatalkan. FRM mencatat perubahan dengan logChange, memaksa catatan ke disk, lalu mengembalikan LSN. QP menerapkan perubahan ke buffer SM dan SM memperbarui pageLSN. Sebelum halaman ditulis ke disk, termasuk saat eviction, SM memanggil ensureDurable dengan pageLSN. Saat COMMIT, CCM memanggil logCommit dan baru melaporkan COMMITTED setelah catatan COMMIT persisten. Langkah FRM, ensureDurable, dan COMMIT adalah inti aturan WAL.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="718" height="514" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="40" y="34" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" fill="#59687d">SATU PERUBAHAN DATA DI DALAM TRANSAKSI</text>
+  <path d="M360 96v20" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M360 172v20" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M360 248v20" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M360 324v20" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M360 400v20" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="40" y="48" width="640" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="360" y="68" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">QP menghitung before-image dan after-image</text>
+  <text x="360" y="86" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Khusus INSERT, SM lebih dahulu mereservasi RID melalui reserveInsert</text>
+  <rect x="40" y="124" width="640" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="360" y="144" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">CCM menerima requestWrite(txId, change)</text>
+  <text x="360" y="162" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Memutuskan izin, menunggu, atau membatalkan; isi DataChange tidak diubah</text>
+  <rect x="40" y="200" width="640" height="48" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="360" y="220" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">FRM logChange: catatan di-force ke disk, LSN dikembalikan</text>
+  <text x="360" y="238" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Inti WAL: log persisten lebih dahulu daripada data</text>
+  <rect x="40" y="276" width="640" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="360" y="296" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">QP menerapkan perubahan ke buffer SM</text>
+  <text x="360" y="314" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">SM menyimpan LSN tersebut sebagai pageLSN halaman yang berubah</text>
+  <rect x="40" y="352" width="640" height="48" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="360" y="372" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">SM memanggil ensureDurable(pageLSN) sebelum menulis halaman</text>
+  <text x="360" y="390" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Berlaku juga saat halaman dikeluarkan dari buffer pool (eviction)</text>
+  <rect x="40" y="428" width="640" height="48" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="360" y="448" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Saat COMMIT: CCM memanggil logCommit</text>
+  <text x="360" y="466" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Status COMMITTED dilaporkan ke QP hanya setelah catatan COMMIT persisten</text>
+  <text x="40" y="502" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#59687d">Node biru: langkah yang menegakkan aturan WAL</text>
+</svg>

@@ -1,0 +1,19 @@
+{
+  "id": "if3140-sistem-basis-data-demonstrasi-tugas-besar",
+  "name": "Demonstrasi Tugas Besar Sistem Basis Data",
+  "version": 1,
+  "noteIdPrefix": "sbdt",
+  "order": {
+    "materials": [
+      "guide",
+      "arsitektur-mdbms",
+      "failure-recovery-manager",
+      "skenario-demonstrasi",
+      "laboratory",
+      "question-map",
+      "gallery",
+      "sources"
+    ],
+    "demos": []
+  }
+}
