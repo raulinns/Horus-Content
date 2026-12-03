@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 416" width="760" height="416" role="img" aria-labelledby="t d">
+<title id="t">Empat jenis linkage</title>
+<desc id="d">Single linkage memakai distance pasangan anggota terdekat dari dua cluster. Complete linkage memakai pasangan terjauh. Average linkage merata-ratakan semua pasangan anggota. Average group memakai distance antara mean kedua cluster.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+<rect x="1" y="1" width="758" height="414" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+<rect x="20" y="20" width="340" height="180" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="34" y="42" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#18212f">Single: pasangan terdekat</text>
+<path d="M108 130L210 95" fill="none" stroke="#1d5c9b" stroke-width="2"/>
+<circle cx="60" cy="110" r="7" fill="#ffffff" stroke="#18212f" stroke-width="2"/>
+<circle cx="50" cy="150" r="7" fill="#ffffff" stroke="#18212f" stroke-width="2"/>
+<circle cx="85" cy="158" r="7" fill="#ffffff" stroke="#18212f" stroke-width="2"/>
+<circle cx="108" cy="130" r="7" fill="#ffffff" stroke="#18212f" stroke-width="2"/>
+<rect x="213" y="43" width="14" height="14" fill="#1d5c9b"/>
+<rect x="203" y="88" width="14" height="14" fill="#1d5c9b"/>
+<rect x="263" y="73" width="14" height="14" fill="#1d5c9b"/>
+<rect x="245" y="118" width="14" height="14" fill="#1d5c9b"/>
+<text x="80" y="184" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">cluster pertama</text>
+<text x="270" y="160" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">cluster kedua</text>
+<rect x="400" y="20" width="340" height="180" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="414" y="42" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#18212f">Complete: pasangan terjauh</text>
+<path d="M430 150L650 80" fill="none" stroke="#1d5c9b" stroke-width="2"/>
+<circle cx="440" cy="110" r="7" fill="#ffffff" stroke="#18212f" stroke-width="2"/>
+<circle cx="430" cy="150" r="7" fill="#ffffff" stroke="#18212f" stroke-width="2"/>
+<circle cx="465" cy="158" r="7" fill="#ffffff" stroke="#18212f" stroke-width="2"/>
+<circle cx="488" cy="130" r="7" fill="#ffffff" stroke="#18212f" stroke-width="2"/>
+<rect x="593" y="43" width="14" height="14" fill="#1d5c9b"/>
+<rect x="583" y="88" width="14" height="14" fill="#1d5c9b"/>
+<rect x="643" y="73" width="14" height="14" fill="#1d5c9b"/>
+<rect x="625" y="118" width="14" height="14" fill="#1d5c9b"/>
+<text x="460" y="184" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">cluster pertama</text>
+<text x="650" y="160" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">cluster kedua</text>
+<rect x="20" y="216" width="340" height="180" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="34" y="238" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#18212f">Average: rata-rata semua pasangan</text>
+<path d="M60 306L220 246" fill="none" stroke="#bcc7d4" stroke-width="1.5"/>
+<path d="M60 306L210 291" fill="none" stroke="#bcc7d4" stroke-width="1.5"/>
+<path d="M60 306L270 276" fill="none" stroke="#bcc7d4" stroke-width="1.5"/>
+<path d="M60 306L252 321" fill="none" stroke="#bcc7d4" stroke-width="1.5"/>
+<path d="M50 346L220 246" fill="none" stroke="#bcc7d4" stroke-width="1.5"/>
+<path d="M50 346L210 291" fill="none" stroke="#bcc7d4" stroke-width="1.5"/>
+<path d="M50 346L270 276" fill="none" stroke="#bcc7d4" stroke-width="1.5"/>
+<path d="M50 346L252 321" fill="none" stroke="#bcc7d4" stroke-width="1.5"/>
+<path d="M85 354L220 246" fill="none" stroke="#bcc7d4" stroke-width="1.5"/>
+<path d="M85 354L210 291" fill="none" stroke="#bcc7d4" stroke-width="1.5"/>
+<path d="M85 354L270 276" fill="none" stroke="#bcc7d4" stroke-width="1.5"/>
+<path d="M85 354L252 321" fill="none" stroke="#bcc7d4" stroke-width="1.5"/>
+<path d="M108 326L220 246" fill="none" stroke="#bcc7d4" stroke-width="1.5"/>
+<path d="M108 326L210 291" fill="none" stroke="#bcc7d4" stroke-width="1.5"/>
+<path d="M108 326L270 276" fill="none" stroke="#bcc7d4" stroke-width="1.5"/>
+<path d="M108 326L252 321" fill="none" stroke="#bcc7d4" stroke-width="1.5"/>
+<circle cx="60" cy="306" r="7" fill="#ffffff" stroke="#18212f" stroke-width="2"/>
+<circle cx="50" cy="346" r="7" fill="#ffffff" stroke="#18212f" stroke-width="2"/>
+<circle cx="85" cy="354" r="7" fill="#ffffff" stroke="#18212f" stroke-width="2"/>
+<circle cx="108" cy="326" r="7" fill="#ffffff" stroke="#18212f" stroke-width="2"/>
+<rect x="213" y="239" width="14" height="14" fill="#1d5c9b"/>
+<rect x="203" y="284" width="14" height="14" fill="#1d5c9b"/>
+<rect x="263" y="269" width="14" height="14" fill="#1d5c9b"/>
+<rect x="245" y="314" width="14" height="14" fill="#1d5c9b"/>
+<text x="80" y="380" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">cluster pertama</text>
+<text x="270" y="356" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">cluster kedua</text>
+<rect x="400" y="216" width="340" height="180" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="414" y="238" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#18212f">Average group: jarak antar-mean</text>
+<path d="M455.75 333.0L618.0 283.5" fill="none" stroke="#1d5c9b" stroke-width="2"/>
+<circle cx="440" cy="306" r="7" fill="#ffffff" stroke="#18212f" stroke-width="2"/>
+<circle cx="430" cy="346" r="7" fill="#ffffff" stroke="#18212f" stroke-width="2"/>
+<circle cx="465" cy="354" r="7" fill="#ffffff" stroke="#18212f" stroke-width="2"/>
+<circle cx="488" cy="326" r="7" fill="#ffffff" stroke="#18212f" stroke-width="2"/>
+<rect x="593" y="239" width="14" height="14" fill="#1d5c9b"/>
+<rect x="583" y="284" width="14" height="14" fill="#1d5c9b"/>
+<rect x="643" y="269" width="14" height="14" fill="#1d5c9b"/>
+<rect x="625" y="314" width="14" height="14" fill="#1d5c9b"/>
+<path d="M448.75 326.0l14 14M462.75 326.0l-14 14" stroke="#18212f" stroke-width="3" fill="none"/>
+<path d="M611.0 276.5l14 14M625.0 276.5l-14 14" stroke="#18212f" stroke-width="3" fill="none"/>
+<text x="460" y="380" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">cluster pertama</text>
+<text x="650" y="356" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">cluster kedua</text>
+</svg>

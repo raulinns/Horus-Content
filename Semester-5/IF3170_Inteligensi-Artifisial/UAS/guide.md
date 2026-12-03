@@ -14,7 +14,7 @@ title: Panduan IF3170
 
 ## Ringkasan
 
-Materi ini membahas representasi decision tree, proses Decision Tree Learning (DTL) beserta isu-isunya, klasifikasi dengan k-Nearest Neighbor (kNN), Linear Regression, Logistic Regression, Support Vector Machine, dan Naive Bayes, serta cara mengukur kinerja model. Semuanya menjawab satu masalah yang sama, yaitu memprediksi nilai atau label data baru dari contoh yang sudah diketahui.
+Materi ini membahas representasi decision tree, proses Decision Tree Learning (DTL) beserta isu-isunya, klasifikasi dengan k-Nearest Neighbor (kNN), Linear Regression, Logistic Regression, Support Vector Machine, dan Naive Bayes, serta cara mengukur kinerja model. Semuanya menjawab satu masalah yang sama, yaitu memprediksi nilai atau label data baru dari contoh yang sudah diketahui. Bagian clustering melengkapinya dengan unsupervised learning, yaitu menemukan kelompok pada data tanpa label.
 
 ## Outline
 
@@ -25,6 +25,7 @@ Materi ini membahas representasi decision tree, proses Decision Tree Learning (D
 5. Support Vector Machine: margin maksimum, support vector, bentuk dual, slack variable, kernel, dan multi-class.
 6. Pengukuran Kinerja Model: skema validasi, metrik klasifikasi dan regresi, ROC-AUC, data tidak seimbang, dan uji McNemar.
 7. Bayesian Network dan Naive Bayes: independensi, struktur dan inferensi Bayesian network, d-separation, serta Naive Bayes.
+8. Clustering: dasar clustering, partitional (K-Means, K-Modes, K-Medoids, MST), density-based (DBSCAN), hierarchical (linkage dan dendrogram), serta evaluasi cluster.
 
 ## Knowledge graph
 

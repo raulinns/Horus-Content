@@ -4334,9 +4334,9 @@ Dengan CPT contoh ikan, hitung $P(a_3,b_1,x_2,c_3,d_2)$.
 >
 > Slide menuliskan 0,012. Periksa kembali CPT pada slide bila hasilnya berbeda.
 
-## Latihan Dasar Clustering
+## Latihan Clustering
 
-### Latihan tambahan
+### Dasar clustering
 
 #### Soal 1: dua sifat cluster yang baik
 
@@ -4361,11 +4361,9 @@ Data berbentuk dua cincin konsentris dengan sedikit noise. Kategori metode mana 
 > [!example]- Jawaban
 > Density-based, misalnya DBSCAN, karena cluster mengikuti daerah padat dengan bentuk bebas dan noise dapat dipisahkan.
 
-## Latihan Partitional Clustering
+### Partitional clustering
 
-### Soal penerapan
-
-#### Soal 1: K-Means satu dimensi
+#### Soal 4: K-Means satu dimensi
 
 Kelompokkan $\{2,4,10,12\}$ dengan $k=2$ dan pusat awal 4 dan 10.
 
@@ -4380,7 +4378,7 @@ Kelompokkan $\{2,4,10,12\}$ dengan $k=2$ dan pusat awal 4 dan 10.
 >
 > Penetapan berikutnya tidak berubah, sehingga hasilnya $\{2,4\}$ dan $\{10,12\}$.
 
-#### Soal 2: outlier pada mean dan medoid
+#### Soal 5: outlier pada mean dan medoid
 
 Sebuah cluster berisi $\{1,2,3,4,100\}$. Bandingkan mean dengan medoid yang memakai absolute error.
 
@@ -4399,20 +4397,18 @@ Sebuah cluster berisi $\{1,2,3,4,100\}$. Bandingkan mean dengan medoid yang mema
 >
 > Nilai 3 memberi error terkecil di antara semua objek, sehingga menjadi medoid dan tidak tertarik oleh 100.
 
-#### Soal 3: potong MST
+#### Soal 6: potong MST
 
 MST sembilan titik memiliki sisi berbobot 2, 2, 6, 2,3, 4,5, 2, 2, dan 2. Sisi mana yang diputus untuk membentuk tiga cluster?
 
 > [!example]- Jawaban
 > Putus $k-1=2$ sisi terpanjang, yaitu sisi berbobot 6 dan 4,5.
 
-## Latihan Density-based Clustering
-
-### Soal dari berkas latihan UAS
+### Density-based clustering
 
 Dataset latihan: titik 1 $(6,8)$ kelas A, titik 2 $(7,4)$ kelas B, titik 3 $(8,3)$ kelas A, titik 4 $(2,1)$ kelas B, dan titik 5 $(1,2)$ kelas A.
 
-#### Soal 1: matriks distance dan DBSCAN
+#### Soal 7: matriks distance dan DBSCAN
 
 Hitung matriks distance Euclidean, lalu terapkan DBSCAN dengan $\varepsilon=3$ dan $MinPts=2$. Tentukan jenis setiap titik dan anggota clusternya.
 
@@ -4431,22 +4427,18 @@ Hitung matriks distance Euclidean, lalu terapkan DBSCAN dengan $\varepsilon=3$ d
 >
 > Hasil: cluster pertama berisi titik 2 dan 3, sedangkan cluster kedua berisi titik 4 dan 5.
 
-### Latihan tambahan
-
-#### Soal 2: border point
+#### Soal 8: border point
 
 Apakah border point dapat memperluas cluster? Jelaskan.
 
 > [!example]- Jawaban
 > Tidak. Hanya core point yang lingkungannya ditambahkan, karena directly density-reachable mensyaratkan titik asal berupa core point.
 
-## Latihan Hierarchical Clustering
+### Hierarchical clustering
 
-### Soal dari berkas latihan UAS
+#### Soal 9: single linkage lima titik
 
-#### Soal 1: single linkage lima titik
-
-Pada dataset latihan lima titik di Latihan Density-based Clustering, bentuk cluster dengan single linkage. Bila distance sama, id lebih kecil didahulukan.
+Pada dataset latihan lima titik di bagian Density-based clustering, bentuk cluster dengan single linkage. Bila distance sama, id lebih kecil didahulukan.
 
 > [!example]- Jawaban
 > | Iterasi | Distance gabung | Cluster |
@@ -4457,9 +4449,7 @@ Pada dataset latihan lima titik di Latihan Density-based Clustering, bentuk clus
 > | 3 | 4,12 | (1,(2,3)), (4,5) |
 > | 4 | 5,83 | ((1,(2,3)),(4,5)) |
 
-### Latihan tambahan
-
-#### Soal 2: complete linkage lima titik
+#### Soal 10: complete linkage lima titik
 
 Ulangi soal sebelumnya dengan complete linkage.
 
@@ -4470,7 +4460,7 @@ Ulangi soal sebelumnya dengan complete linkage.
 >
 > Iterasi ketiga membentuk (1,(2,3)) pada 5,39, dan iterasi keempat menggabungkan semuanya pada 8,06.
 
-#### Soal 3: banyak cara membagi
+#### Soal 11: banyak cara membagi
 
 Berapa cara membagi cluster berisi 5 objek menjadi dua himpunan bagian tak kosong?
 
@@ -4479,11 +4469,9 @@ Berapa cara membagi cluster berisi 5 objek menjadi dua himpunan bagian tak koson
 > 2^{5-1}-1=15
 > $$
 
-## Latihan Evaluasi Cluster
+### Evaluasi cluster
 
-### Soal dari berkas latihan UAS
-
-#### Soal 1: entropy dan purity hasil DBSCAN
+#### Soal 12: entropy dan purity hasil DBSCAN
 
 Pada hasil DBSCAN dataset latihan lima titik, anggap outlier sebagai cluster tersendiri. Hitung entropy dan purity setiap cluster dan keseluruhan.
 
@@ -4508,9 +4496,7 @@ Pada hasil DBSCAN dataset latihan lima titik, anggap outlier sebagai cluster ter
 > Purity=\frac{1+1+1}{5}=0{,}6
 > $$
 
-### Latihan tambahan
-
-#### Soal 2: WSS dan BSS
+#### Soal 13: WSS dan BSS
 
 Untuk data $\{1,2,4,5\}$ dengan cluster $\{1\}$ dan $\{2,4,5\}$, hitung WSS dan BSS.
 
@@ -4527,7 +4513,7 @@ Untuk data $\{1,2,4,5\}$ dengan cluster $\{1\}$ dan $\{2,4,5\}$, hitung WSS dan 
 >
 > Jumlahnya 10, sama dengan total pada pembagian lain. WSS lebih besar daripada pembagian $\{1,2\}$ dan $\{4,5\}$, sehingga pembagian ini lebih buruk.
 
-#### Soal 3: silhouette negatif
+#### Soal 14: silhouette negatif
 
 Sebuah titik memiliki $a=4$ dan $b=2$. Hitung silhouette dan tafsirkan.
 

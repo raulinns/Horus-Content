@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 390" width="780" height="390" role="img" aria-labelledby="t d">
+<title id="t">Dendrogram agglomerative clustering</title>
+<desc id="d">Tujuh objek A sampai G digabung berurutan: B dengan C, D dengan E, F dengan G, A dengan pasangan B C, pasangan D E dengan pasangan F G, lalu kedua kelompok besar. Penggabungan bawah memiliki similarity tertinggi.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+<rect x="1" y="1" width="778" height="388" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+<path d="M170 340V290H270V340" fill="none" stroke="#59687d" stroke-width="1.5"/>
+<text x="220.0" y="307" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#18212f">iterasi 1: B,C</text>
+<path d="M370 340V260H470V340" fill="none" stroke="#59687d" stroke-width="1.5"/>
+<text x="420.0" y="277" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#18212f">iterasi 2: D,E</text>
+<path d="M570 340V230H670V340" fill="none" stroke="#59687d" stroke-width="1.5"/>
+<text x="620.0" y="247" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#18212f">iterasi 3: F,G</text>
+<path d="M70 340V180H220.0V290" fill="none" stroke="#59687d" stroke-width="1.5"/>
+<text x="145.0" y="197" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#18212f">iterasi 4: A,(B,C)</text>
+<path d="M420.0 260V130H620.0V230" fill="none" stroke="#59687d" stroke-width="1.5"/>
+<text x="520.0" y="147" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#18212f">iterasi 5: D,E,F,G</text>
+<path d="M145.0 180V70H520.0V130" fill="none" stroke="#59687d" stroke-width="1.5"/>
+<text x="332.5" y="87" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#18212f">iterasi 6: semua objek</text>
+<rect x="48" y="340" width="44" height="36" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="70.0" y="363.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">A</text>
+<rect x="148" y="340" width="44" height="36" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="170.0" y="363.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">B</text>
+<rect x="248" y="340" width="44" height="36" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="270.0" y="363.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">C</text>
+<rect x="348" y="340" width="44" height="36" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="370.0" y="363.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">D</text>
+<rect x="448" y="340" width="44" height="36" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="470.0" y="363.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">E</text>
+<rect x="548" y="340" width="44" height="36" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="570.0" y="363.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">F</text>
+<rect x="648" y="340" width="44" height="36" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="670.0" y="363.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">G</text>
+<path d="M740 70V330" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="740" y="52" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">min-sim</text>
+<text x="740" y="350" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">max-sim</text>
+</svg>

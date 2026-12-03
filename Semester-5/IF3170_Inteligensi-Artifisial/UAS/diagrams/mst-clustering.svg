@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" width="760" height="310" role="img" aria-labelledby="t d">
+<title id="t">Clustering berbasis minimum spanning tree</title>
+<desc id="d">Sembilan titik dihubungkan minimum spanning tree dengan bobot A-C 2, B-C 2, C-D 6, D-E 2,3, E-F 4,5, G-F 2, H-F 2, dan I-F 2. Memutus sisi C-D menghasilkan dua cluster. Memutus juga sisi E-F menghasilkan tiga cluster.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+<rect x="1" y="1" width="758" height="308" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+<path d="M100 270L160 232" fill="none" stroke="#59687d" stroke-width="1.5"/>
+<text x="138.0" y="267.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#18212f">2</text>
+<path d="M90 200L160 232" fill="none" stroke="#59687d" stroke-width="1.5"/>
+<text x="137.0" y="210.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#18212f">2</text>
+<path d="M160 232L340 232" fill="none" stroke="#1d5c9b" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="262.0" y="226.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">6</text>
+<path d="M340 232L392 180" fill="none" stroke="#59687d" stroke-width="1.5"/>
+<text x="386.0" y="214.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#18212f">2,3</text>
+<path d="M392 180L460 90" fill="none" stroke="#1d5c9b" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="448.0" y="143.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">4,5</text>
+<path d="M390 56L460 90" fill="none" stroke="#59687d" stroke-width="1.5"/>
+<text x="437.0" y="67.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#18212f">2</text>
+<path d="M462 30L460 90" fill="none" stroke="#59687d" stroke-width="1.5"/>
+<text x="473.0" y="54.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#18212f">2</text>
+<path d="M535 66L460 90" fill="none" stroke="#59687d" stroke-width="1.5"/>
+<text x="509.5" y="72.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#18212f">2</text>
+<circle cx="100" cy="270" r="13" fill="#f8fafc" stroke="#18212f" stroke-width="2"/>
+<text x="100" y="275" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">A</text>
+<circle cx="90" cy="200" r="13" fill="#f8fafc" stroke="#18212f" stroke-width="2"/>
+<text x="90" y="205" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">B</text>
+<circle cx="160" cy="232" r="13" fill="#f8fafc" stroke="#18212f" stroke-width="2"/>
+<text x="160" y="237" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">C</text>
+<circle cx="340" cy="232" r="13" fill="#f8fafc" stroke="#18212f" stroke-width="2"/>
+<text x="340" y="237" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">D</text>
+<circle cx="392" cy="180" r="13" fill="#f8fafc" stroke="#18212f" stroke-width="2"/>
+<text x="392" y="185" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">E</text>
+<circle cx="460" cy="90" r="13" fill="#f8fafc" stroke="#18212f" stroke-width="2"/>
+<text x="460" y="95" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">F</text>
+<circle cx="390" cy="56" r="13" fill="#f8fafc" stroke="#18212f" stroke-width="2"/>
+<text x="390" y="61" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">G</text>
+<circle cx="462" cy="30" r="13" fill="#f8fafc" stroke="#18212f" stroke-width="2"/>
+<text x="462" y="35" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">H</text>
+<circle cx="535" cy="66" r="13" fill="#f8fafc" stroke="#18212f" stroke-width="2"/>
+<text x="535" y="71" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">I</text>
+<rect x="560" y="130" width="180" height="56" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="650.0" y="154.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Putus C-D</text>
+<text x="650.0" y="172.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#18212f">menjadi 2 cluster</text>
+<rect x="560" y="206" width="180" height="56" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="650.0" y="230.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Putus juga E-F</text>
+<text x="650.0" y="248.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#18212f">menjadi 3 cluster</text>
+</svg>

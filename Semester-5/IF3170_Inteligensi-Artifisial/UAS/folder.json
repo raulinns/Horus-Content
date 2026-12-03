@@ -10,6 +10,7 @@
       "support-vector-machine",
       "pengukuran-kinerja-model",
       "bayesnet-naive-bayes",
+      "clustering",
       "laboratory",
       "question-map",
       "gallery",
@@ -25,7 +26,11 @@
       "knn-simbolik",
       "knn-numerik",
       "linear-regression",
-      "logistic-regression-sga"
+      "logistic-regression-sga",
+      "kmeans",
+      "kmedoids",
+      "dbscan",
+      "agglomerative"
     ]
   }
 }

@@ -85,3 +85,45 @@ Rekonstruksi berdasarkan 11-Linear-Regression-and-Logistics-Regression.pdf, hala
 ![Alur stochastic gradient ascent](diagrams/alur-sga.svg)
 
 Rekonstruksi berdasarkan 11-Linear-Regression-and-Logistics-Regression.pdf, halaman 26 sampai 29; bukan gambar asli slide.
+
+## Tahapan clustering
+
+![Tahapan clustering](diagrams/tahapan-clustering.svg)
+
+Rekonstruksi berdasarkan 15-Clustering.pdf, halaman 12 dan 13; bukan gambar asli slide.
+
+## Kategori metode clustering
+
+![Kategori metode clustering](diagrams/kategori-clustering.svg)
+
+Rekonstruksi berdasarkan 15-Clustering.pdf, halaman 16 sampai 18; bukan gambar asli slide.
+
+## Alur K-Means
+
+![Alur K-Means](diagrams/alur-kmeans.svg)
+
+Rekonstruksi berdasarkan 15-Clustering.pdf, halaman 25 dan 26; bukan gambar asli slide.
+
+## Clustering berbasis MST
+
+![Clustering berbasis MST](diagrams/mst-clustering.svg)
+
+Rekonstruksi berdasarkan 15-Clustering.pdf, halaman 42; bukan gambar asli slide.
+
+## DBSCAN dengan dua nilai Eps
+
+![DBSCAN dengan dua nilai Eps](diagrams/dbscan-eps.svg)
+
+Rekonstruksi berdasarkan 15-Clustering.pdf, halaman 63 sampai 65; bukan gambar asli slide.
+
+## Dendrogram
+
+![Dendrogram](diagrams/dendrogram.svg)
+
+Rekonstruksi berdasarkan 15-Clustering.pdf, halaman 71 sampai 73; bukan gambar asli slide.
+
+## Jenis linkage
+
+![Jenis linkage](diagrams/linkage.svg)
+
+Rekonstruksi berdasarkan 15-Clustering.pdf, halaman 74 dan 75; bukan gambar asli slide.
