@@ -1,6 +1,8 @@
 # Horus-Content allowlist: ignore everything, then un-ignore the published set.
 /*
 !/.gitignore
+!/AGENTS.md
+!/CLAUDE.md
 !/scripts/
 !/_template/
 !/Extracurricular/
@@ -27,6 +29,9 @@
 !/Semester-[1-8]/*/Tugas-Besar/Catatan/
 
 # Always excluded, at any depth (later rules win)
+# project/ is the learning-workflow work area (extracts, logs, drafts, LaTeX builds); work/ is its old name.
+project/
+work/
 .*/
 Praktikum-*/
 Tubes/

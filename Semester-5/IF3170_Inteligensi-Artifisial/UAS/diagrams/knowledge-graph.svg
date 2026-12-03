@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 328" width="760" height="328" role="img" aria-labelledby="kg-title kg-desc">
+<title id="kg-title">Knowledge graph IF3170 UAS</title>
+<desc id="kg-desc">Materi: Decision Tree; k-Nearest Neighbor; Linear Regression dan Logistic Regression; Bayesian Network dan Naive Bayes; Decision Tree Learning; Support Vector Machine; Clustering; Pengukuran Kinerja Model. Prasyarat: Decision Tree mendahului Decision Tree Learning; Linear Regression dan Logistic Regression mendahului Support Vector Machine; k-Nearest Neighbor mendahului Clustering; Decision Tree Learning mendahului Pengukuran Kinerja Model; k-Nearest Neighbor mendahului Pengukuran Kinerja Model; Support Vector Machine mendahului Pengukuran Kinerja Model; Bayesian Network dan Naive Bayes mendahului Pengukuran Kinerja Model.</desc>
+<rect x="0" y="0" width="760" height="328" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+<defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+<text x="24" y="36" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#59687d">Knowledge graph IF3170 UAS</text>
+<line x1="90.5" y1="112.0" x2="206.5" y2="156.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="443.0" y1="112.0" x2="553.5" y2="156.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="251.5" y1="112.0" x2="380.0" y2="156.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="206.5" y1="208.0" x2="380.0" y2="252.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="251.5" y1="112.0" x2="380.0" y2="252.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="553.5" y1="208.0" x2="380.0" y2="252.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="642.5" y1="112.0" x2="380.0" y2="252.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<rect x="27.5" y="60.0" width="126" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="90.5" y="91.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Decision Tree</text>
+<rect x="169.5" y="60.0" width="164" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="251.5" y="91.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">k-Nearest Neighbor</text>
+<rect x="349.5" y="60.0" width="187" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="443.0" y="82.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Linear Regression dan</text>
+<text x="443.0" y="99.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Logistic Regression</text>
+<rect x="552.5" y="60.0" width="180" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="642.5" y="82.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Bayesian Network dan</text>
+<text x="642.5" y="99.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Naive Bayes</text>
+<rect x="109.0" y="156.0" width="195" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="206.5" y="187.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Decision Tree Learning</text>
+<rect x="456.0" y="156.0" width="195" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="553.5" y="187.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Support Vector Machine</text>
+<rect x="320.0" y="156.0" width="120" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="380.0" y="187.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Clustering</text>
+<rect x="275.0" y="252.0" width="210" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="380.0" y="283.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Pengukuran Kinerja Model</text>
+</svg>

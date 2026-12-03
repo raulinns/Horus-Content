@@ -1,9 +1,20 @@
 {
   "id": "architecture-design",
   "name": "Arsitektur Horus",
-  "version": 1,
+  "version": 2,
   "order": {
-    "materials": ["konsep-inti", "pipeline-konten", "penyimpanan", "navigasi", "keputusan-arsitektur"],
+    "materials": [
+      "guide",
+      "konsep-inti",
+      "pipeline-konten",
+      "penyimpanan",
+      "navigasi",
+      "keputusan-arsitektur",
+      "laboratory",
+      "question-map",
+      "gallery",
+      "sources"
+    ],
     "demos": []
   }
 }

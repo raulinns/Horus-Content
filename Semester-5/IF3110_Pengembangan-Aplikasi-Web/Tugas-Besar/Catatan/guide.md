@@ -28,7 +28,7 @@ Catatan ini mengidentifikasi konsep pengembangan aplikasi web yang dituntut Mile
 
 ## Knowledge graph
 
-Belum tersedia.
+![Hubungan prasyarat antarmateri pada folder ini](diagrams/knowledge-graph.svg)
 
 ## Prioritas
 

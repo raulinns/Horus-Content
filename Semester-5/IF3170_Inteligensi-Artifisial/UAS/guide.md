@@ -29,7 +29,7 @@ Materi ini membahas representasi decision tree, proses Decision Tree Learning (D
 
 ## Knowledge graph
 
-![Hubungan konsep klasifikasi, pohon keputusan, DTL, dan kNN](diagrams/03-knowledge-graph.svg)
+![Hubungan prasyarat antarmateri pada folder ini](diagrams/knowledge-graph.svg)
 
 ## Cakupan UAS 2026/2027
 

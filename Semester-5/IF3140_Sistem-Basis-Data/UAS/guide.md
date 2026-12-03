@@ -25,3 +25,7 @@ Catatan UAS melanjutkan concurrency control dengan protokol berbasis timestamp, 
 4. Database Security: DAC, MAC, RBAC, grant dan revoke, authorization-grant graph, encryption, application security.
 
 Cheat Sheet SQL PostgreSQL ada pada catatan Praktikum sebagai rujukan sintaks untuk UTS maupun UAS.
+
+## Knowledge graph
+
+![Hubungan prasyarat antarmateri pada folder ini](diagrams/knowledge-graph.svg)

@@ -173,3 +173,7 @@ Kesalahan Praktikum 5 umumnya tidak berupa syntax error, melainkan keadaan data 
 Google Docs lembar kerja Praktikum 3 dan folder Google Drive praktikan tidak dapat dibuka saat catatan ini disusun. Karena itu, isi soal dan skema resmi Praktikum 3 belum tercakup. Latihan di Peta Soal memakai lembar kerja tahun lalu sebagai pengganti dan harus dibandingkan dengan soal resmi begitu soal itu tersedia. Untuk Praktikum 4, lembar kerja resmi, skema database, dan nama database belum tersedia, sehingga latihan memakai naskah 2025 dengan dvdrental dan verifikasi memakai skema tiruan dengan nama tabel dan kolom yang sama.
 
 Untuk Praktikum 5, hanya Bagian I worksheet yang tersedia. Seluruh output acuan Bagian I berasal dari starter kit yang dijalankan pada database baru, sedangkan pembahasan Bagian II hanya dugaan dari isi starter kit dan harus disesuaikan dengan soal resmi saat praktikum.
+
+## Knowledge graph
+
+![Hubungan prasyarat antarmateri pada folder ini](diagrams/knowledge-graph.svg)

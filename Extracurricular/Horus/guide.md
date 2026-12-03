@@ -25,7 +25,7 @@ Horus adalah pembaca catatan belajar yang berjalan sepenuhnya di browser. Konten
 
 ## Knowledge graph
 
-Belum tersedia.
+![Hubungan prasyarat antarmateri pada folder ini](diagrams/knowledge-graph.svg)
 
 ## Prioritas
 

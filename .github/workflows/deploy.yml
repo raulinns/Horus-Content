@@ -1,9 +1,23 @@
-name: Trigger Horus deploy
+name: Check and deploy
 on:
   push:
     branches: [main]
+  pull_request:
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Notes folders follow the learning-workflow contract
+        run: python3 scripts/check_horus_bundled_folder.py --all .
+      - name: No oversized files or embedded repositories
+        run: scripts/check-size.sh
   deploy:
+    needs: check
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - run: curl -fsS -X POST "${{ secrets.VERCEL_DEPLOY_HOOK }}"

@@ -27,3 +27,7 @@ Catatan UTS membahas struktur DBMS, storage dan indeks, performance tuning, quer
 6. Concurrency Control: Lock-Based Protocol: S/X lock, 2PL, deadlock, tree protocol, multiple granularity.
 
 Cheat Sheet SQL PostgreSQL ada pada catatan Praktikum sebagai rujukan sintaks untuk UTS maupun UAS.
+
+## Knowledge graph
+
+![Hubungan prasyarat antarmateri pada folder ini](diagrams/knowledge-graph.svg)

@@ -1,0 +1,511 @@
+#!/usr/bin/env python3
+"""Deterministic checks for a Horus bundled knowledge folder.
+
+Scope: structure, `folder.json` ordering, mechanical writing rules and Sources
+traceability. It does not judge source fidelity, prose quality, rendering or
+security. Standard library only.
+"""
+import argparse
+import json
+import re
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from urllib.parse import unquote
+
+SKILL_ROOT = Path(__file__).absolute().parent.parent  # not resolve(): the skill reaches this file through a symlink
+DEFAULT_CONFIG = SKILL_ROOT / "config.local.json"
+SUPPORT = ("guide", "laboratory", "question-map", "gallery", "sources")
+SUPPORT_TAIL = ("laboratory", "question-map", "gallery", "sources")
+# The Go bundler (Horus build/scan.go) publishes every .md under a notes folder, so anything outside this set
+# either leaks into Horus as a note or is dead weight. Work files belong in <course>/project/, which is git-ignored.
+ALLOWED_TOP = {"folder.json", *(f"{name}.md" for name in SUPPORT), "materials", "diagrams", "demos", "sources"}
+IMAGE_SUFFIXES = {".svg", ".png", ".jpg", ".jpeg", ".webp", ".gif"}
+KNOWLEDGE_GRAPH = "diagrams/knowledge-graph.svg"
+SLUG = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*")
+ALLOWED_CALLOUTS = {"example": "Contoh", "warning": "Miskonsepsi umum"}
+SCOPE_CALLOUT = re.compile(r"Cakupan (?:UTS|UAS|Kuis|Praktikum)\b.*")
+MATH_SYMBOLS = re.compile("[∑∏∫∂√∞≤≥≠≈±×÷∈∉⊂⊆⊃⊇∪∩∀∃⇒⇔∧∨¬∅∇Α-Ωα-ω]")
+RAW_LATEX = re.compile(r"\\[A-Za-z]+")
+PLACEHOLDER = re.compile(r"\[(?![ xX]\])[^\]\n]+\](?![(\[:])")
+SOURCES_HEADER = ("Nama file", "Deskripsi singkat")
+# Diagram style contract (references/diagram-style.md). SVG diagrams are shown through <img>, so they cannot read the page
+# theme; they carry their own opaque card and this fixed palette taken from the Horus design tokens.
+DIAGRAM_PALETTE = {"#18212f", "#59687d", "#ffffff", "#dce2e9", "#f8fafc", "#bcc7d4", "#e9f1fc", "#1d5c9b", "#e9f6f0", "#205c4a"}
+DIAGRAM_MAX_WIDTH = 792  # reading column of a note at desktop width; wider images are scaled down
+DIAGRAM_MIN_FONT = 12
+
+
+class ConfigError(Exception):
+    pass
+
+
+def load_config(path):
+    """Return {'horus_repo': Path, 'knowledge_dir': Path} or raise ConfigError."""
+    path = Path(path)
+    hint = f"Buat config.local.json dari config.example.json (horus_repo wajib, knowledge_dir opsional)."
+    try:
+        raw = json.loads(path.read_text())
+    except OSError:
+        raise ConfigError(f"Berkas konfigurasi tidak ada: {path}. {hint}")
+    except ValueError as error:
+        raise ConfigError(f"Berkas konfigurasi bukan JSON valid: {error}. {hint}")
+    if not isinstance(raw, dict) or not isinstance(raw.get("horus_repo"), str) or not raw["horus_repo"]:
+        raise ConfigError(f"horus_repo wajib berupa string path absolut. {hint}")
+    repo = Path(raw["horus_repo"]).expanduser()
+    if not repo.is_absolute() or not repo.is_dir():
+        raise ConfigError(f"horus_repo harus path absolut ke direktori yang ada: {raw['horus_repo']}. {hint}")
+    knowledge = raw.get("knowledge_dir")
+    if knowledge is None:
+        knowledge = repo / "content/knowledge"
+    elif isinstance(knowledge, str) and knowledge:
+        knowledge = Path(knowledge).expanduser()
+    else:
+        raise ConfigError(f"knowledge_dir harus string path atau dihilangkan. {hint}")
+    if not knowledge.is_absolute() or not knowledge.is_dir():
+        raise ConfigError(f"knowledge_dir harus path absolut ke direktori yang ada: {knowledge}. {hint}")
+    return {"horus_repo": repo.resolve(), "knowledge_dir": knowledge.resolve()}
+
+
+def blank_code(text):
+    """Blank fenced and inline code, keeping line numbers."""
+    text = re.sub(r"^(```|~~~).*?^\1[^\n]*$", lambda m: re.sub(r"[^\n]", " ", m.group(0)), text, flags=re.M | re.S)
+    return re.sub(r"`[^`\n]*`", lambda m: " " * len(m.group(0)), text)
+
+
+def blank_math(text):
+    text = re.sub(r"\$\$.*?\$\$", lambda m: re.sub(r"[^\n]", " ", m.group(0)), text, flags=re.S)
+    return re.sub(r"\$[^$\n]+\$", lambda m: " " * len(m.group(0)), text)
+
+
+def split_frontmatter(text):
+    lines = text.split("\n")
+    if lines and lines[0] == "---" and "---" in lines[1:]:
+        end = lines.index("---", 1)
+        return lines[1:end], "\n".join([""] * (end + 1) + lines[end + 1:])
+    return [], text
+
+
+PROVENANCE_LABEL = re.compile(r">\s*\**\s*(?:dibuat penulis|dari materi|dari slide|dari bundel|disusun penulis|adaptasi)\b", re.I)
+PRACTICE_HEADING = re.compile(r"#{2,6}\s+(?:latihan|soal)\b", re.I)
+
+
+def check_markdown(path, label, errors, kind="page"):
+    """kind: 'page' (default), 'question-map' (foldable answer callouts) or 'material' (no practice headings)."""
+    try:
+        text = path.read_text()
+    except (OSError, UnicodeDecodeError) as error:
+        errors.append(f"{label}: tidak terbaca ({error})")
+        return
+    front, body = split_frontmatter(text)
+    for line in front:
+        title = re.match(r"title:\s*(.*)$", line)
+        if title and re.match(r"""["']?\d""", title.group(1)):
+            errors.append(f"{label}: title berawalan angka")
+        if PLACEHOLDER.search(line):
+            errors.append(f"{label}: placeholder tersisa di frontmatter")
+    code_free = blank_code(body)
+    plain = blank_math(code_free)
+    for number, (line, raw) in enumerate(zip(plain.split("\n"), code_free.split("\n")), 1):
+        where = f"{label}:{number}"
+        if re.match(r"#\s", line):
+            errors.append(f"{where}: H1 dilarang; judul ada di frontmatter, isi mulai dari H2")
+        heading = re.match(r"#{1,6}\s+(\S.*)$", line)
+        if heading and re.match(r"\d", heading.group(1)):
+            errors.append(f"{where}: judul berawalan angka")
+        if kind == "material" and PRACTICE_HEADING.match(line):
+            errors.append(f"{where}: latihan soal hanya ditulis di question-map.md, bukan di materi")
+        callout = re.match(r">\s*\[!([^\]]*)\]([+-]?)\s*(.*?)\s*$", line)
+        if kind == "question-map" and PROVENANCE_LABEL.match(line):
+            errors.append(f"{where}: jawaban di question-map.md tanpa label asal (Dibuat Penulis, Dari Materi, dan sejenisnya)")
+        if callout and kind == "question-map":
+            if callout.group(1) not in ALLOWED_CALLOUTS or not callout.group(2) or not callout.group(3):
+                errors.append(f"{where}: callout di question-map.md hanya untuk jawaban: `[!example]-` atau `[!warning]-` (lipat) dengan judul tidak kosong; soal ditulis di luar callout")
+            continue
+        if callout:
+            ckind, title = callout.group(1).lower(), callout.group(3)
+            scope = kind in ("material", "laboratory") and callout.group(1) == "info" and not callout.group(2) and SCOPE_CALLOUT.fullmatch(title)
+            if not scope and (callout.group(2) or ALLOWED_CALLOUTS.get(ckind) != title or callout.group(1) != ckind):
+                errors.append(f"{where}: callout hanya `[!example] Contoh`, `[!warning] Miskonsepsi umum`, dan di materi/laboratorium `[!info] Cakupan UAS`")
+            continue
+        if MATH_SYMBOLS.search(line) or RAW_LATEX.search(line):
+            errors.append(f"{where}: simbol atau perintah matematika di luar KaTeX; bungkus dengan $...$")
+        for match in PLACEHOLDER.finditer(line):
+            errors.append(f"{where}: placeholder tersisa {match.group(0)!r}")
+
+
+def table_cells(line):
+    cells = re.split(r"(?<!\\)\|", line.strip().strip("|"))
+    return [cell.strip().replace("\\|", "|") for cell in cells]
+
+
+def sources_links(root, errors):
+    """Validate sources.md; return the set of linked paths relative to the folder."""
+    path = root / "sources.md"
+    linked = set()
+    if not path.is_file():
+        return linked
+    _, body = split_frontmatter(path.read_text())
+    rows = [line for line in body.split("\n") if line.strip()]
+    if any(not line.lstrip().startswith("|") for line in rows):
+        errors.append("sources.md: isi harus berupa satu tabel saja")
+    rows = [line for line in rows if line.lstrip().startswith("|")]
+    if len(rows) < 2 or tuple(table_cells(rows[0])) != SOURCES_HEADER or not re.fullmatch(r"\|?\s*:?-+:?\s*\|\s*:?-+:?\s*\|?", rows[1].strip()):
+        errors.append("sources.md: tabel harus berkepala `Nama file` / `Deskripsi singkat`")
+        return linked
+    resolved_root = root.resolve()
+    for line in rows[2:]:
+        cells = table_cells(line)
+        link = re.fullmatch(r"\[[^\]]+\]\(([^)\s]+)\)", cells[0]) if len(cells) == 2 else None
+        if not link or not cells[1]:
+            errors.append(f"sources.md: baris harus berisi tautan dan deskripsi: {line.strip()[:60]}")
+            continue
+        target = link.group(1)
+        candidate = (root / unquote(target)).resolve()
+        # Course slides live once in <course>/Materi/ (published by the bundler as course sources), so links may go there.
+        materi = [(ancestor / "Materi").resolve() for ancestor in (root.parent, root.parent.parent)]
+        inside = candidate.is_relative_to(resolved_root) or any(candidate.is_relative_to(m) for m in materi)
+        if re.match(r"[a-z][a-z0-9+.-]*:", target) or target.startswith("/") or not inside:
+            errors.append(f"sources.md: tautan harus ke folder ini atau ke <mata-kuliah>/Materi/: {target}")
+        elif not candidate.is_file():
+            errors.append(f"sources.md: tautan menunjuk berkas yang tidak ada: {target}")
+        elif candidate.is_relative_to(resolved_root):
+            linked.add(candidate.relative_to(resolved_root).as_posix())
+    return linked
+
+
+def provenance_paths(path, errors):
+    try:
+        data = json.loads(Path(path).read_text())
+        entries = data["sources"]
+        paths = [entry["path"] if isinstance(entry, dict) else entry for entry in entries]
+        if not isinstance(entries, list) or not all(isinstance(item, str) and item for item in paths):
+            raise ValueError
+    except (OSError, ValueError, KeyError, TypeError):
+        errors.append('provenance: berkas harus JSON {"sources": [{"path": "sources/berkas.pdf"}, ...]}')
+        return None
+    return paths
+
+
+def check_manifest(root, files, errors):
+    path = root / "folder.json"
+    try:
+        data = json.loads(path.read_text())
+    except (OSError, ValueError):
+        errors.append("folder.json: tidak ada atau bukan JSON valid")
+        return
+    if not isinstance(data, dict):
+        errors.append("folder.json: harus berupa objek")
+        return
+    for key in ("id", "name"):
+        if key in data and (not isinstance(data[key], str) or not data[key].strip()):
+            errors.append(f"folder.json: {key} harus string tidak kosong bila ada")
+    if type(data.get("version")) is not int or data["version"] < 1:
+        errors.append("folder.json: version harus integer >= 1")
+    prefix = data.get("noteIdPrefix")
+    if prefix is not None and (not isinstance(prefix, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", prefix)):
+        errors.append("folder.json: noteIdPrefix harus slug huruf kecil bila ada")
+    order = data.get("order")
+    if not isinstance(order, dict):
+        errors.append("folder.json: order wajib berupa objek dengan materials dan demos")
+        return
+    for key in ("materials", "demos"):
+        listed = order.get(key)
+        if not isinstance(listed, list) or not all(isinstance(item, str) for item in listed):
+            errors.append(f"folder.json: order.{key} harus array string")
+            continue
+        if key == "materials":
+            # Horus sorts every note of the folder by this list: Guide first, then Materials, then the support pages.
+            if listed[:1] != ["guide"] or tuple(listed[-len(SUPPORT_TAIL):]) != SUPPORT_TAIL:
+                errors.append(f"folder.json: order.materials harus diawali \"guide\" dan diakhiri {list(SUPPORT_TAIL)}; Materi di antaranya")
+            listed = [item for item in listed if item not in SUPPORT]
+        for item in sorted({item for item in listed if listed.count(item) > 1}):
+            errors.append(f"folder.json: order.{key} memuat duplikat {item!r}")
+        for item in sorted(set(files[key]) - set(listed)):
+            errors.append(f"folder.json: order.{key} tidak memuat {item!r} yang ada di berkas")
+        for item in sorted(set(listed) - set(files[key])):
+            errors.append(f"folder.json: order.{key} memuat entri yatim {item!r} tanpa berkas")
+
+
+def list_units(directory, suffix, errors, label):
+    stems = []
+    if not directory.is_dir():
+        return stems
+    for entry in sorted(directory.iterdir()):
+        if entry.is_dir() or entry.suffix != suffix:
+            errors.append(f"{label}/{entry.name}: hanya berkas {suffix} langsung di bawah {label}/")
+        elif re.match(r"\d", entry.stem):
+            errors.append(f"{label}/{entry.name}: nama berawalan angka; urutan ada di folder.json order")
+        elif not SLUG.fullmatch(entry.stem):
+            errors.append(f"{label}/{entry.name}: nama harus slug huruf kecil ASCII dengan tanda hubung")
+        else:
+            stems.append(entry.stem)
+    return stems
+
+
+def check_diagrams(root, errors):
+    """Every diagrams/*.svg follows the shared style contract."""
+    directory = root / "diagrams"
+    if not directory.is_dir():
+        return
+    for path in sorted(directory.glob("*.svg")):
+        label = f"diagrams/{path.name}"
+        text = path.read_text()
+        try:
+            ET.fromstring(text)
+        except ET.ParseError as error:
+            errors.append(f"{label}: bukan XML valid ({error}); browser menolak memuat gambar")
+            continue
+        root_tag = re.search(r"<svg\b[^>]*>", text)
+        if not root_tag:
+            errors.append(f"{label}: bukan SVG")
+            continue
+        head = root_tag.group(0)
+        view = re.search(r'viewBox="\s*0\s+0\s+([\d.]+)\s+([\d.]+)\s*"', head)
+        width, height = (re.search(rf'\s{name}="([\d.]+)"', head) for name in ("width", "height"))
+        if not view:
+            errors.append(f"{label}: viewBox `0 0 L T` wajib")
+        elif not width or not height or float(width.group(1)) != float(view.group(1)) or float(height.group(1)) != float(view.group(2)):
+            errors.append(f"{label}: width dan height harus sama dengan viewBox agar skala 1:1")
+        elif float(view.group(1)) > DIAGRAM_MAX_WIDTH:
+            errors.append(f"{label}: lebar viewBox {view.group(1)} melebihi {DIAGRAM_MAX_WIDTH}")
+        if "<title" not in text or "<desc" not in text:
+            errors.append(f"{label}: <title> dan <desc> wajib")
+        body = text[root_tag.end():]
+        shapes = re.sub(r"<(?:title|desc)\b.*?</(?:title|desc)>|<style\b.*?</style>|<defs\b.*?</defs>", "", body, flags=re.S)
+        first = re.search(r"<(?:rect|path|g|text|circle|line|polygon|ellipse)\b[^>]*>", shapes)
+        card_class = first and re.search(r'class="([^"]*)"', first.group(0))
+        card_fill = re.search(r"\.%s\s*\{[^}]*fill:\s*(#\w+)" % re.escape(card_class.group(1).split()[0]), text) if card_class else None
+        if not first or not first.group(0).startswith("<rect") or not (re.search(r'fill="#(?:fff|ffffff)"', first.group(0), re.I) or (card_fill and card_fill.group(1).lower() in ("#fff", "#ffffff"))):
+            errors.append(f"{label}: elemen pertama harus `<rect>` latar penuh berisi putih opak (#ffffff)")
+        cleaned = re.sub(r"url\(#[^)]*\)|(?:id|href|xlink:href)=\"[^\"]*\"", "", text)
+        colors = {("#" + c[1] * 2 + c[2] * 2 + c[3] * 2 if len(c) == 4 else c).lower() for c in re.findall(r"(?<![\w&])#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?\b", cleaned)}
+        for color in sorted(colors - DIAGRAM_PALETTE):
+            errors.append(f"{label}: warna {color} di luar palet diagram (references/diagram-style.md)")
+        if re.search(r"currentColor|prefers-color-scheme", text, re.I):
+            errors.append(f"{label}: SVG dimuat lewat <img>; jangan bergantung pada currentColor atau tema")
+        for size in re.findall(r"font-size[=:]\s*\"?([\d.]+)", text):
+            if float(size) < DIAGRAM_MIN_FONT:
+                errors.append(f"{label}: font-size {size} di bawah {DIAGRAM_MIN_FONT}")
+                break
+        if "<text" in text and not re.search(r"Inter", text):
+            errors.append(f"{label}: font-family harus memuat Inter")
+        svg_text = " ".join(re.sub(r"<[^>]+>", "", t) for t in re.findall(r"<text\b[^>]*>.*?</text>", text, re.S))
+        if MATH_SYMBOLS.search(svg_text) or re.search(r"[\u0300-\u036f\u00b2\u00b3\u00b9\u2070-\u209f]", svg_text) or "baseline-shift" in text or re.search(r"STIX|Cambria Math|Latin Modern Math|XITS|Noto Sans Math", text):
+            errors.append(f"{label}: notasi matematika sebagai teks SVG dilarang; gambar sebagai path SVG hasil MathJax (references/diagram-style.md)")
+
+
+ANSWER_LINE_LIMIT = 160
+SUBQUESTION = re.compile(r"(?<![\w$\\])\([a-h]\)")
+LIST_OR_TABLE = re.compile(r"\s*(?:[-*+]\s|\d+[.)]\s|\|)")
+
+
+def check_answer_format(root, errors):
+    """Answers in question-map.md callouts: one sub-question and one step per block, never packed sideways."""
+    path = root / "question-map.md"
+    if not path.is_file():
+        return
+    _, body = split_frontmatter(path.read_text())
+    in_callout = in_math = False
+    previous = None  # previous plain-text line of the same paragraph
+    for number, raw in enumerate(blank_code(body).split("\n"), 1):
+        where = f"question-map.md:{number}"
+        if not raw.startswith(">"):
+            in_callout = in_math = False
+            previous = None
+            continue
+        line = re.sub(r"^>\s?", "", raw)
+        if re.match(r"\[!(?:example|warning)\][-+]", line):
+            in_callout, in_math, previous = True, False, None
+            continue
+        if not in_callout:
+            continue
+        if line.strip() == "$$":
+            in_math = not in_math
+            previous = None
+            continue
+        if in_math:
+            continue
+        if not line.strip():
+            previous = None
+            continue
+        if re.search(r"\$\$.+\$\$", line):
+            errors.append(f"{where}: rumus `$$...$$` satu baris tampil inline; tulis blok `$$` dengan `$$` di baris sendiri")
+        if len(SUBQUESTION.findall(line)) > 1:
+            errors.append(f"{where}: satu subsoal per paragraf; pisahkan (a), (b), (c) dengan baris kosong")
+        if len(line) > ANSWER_LINE_LIMIT:
+            errors.append(f"{where}: baris jawaban {len(line)} karakter (> {ANSWER_LINE_LIMIT}); satu langkah per baris, rumus dalam blok `$$`")
+        if previous is not None and not LIST_OR_TABLE.match(line) and not LIST_OR_TABLE.match(previous):
+            errors.append(f"{where}: baris berurutan tampil menyatu; pisahkan langkah dengan baris `>` kosong")
+        previous = line
+
+
+def check_question_map(root, errors):
+    """question-map.md carries one practice H2 per material, after the exam mapping."""
+    path = root / "question-map.md"
+    try:
+        materials = json.loads((root / "folder.json").read_text())["order"]["materials"]
+        _, body = split_frontmatter(path.read_text())
+    except (OSError, ValueError, KeyError, TypeError):
+        return
+    if not isinstance(materials, list):
+        return
+    materials = [item for item in materials if item not in SUPPORT]
+    if not materials:
+        return
+    practice = [h for h in re.findall(r"^##\s+(.+)$", blank_code(body), flags=re.M) if re.match(r"(?:Latihan|Soal)\b", h)]
+    if len(practice) != len(materials):
+        errors.append(f"question-map.md: jumlah H2 `Latihan ...` ({len(practice)}) harus sama dengan jumlah materi ({len(materials)}), urutan sama dengan order.materials")
+
+
+def check_laboratory(root, errors):
+    """Table links and H2 headings of laboratory.md must follow order.demos."""
+    path = root / "laboratory.md"
+    try:
+        demos = json.loads((root / "folder.json").read_text())["order"]["demos"]
+        _, body = split_frontmatter(path.read_text())
+    except (OSError, ValueError, KeyError, TypeError):
+        return
+    if not isinstance(demos, list) or not demos:
+        return
+    body = blank_code(body)
+    linked = [Path(target).stem for line in body.split("\n") if line.lstrip().startswith("|")
+              for target in re.findall(r"\]\(([^)\s]+\.js)\)", line)]
+    if linked != demos:
+        errors.append(f"laboratory.md: urutan tautan demo di tabel {linked} harus sama dengan order.demos {demos}")
+    headings = re.findall(r"^##\s+(.*)$", body, flags=re.M)
+    if len(headings) != len(demos):
+        errors.append(f"laboratory.md: jumlah H2 ({len(headings)}) harus sama dengan jumlah demo ({len(demos)})")
+    for heading in headings:
+        if not re.fullmatch(r"\S.* - \S.*", heading):
+            errors.append(f"laboratory.md: judul demo {heading!r} harus berformat `<Nama Materi> - <Nama Demo>`")
+
+
+def material_titles(root):
+    titles = {}
+    for path in sorted((root / "materials").glob("*.md")):
+        front, _ = split_frontmatter(path.read_text())
+        title = next((re.match(r"title:\s*[\"']?(.*?)[\"']?\s*$", line).group(1) for line in front if line.startswith("title:")), "")
+        titles[path.stem] = title or path.stem
+    return titles
+
+
+def check_knowledge_graph(root, errors):
+    """guide.md shows diagrams/knowledge-graph.svg, and its <desc> names every Material, so a new note forces an update."""
+    guide = root / "guide.md"
+    if not guide.is_file():
+        return
+    _, body = split_frontmatter(guide.read_text())
+    section = re.search(r"^## Knowledge graph\s*$(.*?)(?=^## |\Z)", blank_code(body), flags=re.M | re.S)
+    if not section or f"]({KNOWLEDGE_GRAPH})" not in section.group(1):
+        errors.append(f"guide.md: bagian `## Knowledge graph` wajib dan memuat `![...]({KNOWLEDGE_GRAPH})`")
+    graph = root / KNOWLEDGE_GRAPH
+    if not graph.is_file():
+        errors.append(f"{KNOWLEDGE_GRAPH}: tidak ada; knowledge graph tidak boleh kosong")
+        return
+    desc = re.search(r"<desc\b[^>]*>(.*?)</desc>", graph.read_text(), flags=re.S)
+    text = re.sub(r"\s+", " ", (desc.group(1) if desc else "")).casefold()
+    for stem, title in material_titles(root).items():
+        if title.casefold() not in text:
+            errors.append(f"{KNOWLEDGE_GRAPH}: <desc> belum menyebut Materi {title!r} ({stem}); perbarui graph setiap ada catatan baru")
+
+
+def check_layout(root, errors):
+    """Only contract files live in a notes folder; everything else leaks into Horus or is clutter."""
+    for entry in sorted(root.iterdir()):
+        if entry.name not in ALLOWED_TOP:
+            errors.append(f"{entry.name}: di luar kontrak folder catatan; pindahkan ke <mata-kuliah>/project/ atau hapus")
+    diagrams = root / "diagrams"
+    if diagrams.is_dir():
+        for entry in sorted(diagrams.iterdir()):
+            if entry.is_dir() or entry.suffix.lower() not in IMAGE_SUFFIXES:
+                errors.append(f"diagrams/{entry.name}: hanya berkas gambar ({', '.join(sorted(IMAGE_SUFFIXES))})")
+    sources = root / "sources"
+    if sources.is_dir():
+        for entry in sorted(sources.rglob("*.md")):
+            errors.append(f"{entry.relative_to(root).as_posix()}: Markdown di sources/ ikut terbit sebagai catatan; simpan sebagai PDF atau pindahkan")
+
+
+def inspect(folder, knowledge_dir=None, provenance=None):
+    root = Path(folder)
+    errors, unverified = [], []
+    if not root.is_dir():
+        return {"profile": "horus-bundled-folder", "errors": [f"{root}: bukan direktori"], "unverified": []}
+    if root.name.startswith("_"):
+        errors.append("nama folder tidak boleh berawalan `_` (tidak dibundel)")
+    if knowledge_dir is not None:
+        base = Path(knowledge_dir).resolve()
+        if not root.resolve().is_relative_to(base):
+            errors.append(f"folder harus berada di dalam knowledge_dir ({base})")
+    check_layout(root, errors)
+    for name in SUPPORT:
+        if not (root / f"{name}.md").is_file():
+            errors.append(f"{name}.md: berkas pendukung tidak ada")
+    for name in ("materials", "diagrams"):  # demos/ is optional: git does not keep an empty directory
+        if not (root / name).is_dir():
+            errors.append(f"{name}/: direktori tidak ada")
+    files = {"materials": list_units(root / "materials", ".md", errors, "materials"),
+             "demos": list_units(root / "demos", ".js", errors, "demos")}
+    check_manifest(root, files, errors)
+    for name in SUPPORT:
+        if (root / f"{name}.md").is_file():
+            check_markdown(root / f"{name}.md", f"{name}.md", errors, name if name in ("question-map", "laboratory") else "page")
+    for stem in files["materials"]:
+        check_markdown(root / "materials" / f"{stem}.md", f"materials/{stem}.md", errors, "material")
+    check_laboratory(root, errors)
+    check_question_map(root, errors)
+    check_answer_format(root, errors)
+    check_diagrams(root, errors)
+    check_knowledge_graph(root, errors)
+    linked = sources_links(root, errors)
+    if provenance is None:
+        unverified.append("provenance: log tidak diberikan; keterlacakan sumber ke sources.md tidak diperiksa")
+    else:
+        paths = provenance_paths(provenance, errors)
+        for source in paths or []:
+            if Path(source).as_posix() not in linked:
+                errors.append(f"sources.md: sumber di provenance tidak tertaut: {source}")
+    unverified.append("pemeriksa ini hanya mekanis: mutu isi, fidelitas sumber, rendering browser, dan keamanan demo tidak diperiksa")
+    return {"profile": "horus-bundled-folder", "errors": errors, "unverified": unverified}
+
+
+def notes_folders(base):
+    """Every notes folder under base: a directory with folder.json and guide.md, outside `_`/`.` directories."""
+    base = Path(base)
+    for manifest in sorted(base.rglob("folder.json")):
+        folder = manifest.parent
+        parts = folder.relative_to(base).parts
+        if (folder / "guide.md").is_file() and not any(p.startswith(("_", ".")) or p == "project" for p in parts):
+            yield folder
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Read-only checks for a Horus bundled knowledge folder.")
+    parser.add_argument("folder", type=Path, nargs="?")
+    parser.add_argument("--all", type=Path, metavar="ROOT", help="check every notes folder under ROOT (CI mode, no config needed)")
+    parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG, help="default: config.local.json in the skill root")
+    parser.add_argument("--provenance", type=Path, help='internal provenance JSON: {"sources": [{"path": "sources/x.pdf"}]}')
+    args = parser.parse_args()
+    if args.all:
+        failed = 0
+        for folder in notes_folders(args.all):
+            errors = inspect(folder)["errors"]
+            print(f"{'FAIL' if errors else 'ok  '} {folder.relative_to(args.all)}")
+            for error in errors:
+                print(f"     {error}")
+            failed += bool(errors)
+        return 1 if failed else 0
+    if args.folder is None:
+        parser.error("folder or --all is required")
+    try:
+        config = load_config(args.config)
+    except ConfigError as error:
+        print(f"BERHENTI: {error}", file=sys.stderr)
+        return 2
+    result = inspect(args.folder, config["knowledge_dir"], args.provenance)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 1 if result["errors"] else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

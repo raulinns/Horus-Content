@@ -1,12 +1,17 @@
 {
-  "version": 1,
+  "version": 2,
   "order": {
     "materials": [
+      "guide",
       "distribusi-sampel",
       "estimasi-parameter-populasi",
       "pengujian-hipotesis",
       "simple-linear-regression",
-      "cheat-sheet-rumus"
+      "cheat-sheet-rumus",
+      "laboratory",
+      "question-map",
+      "gallery",
+      "sources"
     ],
     "demos": []
   }

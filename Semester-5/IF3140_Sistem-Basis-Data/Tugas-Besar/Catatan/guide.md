@@ -25,7 +25,7 @@ Catatan ini menyiapkan demonstrasi Failure Recovery Manager (FRM) pada mDBMS SQL
 
 ## Knowledge graph
 
-Belum tersedia.
+![Hubungan prasyarat antarmateri pada folder ini](diagrams/knowledge-graph.svg)
 
 ## Prioritas
 

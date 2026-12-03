@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 328" width="760" height="328" role="img" aria-labelledby="kg-title kg-desc">
+<title id="kg-title">Knowledge graph IF3140 UTS</title>
+<desc id="kg-desc">Materi: Introduction to Database System; Storage and File Structure; Indexing; Database Performance Tuning; Query Processing, Optimization, dan SQL Tuning; Transaction; Concurrency Control: Lock-Based Protocol. Prasyarat: Introduction to Database System mendahului Storage and File Structure; Indexing; Introduction to Database System mendahului Database Performance Tuning; Storage and File Structure; Indexing mendahului Query Processing, Optimization, dan SQL Tuning; Database Performance Tuning mendahului Query Processing, Optimization, dan SQL Tuning; Introduction to Database System mendahului Transaction; Transaction mendahului Concurrency Control: Lock-Based Protocol.</desc>
+<rect x="0" y="0" width="760" height="328" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+<defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+<text x="24" y="36" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#59687d">Knowledge graph IF3140 UTS</text>
+<line x1="380.0" y1="112.0" x2="214.0" y2="156.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="380.0" y1="112.0" x2="406.0" y2="156.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="214.0" y1="208.0" x2="282.0" y2="252.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="406.0" y1="208.0" x2="282.0" y2="252.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="380.0" y1="112.0" x2="572.0" y2="156.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="572.0" y1="208.0" x2="508.0" y2="252.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<rect x="275.0" y="60.0" width="210" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="380.0" y="82.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Introduction to Database</text>
+<text x="380.0" y="99.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">System</text>
+<rect x="128.0" y="156.0" width="172" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="214.0" y="178.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Storage and File</text>
+<text x="214.0" y="195.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Structure; Indexing</text>
+<rect x="316.0" y="156.0" width="180" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="406.0" y="178.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Database Performance</text>
+<text x="406.0" y="195.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Tuning</text>
+<rect x="162.0" y="252.0" width="240" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="282.0" y="274.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Query Processing,</text>
+<text x="282.0" y="291.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Optimization, dan SQL Tuning</text>
+<rect x="512.0" y="156.0" width="120" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="572.0" y="187.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Transaction</text>
+<rect x="418.0" y="252.0" width="180" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="508.0" y="274.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Concurrency Control:</text>
+<text x="508.0" y="291.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Lock-Based Protocol</text>
+</svg>

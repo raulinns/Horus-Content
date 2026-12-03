@@ -1,8 +1,0 @@
-source: POSTGRES_OLTP
-target: DUCKDB_DWH
-defaults:
-  object: 'raw.{stream_table}_append'
-  mode: incremental
-  update_key: updated_at
-streams:
-  public.orders:

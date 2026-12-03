@@ -26,9 +26,9 @@ Folder ini membahas empat materi inferensi statistik untuk persiapan UAS: distri
 
 ## Knowledge graph
 
-![Graf prasyarat konsep Distribusi Sampel dan Estimasi Parameter Populasi](diagrams/knowledge-graph.svg)
+![Hubungan prasyarat antarmateri pada folder ini](diagrams/knowledge-graph.svg)
 
-Graf ini memetakan konsep dua materi pertama; materi pengujian hipotesis dan regresi belum digambar pada graf.
+![Rincian prasyarat konsep Distribusi Sampel dan Estimasi Parameter Populasi](diagrams/graf-konsep-distribusi-estimasi.svg)
 
 ## Prioritas
 
