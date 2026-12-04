@@ -38,7 +38,11 @@ $$
 Menurunkan SSE terhadap $b_0$ dan $b_1$ lalu menyamakannya dengan nol memberi solusi analitik untuk simple linear regression:
 
 $$
-b_1=\frac{n\sum x_iy_i-\left(\sum x_i\right)\left(\sum y_i\right)}{n\sum x_i^2-\left(\sum x_i\right)^2}=\frac{\sum (x_i-\bar x)(y_i-\bar y)}{\sum (x_i-\bar x)^2}=\frac{\sigma_{XY}}{\sigma_X^2},\qquad b_0=\bar y-b_1\bar x
+\begin{aligned}
+b_1 &= \frac{n\sum x_iy_i-\left(\sum x_i\right)\left(\sum y_i\right)}{n\sum x_i^2-\left(\sum x_i\right)^2} \\
+&= \frac{\sum (x_i-\bar x)(y_i-\bar y)}{\sum (x_i-\bar x)^2}=\frac{\sigma_{XY}}{\sigma_X^2} \\
+b_0 &= \bar y-b_1\bar x
+\end{aligned}
 $$
 
 Dengan kata lain, slope adalah covariance $X$ dan $Y$ dibagi variance $X$, dan garis selalu melewati titik rata-rata $(\bar x,\bar y)$. Pada data emisi, slide menghitung $cov(X,Y)=78{,}956$ dan $var(X)=2{,}00217$, sehingga $b_1=39{,}435$ dan $b_0=124{,}416$, sama dengan hasil pustaka `sklearn`.
@@ -59,7 +63,11 @@ Untuk simple linear regression dengan $J=MSE$, gradien terhadap kedua parameter 
 Model diuji pada data uji dengan tiga ukuran. Mean Absolute Error (MAE) adalah rata-rata selisih mutlak. Mean Squared Error (MSE) adalah rata-rata selisih kuadrat. Koefisien determinasi $R^2$ membandingkan galat model dengan galat prediksi rata-rata.
 
 $$
-MAE=\frac1n\sum_{i=1}^{n}|y_i-\hat y_i|,\qquad MSE=\frac1n\sum_{i=1}^{n}(y_i-\hat y_i)^2,\qquad R^2=1-\frac{\sum (y_i-\hat y_i)^2}{\sum (y_i-\bar y)^2}
+\begin{gathered}
+MAE=\frac1n\sum_{i=1}^{n}|y_i-\hat y_i| \\[6pt]
+MSE=\frac1n\sum_{i=1}^{n}(y_i-\hat y_i)^2 \\[6pt]
+R^2=1-\frac{\sum (y_i-\hat y_i)^2}{\sum (y_i-\bar y)^2}
+\end{gathered}
 $$
 
 MAE dan MSE yang lebih kecil menandakan prediksi lebih dekat ke nilai sebenarnya, sedangkan $R^2$ yang lebih dekat ke 1 menandakan model menjelaskan lebih banyak variasi data.
@@ -93,10 +101,15 @@ Pada klasifikasi, keluaran linear regression dapat bernilai di bawah 0 atau di a
 | Metode estimasi | Least squares | Maximum likelihood |
 | Keluaran | Nilai numerik | Probabilitas kelas |
 
+![Garis regression dibandingkan kurva logistic, dan batas keputusan linear pada dua feature](diagrams/klasifikasi-linear.svg)
+
 Model logistic regression adalah model linear pada log odds. Dengan input $x=(1,x_1,\dots,x_d)$ dan model $b=(b_0,b_1,\dots,b_d)$:
 
 $$
-\hat y=\log\frac{p}{1-p}=b^{T}x=b_0+b_1x_1+\dots+b_dx_d,\qquad p=P(y=1\mid x,b)=\frac{1}{1+e^{-b^{T}x}}
+\begin{gathered}
+\hat y=\log\frac{p}{1-p}=b^{T}x=b_0+b_1x_1+\dots+b_dx_d \\[6pt]
+p=P(y=1\mid x,b)=\frac{1}{1+e^{-b^{T}x}}
+\end{gathered}
 $$
 
 Odds of success adalah $p/(1-p)$. Karena itu koefisien $b_j$ menyatakan perubahan log odds untuk setiap kenaikan satu unit $x_j$. Pada slide, koefisien 0,08 pada `write` berarti kenaikan satu unit `write` menaikkan log odds sebesar 0,08. Kelas prediksi ditentukan dari $p$: kelas 1 bila $p\ge 0{,}5$, dan kelas 0 bila $p<0{,}5$. Karena $p\ge 0{,}5$ ekuivalen dengan $b^{T}x\ge 0$, batas keputusan logistic regression tetap linear.

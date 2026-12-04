@@ -127,3 +127,75 @@ Rekonstruksi berdasarkan 15-Clustering.pdf, halaman 71 sampai 73; bukan gambar a
 ![Jenis linkage](diagrams/linkage.svg)
 
 Rekonstruksi berdasarkan 15-Clustering.pdf, halaman 74 dan 75; bukan gambar asli slide.
+
+## Margin maksimum dan support vector
+
+![Margin maksimum dan support vector](diagrams/svm-margin.svg)
+
+Rekonstruksi berdasarkan 12-Support-Vector-Machine.pdf, halaman 17 sampai 20 dan data contoh slide; bukan gambar asli slide.
+
+## Slack variable dan parameter C
+
+![Slack variable dan parameter C](diagrams/svm-slack.svg)
+
+Rekonstruksi berdasarkan 12-Support-Vector-Machine.pdf, halaman 38 sampai 40; bukan gambar asli slide.
+
+## Kernel polynomial pada data satu dimensi
+
+![Kernel polynomial pada data satu dimensi](diagrams/svm-kernel.svg)
+
+Rekonstruksi berdasarkan 12-Support-Vector-Machine.pdf, halaman 46 dan 47; bukan gambar asli slide.
+
+## Penelusuran DAG-SVM
+
+![Penelusuran DAG-SVM](diagrams/svm-dag.svg)
+
+Rekonstruksi berdasarkan 12-Support-Vector-Machine.pdf, halaman 53; bukan gambar asli slide.
+
+## Skema validasi
+
+![Skema validasi](diagrams/skema-validasi.svg)
+
+Rekonstruksi berdasarkan 13-Pengukuran-Kinerja-Model.pdf, halaman 10, 12, dan 15; bukan gambar asli slide.
+
+## Confusion matrix dan kurva ROC
+
+![Confusion matrix dan kurva ROC](diagrams/confusion-roc.svg)
+
+Rekonstruksi berdasarkan 13-Pengukuran-Kinerja-Model.pdf, halaman 19 sampai 22; bukan gambar asli slide.
+
+## Jenis koneksi Bayesian network
+
+![Jenis koneksi Bayesian network](diagrams/koneksi-bayesnet.svg)
+
+Rekonstruksi berdasarkan 14-BayesNet.pdf, halaman 10 sampai 12; bukan gambar asli slide.
+
+## d-separation dan keturunan collider
+
+![d-separation dan keturunan collider](diagrams/d-separation.svg)
+
+Rekonstruksi berdasarkan 14-BayesNet.pdf, halaman 35; bukan gambar asli slide.
+
+## Jaringan klasifikasi ikan
+
+![Jaringan klasifikasi ikan](diagrams/bayesnet-ikan.svg)
+
+Rekonstruksi berdasarkan 14-BayesNet.pdf, halaman 22 sampai 27; bukan gambar asli slide.
+
+## Rule post-pruning
+
+![Rule post-pruning](diagrams/rule-post-pruning.svg)
+
+Rekonstruksi berdasarkan 10c-Issues-in-Decision-Tree.pdf, halaman 13 dan 14; bukan gambar asli slide.
+
+## Missing value dengan bobot
+
+![Missing value dengan bobot](diagrams/missing-value-bobot.svg)
+
+Rekonstruksi berdasarkan 10c-Issues-in-Decision-Tree.pdf, halaman 22; bukan gambar asli slide.
+
+## Klasifikasi linear dan logistic
+
+![Klasifikasi linear dan logistic](diagrams/klasifikasi-linear.svg)
+
+Ilustrasi buatan penulis dengan data skematis; bukan gambar slide.

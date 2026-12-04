@@ -17,7 +17,10 @@ Random variable memetakan domain diskret ke $[0,1]$, dan peluang di seluruh doma
 Kelemahan JPD adalah ukurannya: $n$ variabel biner memerlukan $2^n$ angka. Bayesian network mengatasi masalah ini dengan memanfaatkan independensi di dalam domain. Dua aturan dasar dipakai berulang kali.
 
 $$
-P(A\mid B)=\frac{P(B\mid A)P(A)}{P(B)},\qquad P(A)=P(A\mid B)P(B)+P(A\mid\neg B)P(\neg B)
+\begin{gathered}
+P(A\mid B)=\frac{P(B\mid A)P(A)}{P(B)} \\[6pt]
+P(A)=P(A\mid B)P(B)+P(A\mid\neg B)P(\neg B)
+\end{gathered}
 $$
 
 ## Independensi
@@ -52,6 +55,8 @@ Ada tiga jenis koneksi antara dua variabel $C$ dan $A$ melalui variabel tengah $
 | Diverging | $C\leftarrow B\to A$ | Jarum bensin ← tangki kosong → mobil mogok | $B$ diketahui |
 | Converging | $C\to B\leftarrow A$ | Pencurian → alarm berbunyi ← gempa | $B$ dan keturunannya tidak diketahui |
 
+![Koneksi serial, diverging, dan converging saat variabel tengah tidak diketahui dan diketahui](diagrams/koneksi-bayesnet.svg)
+
 Pada koneksi converging, pencurian dan gempa semula tidak berhubungan. Namun, begitu alarm diketahui berbunyi, keduanya menjadi bergantung: bila ternyata ada gempa, peluang pencurian turun karena alarm sudah terjelaskan.
 
 Aturan ini dirangkum dalam d-separation. Dua variabel $A$ dan $B$ d-separated jika pada setiap jalur di antara keduanya terdapat variabel tengah $V$ yang memenuhi salah satu syarat berikut: koneksinya serial atau diverging dan $V$ diketahui, atau koneksinya converging dan baik $V$ maupun keturunannya tidak diketahui. Dua variabel yang tidak d-separated disebut d-connected.
@@ -60,6 +65,8 @@ Aturan ini dirangkum dalam d-separation. Dua variabel $A$ dan $B$ d-separated ji
 > Mengetahui variabel tengah tidak selalu memutus ketergantungan. Pada koneksi converging, mengetahui $B$ justru membuka ketergantungan antara kedua induknya.
 
 Aturan converging berlaku juga untuk keturunan variabel tengah. Pada jalur $C\leftarrow A\to D\leftarrow E$ dengan $D\to F$, variabel $C$ dan $E$ d-separated selama $D$ dan $F$ tidak diketahui. Begitu $F$ diketahui, collider $D$ terbuka, sehingga $C$ dan $E$ menjadi d-connected.
+
+![Tiga keadaan evidence pada jalur dengan keturunan collider](diagrams/d-separation.svg)
 
 ## Inferensi pada Bayesian network
 
@@ -76,6 +83,8 @@ Contoh klasifikasi ikan memakai variabel kelas $X$ (salmon $x_1$ atau sea bass $
 $$
 P(x_1\mid c_1,b_2)=\alpha\,P(b_2)P(c_1\mid x_1)\Big[\sum_aP(a)P(x_1\mid a,b_2)\Big]\Big[\sum_dP(d\mid x_1)\Big]
 $$
+
+![Bayesian network klasifikasi ikan beserta seluruh conditional probability table](diagrams/bayesnet-ikan.svg)
 
 > [!example] Contoh
 > Dari slide.

@@ -104,7 +104,14 @@ Untuk Outlook, cabangnya adalah Sunny (2 `Yes`, 3 `No`), Overcast (4, 0), dan Ra
 
 $$Gain(S,Outlook)=0{,}940-\frac{5}{14}(0{,}971)-\frac{4}{14}(0)-\frac{5}{14}(0{,}971)\approx0{,}247.$$
 
-Dengan cara yang sama, slide meminta kita membandingkan semua kandidat, yaitu $\max(Gain(S,Outlook),Gain(S,Temperature),Gain(S,Humidity),Gain(S,Wind))$.
+Dengan cara yang sama, slide meminta kita membandingkan semua kandidat dan mengambil yang terbesar.
+
+$$
+\begin{aligned}
+\max\big(&Gain(S,Outlook),\ Gain(S,Temperature),\\
+&Gain(S,Humidity),\ Gain(S,Wind)\big)
+\end{aligned}
+$$
 
 | Attribute | Gain |
 | --- | --- |
@@ -169,6 +176,8 @@ Teknik kedua adalah rule post-pruning, yang dipakai pada C4.5 (pengembangan ID3)
 
 Mengubah pohon menjadi aturan memiliki tiga keuntungan menurut slide: setiap jalur yang berbeda menjadi aturan yang berbeda sehingga dapat dipangkas secara independen, tidak ada pembedaan antara pengujian di dekat root dan di dekat leaf, dan aturan lebih mudah dibaca.
 
+![Pohon Play Tennis diubah menjadi aturan lalu precondition dicoba dibuang](diagrams/rule-post-pruning.svg)
+
 [Buka demo reduced-error pruning](reduced-error-pruning.js). Pangkas pohon Play Tennis yang overfit karena D15 dengan tiga validation set buatan penulis, lalu amati kapan pemangkasan diterima atau ditolak.
 
 > [!warning] Miskonsepsi umum
@@ -219,6 +228,8 @@ Isu ketiga adalah missing attribute value, yaitu contoh yang nilai salah satu at
 > [!example] Contoh
 > Dari slide.
 > Dari 10 contoh yang nilai $A$-nya diketahui, 6 bernilai $v_1$ dan 4 bernilai $v_2$. Contoh ke-11 yang nilainya hilang dikirim ke branch $v_1$ dengan bobot $p_1=6/10$ dan ke branch $v_2$ dengan bobot $p_2=4/10$. Gain dihitung hanya dari contoh yang nilainya diketahui, lalu dikalikan proporsi contoh tersebut: $Gain(S,A)=\frac{10}{11}\left(Entropy(S)-\sum proporsi\times entropy_{known}\right)$.
+
+![Contoh dengan nilai hilang disebar ke dua cabang dengan bobot 0,6 dan 0,4](diagrams/missing-value-bobot.svg)
 
 Strategi kedua membutuhkan kelas contoh, sehingga tidak langsung dapat dipakai untuk instance baru yang kelasnya belum diketahui. Alternatif lain adalah memperlakukan missing value (ditulis `?`) sebagai nilai tersendiri, seperti pada C4.X. Namun, cara ini tidak tepat bila penyebab hilangnya berbeda-beda.
 

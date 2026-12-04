@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" width="760" height="450" role="img" aria-labelledby="t d">
+<title id="t">Dari pohon ke aturan, lalu pemangkasan precondition</title>
+<desc id="d">Pohon Play Tennis diubah menjadi satu aturan untuk setiap jalur dari root ke leaf, sehingga ada lima aturan. Aturan Outlook = Sunny dan Humidity = High maka No memiliki dua precondition. Setiap precondition dicoba dibuang secara terpisah. Versi yang menaikkan estimasi akurasi dipertahankan.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+<rect x="1" y="1" width="758" height="448" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+<text x="24" y="34" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#18212f">1. Pohon</text>
+<rect x="112" y="50" width="96" height="32" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="160" y="71" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#18212f">Outlook</text>
+<rect x="17" y="130" width="90" height="32" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="62" y="151" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#18212f">Humidity</text>
+<rect x="129" y="130" width="62" height="32" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+<text x="160" y="151" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#18212f">Yes</text>
+<rect x="223" y="130" width="70" height="32" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="258" y="151" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#18212f">Wind</text>
+<rect x="14" y="210" width="48" height="32" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="38" y="231" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#18212f">No</text>
+<rect x="76" y="210" width="48" height="32" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+<text x="100" y="231" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#18212f">Yes</text>
+<rect x="206" y="210" width="48" height="32" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+<text x="230" y="231" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#18212f">No</text>
+<rect x="268" y="210" width="48" height="32" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+<text x="292" y="231" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#18212f">Yes</text>
+<path d="M130 82L70 128" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M160 82L160 128" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M190 82L250 128" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M50 162L38 208" fill="none" stroke="#1d5c9b" stroke-width="3" marker-end="url(#arr)"/>
+<path d="M76 162L98 208" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M246 162L232 208" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M270 162L290 208" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="88" y="108" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="end" fill="#59687d">Sunny</text>
+<text x="166" y="108" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#59687d">Overcast</text>
+<text x="232" y="100" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#59687d">Rain</text>
+<text x="36" y="188" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="end" fill="#59687d">High</text>
+<text x="94" y="188" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#59687d">Normal</text>
+<text x="232" y="192" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="end" fill="#59687d">Strong</text>
+<text x="286" y="188" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#59687d">Weak</text>
+<text x="360" y="34" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#18212f">2. Satu jalur menjadi satu aturan</text>
+<rect x="360" y="50" width="376" height="32" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="548" y="71" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#18212f">Sunny dan High maka No</text>
+<rect x="360" y="90" width="376" height="32" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="548" y="111" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#18212f">Sunny dan Normal maka Yes</text>
+<rect x="360" y="130" width="376" height="32" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="548" y="151" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#18212f">Overcast maka Yes</text>
+<rect x="360" y="170" width="376" height="32" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="548" y="191" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#18212f">Rain dan Strong maka No</text>
+<rect x="360" y="210" width="376" height="32" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="548" y="231" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#18212f">Rain dan Weak maka Yes</text>
+<text x="24" y="288" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#18212f">3. Coba buang tiap precondition pada aturan biru</text>
+<rect x="250" y="304" width="260" height="36" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="380" y="327" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#18212f">Sunny dan High maka No</text>
+<path d="M320 340L210 374" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M440 340L550 374" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="80" y="376" width="260" height="36" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="210" y="399" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#18212f">Sunny maka No</text>
+<rect x="420" y="376" width="260" height="36" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="550" y="399" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#18212f">High maka No</text>
+<text x="380" y="436" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">pertahankan versi yang menaikkan estimasi akurasi; bila tidak ada, aturan tetap</text>
+</svg>

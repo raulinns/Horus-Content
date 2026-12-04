@@ -17,10 +17,15 @@ Pada data yang terpisah linear, banyak garis dapat memisahkan kedua kelas dengan
 Margin dibatasi oleh dua bidang sejajar. Bidang pertama, $w^Tx+b=+1$, membatasi kelas positif, sedangkan bidang kedua, $w^Tx+b=-1$, membatasi kelas negatif. Tidak ada data latih di antara kedua bidang tersebut. Data latih yang tepat berada pada salah satu bidang pembatas disebut support vector, karena data itulah yang menopang letak pemisah.
 
 $$
-y_i(w^Tx_i+b)=1 \text{ untuk support vector},\qquad y_i(w^Tx_i+b)\ge1 \text{ untuk semua data}
+\begin{gathered}
+y_i(w^Tx_i+b)=1 \text{ untuk support vector} \\[6pt]
+y_i(w^Tx_i+b)\ge1 \text{ untuk semua data}
+\end{gathered}
 $$
 
 Jarak antara kedua bidang pembatas adalah $m=2/\|w\|$. Memaksimalkan margin dengan demikian setara dengan meminimalkan $\|w\|$, dengan syarat semua data latih tetap terklasifikasi benar.
+
+![Margin maksimum pada contoh slide dengan bidang pembatas dan tiga support vector](diagrams/svm-margin.svg)
 
 Margin terbesar dipilih karena dua alasan. Pertama, generalisasinya lebih baik, sebab titik yang dekat dengan pemisah menyatakan klasifikasi yang tidak yakin. Kedua, model hanya bergantung pada support vector, sehingga ruang penyimpanannya kecil.
 
@@ -38,7 +43,10 @@ $$
 Dengan Lagrange multiplier $\alpha_i\ge0$, turunan terhadap $w$ dan $b$ menghasilkan $w=\sum_i\alpha_iy_ix_i$ dan $\sum_i\alpha_iy_i=0$. Substitusi kedua hasil itu ke primal memberi bentuk dual berikut.
 
 $$
-\max_{\alpha}\ \sum_i\alpha_i-\frac12\sum_i\sum_j\alpha_i\alpha_jy_iy_j\,x_i^Tx_j\quad\text{dengan syarat}\quad \alpha_i\ge0,\ \sum_i\alpha_iy_i=0
+\begin{gathered}
+\max_{\alpha}\ \sum_i\alpha_i-\frac12\sum_i\sum_j\alpha_i\alpha_jy_iy_j\,x_i^Tx_j \\[6pt]
+\text{dengan syarat}\quad \alpha_i\ge0,\ \sum_i\alpha_iy_i=0
+\end{gathered}
 $$
 
 Bentuk dual adalah quadratic programming, yaitu optimasi fungsi kuadratik dengan kendala linear. Setelah $\alpha$ diperoleh, hipotesisnya adalah $f(x)=\operatorname{sign}\left(\sum_i\alpha_iy_i\,x_i^Tx+b\right)$. Hanya data dengan $\alpha_i>0$ yang ikut menentukan $f$, dan data itulah support vector. Bentuk dual juga penting karena data hanya muncul sebagai inner product $x_i^Tx_j$, yang nantinya dapat diganti kernel.
@@ -61,6 +69,8 @@ $$
 
 Bentuk dualnya sama dengan sebelumnya, hanya kendala $\alpha_i$ menjadi $0\le\alpha_i\le C$. Nilai $C$ yang besar menghukum pelanggaran dengan keras, sehingga margin menyempit dan risiko overfitting naik. Sebaliknya, nilai $C$ yang kecil mengizinkan lebih banyak pelanggaran, sehingga margin melebar dan model lebih halus, tetapi model dapat underfit.
 
+![Posisi titik menurut nilai slack variable serta pengaruh C besar dan kecil](diagrams/svm-slack.svg)
+
 ### Transformasi untuk batas nonlinear
 
 Data yang tidak terpisah linear pada dimensi rendah dapat menjadi terpisah linear setelah dipetakan ke dimensi lebih tinggi dengan $x\mapsto\varphi(x)$. Karena bentuk dual hanya memakai inner product, pemetaan $\varphi$ tidak perlu dihitung secara eksplisit. Cukup hitung kernel $K(x_i,x_j)=\varphi(x_i)^T\varphi(x_j)$; cara ini disebut kernel trick.
@@ -79,6 +89,8 @@ Slide memperlihatkan bahwa ketiga kernel menghasilkan bentuk batas berbeda pada 
 > Dari slide.
 > Data satu dimensi $x=1,2,4,5,6$ berlabel $1,1,-1,-1,1$ tidak dapat dipisahkan oleh satu threshold, karena kelas $-1$ berada di tengah. Dengan kernel polynomial derajat dua, data ini menjadi terpisah.
 
+![Data satu dimensi yang tidak terpisah satu threshold dan kurva f(z) hasil kernel polynomial](diagrams/svm-kernel.svg)
+
 [Buka demo SVM](svm.js). Pilih contoh slide atau soal ujian untuk melihat sistem persamaan alpha dan bias.
 
 ## SVM untuk multi-class
@@ -90,5 +102,7 @@ SVM pada dasarnya biner, sehingga klasifikasi $k$ kelas dilakukan dengan menggab
 | One-against-all | $k$ | Kelas $i$ melawan semua kelas lain, memakai seluruh data | Kelas dengan $f_i(x)$ terbesar |
 | One-against-one | $k(k-1)/2$ | Setiap pasangan kelas, hanya memakai data kedua kelas itu | Voting mayoritas |
 | DAG-SVM | $k(k-1)/2$ | Sama dengan one-against-one | Menelusuri DAG; setiap simpul membuang satu kelas, sehingga cukup $k-1$ evaluasi |
+
+![Penelusuran DAG-SVM untuk empat kelas](diagrams/svm-dag.svg)
 
 Soal terkait ada pada Peta Soal, bagian Latihan Support Vector Machine.

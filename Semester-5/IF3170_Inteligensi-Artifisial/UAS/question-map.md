@@ -419,7 +419,10 @@ Dataset berisi tujuh data (satu missing value pada Atr1). Hitung dengan prosedur
 > Rumus: split information menghitung missing value sebagai kelompok tersendiri.
 >
 > $$
-> GainRatio(S,A)=\frac{Gain(S,A)}{SplitInfo(S,A)},\qquad SplitInfo(S,A)=-\sum_v\frac{|S_v|}{|S|}\log_2\frac{|S_v|}{|S|}
+> \begin{gathered}
+> GainRatio(S,A)=\frac{Gain(S,A)}{SplitInfo(S,A)} \\[6pt]
+> SplitInfo(S,A)=-\sum_v\frac{|S_v|}{|S|}\log_2\frac{|S_v|}{|S|}
+> \end{gathered}
 > $$
 >
 > Substitusi dan hasil (kelompok A, B, C, `?` berukuran 2, 2, 2, 1):
@@ -563,7 +566,11 @@ Dataset tiga instance dengan fitur $x_1$, $x_2$, $x_3$. Threshold kelas 1 adalah
 > **(a)** Rumus. Dengan $x=(1,x_1,x_2,x_3)$:
 >
 > $$
-> z=w_0+w_1x_1+w_2x_2+w_3x_3,\qquad p=\frac{1}{1+e^{-z}},\qquad w_j\leftarrow w_j+\eta(y-p)x_j
+> \begin{gathered}
+> z=w_0+w_1x_1+w_2x_2+w_3x_3 \\[6pt]
+> p=\frac{1}{1+e^{-z}} \\[6pt]
+> w_j\leftarrow w_j+\eta(y-p)x_j
+> \end{gathered}
 > $$
 >
 > **Tahap 1.** Instance 2: $x=(1,0,-1,-1)$ dan $y=1$.
@@ -572,7 +579,9 @@ Dataset tiga instance dengan fitur $x_1$, $x_2$, $x_3$. Threshold kelas 1 adalah
 >
 > $$
 > \begin{aligned}
-> z &= (0{,}00000)(1)+(0{,}00000)(0)+(0{,}00000)(-1)+(0{,}00000)(-1) = 0{,}00000 \\
+> z &= (0{,}00000)(1)+(0{,}00000)(0) \\
+> &\quad + (0{,}00000)(-1)+(0{,}00000)(-1) \\
+> &= 0{,}00000 \\
 > p &= \frac{1}{1+e^{-(0{,}00000)}} = 0{,}50000
 > \end{aligned}
 > $$
@@ -594,7 +603,9 @@ Dataset tiga instance dengan fitur $x_1$, $x_2$, $x_3$. Threshold kelas 1 adalah
 >
 > $$
 > \begin{aligned}
-> z &= (0{,}25000)(1)+(0{,}00000)(-1)+(-0{,}25000)(-0{,}5)+(-0{,}25000)(-1) = 0{,}62500 \\
+> z &= (0{,}25000)(1)+(0{,}00000)(-1) \\
+> &\quad + (-0{,}25000)(-0{,}5)+(-0{,}25000)(-1) \\
+> &= 0{,}62500 \\
 > p &= \frac{1}{1+e^{-(0{,}62500)}} = 0{,}65135
 > \end{aligned}
 > $$
@@ -616,7 +627,9 @@ Dataset tiga instance dengan fitur $x_1$, $x_2$, $x_3$. Threshold kelas 1 adalah
 >
 > $$
 > \begin{aligned}
-> z &= (-0{,}07568)(1)+(0{,}32568)(1)+(-0{,}08716)(0)+(0{,}07568)(1) = 0{,}32568 \\
+> z &= (-0{,}07568)(1)+(0{,}32568)(1) \\
+> &\quad + (-0{,}08716)(0)+(0{,}07568)(1) \\
+> &= 0{,}32568 \\
 > p &= \frac{1}{1+e^{-(0{,}32568)}} = 0{,}58071
 > \end{aligned}
 > $$
@@ -1118,7 +1131,10 @@ Hitung (a) $P(r_2\mid f_3)$, (b) $P(b_1,f_1,h_1)$, dan (c) apakah seseorang haru
 > Substitusi:
 >
 > $$
-> 0{,}25\cdot0{,}7\,(0{,}4\cdot0{,}8+0{,}4\cdot0{,}6+0{,}3\cdot0{,}4+0{,}1\cdot0{,}2)=0{,}175\cdot0{,}70=0{,}1225
+> \begin{aligned}
+> &0{,}25\cdot0{,}7\,(0{,}4\cdot0{,}8+0{,}4\cdot0{,}6+0{,}3\cdot0{,}4+0{,}1\cdot0{,}2) \\
+> &\quad=0{,}175\cdot0{,}70=0{,}1225
+> \end{aligned}
 > $$
 >
 > **(c)**
@@ -1126,7 +1142,10 @@ Hitung (a) $P(r_2\mid f_3)$, (b) $P(b_1,f_1,h_1)$, dan (c) apakah seseorang haru
 > Langkah: $R$ hanya bergantung pada $F$, sehingga bukti $b_3$ tidak berpengaruh bila $d_3$ diketahui.
 >
 > $$
-> P(r_1\mid d_3,h_1)=\sum_fP(f\mid d_3,h_1)P(r_1\mid f)=0{,}3(0{,}1)+0{,}6(0{,}3)+0{,}2(0{,}6)=0{,}33
+> \begin{aligned}
+> P(r_1\mid d_3,h_1) &= \sum_fP(f\mid d_3,h_1)P(r_1\mid f) \\
+> &= 0{,}3(0{,}1)+0{,}6(0{,}3)+0{,}2(0{,}6)=0{,}33
+> \end{aligned}
 > $$
 >
 > $$
@@ -1157,7 +1176,10 @@ Tentukan (a) struktur Bayesian Network, (b) apakah perenang berenang ketika cuac
 > Rumus: marginalkan $K$.
 >
 > $$
-> P(S\mid C=b)=P(S\mid b,K=b)P(K=b\mid b)+P(S\mid b,K=\neg b)P(K=\neg b\mid b)
+> \begin{aligned}
+> P(S\mid C=b) &= P(S\mid b,K=b)P(K=b\mid b) \\
+> &\quad+P(S\mid b,K=\neg b)P(K=\neg b\mid b)
+> \end{aligned}
 > $$
 >
 > Substitusi:
@@ -1171,7 +1193,11 @@ Tentukan (a) struktur Bayesian Network, (b) apakah perenang berenang ketika cuac
 > **(c)**
 >
 > $$
-> P(K=b)=P(K=b\mid C=b)P(C=b)+P(K=b\mid C=\neg b)P(C=\neg b)=0{,}99\cdot0{,}2+0{,}6\cdot0{,}8=0{,}678
+> \begin{aligned}
+> P(K=b) &= P(K=b\mid C=b)P(C=b) \\
+> &\quad+P(K=b\mid C=\neg b)P(C=\neg b) \\
+> &= 0{,}99\cdot0{,}2+0{,}6\cdot0{,}8=0{,}678
+> \end{aligned}
 > $$
 
 ### UAS 2024/2025: Clustering
@@ -2633,7 +2659,11 @@ Hipotesis linear regression untuk data latih di atas adalah $y=-0{,}313+0{,}051X
 > Rumus:
 >
 > $$
-> Precision=\frac{TP}{TP+FP},\qquad Recall=\frac{TP}{TP+FN},\qquad F_1=\frac{2\cdot Precision\cdot Recall}{Precision+Recall}
+> \begin{gathered}
+> Precision=\frac{TP}{TP+FP} \\[6pt]
+> Recall=\frac{TP}{TP+FN} \\[6pt]
+> F_1=\frac{2\cdot Precision\cdot Recall}{Precision+Recall}
+> \end{gathered}
 > $$
 >
 > Substitusi:
@@ -2815,8 +2845,10 @@ Buat model Decision Tree Learning dengan kriteria information gain untuk kelas t
 >
 > $$
 > \begin{aligned}
-> H(Rendah) &= H(3,2)=0{,}971,\quad H(Sedang)=H(1,2)=0{,}918,\quad H(Tinggi)=0 \\
-> Gain(S,Stok) &= 0{,}918-\tfrac{5}{12}(0{,}971)-\tfrac{3}{12}(0{,}918)-\tfrac{4}{12}(0)=0{,}284
+> H(Rendah) &= H(3,2)=0{,}971 \\
+> H(Sedang) &= H(1,2)=0{,}918,\quad H(Tinggi)=0 \\
+> Gain(S,Stok) &= 0{,}918-\tfrac{5}{12}(0{,}971)-\tfrac{3}{12}(0{,}918)-\tfrac{4}{12}(0) \\
+> &= 0{,}284
 > \end{aligned}
 > $$
 >
@@ -2824,8 +2856,10 @@ Buat model Decision Tree Learning dengan kriteria information gain untuk kelas t
 >
 > $$
 > \begin{aligned}
-> H(Cerah) &= 0{,}971,\quad H(Berawan)=0{,}918,\quad H(Hujan)=H(1,3)=0{,}811 \\
-> Gain(S,Cuaca) &= 0{,}918-\tfrac{5}{12}(0{,}971)-\tfrac{3}{12}(0{,}918)-\tfrac{4}{12}(0{,}811)=0{,}014
+> H(Cerah) &= 0{,}971,\quad H(Berawan)=0{,}918 \\
+> H(Hujan) &= H(1,3)=0{,}811 \\
+> Gain(S,Cuaca) &= 0{,}918-\tfrac{5}{12}(0{,}971)-\tfrac{3}{12}(0{,}918)-\tfrac{4}{12}(0{,}811) \\
+> &= 0{,}014
 > \end{aligned}
 > $$
 >
@@ -2833,8 +2867,10 @@ Buat model Decision Tree Learning dengan kriteria information gain untuk kelas t
 >
 > $$
 > \begin{aligned}
-> H(Ya) &= H(1,6)=0{,}592,\quad H(Tidak)=H(3,2)=0{,}971 \\
-> Gain(S,Bekerja) &= 0{,}918-\tfrac{7}{12}(0{,}592)-\tfrac{5}{12}(0{,}971)=0{,}169
+> H(Ya) &= H(1,6)=0{,}592 \\
+> H(Tidak) &= H(3,2)=0{,}971 \\
+> Gain(S,Bekerja) &= 0{,}918-\tfrac{7}{12}(0{,}592)-\tfrac{5}{12}(0{,}971) \\
+> &= 0{,}169
 > \end{aligned}
 > $$
 >
@@ -3136,7 +3172,9 @@ Soal berikut dari Pembahasan Kuis 2 IF3170 semester I 2024/2025. Kunci jawaban m
 > **(29)** Jawaban d.
 >
 > $$
+> \begin{gathered}
 > GainRatio(S,A)=\frac{Gain(S,A)}{SplitInfo(S,A)}
+> \end{gathered}
 > $$
 >
 > **(30)** Jawaban d.
@@ -3264,7 +3302,7 @@ Diberikan dataset berikut. (a) Buat model Naive Bayes. (b) Buat model 3-Nearest 
 > \begin{aligned}
 > &\text{Atr2 = Low, Atr1 = Low}\Rightarrow\text{No} \\
 > &\text{Atr2 = Low, Atr1 = High}\Rightarrow\text{Yes} \\
-> &\text{Atr2 = Low, Atr1 = Mid}\Rightarrow\text{Yes (plurality value dari parent examples)} \\
+> &\text{Atr2 = Low, Atr1 = Mid}\Rightarrow\text{Yes (plurality parent)} \\
 > &\text{Atr2 = High}\Rightarrow\text{Yes} \\
 > &\text{Atr2 = Mid}\Rightarrow\text{No}
 > \end{aligned}
@@ -3331,7 +3369,11 @@ Kelas $-1$ dipetakan ke 0 karena target $y$ pada rumus pembaruan bernilai 0 atau
 > **(1)** Rumus. Dengan $x=(1,x_1,x_2,x_3)$:
 >
 > $$
-> z=w_0+w_1x_1+w_2x_2+w_3x_3,\qquad p=\frac{1}{1+e^{-z}},\qquad w_j\leftarrow w_j+\eta(y-p)x_j
+> \begin{gathered}
+> z=w_0+w_1x_1+w_2x_2+w_3x_3 \\[6pt]
+> p=\frac{1}{1+e^{-z}} \\[6pt]
+> w_j\leftarrow w_j+\eta(y-p)x_j
+> \end{gathered}
 > $$
 >
 > **Tahap 1.** Instance 2: $x=(1,0,-1,-1)$ dan $y=1$.
@@ -3340,7 +3382,9 @@ Kelas $-1$ dipetakan ke 0 karena target $y$ pada rumus pembaruan bernilai 0 atau
 >
 > $$
 > \begin{aligned}
-> z &= (0{,}10000)(1)+(0{,}10000)(0)+(0{,}10000)(-1)+(0{,}10000)(-1) = -0{,}10000 \\
+> z &= (0{,}10000)(1)+(0{,}10000)(0) \\
+> &\quad + (0{,}10000)(-1)+(0{,}10000)(-1) \\
+> &= -0{,}10000 \\
 > p &= \frac{1}{1+e^{-(-0{,}10000)}} = 0{,}47502
 > \end{aligned}
 > $$
@@ -3362,7 +3406,9 @@ Kelas $-1$ dipetakan ke 0 karena target $y$ pada rumus pembaruan bernilai 0 atau
 >
 > $$
 > \begin{aligned}
-> z &= (0{,}36249)(1)+(0{,}10000)(1)+(-0{,}16249)(0)+(-0{,}16249)(1) = 0{,}30000 \\
+> z &= (0{,}36249)(1)+(0{,}10000)(1) \\
+> &\quad + (-0{,}16249)(0)+(-0{,}16249)(1) \\
+> &= 0{,}30000 \\
 > p &= \frac{1}{1+e^{-(0{,}30000)}} = 0{,}57444
 > \end{aligned}
 > $$
@@ -3384,7 +3430,9 @@ Kelas $-1$ dipetakan ke 0 karena target $y$ pada rumus pembaruan bernilai 0 atau
 >
 > $$
 > \begin{aligned}
-> z &= (0{,}57527)(1)+(0{,}31278)(-1)+(-0{,}16249)(-0{,}5)+(0{,}05029)(-1) = 0{,}29345 \\
+> z &= (0{,}57527)(1)+(0{,}31278)(-1) \\
+> &\quad + (-0{,}16249)(-0{,}5)+(0{,}05029)(-1) \\
+> &= 0{,}29345 \\
 > p &= \frac{1}{1+e^{-(0{,}29345)}} = 0{,}57284
 > \end{aligned}
 > $$
@@ -3609,15 +3657,20 @@ Bentuklah satu pohon keputusan terbaik dengan ID3 untuk dataset berikut. Jika ni
 > Ukuran yang menghukum atribut dengan banyak nilai adalah gain ratio:
 >
 > $$
-> GainRatio(S,A)=\frac{Gain(S,A)}{SplitInfo(S,A)},\qquad SplitInfo(S,A)=-\sum_{v}\frac{|S_v|}{|S|}\log_2\frac{|S_v|}{|S|}
+> \begin{gathered}
+> GainRatio(S,A)=\frac{Gain(S,A)}{SplitInfo(S,A)} \\[6pt]
+> SplitInfo(S,A)=-\sum_{v}\frac{|S_v|}{|S|}\log_2\frac{|S_v|}{|S|}
+> \end{gathered}
 > $$
 >
 > Substitusi dan hasil:
 >
 > $$
 > \begin{aligned}
-> SplitInfo(S,Atr1) &= \log_2 6 \approx 2{,}585 & GainRatio(S,Atr1) &\approx \frac{1}{2{,}585} \approx 0{,}387 \\
-> SplitInfo(S,Atr3) &= 1 & GainRatio(S,Atr3) &= \frac{1}{1} = 1
+> SplitInfo(S,Atr1) &= \log_2 6 \approx 2{,}585 \\
+> GainRatio(S,Atr1) &\approx \frac{1}{2{,}585} \approx 0{,}387 \\
+> SplitInfo(S,Atr3) &= 1 \\
+> GainRatio(S,Atr3) &= \frac{1}{1} = 1
 > \end{aligned}
 > $$
 >
@@ -3741,7 +3794,8 @@ Data Outlook, Temp, Humidity, Windy, dan Class (Play atau Don't Play) berisi 14 
 >
 > $$
 > \begin{aligned}
-> Gain &= \tfrac{13}{14}\left[H(8,5)-\tfrac5{13}H(2,3)-\tfrac3{13}H(3,0)-\tfrac5{13}H(3,2)\right] \approx 0{,}19904 \\
+> Gain &= \tfrac{13}{14}\left[H(8,5)-\tfrac5{13}H(2,3)\right. \\
+> &\qquad\left.-\tfrac3{13}H(3,0)-\tfrac5{13}H(3,2)\right] \approx 0{,}19904 \\
 > SplitInfo &= H(5,3,5,1) \approx 1{,}80920 \\
 > GainRatio &\approx \frac{0{,}19904}{1{,}80920} \approx 0{,}11002
 > \end{aligned}
@@ -4149,9 +4203,12 @@ Tentukan hasil prediksi kelas untuk setiap instance pada Soal 2 dengan bobot akh
 >
 > $$
 > \begin{aligned}
-> \text{Instance 1: } z &= 0{,}9379+0{,}8256(0{,}5)=1{,}3507,\ p=0{,}794 \Rightarrow \text{kelas }1 \\
-> \text{Instance 2: } z &= 0{,}9379+0{,}3602(-1)=0{,}5777,\ p=0{,}640 \Rightarrow \text{kelas }1 \\
-> \text{Instance 3: } z &= 0{,}9379+0{,}8256-0{,}3602(0{,}5)=1{,}5834,\ p=0{,}830 \Rightarrow \text{kelas }1
+> \text{Instance 1: } z &= 0{,}9379+0{,}8256(0{,}5)=1{,}3507 \\
+> p &= 0{,}794 \Rightarrow \text{kelas }1 \\
+> \text{Instance 2: } z &= 0{,}9379+0{,}3602(-1)=0{,}5777 \\
+> p &= 0{,}640 \Rightarrow \text{kelas }1 \\
+> \text{Instance 3: } z &= 0{,}9379+0{,}8256-0{,}3602(0{,}5)=1{,}5834 \\
+> p &= 0{,}830 \Rightarrow \text{kelas }1
 > \end{aligned}
 > $$
 >
@@ -4188,7 +4245,8 @@ Data latih: $(1,2)$, $(2,3)$, $(3,5)$, $(4,4)$, $(5,6)$. (a) Tentukan $b_0$ dan 
 >
 > $$
 > \begin{aligned}
-> \sum(x_i-\bar x)(y_i-\bar y) &= (-2)(-2)+(-1)(-1)+0(1)+1(0)+2(2)=9 \\
+> \sum(x_i-\bar x)(y_i-\bar y) &= (-2)(-2)+(-1)(-1)+0(1) \\
+> &\quad+1(0)+2(2)=9 \\
 > \sum(x_i-\bar x)^2 &= 4+1+0+1+4=10 \\
 > b_1 &= 9/10=0{,}9 \\
 > b_0 &= 4-0{,}9(3)=1{,}3
@@ -4266,7 +4324,8 @@ Data latih jam belajar $x$ dan kelulusan $y$ (1 lulus, 0 tidak): $(1,0)$, $(2,0)
 >
 > $$
 > \begin{aligned}
-> b_1 &= \frac{(-1{,}5)(-0{,}5)+(-0{,}5)(-0{,}5)+(0{,}5)(0{,}5)+(1{,}5)(0{,}5)}{2{,}25+0{,}25+0{,}25+2{,}25}=\frac{2}{5}=0{,}4 \\
+> b_1 &= \frac{(-1{,}5)(-0{,}5)+(-0{,}5)(-0{,}5)+(0{,}5)(0{,}5)+(1{,}5)(0{,}5)}{2{,}25+0{,}25+0{,}25+2{,}25} \\
+> &= \frac{2}{5}=0{,}4 \\
 > b_0 &= 0{,}5-0{,}4(2{,}5)=-0{,}5
 > \end{aligned}
 > $$

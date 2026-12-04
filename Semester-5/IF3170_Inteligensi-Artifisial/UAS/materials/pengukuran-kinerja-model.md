@@ -28,6 +28,8 @@ k-fold cross validation juga memisahkan test data lebih dahulu. Sisa data dibagi
 
 Bootstrapping mengambil sampel dengan pengembalian berukuran sama dengan dataset. Baris yang tidak terambil menjadi test data. Sampel bootstrap lebih banyak tumpang tindih daripada sampel cross validation, dan skema ini paling cocok untuk dataset yang sangat kecil.
 
+![Perbandingan pembagian data pada hold-out, k-fold cross validation, dan bootstrapping](diagrams/skema-validasi.svg)
+
 > [!warning] Miskonsepsi umum
 > Test data bukan alat untuk memilih hyperparameter. Jika konfigurasi dipilih berdasarkan skor test, skor tersebut menjadi terlalu optimistis. Pemilihan memakai validation data atau cross validation, sedangkan test data hanya dipakai sekali di akhir.
 
@@ -60,6 +62,8 @@ Model probabilistik menghasilkan peluang, lalu sebuah threshold mengubah peluang
 > Dari slide.
 > Data berisi 900 positif dan 9.100 negatif. Pada threshold 0,5, $TPR=800/900=0{,}89$ dan $FPR=500/9.100=0{,}06$. Pada threshold 0,8, $TPR=600/900=0{,}67$ dan $FPR=100/9.100=0{,}01$. Pada threshold 0,95, $TPR=200/900=0{,}22$ dan $FPR=10/9.100=0{,}001$. Menaikkan threshold menurunkan TPR dan FPR bersamaan.
 
+![Confusion matrix pada threshold 0,5 dan tiga titik pada kurva ROC](diagrams/confusion-roc.svg)
+
 Area Under Curve (AUC) adalah luas di bawah kurva ROC. Nilai 1,0 berarti sempurna, yaitu TPR selalu 1 dengan FPR 0, sedangkan nilai 0,5 setara dengan tebakan acak. Kelebihan AUC adalah menilai model pada semua threshold sekaligus; kekurangannya, AUC lebih sulit ditafsirkan daripada akurasi. Secara setara, AUC adalah peluang model memberi skor lebih tinggi pada contoh positif acak daripada contoh negatif acak.
 
 [Buka demo pengukuran kinerja](evaluasi-klasifikasi.js). Hitung confusion matrix, titik ROC, AUC, dan uji McNemar.
@@ -69,7 +73,11 @@ Area Under Curve (AUC) adalah luas di bawah kurva ROC. Nilai 1,0 berarti sempurn
 Untuk regresi, galat diukur dari selisih target $y_i$ dan prediksi $\hat y_i$.
 
 $$
-MAE=\frac1n\sum_i|y_i-\hat y_i|,\qquad MSE=\frac1n\sum_i(y_i-\hat y_i)^2,\qquad RMSE=\sqrt{MSE}
+\begin{gathered}
+MAE=\frac1n\sum_i|y_i-\hat y_i| \\[6pt]
+MSE=\frac1n\sum_i(y_i-\hat y_i)^2 \\[6pt]
+RMSE=\sqrt{MSE}
+\end{gathered}
 $$
 
 $$
