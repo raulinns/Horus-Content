@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "order": {
+    "materials": [
+      "guide",
+      "pendahuluan-statistika",
+      "probabilitas",
+      "variabel-random",
+      "nilai-ekspektasi",
+      "laboratory",
+      "question-map",
+      "gallery",
+      "sources"
+    ],
+    "demos": []
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "order": {
+    "materials": [
+      "guide",
+      "pengantar-ai",
+      "intelligent-agent",
+      "beyond-classical-search",
+      "adversarial-search",
+      "constraint-satisfaction-problem",
+      "laboratory",
+      "question-map",
+      "gallery",
+      "sources"
+    ],
+    "demos": []
+  }
+}
