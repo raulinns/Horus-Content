@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-labelledby="t d">
+  <title id="t">Spektrum latency pada data integration</title>
+  <desc id="d">Dari latency tertinggi ke terendah: batch processing, near-real-time (event-driven) processing, stream processing, lalu real-time processing. Tiga yang pertama bersifat asinkron, sedangkan real-time processing bersifat sinkron.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="718" height="298" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="360" y="34" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#59687d" letter-spacing=".04em">COMMON DATA FLOW</text>
+  <rect x="40" y="90" width="145" height="56" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="112" y="113" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Batch</text>
+  <text x="112" y="133" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">processing</text>
+  <path d="M185 118L205 118" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="205" y="90" width="145" height="56" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="277" y="113" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Near-real-time</text>
+  <text x="277" y="133" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">event-driven</text>
+  <path d="M350 118L370 118" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="370" y="90" width="145" height="56" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="442" y="113" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Stream</text>
+  <text x="442" y="133" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">processing</text>
+  <path d="M515 118L535 118" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="535" y="90" width="145" height="56" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="607" y="113" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Real-time</text>
+  <text x="607" y="133" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">processing</text>
+  <path d="M40 180H520" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <text x="280" y="204" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#59687d">Asinkron</text>
+  <path d="M535 180H680" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <text x="607" y="204" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#59687d">Sinkron</text>
+  <path d="M60 250L660 250" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="60" y="240" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">Latency tertinggi</text>
+  <text x="660" y="240" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="#59687d">Latency terendah</text>
+</svg>

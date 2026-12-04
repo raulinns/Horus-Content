@@ -2,44 +2,49 @@
 title: Peta Soal
 ---
 
-Peta ini merangkum bukti historis dari Bundel Soal 36 halaman. Frekuensi dihitung per naskah (tujuh bagian UAS) dan bukan prediksi soal berikutnya.
-
-| Pola yang terbukti | UAS | Bukti/ruang lingkup |
-| --- | ---: | --- |
-| Schedule/fenomena isolasi | 2 dari 7 | UTS: serializability/recoverability; UAS terbaru: fenomena isolasi. |
-| Locking/2PL | 2 dari 7 | Automatic acquisition: UTS 2019/2020 no. 4a dan UTS 2020/2021 no. 5A. |
-| Multiple granularity/escalation | 2 dari 7 | UTS 2017/2018 no. 4b dan UTS 2020/2021 no. 5C; UAS juga memuat hierarchy/escalation. |
-| Tree protocol | 1 dari 7 | UTS 2020/2021 no. 5B; catatan ringkas UAS 2025/2026 menyebut pilihan bonus. |
-| Arsitektur database | 6 dari 7 | Bukti UAS adalah pendalaman M1; tidak ada soal pengantar DBMS langsung pada tiga UTS. |
+Peta ini merangkum soal UAS lama dari Bundel Soal Sistem Basis Data (36 halaman). Frekuensi kemunculan topik adalah bukti historis, bukan prediksi soal berikutnya.
 
 ## UAS
 
-Tabel berikut memetakan soal UAS lama dari Bundel Soal yang sesuai dengan materi Timestamp-Based dan Validation-Based Protocol sampai Database Security. Soal UAS lain di bundel, misalnya integrity constraint, data warehouse, data mining, arsitektur basis data, dan data governance, berada di luar cakupan materi yang diberikan.
+Cakupan UAS IF3140 2026/2027 adalah materi kuliah setelah UTS, kecuali materi yang sudah diujikan pada Kuis 2: concurrency control protocol (timestamp-based, validation-based, multiversion scheme, operasi insert/delete, dan weak levels of consistency), failure and recovery, database system architecture, data integration and interoperability, serta data management dan data governance. Database Security tidak masuk ke dalam UAS, tetapi catatan dan latihannya tetap disimpan di folder ini.
 
 | No. | Soal atau topik | Materi terkait | Sumber soal |
 | --- | --- | --- | --- |
 | 1 | Timestamp ordering dan multiversion timestamp ordering pada satu schedule | Timestamp-Based dan Validation-Based Protocol; Multiversion, Snapshot Isolation, dan Phantom | UAS 2017/2018 no. 1b |
 | 2 | Log immediate modification, recovery setelah system failure, dan WAL | Recovery System | UAS 2017/2018 no. 2 |
-| 3 | Privilege pembuatan relasi, grant dengan view, dan ancaman keamanan | Database Security | UAS 2017/2018 no. 3 |
+| 3 | Privilege pembuatan relasi, grant dengan view, dan ancaman keamanan (di luar cakupan UAS 2026/2027) | Database Security | UAS 2017/2018 no. 3 |
 | 4 | Log dengan checkpoint dan recovery setelah system failure | Recovery System | UAS 2018/2019 no. 1b–c |
-| 5 | Grant, revoke, role, view, dan tabel ancaman keamanan | Database Security | UAS 2018/2019 no. 3 |
-| 6 | Timestamp ordering dengan Thomas' Write Rule, log dengan checkpoint, recovery, dan WAL | Timestamp-Based dan Validation-Based Protocol; Recovery System | UAS 2019/2020 no. 1 |
-| 7 | Empat cara penanggulangan ancaman (access, inference, flow control, encryption) dan dua ancaman pada UPT E-Learning | Database Security | UAS 2019/2020 no. 3 |
-| 8 | Timestamp ordering dengan Thomas' Write Rule dan multiversion timestamp ordering | Timestamp-Based dan Validation-Based Protocol; Multiversion, Snapshot Isolation, dan Phantom | UAS 2020/2021 no. 1 |
-| 9 | Log, recovery dengan checkpoint, dan WAL | Recovery System | UAS 2020/2021 no. 2 |
-| 10 | Access control dengan SQL dan application security | Database Security | UAS 2020/2021 no. 3–4 |
-| 11 | Multiversion timestamp ordering atau multiversion two-phase locking | Multiversion, Snapshot Isolation, dan Phantom | UAS 2021/2022 no. 2 |
-| 12 | Log dan recovery dengan restart transaksi | Recovery System | UAS 2021/2022 no. 3 |
-| 13 | Validation-based protocol | Timestamp-Based dan Validation-Based Protocol | UAS 2021/2022 no. 6 |
-| 14 | Snapshot isolation dengan first-committer-wins | Multiversion, Snapshot Isolation, dan Phantom | UAS 2021/2022 no. 8 |
-| 15 | Pengertian dan alasan WAL | Recovery System | UAS 2021/2022 no. 10 |
-| 16 | Timestamp ordering, validation-based protocol, dan phantom phenomenon | Timestamp-Based dan Validation-Based Protocol; Multiversion, Snapshot Isolation, dan Phantom | UAS 2024/2025 no. 1 |
-| 17 | Multiversion protocol dan recovery (hanya topik) | Multiversion, Snapshot Isolation, dan Phantom; Recovery System | UAS 2024/2025 no. 2–3 |
-| 18 | Logging dan system failure (hanya topik) | Recovery System | UAS 2025/2026 no. 4 |
-| 19 | Timestamp ordering, validation-based protocol, dan phantom phenomenon (hanya topik) | Timestamp-Based dan Validation-Based Protocol; Multiversion, Snapshot Isolation, dan Phantom | UAS 2025/2026 no. 5 |
-| 20 | Pilih satu: MVTO, MV2PL, atau snapshot isolation (hanya topik) | Multiversion, Snapshot Isolation, dan Phantom | UAS 2025/2026 no. 6 |
+| 5 | Grant, revoke, role, view, dan tabel ancaman keamanan (di luar cakupan UAS 2026/2027) | Database Security | UAS 2018/2019 no. 3 |
+| 6 | Speed-up, scale-up, dan tiga faktor pembatasnya | Database System Architecture | UAS 2018/2019 no. 4a |
+| 7 | Timestamp ordering dengan Thomas' Write Rule, log dengan checkpoint, recovery, dan WAL | Timestamp-Based dan Validation-Based Protocol; Recovery System | UAS 2019/2020 no. 1 |
+| 8 | Empat cara penanggulangan ancaman dan dua ancaman pada UPT E-Learning (di luar cakupan UAS 2026/2027) | Database Security | UAS 2019/2020 no. 3 |
+| 9 | Timestamp ordering dengan Thomas' Write Rule dan multiversion timestamp ordering | Timestamp-Based dan Validation-Based Protocol; Multiversion, Snapshot Isolation, dan Phantom | UAS 2020/2021 no. 1 |
+| 10 | Log, recovery dengan checkpoint, dan WAL | Recovery System | UAS 2020/2021 no. 2 |
+| 11 | Access control dengan SQL dan application security (di luar cakupan UAS 2026/2027) | Database Security | UAS 2020/2021 no. 3–4 |
+| 12 | Transaction server vs data server dan speed-up vs scale-up | Database System Architecture | UAS 2020/2021 no. 5 |
+| 13 | Pemilihan arsitektur untuk bank bercabang dan pemodelan gempa | Database System Architecture | UAS 2020/2021 no. 6 dan UAS 2021/2022 no. 1 |
+| 14 | Interoperability pada open data (kuliah tamu) | Data Integration and Interoperability | UAS 2020/2021 no. 10 |
+| 15 | Multiversion timestamp ordering atau multiversion two-phase locking | Multiversion, Snapshot Isolation, dan Phantom | UAS 2021/2022 no. 2 |
+| 16 | Log dan recovery dengan restart transaksi | Recovery System | UAS 2021/2022 no. 3 |
+| 17 | Speed-up, scale-up, dan tiga faktor pembatasnya | Database System Architecture | UAS 2021/2022 no. 4 |
+| 18 | Validation-based protocol | Timestamp-Based dan Validation-Based Protocol | UAS 2021/2022 no. 6 |
+| 19 | Snapshot isolation dengan first-committer-wins | Multiversion, Snapshot Isolation, dan Phantom | UAS 2021/2022 no. 8 |
+| 20 | Pengertian dan alasan WAL | Recovery System | UAS 2021/2022 no. 10 |
+| 21 | Timestamp ordering, validation-based protocol, dan phantom phenomenon | Timestamp-Based dan Validation-Based Protocol; Multiversion, Snapshot Isolation, dan Phantom | UAS 2024/2025 no. 1 |
+| 22 | Multiversion protocol dan recovery (hanya topik) | Multiversion, Snapshot Isolation, dan Phantom; Recovery System | UAS 2024/2025 no. 2–3 |
+| 23 | Shared-nothing parallel database vs distributed database untuk e-commerce global | Database System Architecture | UAS 2024/2025 no. 4 |
+| 24 | Kaitan data management dan data governance, alasan governance, dan jenis data steward | Data Management dan Data Governance | UAS 2024/2025 no. 5 |
+| 25 | Tantangan integrasi beberapa basis data ke data warehouse, ETL dan ELT | Data Integration and Interoperability | UAS 2024/2025 no. 6 |
+| 26 | Peran data management vs data governance, tujuan strategis governance, tiga tipe data steward | Data Management dan Data Governance | UAS 2025/2026 no. 1 |
+| 27 | Proses ETL/ELT dengan SQL dan pemilihan batch, real-time, atau near-real-time | Data Integration and Interoperability | UAS 2025/2026 no. 2 |
+| 28 | Kelebihan dan kekurangan shared nothing dan distributed database, penanganan instance yang gagal | Database System Architecture | UAS 2025/2026 no. 3 |
+| 29 | Logging dan system failure (hanya topik) | Recovery System | UAS 2025/2026 no. 4 |
+| 30 | Timestamp ordering, validation-based protocol, dan bonus phantom phenomenon (hanya topik) | Timestamp-Based dan Validation-Based Protocol; Multiversion, Snapshot Isolation, dan Phantom | UAS 2025/2026 no. 5 |
+| 31 | Pilih satu: MVTO, MV2PL, atau snapshot isolation (hanya topik) | Multiversion, Snapshot Isolation, dan Phantom | UAS 2025/2026 no. 6 |
 
-Halaman UAS 2019/2020 pada bundel berupa hasil scan tanpa teks yang dapat diekstrak, sehingga soalnya dibaca dari gambar halaman. Bundel UAS 2024/2025 dan 2025/2026 hanya mencatat topik tanpa data soal lengkap. Pola yang konsisten adalah satu soal concurrency control berbasis penelusuran schedule, satu soal recovery berupa penulisan log dan langkah recovery, serta satu soal security berupa perintah SQL dan analisis ancaman.
+Soal UAS lama tentang data warehouse, data mining, dan big data tidak dimasukkan karena topik tersebut tidak ada pada slide UAS 2026/2027. Halaman UAS 2019/2020 pada bundel berupa hasil scan, sehingga soalnya dibaca dari gambar halaman. Bundel UAS 2024/2025 dan 2025/2026 hanya mencatat topik tanpa data soal lengkap.
+
+Pola yang konsisten pada naskah lama adalah satu soal concurrency control berbasis penelusuran schedule, satu soal recovery berupa penulisan log dan langkah recovery, satu soal arsitektur berupa perbandingan atau pemilihan arsitektur, dan, sejak 2024/2025, satu soal data management dan data governance serta satu soal data integration.
 
 ## Latihan Timestamp-Based dan Validation-Based Protocol
 
@@ -583,6 +588,8 @@ Jelaskan apa yang dimaksud dengan write-ahead logging (WAL) dan mengapa WAL haru
 
 ## Latihan Database Security
 
+Materi Database Security tidak masuk ke dalam UAS IF3140 Sistem Basis Data 2026/2027; latihan ini disimpan sebagai arsip.
+
 Perintah SQL di bawah ini adalah salah satu jawaban yang benar; nama view dan role boleh berbeda.
 
 ### Pilihan ganda dan benar-salah
@@ -958,3 +965,355 @@ UPT E-Learning ITB mengelola data course, materi per course, mahasiswa, dosen, d
 > prepared statement dengan input sebagai parameter (slide 51),
 >
 > dan view dengan identitas pengguna agar mahasiswa hanya membaca datanya sendiri (slide 58).
+
+## Latihan Database System Architecture
+
+Jawaban pada bagian ini adalah turunan penulis dari slide 13, bukan kunci resmi.
+
+### UAS 2018/2019 no. 4a dan UAS 2021/2022 no. 4: speed-up dan scale-up
+
+Dalam sistem paralel terdapat dua isu penting, yaitu speed-up dan scale-up. (a) Jelaskan pengertian speed-up dan scale-up. (b) Sebut dan jelaskan tiga faktor yang dapat memengaruhi keduanya.
+
+> [!example]- Jawaban
+>
+> **(a)**
+>
+> Speed-up: masalah berukuran tetap yang berjalan pada sistem kecil diberikan kepada sistem yang N kali lebih besar.
+>
+> Rumus:
+>
+> $$
+> \text{speedup} = \frac{\text{elapsed time sistem kecil}}{\text{elapsed time sistem besar}}
+> $$
+>
+> Speed-up linear jika nilainya sama dengan $N$.
+>
+> Scale-up: ukuran masalah dan ukuran sistem sama-sama diperbesar N kali.
+>
+> Rumus:
+>
+> $$
+> \text{scaleup} = \frac{\text{elapsed time sistem kecil, masalah kecil}}{\text{elapsed time sistem besar, masalah besar}}
+> $$
+>
+> Scale-up linear jika nilainya sama dengan $1$.
+>
+> **(b)**
+>
+> Startup cost: biaya memulai banyak proses dapat mendominasi waktu komputasi jika derajat paralelisme tinggi.
+>
+> Interference: proses yang memakai sumber daya bersama (bus, disk, lock) saling menunggu, bukan bekerja.
+>
+> Skew: makin tinggi paralelisme, makin besar variansi waktu tugas; waktu total ditentukan tugas paling lambat.
+
+### Menghitung speed-up dan scale-up
+
+Sebuah query butuh 120 detik pada sistem 2 prosesor. Pada sistem 8 prosesor dengan data yang sama, query itu butuh 40 detik. Pada sistem 8 prosesor dengan data 4 kali lebih besar, query butuh 150 detik. (a) Hitung speed-up dan tentukan apakah linear. (b) Hitung scale-up dan tentukan apakah linear. (c) Sebutkan satu faktor yang mungkin menyebabkan hasilnya.
+
+> [!example]- Jawaban
+>
+> **(a)**
+>
+> Sistem 4 kali lebih besar, sehingga speed-up linear bernilai $N = 4$.
+>
+> Substitusi:
+>
+> $$
+> \text{speedup} = \frac{120}{40} = 3
+> $$
+>
+> Hasil: $3 < 4$, sehingga speed-up sublinear.
+>
+> **(b)**
+>
+> Substitusi:
+>
+> $$
+> \text{scaleup} = \frac{120}{150} = 0{,}8
+> $$
+>
+> Hasil: $0{,}8 < 1$, sehingga scale-up sublinear.
+>
+> **(c)**
+>
+> Contohnya interference: delapan prosesor berebut disk dan lock, sehingga sebagian waktu habis untuk menunggu.
+
+### UAS 2020/2021 no. 5: dua pasangan istilah
+
+Untuk setiap pasangan istilah berikut, jelaskan satu aspek yang membedakan keduanya. (a) Transaction server vs data server. (b) Speed-up vs scale-up pada parallel system.
+
+> [!example]- Jawaban
+>
+> **(a)**
+>
+> Aspek: tempat pemrosesan.
+>
+> Transaction server: client mengirim request SQL, transaksi dieksekusi di server, dan hanya hasil yang dikirim ke client.
+>
+> Data server: data (page atau item) dikirim ke client, pemrosesan dilakukan di client, lalu hasilnya dikirim kembali ke server.
+>
+> **(b)**
+>
+> Aspek: apa yang diperbesar.
+>
+> Speed-up: hanya sistem yang diperbesar N kali, ukuran masalah tetap; ideal bernilai N.
+>
+> Scale-up: sistem dan masalah sama-sama diperbesar N kali; ideal bernilai 1.
+
+### UAS 2020/2021 no. 6 dan UAS 2021/2022 no. 1: memilih arsitektur
+
+Berikan saran arsitektur basis data terbaik beserta alasannya. (a) Bank dengan banyak cabang di berbagai wilayah; setiap cabang hanya perlu melihat nasabah wilayahnya, tetapi kantor pusat perlu melihat seluruh data nasabah. (b) Pemodelan prediksi gempa dengan perhitungan analisis ilmiah yang sangat besar, yang membutuhkan daya komputasi besar dan penyimpanan data dalam jumlah besar.
+
+> [!example]- Jawaban
+>
+> **(a)**
+>
+> Saran: distributed database, misalnya homogeneous dengan data nasabah dipartisi per wilayah.
+>
+> Alasan 1: sebagian besar transaksi cabang menjadi local transaction pada site cabang sehingga cepat dan tidak membebani jaringan.
+>
+> Alasan 2: setiap cabang memiliki autonomy atas data lokalnya.
+>
+> Alasan 3: kantor pusat memakai global transaction untuk melihat semua data; replikasi menaikkan availability jika satu site gagal.
+>
+> **(b)**
+>
+> Saran: parallel database system dengan arsitektur shared nothing (atau hierarchical).
+>
+> Alasan 1: kebutuhannya adalah response time dan throughput untuk pekerjaan besar (batch scale-up), bukan distribusi geografis.
+>
+> Alasan 2: shared nothing dapat diskalakan sampai ribuan prosesor tanpa interference, karena setiap node memiliki memori dan disk sendiri.
+>
+> Alasan 3: data besar dapat dipartisi ke disk banyak node dan diproses paralel.
+
+### UAS 2024/2025 no. 4 dan UAS 2025/2026 no. 3: shared nothing dan distributed database
+
+Sebuah e-commerce skala global mengalami lonjakan permintaan karena diskon besar-besaran, dan perusahaan menginginkan akses cepat serta skalabilitas. (a) Jelaskan kelebihan dan kekurangan shared-nothing parallel database. (b) Jelaskan kelebihan dan kekurangan distributed database system. (c) Arsitektur mana yang paling sesuai untuk kasus ini? (d) Pada distributed database dengan banyak instance, bagaimana arsitektur menangani satu instance yang gagal?
+
+> [!example]- Jawaban
+>
+> **(a)**
+>
+> Kelebihan: akses disk dan memori lokal tidak melewati interconnection network, interference minimal, dan dapat diskalakan sampai ribuan prosesor.
+>
+> Kekurangan: biaya komunikasi dan akses disk non-lokal tinggi karena pengiriman data melibatkan software di kedua ujung.
+>
+> **(b)**
+>
+> Kelebihan: sharing data antar-site, autonomy setiap site, dan availability lebih tinggi melalui replikasi.
+>
+> Kekurangan: koordinasi antar-site lebih kompleks, biaya pengembangan software lebih besar, potensi bug lebih besar, dan overhead pemrosesan meningkat.
+>
+> **(c)**
+>
+> Turunan penulis: distributed database dengan replikasi di beberapa region, dan setiap site dapat memakai shared nothing secara internal (hierarchical).
+>
+> Alasan: pengguna global mendapat data dari site terdekat (latency rendah), lonjakan beban dibagi ke banyak site, dan sistem tetap berjalan jika satu site gagal.
+>
+> Jika soal hanya meminta memilih satu dari dua, distributed database lebih sesuai karena pengguna tersebar secara geografis.
+>
+> **(d)**
+>
+> Data direplikasi di beberapa instance, sehingga request ke instance yang gagal dialihkan ke replika lain dan sistem tetap tersedia.
+>
+> Transaksi global yang sedang berjalan dijaga atomicity-nya dengan two-phase commit: setiap site mengikuti keputusan coordinator, bahkan setelah gagal.
+>
+> Setelah instance pulih, instance itu menyusul perubahan yang terlewat dari replika lain sebelum kembali melayani.
+
+## Latihan Data Integration and Interoperability
+
+Jawaban pada bagian ini adalah turunan penulis dari slide 14, bukan kunci resmi.
+
+### UAS 2024/2025 no. 6: integrasi ke data warehouse
+
+Sebuah perusahaan memiliki basis data inventory, penjualan, dan pegawai, lalu ingin mengintegrasikan seluruhnya ke data warehouse. (a) Sebutkan tiga tantangan integrasi data pada kasus ini beserta satu solusi untuk masing-masing. (b) Jelaskan ETL dan ELT, lalu berikan contoh masing-masing berdasarkan kasus tersebut.
+
+> [!example]- Jawaban
+>
+> **(a)**
+>
+> Tantangan 1, variasi data: format dan kualitas data di tiga basis data berbeda, misalnya format tanggal atau kode satuan barang.
+>
+> Solusi: data profiling pada sumber, lalu aturan transformasi seperti format change dan semantic conversion.
+>
+> Tantangan 2, keunikan key: barang atau pegawai yang sama dapat memakai key berbeda di tiap sumber.
+>
+> Solusi: membuat surrogate key di lapisan ETL dan tabel mapping dari key sumber ke key warehouse, lalu de-duping.
+>
+> Tantangan 3, kinerja load: tahap load paling lambat karena concurrency, integritas, dan index.
+>
+> Solusi: drop index sebelum load lalu buat ulang, nonaktifkan trigger dan integrity check sementara, dan pakai bulk load.
+>
+> **(b)**
+>
+> ETL: data diekstrak, ditransformasi di staging, lalu dimuat ke warehouse.
+>
+> Contoh ETL: transaksi penjualan harian diekstrak, kode barang diseragamkan dengan data inventory di staging, lalu dimuat ke tabel fakta penjualan.
+>
+> ELT: data diekstrak, dimuat mentah ke warehouse, lalu ditransformasi di warehouse.
+>
+> Contoh ELT: tabel pegawai dimuat apa adanya ke skema raw di warehouse, lalu SQL di warehouse membentuk dimensi pegawai.
+>
+> ELT dipilih jika warehouse lebih kuat daripada sumber, dan data mentahnya dapat dipakai ulang.
+
+### UAS 2025/2026 no. 2: ETL dengan SQL dan pilihan latency
+
+Sebuah toko memiliki tabel operasional `penjualan(id, tgl, kode_toko, total)` dan tabel warehouse `fakta_penjualan(id, id_toko, tgl, total)` dengan dimensi `dim_toko(id_toko, kode_toko)`. (a) Tuliskan proses ETL dengan SQL untuk memuat penjualan kemarin. (b) Tentukan jenis pemrosesan integrasi (batch, near-real-time, atau real-time) untuk laporan penjualan harian dan untuk sinkronisasi stok toko online setiap ada transaksi.
+
+> [!example]- Jawaban
+>
+> **(a)**
+>
+> Extract: salin data kemarin ke staging.
+>
+> `INSERT INTO stg_penjualan SELECT id, tgl, kode_toko, total FROM penjualan WHERE tgl = CURRENT_DATE - 1;`
+>
+> Transform: buang data tidak valid dan seragamkan kode toko.
+>
+> `DELETE FROM stg_penjualan WHERE total IS NULL OR total < 0;`
+>
+> `UPDATE stg_penjualan SET kode_toko = UPPER(TRIM(kode_toko));`
+>
+> Load: muat ke fakta dengan lookup surrogate key toko.
+>
+> `INSERT INTO fakta_penjualan (id, id_toko, tgl, total) SELECT s.id, d.id_toko, s.tgl, s.total FROM stg_penjualan s JOIN dim_toko d ON d.kode_toko = s.kode_toko;`
+>
+> **(b)**
+>
+> Laporan harian: batch, karena volume besar diproses sekali sehari dan latency tinggi dapat diterima.
+>
+> Sinkronisasi stok: near-real-time (event-driven), karena data diproses saat event transaksi terjadi tanpa membuat kasir menunggu.
+>
+> Real-time synchronous hanya perlu jika dua data set harus sinkron sempurna, misalnya saldo dua rekening.
+
+### Interaction model
+
+Sebuah organisasi memiliki 8 sistem, dan setiap sistem membutuhkan data dari semua sistem lain. (a) Berapa perkiraan jumlah antarmuka satu arah pada model point-to-point? (b) Berapa koneksi pada model hub-and-spoke? (c) Sebutkan satu kekurangan hub-and-spoke.
+
+> [!example]- Jawaban
+>
+> **(a)**
+>
+> Rumus: setiap sistem mengirim ke $s - 1$ sistem lain.
+>
+> $$
+> s(s-1) = 8 \times 7 = 56
+> $$
+>
+> Hasil: 56 antarmuka, mendekati $s^2 = 64$.
+>
+> **(b)**
+>
+> Setiap sistem cukup terhubung ke hub, sehingga ada 8 koneksi.
+>
+> **(c)**
+>
+> Hub menambah overhead, dan pada sebagian kasus latency atau kinerjanya tidak dapat diterima.
+
+### UAS 2020/2021 no. 10: interoperability pada open data
+
+Jelaskan yang kamu ketahui tentang interoperability pada open data.
+
+> [!example]- Jawaban
+>
+> Turunan penulis dari slide 14. Interoperability adalah kemampuan sistem atau organisasi bertukar dan memakai data tanpa usaha konversi besar.
+>
+> Pada open data, data dipublikasikan agar dipakai pihak lain, sehingga data harus memakai format dan struktur yang disepakati.
+>
+> Kuncinya adalah data exchange standard, misalnya GTFS untuk transportasi publik, HL7 untuk data kesehatan, dan FDX untuk data keuangan.
+>
+> Dengan standar yang sama, pengguna dapat menggabungkan data dari banyak penerbit, dan biaya integrasi turun.
+
+## Latihan Data Management dan Data Governance
+
+Jawaban pada bagian ini adalah turunan penulis dari slide 15a, 15b, dan 15c, bukan kunci resmi.
+
+### UAS 2024/2025 no. 5 dan UAS 2025/2026 no. 1a: data management dan data governance
+
+(a) Jelaskan kaitan sekaligus perbedaan peran dan fokus antara data management dan data governance. (b) Mengapa organisasi membutuhkan data governance yang baik?
+
+> [!example]- Jawaban
+>
+> **(a)**
+>
+> Data management: pengembangan, pelaksanaan, dan pengawasan rencana, kebijakan, program, dan praktik untuk mengelola data sepanjang siklus hidupnya.
+>
+> Fokusnya execution: membuat tabel, menyimpan, mem-backup, mengintegrasikan, dan memakai data.
+>
+> Data governance: pelaksanaan wewenang dan kendali (planning, monitoring, enforcement) atas pengelolaan aset data.
+>
+> Fokusnya oversight: menetapkan siapa boleh melakukan apa, siapa memutuskan, dan siapa bertanggung jawab.
+>
+> Kaitannya adalah separation of duty: governance memastikan data dikelola dengan benar tanpa menjalankan data management secara langsung.
+>
+> **(b)**
+>
+> Kepatuhan regulasi: industri seperti keuangan dan kesehatan wajib mematuhi aturan, misalnya UU PDP.
+>
+> Pengurangan risiko: governance mengendalikan risiko keuangan, reputasi, keamanan, dan privasi data.
+>
+> Perbaikan proses: kualitas data naik, metadata dan business glossary terkelola, dan proyek lebih efisien.
+
+### UAS 2025/2026 no. 1b: tujuan strategis data governance
+
+Jelaskan tujuan strategis penerapan data governance dan kaitkan dengan kualitas data, pengambilan keputusan, dan kepatuhan terhadap regulasi. Berikan tiga alasan.
+
+> [!example]- Jawaban
+>
+> Tujuan strategis: memungkinkan organisasi mengelola data sebagai aset melalui prinsip, kebijakan, proses, metrik, dan pengawasan.
+>
+> Alasan 1, kualitas data: governance menetapkan standar dan steward yang bertanggung jawab atas isu kualitas, sehingga data lebih andal.
+>
+> Alasan 2, pengambilan keputusan: data yang andal dengan definisi yang jelas di business glossary membuat keputusan lebih tepat.
+>
+> Alasan 3, kepatuhan regulasi: governance memantau kepatuhan kebijakan, misalnya privasi PII, sehingga organisasi merespons regulasi secara konsisten.
+>
+> Agar berhasil, program governance harus sustainable, embedded, dan measured.
+
+### UAS 2024/2025 no. 5c dan UAS 2025/2026 no. 1c: data steward
+
+Jelaskan fungsi data steward, lalu sebutkan dan jelaskan tiga jenis data steward beserta perannya.
+
+> [!example]- Jawaban
+>
+> Fungsi: data steward memegang akuntabilitas dan tanggung jawab atas data dan proses yang menjamin kendali serta pemakaian aset data secara efektif.
+>
+> Aktivitasnya membuat metadata inti, mendokumentasikan aturan dan standar, mengelola isu kualitas data, dan menjalankan governance operasional.
+>
+> Jenis 1, data owner: business data steward yang berwenang menyetujui keputusan data di domainnya, misalnya direktorat pendidikan untuk SIAKAD.
+>
+> Jenis 2, business data steward: profesional bisnis dan subject matter expert yang menjaga definisi serta aturan bisnis data.
+>
+> Jenis 3, technical data steward: profesional IT pada satu knowledge area, misalnya DBA, data integration specialist, atau data quality analyst.
+>
+> Jenis lain yang juga benar: chief, executive, enterprise, dan coordinating data steward.
+
+### Operating model
+
+Kementerian kesehatan menetapkan standar data kesehatan, sedangkan setiap fasilitas kesehatan menjalankan governance datanya sendiri sesuai standar itu. (a) Operating model apa yang paling mendekati? (b) Apa bedanya dengan replicated model?
+
+> [!example]- Jawaban
+>
+> **(a)**
+>
+> Federated model: satu organisasi pusat berkoordinasi dengan banyak unit untuk menjaga definisi dan standar yang konsisten.
+>
+> **(b)**
+>
+> Pada replicated model, setiap unit memakai model dan standar yang sama, tetapi tidak ada organisasi pusat yang mengoordinasikan.
+
+### Constraint dan kualitas data
+
+Tabel `mahasiswa(nim, status, sks_lulus, ips)` berisi baris dengan `ips = 4.12`, `status = 'aktf'`, dan baris berstatus lulus dengan `sks_lulus = 98`, padahal syarat lulus 144 SKS. (a) Tuliskan constraint SQL untuk mencegah ketiganya. (b) Mengapa IPS 3.20 yang seharusnya 3.50 tidak dapat dicegah constraint?
+
+> [!example]- Jawaban
+>
+> **(a)**
+>
+> `ALTER TABLE mahasiswa ADD CHECK (ips BETWEEN 0 AND 4), ADD CHECK (status IN ('aktif','cuti','lulus','keluar')), ADD CHECK (status <> 'lulus' OR sks_lulus >= 144);`
+>
+> **(b)**
+>
+> Nilai 3.20 berada dalam rentang valid, sehingga lolos semua constraint walaupun salah.
+>
+> Kesalahan seperti ini perlu proses data quality dan data steward, misalnya rekonsiliasi IPS dengan tabel nilai.

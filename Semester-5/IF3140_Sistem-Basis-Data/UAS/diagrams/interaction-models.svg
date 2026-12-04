@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img" aria-labelledby="t d">
+  <title id="t">Tiga interaction model pada data integration</title>
+  <desc id="d">Point-to-point: lima sistem saling terhubung langsung sehingga jumlah antarmuka mendekati kuadrat jumlah sistem. Hub-and-spoke: lima sistem masing-masing terhubung hanya ke satu data hub pusat. Publish-and-subscribe: publisher mengirim data ke topic, lalu data otomatis dikirim ke subscriber yang berlangganan.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="328" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="130" y="36" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#59687d" letter-spacing=".04em">POINT-TO-POINT</text>
+  <path d="M130 80L216 142" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M130 80L183 243" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M130 80L77 243" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M130 80L44 142" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M216 142L183 243" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M216 142L77 243" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M216 142L44 142" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M183 243L77 243" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M183 243L44 142" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M77 243L44 142" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <rect x="98" y="64" width="64" height="32" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="130" y="85" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Sistem 1</text>
+  <rect x="184" y="126" width="64" height="32" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="216" y="147" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Sistem 2</text>
+  <rect x="151" y="227" width="64" height="32" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="183" y="248" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Sistem 3</text>
+  <rect x="45" y="227" width="64" height="32" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="77" y="248" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Sistem 4</text>
+  <rect x="12" y="126" width="64" height="32" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="44" y="147" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Sistem 5</text>
+  <text x="130" y="300" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">10 koneksi untuk 5 sistem</text>
+  <text x="380" y="36" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#59687d" letter-spacing=".04em">HUB-AND-SPOKE</text>
+  <path d="M380 170L380 80" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M380 170L466 142" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M380 170L433 243" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M380 170L327 243" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M380 170L294 142" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <rect x="340" y="154" width="80" height="32" rx="6" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="380" y="175" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Data hub</text>
+  <rect x="348" y="64" width="64" height="32" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="380" y="85" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Sistem 1</text>
+  <rect x="434" y="126" width="64" height="32" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="466" y="147" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Sistem 2</text>
+  <rect x="401" y="227" width="64" height="32" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="433" y="248" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Sistem 3</text>
+  <rect x="295" y="227" width="64" height="32" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="327" y="248" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Sistem 4</text>
+  <rect x="262" y="126" width="64" height="32" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="294" y="147" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Sistem 5</text>
+  <text x="380" y="300" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">5 koneksi untuk 5 sistem</text>
+  <text x="630" y="36" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#59687d" letter-spacing=".04em">PUBLISH-AND-SUBSCRIBE</text>
+  <rect x="582" y="64" width="96" height="32" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="630" y="85" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Publisher</text>
+  <path d="M630 96L630 138" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="640" y="122" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">publish</text>
+  <rect x="582" y="138" width="96" height="32" rx="6" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="630" y="159" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Topic</text>
+  <path d="M630 170L550 222" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="512" y="222" width="76" height="32" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="550" y="243" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Subscriber</text>
+  <path d="M630 170L630 222" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="592" y="222" width="76" height="32" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="630" y="243" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Subscriber</text>
+  <path d="M630 170L710 222" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="672" y="222" width="76" height="32" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="710" y="243" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Subscriber</text>
+  <text x="630" y="300" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">data dikirim otomatis</text>
+</svg>

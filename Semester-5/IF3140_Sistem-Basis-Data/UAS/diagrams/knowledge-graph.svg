@@ -1,11 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 232" width="760" height="232" role="img" aria-labelledby="kg-title kg-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" width="760" height="520" role="img" aria-labelledby="kg-title kg-desc">
 <title id="kg-title">Knowledge graph IF3140 UAS</title>
-<desc id="kg-desc">Materi: Timestamp-Based dan Validation-Based Protocol; Multiversion, Snapshot Isolation, dan Phantom; Recovery System; Database Security. Prasyarat: Timestamp-Based dan Validation-Based Protocol mendahului Multiversion, Snapshot Isolation, dan Phantom; Timestamp-Based dan Validation-Based Protocol mendahului Recovery System.</desc>
-<rect x="0" y="0" width="760" height="232" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+<desc id="kg-desc">Materi: Timestamp-Based dan Validation-Based Protocol; Multiversion, Snapshot Isolation, dan Phantom; Recovery System; Database Security; Database System Architecture; Data Integration and Interoperability; Data Management dan Data Governance. Prasyarat: Timestamp-Based dan Validation-Based Protocol mendahului Multiversion, Snapshot Isolation, dan Phantom; Timestamp-Based dan Validation-Based Protocol mendahului Recovery System; Recovery System mendahului Database System Architecture; Database System Architecture mendahului Data Integration and Interoperability; Data Integration and Interoperability mendahului Data Management dan Data Governance.</desc>
+<rect x="0" y="0" width="760" height="520" rx="12" fill="#ffffff" stroke="#dce2e9"/>
 <defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
 <text x="24" y="36" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#59687d">Knowledge graph IF3140 UAS</text>
 <line x1="285.5" y1="112.0" x2="206.5" y2="156.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
 <line x1="285.5" y1="112.0" x2="391.0" y2="156.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="391.0" y1="208.0" x2="285.5" y2="252.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="285.5" y1="304.0" x2="285.5" y2="348.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="285.5" y1="400.0" x2="285.5" y2="444.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
 <rect x="176.5" y="60.0" width="218" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
 <text x="285.5" y="82.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Timestamp-Based dan</text>
 <text x="285.5" y="99.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Validation-Based Protocol</text>
@@ -16,4 +19,13 @@
 <text x="391.0" y="187.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Recovery System</text>
 <rect x="494.0" y="60.0" width="157" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
 <text x="572.5" y="91.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Database Security</text>
+<rect x="214.5" y="252.0" width="142" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="285.5" y="274.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Database System</text>
+<text x="285.5" y="291.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Architecture</text>
+<rect x="195.5" y="348.0" width="180" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="285.5" y="370.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Data Integration and</text>
+<text x="285.5" y="387.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Interoperability</text>
+<rect x="180.5" y="444.0" width="210" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="285.5" y="466.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Data Management dan Data</text>
+<text x="285.5" y="483.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Governance</text>
 </svg>

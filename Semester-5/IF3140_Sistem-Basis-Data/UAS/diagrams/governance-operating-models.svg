@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-labelledby="t d">
+  <title id="t">Operating model data governance</title>
+  <desc id="d">Centralized: satu organisasi data governance di atas satu business unit dan semua subject area. Replicated: setiap business unit memiliki organisasi data governance sendiri dengan model dan standar yang sama, tanpa koordinasi pusat. Federated: satu organisasi data governance pusat berkoordinasi dengan beberapa business unit untuk menjaga definisi dan standar yang konsisten.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="298" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="125" y="34" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#59687d" letter-spacing=".04em">CENTRALIZED</text>
+  <rect x="40" y="60" width="170" height="34" rx="6" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="125.0" y="82" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">Data Governance</text>
+  <path d="M125 94L125 120" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <rect x="30" y="120" width="190" height="110" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="125" y="142" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">Business unit</text>
+  <rect x="42" y="160" width="50" height="52" rx="6" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="67" y="191" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Area</text>
+  <rect x="102" y="160" width="50" height="52" rx="6" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="127" y="191" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Area</text>
+  <rect x="162" y="160" width="50" height="52" rx="6" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="187" y="191" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Area</text>
+  <text x="125" y="262" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">satu tim mengatur semua</text>
+  <text x="380" y="34" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#59687d" letter-spacing=".04em">REPLICATED</text>
+  <rect x="268" y="60" width="70" height="34" rx="6" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="303" y="82" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">DG</text>
+  <path d="M303 94L303 150" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <rect x="268" y="150" width="70" height="40" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="303.0" y="175" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Unit 1</text>
+  <rect x="346" y="60" width="70" height="34" rx="6" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="381" y="82" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">DG</text>
+  <path d="M381 94L381 150" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <rect x="346" y="150" width="70" height="40" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="381.0" y="175" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Unit 2</text>
+  <rect x="424" y="60" width="70" height="34" rx="6" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="459" y="82" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">DG</text>
+  <path d="M459 94L459 150" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <rect x="424" y="150" width="70" height="40" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="459.0" y="175" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Unit 3</text>
+  <text x="380" y="262" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">model sama di tiap unit</text>
+  <text x="630" y="34" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#59687d" letter-spacing=".04em">FEDERATED</text>
+  <rect x="522" y="60" width="216" height="34" rx="6" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="630.0" y="82" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">Data Governance</text>
+  <path d="M557 94L557 150" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <rect x="522" y="150" width="70" height="40" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="557.0" y="175" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Unit 1</text>
+  <path d="M630 94L630 150" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <rect x="595" y="150" width="70" height="40" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="630.0" y="175" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Unit 2</text>
+  <path d="M703 94L703 150" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <rect x="668" y="150" width="70" height="40" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="703.0" y="175" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Unit 3</text>
+  <text x="630" y="262" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">pusat koordinasi, unit menjalankan</text>
+</svg>

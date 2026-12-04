@@ -4,9 +4,15 @@ title: Database Security
 
 ## Gambaran besar
 
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3140 Sistem Basis Data 2026/2027.*
+
 Basis data menyimpan informasi yang bernilai, sehingga akses terhadapnya harus dibatasi pada pihak yang berhak. Database security membahas cara melindungi basis data dari akses, perubahan, dan penghentian layanan yang tidak sah. Materi ini mengikuti urutan slide: pengantar database security, access control (DAC, MAC, RBAC, dan otorisasi SQL), statistical database security, flow control, encryption, dan application security.
 
 ## Isu database security
+
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3140 Sistem Basis Data 2026/2027.*
 
 Database security mencakup beragam isu, mulai dari isu hukum dan etika tentang hak mengakses informasi tertentu, isu kebijakan di tingkat pemerintah, institusi, atau perusahaan tentang informasi yang tidak boleh dibuka untuk umum, isu sistem tentang level tempat fungsi keamanan ditegakkan, sampai kebutuhan sebagian organisasi untuk membedakan beberapa security level serta mengklasifikasikan data dan pengguna berdasarkan level tersebut.
 
@@ -40,6 +46,9 @@ DBMS biasanya memiliki database security and authorization subsystem yang menjag
 
 ## Peran DBA
 
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3140 Sistem Basis Data 2026/2027.*
+
 Database administrator (DBA) adalah otoritas pusat dalam mengelola sistem basis data dan bertanggung jawab atas keamanan sistem secara keseluruhan. Tanggung jawab DBA mencakup memberi privilege kepada pengguna yang membutuhkannya serta mengklasifikasikan pengguna dan data sesuai kebijakan organisasi. DBA memiliki DBA account, yang kadang disebut system account atau superuser account, dengan kemampuan berikut.
 
 | Kemampuan | Kelompok mekanisme |
@@ -57,6 +66,9 @@ Log basis data yang dipakai terutama untuk keamanan disebut audit trail. Jika ad
 
 ## Discretionary access control
 
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3140 Sistem Basis Data 2026/2027.*
+
 Discretionary access control (DAC) ditegakkan dengan memberi dan mencabut privilege. Privilege ini berada pada dua level.
 
 - **Account level.** Privilege melekat pada account itu sendiri, misalnya CREATE SCHEMA atau CREATE TABLE untuk membuat skema atau relasi, CREATE VIEW, ALTER untuk mengubah skema, DROP untuk menghapus relasi atau view, MODIFY untuk insert, delete, atau update tuple, dan SELECT untuk mengambil informasi.
@@ -68,6 +80,9 @@ Pemberian dan pencabutan privilege umumnya mengikuti access matrix model. Pada m
 > Dari slide 12 halaman 15. User A memiliki Read pada Relation X serta menjadi Owner Relation Y dan View Z. User B menjadi Owner Relation X dan memiliki Read pada View Z. Program C memiliki Read dan write pada Relation X dan Relation Y.
 
 ## Mandatory access control
+
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3140 Sistem Basis Data 2026/2027.*
 
 DAC bersifat all-or-nothing: pengguna memiliki atau tidak memiliki sebuah privilege. Banyak aplikasi membutuhkan kebijakan tambahan yang mengklasifikasikan data dan pengguna berdasarkan security class. Pendekatan ini disebut mandatory access control (MAC) dan biasanya dikombinasikan dengan DAC.
 
@@ -101,11 +116,17 @@ Dalam banyak situasi praktis, DAC lebih dipilih karena memberi trade-off yang le
 
 ## Role-based access control
 
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3140 Sistem Basis Data 2026/2027.*
+
 Role-based access control (RBAC) berkembang pesat pada 1990-an sebagai teknologi untuk mengelola keamanan pada sistem skala besar. Gagasan dasarnya adalah mengaitkan permission dengan role, lalu memasukkan pengguna ke role yang sesuai. Role dibuat dengan perintah CREATE ROLE dan DESTROY ROLE, sedangkan GRANT dan REVOKE dipakai untuk memberi dan mencabut privilege dari role.
 
 RBAC merupakan alternatif yang layak bagi DAC dan MAC karena memastikan hanya pengguna berhak yang memperoleh akses. Role hierarchy merepresentasikan garis wewenang dan tanggung jawab organisasi secara alami. RBAC juga dapat memuat temporal constraint, misalnya waktu dan durasi aktivasi role atau aktivasi satu role yang dipicu aktivasi role lain. Karena kemampuan ini, RBAC sangat diharapkan untuk memenuhi kebutuhan keamanan aplikasi berbasis web, sedangkan DAC dan MAC kurang mampu memenuhinya.
 
 ## Otorisasi dalam SQL
+
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3140 Sistem Basis Data 2026/2027.*
 
 SQL menyediakan beberapa bentuk otorisasi. Untuk data, ada read, insert, update, dan delete. Untuk skema, ada index (membuat dan menghapus index), resources (membuat relasi baru), alteration (menambah atau menghapus atribut), dan drop (menghapus relasi).
 
@@ -160,6 +181,9 @@ revoke select on department from Amit, Satoshi restrict;
 
 ## Authorization-grant graph
 
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3140 Sistem Basis Data 2026/2027.*
+
 Ketika privilege dapat diteruskan, sistem perlu mencatat siapa memberi privilege kepada siapa. Buku merepresentasikan catatan ini sebagai authorization-grant graph. Node graph adalah pengguna, dan root-nya adalah DBA. Busur $U_i \rightarrow U_j$ berarti $U_i$ memberi privilege tersebut kepada $U_j$.
 
 ![Authorization-grant graph dengan DBA sebagai root dan pengguna U1 sampai U5](diagrams/authorization-grant-graph.svg)
@@ -178,11 +202,17 @@ Cascading revocation tidak selalu diinginkan. Misalnya, Satoshi memegang role de
 
 ## Access control untuk e-commerce dan web
 
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3140 Sistem Basis Data 2026/2027.*
+
 Lingkungan e-commerce membutuhkan kebijakan yang melampaui DBMS tradisional. Sumber daya yang dilindungi tidak hanya data, tetapi juga pengetahuan dan pengalaman, sehingga mekanisme access control harus cukup fleksibel untuk beragam object yang heterogen. Kebutuhan lain adalah content-based access control serta kebijakan berdasarkan karakteristik dan kualifikasi pengguna. Salah satu solusinya adalah credential, yaitu himpunan properti pengguna yang relevan bagi keamanan, misalnya usia atau jabatan dalam organisasi. Slide menyebut bahwa XML diyakini dapat berperan penting dalam access control untuk aplikasi e-commerce.
 
 Soal terkait: Latihan Database Security pada Peta Soal.
 
 ## Statistical database security
+
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3140 Sistem Basis Data 2026/2027.*
 
 Statistical database dipakai terutama untuk menghasilkan statistik tentang berbagai populasi. Basis data tersebut dapat memuat data rahasia tentang individu yang harus dilindungi. Populasi adalah himpunan tuple yang memenuhi kondisi seleksi tertentu, dan statistical query menerapkan fungsi statistik pada populasi tersebut. Pengguna boleh mengambil informasi statistik seperti rata-rata, jumlah, cacah, maksimum, minimum, dan simpangan baku, tetapi tidak boleh mengambil data individual, misalnya pendapatan orang tertentu.
 
@@ -193,6 +223,9 @@ Teknik statistical database security harus melarang pengambilan data individual.
 
 ## Flow control
 
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3140 Sistem Basis Data 2026/2027.*
+
 Flow control mengatur distribusi atau aliran informasi di antara object yang dapat diakses. Aliran dari object $X$ ke object $Y$ terjadi ketika program membaca nilai dari $X$ dan menulis nilai ke $Y$. Flow control memeriksa agar informasi dalam suatu object tidak mengalir, secara eksplisit maupun implisit, ke object yang kurang terlindungi. Flow policy menentukan jalur yang boleh dilalui informasi. Flow policy paling sederhana hanya memiliki dua class, confidential (C) dan nonconfidential (N), dan mengizinkan semua aliran kecuali dari C ke N.
 
 ### Covert channel
@@ -200,6 +233,9 @@ Flow control mengatur distribusi atau aliran informasi di antara object yang dap
 Covert channel memungkinkan transfer informasi yang melanggar kebijakan keamanan, yaitu informasi berpindah dari level klasifikasi tinggi ke level rendah melalui cara yang tidak semestinya. Covert channel terbagi menjadi dua kategori. Storage channel tidak memerlukan sinkronisasi waktu; informasi disampaikan dengan mengakses informasi sistem atau sesuatu yang seharusnya tidak dapat diakses pengguna. Timing channel menyampaikan informasi melalui waktu terjadinya kejadian atau proses. Sebagian pakar keamanan berpendapat bahwa salah satu cara menghindari covert channel adalah tidak memberi programmer akses ke data sensitif yang diproses program setelah program beroperasi.
 
 ## Encryption
+
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3140 Sistem Basis Data 2026/2027.*
 
 Data dapat dienkripsi ketika ketentuan otorisasi basis data tidak memberi perlindungan yang cukup. Teknik enkripsi yang baik memiliki tiga sifat: relatif mudah bagi pengguna berhak untuk mengenkripsi dan mendekripsi, keamanannya bergantung pada kerahasiaan parameter algoritme yang disebut encryption key dan bukan pada kerahasiaan algoritmenya, serta sangat sulit bagi penyusup untuk menentukan encryption key.
 
@@ -229,6 +265,9 @@ Digital signature dipakai untuk memverifikasi keaslian data. Pemilik private key
 > Public-key encryption tidak memakai kunci yang sama untuk enkripsi dan dekripsi. Kunci yang sama untuk kedua proses adalah ciri symmetric-key encryption seperti DES dan AES.
 
 ## Application security
+
+> [!info] Cakupan UAS
+> *Materi ini tidak masuk ke dalam UAS IF3140 Sistem Basis Data 2026/2027.*
 
 Banyak serangan terhadap basis data datang melalui aplikasi, bukan langsung ke DBMS. Bagian ini membahas enam isu application security dari slide.
 

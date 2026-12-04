@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "order": {
     "materials": [
       "guide",
@@ -7,6 +7,9 @@
       "multiversion-snapshot",
       "recovery-system",
       "database-security",
+      "database-architecture",
+      "data-integration",
+      "data-governance",
       "laboratory",
       "question-map",
       "gallery",
