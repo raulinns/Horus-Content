@@ -15,13 +15,14 @@ title: Panduan
 
 ## Ringkasan
 
-Catatan ini menyiapkan demonstrasi Failure Recovery Manager (FRM) pada mDBMS SQLike. FRM menjamin dua sifat ACID, yaitu atomicity dan durability, melalui write-ahead log, rollback, checkpoint, pemulihan historis, dan crash recovery. Karena FRM tidak pernah dipanggil langsung oleh pengguna, catatan ini dimulai dari gambaran besar lima komponen mDBMS dan kontrak antarkomponen, lalu membahas konsep FRM sesuai implementasi, dan diakhiri dengan skenario demonstrasi yang sudah dijalankan dan diverifikasi.
+Catatan ini menyiapkan demonstrasi Failure Recovery Manager (FRM) pada mDBMS SQLike. FRM menjamin dua sifat ACID, yaitu atomicity dan durability, melalui write-ahead log, rollback, checkpoint, pemulihan historis, dan crash recovery. Karena FRM tidak pernah dipanggil langsung oleh pengguna, catatan ini dimulai dari gambaran besar lima komponen dan alur satu perintah INSERT, lalu membahas konsep FRM sesuai implementasi, memetakan kode dan pengujiannya, dan diakhiri dengan skenario demonstrasi yang sudah dijalankan ulang serta bank soal yang disesuaikan dengan kode.
 
 ## Outline
 
-1. Arsitektur mDBMS: peran QP, QO, SM, CCM, dan FRM, alur satu perubahan data, kontrak `IFailureRecoveryManager` dan `IWalDurability`, serta urutan startup.
-2. Failure Recovery Manager: WAL dan LSN, catatan peristiwa transaksi, rollback dengan compensation record, checkpoint, pemulihan historis, dan crash recovery.
-3. Skenario Demonstrasi: persiapan, driver FRM, demonstrasi end-to-end melalui CLI Query Processor, uji ketahanan log, dan pemetaan acceptance criteria.
+1. Arsitektur mDBMS: peran QP, QO, SM, CCM, dan FRM, alur INSERT dari CLI sampai disk, kontrak `IFailureRecoveryManager` dan `IWalDurability`, urutan startup, dan batas implementasi.
+2. Failure Recovery Manager: steal dan no-force, WAL dan format berkasnya, peristiwa transaksi, rollback dengan COMPENSATION, checkpoint, pemulihan historis, dan crash recovery dibandingkan dengan ARIES.
+3. Peta Kode dan Pengujian: letak setiap tanggung jawab di kode, titik integrasi di komponen lain, dan inventaris 104 unit test, 11 uji integrasi, serta 10 skenario driver.
+4. Skenario Demonstrasi: rollback dan crash end-to-end dengan bukti berkas data di disk, checkpoint dan ketahanan log, driver FRM, cara menghadapi skenario dari asisten, dan pemetaan acceptance criteria.
 
 ## Knowledge graph
 
@@ -29,4 +30,4 @@ Catatan ini menyiapkan demonstrasi Failure Recovery Manager (FRM) pada mDBMS SQL
 
 ## Prioritas
 
-Kuasai lebih dahulu tiga gagasan yang menjadi dasar seluruh fitur: aturan WAL, perbedaan redo dan undo, dan alasan undo dijalankan sebelum redo pada implementasi ini. Setelah itu, latih skenario crash end-to-end sampai lancar, karena skenario itu membuktikan FR-01, FR-02, FR-07, dan FR-08 sekaligus.
+Kuasai lebih dahulu tiga gagasan yang menjadi dasar seluruh fitur: steal dan no-force sebagai alasan adanya undo dan redo, aturan WAL beserta `force` pada setiap append, dan alasan undo dijalankan sebelum redo pada implementasi ini. Setelah itu, latih babak crash end-to-end sampai lancar, karena babak itu membuktikan FR-01, FR-02, FR-07, dan FR-08 sekaligus di depan asisten. Terakhir, jawab dengan suara keras semua pertanyaan bertanda bocoran pada Peta Soal, lalu gunakan simulator di Laboratorium untuk berlatih membaca urutan COMPENSATION, ABORT, undo, dan redo.
