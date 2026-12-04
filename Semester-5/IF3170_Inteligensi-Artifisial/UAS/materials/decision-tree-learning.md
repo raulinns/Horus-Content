@@ -171,6 +171,9 @@ Mengubah pohon menjadi aturan memiliki tiga keuntungan menurut slide: setiap jal
 
 [Buka demo reduced-error pruning](reduced-error-pruning.js). Pangkas pohon Play Tennis yang overfit karena D15 dengan tiga validation set buatan penulis, lalu amati kapan pemangkasan diterima atau ditolak.
 
+> [!warning] Miskonsepsi umum
+> Rule post-pruning tidak memilih precondition berdasarkan posisi simpulnya di pohon. Setelah jalur menjadi rule, precondition yang berasal dari dekat root dan dari dekat leaf diperlakukan sama, dan yang dipakai sebagai ukuran adalah estimasi akurasi.
+
 ### Memilih pre-pruning atau post-pruning
 
 Kedua pendekatan dibedakan oleh waktu pemangkasan, sehingga keunggulannya juga berbeda. Pre-pruning menghasilkan pohon lebih cepat karena pertumbuhan dihentikan lebih awal, tetapi dapat menyebabkan underfitting bila pohon berhenti sebelum pola penting teridentifikasi. Post-pruning menumbuhkan pohon penuh terlebih dahulu, sehingga seluruh pola sempat ditangkap sebelum cabang yang tidak berguna dibuang.
@@ -201,6 +204,10 @@ Slide lain menyebut algoritma C4.5 untuk input non-kategorikal, yang membagi dat
 
 [Buka demo threshold](threshold-continuous.js). Ubah daftar nilai dan kelas untuk melihat kandidat threshold dan gainnya.
 
+### Banyak gain untuk memilih root
+
+Banyak information gain yang harus dihitung tidak sama dengan banyak attribute. Setiap attribute diskret menyumbang satu gain, sedangkan setiap attribute continuous menyumbang satu gain untuk setiap kandidat threshold. Karena itu, nilai setiap attribute continuous diurutkan sendiri-sendiri sebelum pergantian kelasnya dihitung, sebab urutannya belum tentu mengikuti nomor instance.
+
 ## Missing value
 
 Isu ketiga adalah missing attribute value, yaitu contoh yang nilai salah satu attribute-nya tidak tercatat. Slide memberikan tiga strategi untuk mengisinya:
@@ -220,6 +227,8 @@ Strategi kedua membutuhkan kelas contoh, sehingga tidak langsung dapat dipakai u
 > [!warning] Miskonsepsi umum
 > Nilai hilang tidak selalu berarti hal yang sama. Kadar gula darah dapat hilang justru karena nilainya sangat tinggi atau sangat rendah. Atribut IsPregnant yang kosong untuk pasien laki-laki bermakna "tidak" (tidak berlaku), sedangkan kosong untuk perempuan berusia 25 tahun bermakna "tidak diketahui". Menyamakan keduanya sebagai satu nilai `?` dapat menyesatkan.
 
+Entropy seluruh dataset perlu dibedakan dari entropy yang dipakai untuk gain attribute yang memiliki missing value. Bila yang hilang hanya nilai attribute, kelas contoh itu tetap diketahui, sehingga $H(S)$ memakai semua contoh. Sebaliknya, gain attribute tersebut pada cara C4.5 dihitung dari contoh yang nilainya diketahui, lalu dikalikan proporsinya.
+
 ## Gain ratio sebagai ukuran alternatif
 
 Isu keempat adalah kelemahan information gain pada attribute dengan banyak nilai. Attribute seperti Date (misalnya 2021_Jan_31) hampir selalu menghasilkan gain terbesar karena setiap tanggal memisahkan satu contoh secara sempurna. Namun, attribute tersebut sangat buruk untuk memprediksi data baru karena nilai tanggal baru belum pernah dilihat.
@@ -233,6 +242,9 @@ Attribute dengan banyak branch kecil memiliki SplitInfo besar, sehingga rasionya
 Ringkasnya, C4.5 adalah pengembangan ID3 yang memakai gain ratio untuk mengurangi bias dan overfitting, serta mampu menangani input continuous. Namun, hal ini tidak menjamin bebas dari overfitting.
 
 [Buka demo gain ratio dan biaya](ukuran-pemilihan-attribute.js). Tambahkan attribute Date dan ubah biaya untuk membandingkan gain, gain ratio, dan dua skor berbiaya.
+
+> [!warning] Miskonsepsi umum
+> Split information bukan teknik pruning. Split information mengoreksi bias gain terhadap attribute bernilai banyak, sedangkan overfitting terutama ditangani dengan pre-pruning atau post-pruning.
 
 ## Attribute dengan biaya berbeda
 

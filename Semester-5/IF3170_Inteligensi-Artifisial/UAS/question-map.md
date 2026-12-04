@@ -2160,6 +2160,359 @@ Hujan $R$ memiliki $P(r)=0{,}2$ dan memengaruhi sprinkler $S$: $P(s\mid r)=0{,}0
 
 ## Kuis
 
+### Kuis 2 2026/2027: Bagian I Decision Tree Learning dan kNN
+
+Soal berikut diketik ulang dari lembar Kuis 2 IF3170 semester I 2026/2027 (16 November 2026). Jawaban dihitung ulang penulis dan bukan kunci resmi.
+
+*Materi ini tidak masuk ke dalam UAS IF3170 Inteligensia Artifisial 2026/2027.* *Namun, ID3 tetap menjadi prasyarat untuk memahami isu Decision Tree Learning.*
+
+Dataset $D$ memiliki Atr1 (a1, a2, a3), Atr2 (b1, b2), Atr3 (c1, c2), dan kelas Y atau N. Bila banyaknya Y dan N sama, kelas mayoritas adalah N.
+
+| Baris | Atr1 | Atr2 | Atr3 | Kelas |
+| --- | --- | --- | --- | --- |
+| 1 | a1 | b1 | c1 | Y |
+| 2 | a2 | b2 | c2 | N |
+| 3 | a1 | b2 | c1 | Y |
+| 4 | a1 | b2 | c1 | Y |
+| 5 | a2 | b1 | c2 | Y |
+| 6 | a2 | b1 | c1 | Y |
+| 7 | a2 | b1 | c1 | N |
+
+#### Soal I.1: entropy, gain, dan pencabangan
+
+**(a)** Hitung entropy $D$.
+
+**(b)** Hitung gain Atr3.
+
+**(c)** Bila Atr1 menjadi root, tentukan isi setiap cabang satu level di bawahnya.
+
+**(d)** Pada subpohon Atr1 = a2 lalu Atr2 = b1 lalu Atr3, tentukan cabang di bawah Atr3.
+
+> [!example]- Jawaban
+> **(a)**
+>
+> $$
+> H(D)=-\tfrac57\log_2\tfrac57-\tfrac27\log_2\tfrac27\approx0{,}8631
+> $$
+>
+> **(b)**
+>
+> Cabang c1 berisi 4 Y dan 1 N, sedangkan cabang c2 berisi 1 Y dan 1 N.
+>
+> $$
+> Gain(D,Atr3)=0{,}8631-\tfrac57(0{,}7219)-\tfrac27(1)\approx0{,}0617
+> $$
+>
+> **(c)**
+>
+> | Cabang | Baris | Isi |
+> | --- | --- | --- |
+> | a1 | 1, 3, 4 | leaf Y |
+> | a2 | 2, 5, 6, 7 | dicari simpul dalam |
+> | a3 | tidak ada | leaf Y |
+>
+> Cabang a3 tetap harus digambar. Karena tidak memiliki contoh, leaf-nya berisi kelas mayoritas node induk, yaitu Y (5 dari 7).
+>
+> **(d)**
+>
+> Contoh yang sampai ke Atr3 adalah baris 5, 6, dan 7.
+>
+> Cabang c2 berisi baris 5, sehingga leaf Y.
+>
+> Cabang c1 berisi baris 6 (Y) dan 7 (N). Attribute sudah habis dan jumlah kelas seri, sehingga leaf N.
+
+#### Soal I.2: kNN
+
+**(a)** Apa hypothesis yang dihasilkan kNN?
+
+**(b)** Urutkan: (1) tentukan kelas mayoritas, (2) hitung distance ke semua data latih, (3) tentukan $k$ tetangga terdekat.
+
+**(c)** Benar atau salah: keunggulan kNN adalah mempertimbangkan semua feature tanpa melihat korelasinya dengan target.
+
+**(d)** Prediksi (a3, b1, c1) dengan 3-NN. Bila distance sama, baris yang lebih akhir didahulukan.
+
+> [!example]- Jawaban
+> **(a)**
+>
+> kNN tidak membentuk hypothesis; training data disimpan dan dipakai saat inferensi.
+>
+> **(b)**
+>
+> Urutannya (2), (3), (1).
+>
+> **(c)**
+>
+> Salah. Feature yang tidak berkorelasi dengan target ikut menentukan distance, sehingga hal itu merupakan kelemahan kNN.
+>
+> **(d)**
+>
+> Distance adalah banyaknya feature yang berbeda: nilai sama bernilai 0 dan nilai berbeda bernilai 1.
+>
+> | Baris | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+> | --- | --- | --- | --- | --- | --- | --- | --- |
+> | Distance | 1 | 3 | 2 | 2 | 2 | 1 | 1 |
+>
+> Tiga tetangga terdekat adalah baris 7 (N), 6 (Y), dan 1 (Y), sehingga prediksinya Y.
+
+### Kuis 2 2026/2027: Bagian II Isu Decision Tree Learning
+
+Soal berikut diketik ulang dari lembar Kuis 2 IF3170 semester I 2026/2027 (16 November 2026). Jawaban dihitung ulang penulis dan bukan kunci resmi.
+
+Attribute A dan B bernilai continuous, sedangkan C dan D bernilai diskret.
+
+| Instance | A | B | C | D | Kelas |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 18 | 110 | Tidak | Negatif | Y |
+| 2 | 20 | 115 | Tidak | Negatif | Y |
+| 3 | 22 | 120 | Ya | Positif | N |
+| 4 | 24 | 125 | Ya | ? | N |
+| 5 | 27 | 130 | Tidak | Positif | N |
+| 6 | 30 | 128 | Tidak | Negatif | Y |
+
+#### Soal II.1: entropy dengan missing value
+
+Tuliskan formula entropy $S$ bila missing value tidak diisi.
+
+> [!example]- Jawaban
+> Missing value berada pada attribute D, sedangkan kelas keenam instance diketahui. Menurut definisi, entropy $S$ memakai seluruh instance.
+>
+> $$
+> H(S)=-\tfrac36\log_2\tfrac36-\tfrac36\log_2\tfrac36=1
+> $$
+>
+> Entropy atas lima instance yang nilai D-nya diketahui dipakai di dalam perhitungan gain attribute D, bukan sebagai entropy seluruh dataset.
+>
+> $$
+> H(S_{known})=-\tfrac35\log_2\tfrac35-\tfrac25\log_2\tfrac25\approx0{,}971
+> $$
+>
+> Penilaian pada kuis ini menerima nilai atas lima instance. Karena itu, tuliskan kedua rumus beserta himpunan yang dipakai bila soal serupa muncul.
+
+#### Soal II.2: banyak information gain untuk root
+
+Berapa banyak information gain yang harus dihitung untuk memilih root? Sebutkan.
+
+> [!example]- Jawaban
+> Attribute continuous memerlukan satu gain untuk setiap kandidat threshold, yaitu titik tengah antara contoh bersebelahan yang kelasnya berbeda.
+>
+> | Attribute | Nilai terurut yang kelasnya berganti | Kandidat | Banyak gain |
+> | --- | --- | --- | --- |
+> | A | 20 ke 22, 27 ke 30 | 21; 28,5 | 2 |
+> | B | 115 ke 120, 125 ke 128, 128 ke 130 | 117,5; 126,5; 129 | 3 |
+> | C | diskret | - | 1 |
+> | D | diskret, dengan missing value | - | 1 |
+>
+> Jumlahnya 7 information gain.
+>
+> Attribute B harus diurutkan lebih dahulu, karena nilai 128 (instance 6) berada sebelum 130 (instance 5).
+
+#### Soal II.3: tiga strategi missing value
+
+Jelaskan tiga strategi mengisi nilai D pada instance 4 dan nilai yang diisikan.
+
+> [!example]- Jawaban
+> | Strategi | Perhitungan | Isian |
+> | --- | --- | --- |
+> | Nilai paling umum di antara contoh lain | Negatif 3, Positif 2 | Negatif |
+> | Nilai paling umum di antara contoh sekelas (N) | instance 3 dan 5 keduanya Positif | Positif |
+> | Probabilitas setiap nilai (C4.5) | Negatif 3/5, Positif 2/5 | disebar dengan bobot 0,6 dan 0,4 |
+>
+> Strategi ketiga tidak membuat nilai baru, karena instance dipecah ke dua nilai yang sudah ada.
+
+#### Soal II.4: benar atau salah
+
+**(a)** Pohon yang lebih besar selalu menghasilkan akurasi testing lebih tinggi.
+
+**(b)** Entropy bernilai nol bila semua instance pada node berkelas sama.
+
+**(c)** Rule post-pruning menghapus precondition dengan mempertimbangkan posisi simpulnya di pohon.
+
+**(d)** Untuk mengurangi overfitting perlu pruning dan perhitungan split information.
+
+> [!example]- Jawaban
+> **(a)**
+>
+> Salah. Pohon yang terlalu besar cenderung overfit.
+>
+> **(b)**
+>
+> Benar.
+>
+> **(c)**
+>
+> Salah. Setelah menjadi rule, pengujian dekat root dan dekat leaf tidak dibedakan.
+>
+> **(d)**
+>
+> Salah. Split information dipakai pada gain ratio untuk mengoreksi bias terhadap attribute bernilai banyak, bukan syarat untuk mengurangi overfitting.
+
+### Kuis 2 2026/2027: Bagian III Linear Regression dan Logistic Regression
+
+Soal berikut diketik ulang dari lembar Kuis 2 IF3170 semester I 2026/2027 (16 November 2026). Jawaban dihitung ulang penulis dan bukan kunci resmi.
+
+#### Soal III.1: closed form dan perbandingan SSE
+
+Data $x=1,2,3,4,5$ dan $y=2,4,5,4,5$, dengan keterangan soal $cov(x,y)=6$.
+
+**(a)** Hitung $\beta_1$ dan $\beta_0$.
+
+**(b)** Prediksi $y$ pada $x=6$.
+
+**(c)** Model A memiliki SSE 3 pada 5 data. Model B memiliki SSE 35 pada 50 data lain dengan target sejenis. Apakah model B lebih buruk?
+
+> [!example]- Jawaban
+> **(a)**
+>
+> Angka 6 pada soal adalah jumlah hasil kali simpangan, belum dibagi $n$. Pembaginya harus memakai konvensi yang sama.
+>
+> $$
+> \sum(x_i-\bar x)(y_i-\bar y)=6,\qquad \sum(x_i-\bar x)^2=10
+> $$
+>
+> $$
+> \beta_1=\frac{6}{10}=0{,}6,\qquad \beta_0=\bar y-\beta_1\bar x=4-0{,}6(3)=2{,}2
+> $$
+>
+> Bila dibagi $n$, covariance bernilai 1,2 dan variance bernilai 2, sehingga hasilnya tetap 0,6. Membagi 6 langsung dengan variance 2 menghasilkan 3, yang keliru.
+>
+> **(b)**
+>
+> $$
+> \hat y=2{,}2+0{,}6(6)=5{,}8
+> $$
+>
+> **(c)**
+>
+> SSE tumbuh bersama banyak data, sehingga yang dibandingkan adalah MSE.
+>
+> $$
+> MSE_A=\tfrac35=0{,}6,\qquad MSE_B=\tfrac{35}{50}=0{,}7
+> $$
+>
+> Selisihnya jauh lebih kecil daripada selisih SSE. Karena datasetnya berbeda, ukuran relatif seperti $R^2$ juga diperlukan sebelum menyimpulkan.
+>
+> Angka SSE 3 pada soal bersifat pengandaian; SSE data bagian (a) adalah 2,4.
+
+#### Soal III.2: pernyataan tentang linear regression
+
+Tentukan benar atau salah beserta alasannya.
+
+**(a)** Garis best-fit selalu melewati $(\bar x,\bar y)$.
+
+**(b)** Prediksi $x=6$ sama andalnya dengan prediksi $x=3$.
+
+**(c)** Model linear regression yang baik memiliki accuracy tinggi pada data uji.
+
+**(d)** MSE memberi penalti lebih berat pada outlier daripada MAE.
+
+**(e)** Pada data kuadratik, linear regression sederhana memiliki bias tinggi yang tidak hilang dengan menambah data.
+
+> [!example]- Jawaban
+> **(a)**
+>
+> Benar untuk least squares dengan intercept, karena $\beta_0=\bar y-\beta_1\bar x$.
+>
+> **(b)**
+>
+> Salah. Nilai 6 berada di luar rentang data latih, sehingga prediksinya berupa ekstrapolasi.
+>
+> **(c)**
+>
+> Salah. Accuracy adalah metrik klasifikasi; regression dinilai dengan MAE, MSE, atau $R^2$.
+>
+> **(d)**
+>
+> Benar, karena galat dikuadratkan.
+>
+> **(e)**
+>
+> Benar. Bias berasal dari bentuk model yang tidak sesuai.
+
+#### Soal III.3: fungsi sigmoid
+
+Diketahui $z=-4+1{,}5x_1+0{,}8x_2$.
+
+**(a)** Hitung $p$ dan kelas untuk $(2,1)$ dengan ambang 0,5.
+
+**(b)** Mengapa klasifikasi memerlukan sigmoid, bukan fungsi linear saja?
+
+**(c)** Apa akibatnya bila logistic regression dipakai untuk regression?
+
+> [!example]- Jawaban
+> **(a)**
+>
+> $$
+> z=-4+1{,}5(2)+0{,}8(1)=-0{,}2
+> $$
+>
+> $$
+> p=\frac{1}{1+e^{0{,}2}}\approx0{,}450
+> $$
+>
+> Karena $p<0{,}5$, data diprediksi negatif.
+>
+> **(b)**
+>
+> Keluaran fungsi linear tidak terbatas, sehingga tidak dapat dibaca sebagai probabilitas dan nilai ekstrem sangat memengaruhi garis.
+>
+> Sigmoid memetakan nilai ke rentang 0 sampai 1. Batas keputusannya tetap linear.
+>
+> **(c)**
+>
+> Keluarannya terkurung di antara 0 dan 1, sehingga target di luar rentang itu tidak dapat diprediksi.
+>
+> Kurvanya juga jenuh di kedua ujung dan training-nya memaksimalkan likelihood kelas biner.
+
+#### Soal III.4: stochastic gradient ascent
+
+Model $p=\sigma(w_0+w_1x)$ dengan S1 $(x=1,y=0)$, S2 $(x=2,y=1)$, S3 $(x=3,y=1)$. Mulai dari bobot nol, $\eta=0{,}5$, urutan S1 lalu S3. Hitung bobot setiap iterasi dan akurasi training dengan bobot akhir.
+
+> [!example]- Jawaban
+> Rumus:
+>
+> $$
+> w_j\leftarrow w_j+\eta\,(y-p)\,x_j,\qquad x_0=1
+> $$
+>
+> **Iterasi S1**
+>
+> $$
+> z=0,\qquad p=0{,}5
+> $$
+>
+> $$
+> w_0=0+0{,}5(0-0{,}5)(1)=-0{,}25,\qquad w_1=-0{,}25
+> $$
+>
+> **Iterasi S3**
+>
+> $$
+> z=-0{,}25-0{,}25(3)=-1,\qquad p=\sigma(-1)\approx0{,}2689
+> $$
+>
+> Nilai 0,7311 adalah $\sigma(+1)$, sehingga tanda $z$ harus diperiksa.
+>
+> $$
+> w_0=-0{,}25+0{,}5(1-0{,}2689)(1)\approx0{,}1155
+> $$
+>
+> $$
+> w_1=-0{,}25+0{,}5(1-0{,}2689)(3)\approx0{,}8466
+> $$
+>
+> **Akurasi**
+>
+> | Sampel | $z$ | $p$ | Prediksi | Target |
+> | --- | --- | --- | --- | --- |
+> | S1 | 0,962 | 0,724 | 1 | 0 |
+> | S2 | 1,809 | 0,859 | 1 | 1 |
+> | S3 | 2,655 | 0,934 | 1 | 1 |
+>
+> $$
+> Akurasi=\tfrac23\approx0{,}67
+> $$
+
+
 ### Kuis 2 2025/2026: Bagian I kNN dan Linear Regression
 
 Soal-soal Kuis 2 IF3170 semester I 2025/2026 (17 November 2025) berikut ditulis ulang dari foto lembar soal. Kuncinya dihitung ulang penulis dan bukan kunci resmi.

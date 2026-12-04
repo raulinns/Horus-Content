@@ -51,6 +51,9 @@ Untuk simple linear regression dengan $J=MSE$, gradien terhadap kedua parameter 
 
 [Buka demo linear regression](linear-regression.js). Bandingkan solusi analitik dengan gradient descent pada titik data buatan, dan baca MAE, MSE, dan $R^2$-nya.
 
+> [!warning] Miskonsepsi umum
+> Angka yang disebut covariance pada soal belum tentu sudah dibagi $n$. Jumlah hasil kali simpangan harus dipasangkan dengan jumlah kuadrat simpangan, sedangkan covariance yang sudah dibagi $n$ dipasangkan dengan variance yang dibagi $n$. Mencampur keduanya membuat slope salah sebesar faktor $n$.
+
 ## Mengevaluasi regression
 
 Model diuji pada data uji dengan tiga ukuran. Mean Absolute Error (MAE) adalah rata-rata selisih mutlak. Mean Squared Error (MSE) adalah rata-rata selisih kuadrat. Koefisien determinasi $R^2$ membandingkan galat model dengan galat prediksi rata-rata.
@@ -62,6 +65,10 @@ $$
 MAE dan MSE yang lebih kecil menandakan prediksi lebih dekat ke nilai sebenarnya, sedangkan $R^2$ yang lebih dekat ke 1 menandakan model menjelaskan lebih banyak variasi data.
 
 Metrik evaluasi perlu dibedakan dari metode estimasi. SSE, MAE, MSE, dan $R^2$ adalah angka untuk mengukur hasil regression. Sebaliknya, least squares adalah metode untuk mencari parameter dengan meminimalkan SSE, sehingga least squares bukan metrik.
+
+SSE membesar bersama banyak data, sehingga dua model pada jumlah data berbeda dibandingkan dengan MSE atau RMSE, dan $R^2$ membantu bila sebaran targetnya berbeda. Accuracy tidak dipakai untuk regression, karena accuracy menghitung porsi label yang tepat.
+
+Keandalan prediksi juga bergantung pada letak $x$. Prediksi di dalam rentang data latih disebut interpolasi, sedangkan prediksi di luar rentang itu disebut ekstrapolasi dan lebih tidak pasti. Selain itu, bila hubungan sebenarnya melengkung, garis lurus memiliki bias tinggi yang tidak hilang hanya dengan menambah data latih.
 
 ## Dari regression ke klasifikasi
 
@@ -103,6 +110,8 @@ Logistic regression adalah linear model, melakukan binary classification, dan me
 
 Model yang disimpan setelah training adalah vektor bobot $b$ dari discriminant function $b^{T}x$. Probabilitas $p$ dan label bukan bagian model, karena keduanya dihitung ulang untuk setiap input.
 
+Sigmoid diperlukan karena keluaran fungsi linear tidak terbatas, sedangkan klasifikasi biner memerlukan probabilitas antara 0 dan 1. Karena alasan yang sama, logistic regression tidak cocok untuk regression: keluarannya tidak dapat melampaui rentang tersebut dan kurvanya jenuh di kedua ujung.
+
 ## Training dengan Stochastic Gradient Ascent
 
 Koefisien dipelajari dengan maximum likelihood estimator, yaitu memilih $b$ yang memaksimalkan peluang gabungan seluruh contoh training. Menurut Elkan (2014) pada slide, tujuannya memaksimalkan conditional log likelihood (LCL):
@@ -126,5 +135,8 @@ Algoritmanya sebagai berikut. Pertama, inisialisasi $b$. Kedua, ulangi untuk $t=
 > Data $D=\{\langle[52,41],0\rangle,\langle[62,58],1\rangle\}$, $T=1$, $\eta=0{,}1$, dan $b=[0,0,0]$. Contoh $\langle[62,58],1\rangle$ memberi $p=0{,}5$, sehingga $b_0=0{,}05$, $b_1=3{,}1$, $b_2=2{,}9$. Contoh $\langle[52,41],0\rangle$ memberi $p\approx 1$, sehingga $b_0=-0{,}05$, $b_1=-2{,}1$, $b_2=-1{,}2$. Dengan model ini kedua contoh diprediksi kelas 0 ($p_1\approx 1{,}53\times10^{-69}$ dan $p_2\approx 1{,}61\times10^{-87}$), sehingga akurasi training $1/2=50\%$.
 
 Contoh tersebut menunjukkan dua hal. Pertama, akurasi training dihitung dengan memprediksi ulang seluruh contoh training memakai model akhir. Kedua, satu epoch dengan learning rate besar relatif terhadap skala feature dapat membuat koefisien melompat jauh dan menghasilkan model yang buruk.
+
+> [!warning] Miskonsepsi umum
+> Tanda $z$ menentukan sisi sigmoid. Untuk $z=-1$, nilainya $\sigma(-1)\approx0{,}269$, bukan 0,731; angka 0,731 adalah $\sigma(+1)$. Nilai $p$ harus di bawah 0,5 tepat ketika $z$ negatif.
 
 [Buka demo logistic regression](logistic-regression-sga.js). Pilih contoh slide dengan urutan terbalik untuk mereproduksi dua langkah di atas, lalu naikkan learning rate untuk melihat koefisien melompat.
