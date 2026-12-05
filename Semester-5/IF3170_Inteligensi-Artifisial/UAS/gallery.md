@@ -199,3 +199,9 @@ Rekonstruksi berdasarkan 10c-Issues-in-Decision-Tree.pdf, halaman 22; bukan gamb
 ![Klasifikasi linear dan logistic](diagrams/klasifikasi-linear.svg)
 
 Ilustrasi buatan penulis dengan data skematis; bukan gambar slide.
+
+## Hyperplane dan jarak titik
+
+![Hyperplane dan jarak titik](diagrams/svm-geometri.svg)
+
+Ilustrasi buatan penulis berdasarkan notasi 12-Support-Vector-Machine.pdf, halaman 8; bukan gambar slide.
