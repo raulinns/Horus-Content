@@ -2,31 +2,48 @@
 title: Pengukuran Kinerja Model
 ---
 
+## Alur belajar dan istilah
+
+Halaman ini menjawab dua pertanyaan, yaitu bagaimana data dibagi agar penilaian jujur dan angka apa yang dihitung untuk menilai model. Setelah itu dibahas cara membandingkan dua model secara statistik.
+
+| Istilah | Arti |
+| --- | --- |
+| Model | fungsi hasil belajar yang menghasilkan tebakan |
+| Parameter | angka yang dipelajari model dari data, misalnya bobot |
+| Hyperparameter | setelan yang dipilih sebelum belajar, misalnya $k$ pada kNN |
+| Konfigurasi | satu pilihan lengkap algoritma dan hyperparameter |
+| Training data | data untuk mempelajari parameter |
+| Validation data | data untuk memilih konfigurasi |
+| Test data | data untuk menilai model akhir |
+| Generalisasi | kemampuan model pada data yang belum pernah dilihat |
+
 ## Evaluasi dalam CRISP-DM
 
-Setelah model dilatih, kinerjanya harus diukur sebelum model dipakai. Pengukuran ini termasuk tahap modeling dan evaluation pada CRISP-DM, dan terdiri atas dua keputusan, yaitu skema validasi (bagaimana data dibagi) dan metrik evaluasi (apa yang dihitung).
+CRISP-DM adalah urutan kerja baku proyek data, dari memahami bisnis sampai deployment. Pengukuran kinerja termasuk tahap modeling dan evaluation. Model dinilai pada data yang tidak dipakai untuk belajar, karena model dapat menghafal training data (overfitting) sehingga skor pada data itu tidak mencerminkan generalisasi.
 
 ## Skema validasi
 
-Ada tiga skema validasi utama, yaitu hold-out validation, k-fold cross validation, dan bootstrapping validation.
+Ada tiga skema utama, yaitu hold-out validation, k-fold cross validation, dan bootstrapping validation.
 
 ### Hold-out validation
 
-Hold-out validation berjalan dalam tiga langkah.
+1. Bagi dataset secara acak menjadi training, validation, dan test data.
+2. Untuk setiap konfigurasi, latih model pada training data, lalu hitung kinerjanya pada validation data.
+3. Pilih konfigurasi terbaik, latih ulang pada training data saja atau gabungan training dan validation, lalu hitung kinerjanya satu kali pada test data.
 
-1. Bagi dataset secara acak menjadi training data, validation data, dan test data.
-2. Untuk setiap konfigurasi parameter, latih model, lalu hitung kinerjanya pada validation data.
-3. Pilih konfigurasi terbaik, latih ulang pada training data saja atau training dan validation data, lalu hitung kinerjanya satu kali pada test data.
-
-Contoh slide membagi dataset iris berukuran 150 baris dengan rasio 60:20:20, sehingga diperoleh 90 baris training, 30 baris validation, dan 30 baris test.
+Contoh slide membagi dataset iris 150 baris dengan rasio 60:20:20, sehingga diperoleh 90 baris training, 30 validation, dan 30 test.
 
 ### k-fold cross validation
 
-k-fold cross validation juga memisahkan test data lebih dahulu. Sisa data dibagi menjadi $k$ partisi; pada setiap putaran, satu partisi menjadi validation data dan $k-1$ partisi lainnya menjadi training data. Konfigurasi dengan rata-rata kinerja terbaik kemudian dilatih pada seluruh training data dan diukur pada test data. Skema ini memakai setiap baris sebagai validation tepat satu kali, sehingga estimasinya lebih stabil daripada satu kali hold-out.
+Test data disisihkan lebih dahulu. Sisanya dibagi menjadi $k$ partisi berukuran hampir sama. Pada setiap putaran, satu partisi menjadi validation data dan $k-1$ partisi lainnya menjadi training data. Skor sebuah konfigurasi adalah rata-rata dari $k$ putaran. Setiap baris menjadi validation tepat satu kali, sehingga estimasinya lebih stabil daripada satu kali hold-out, dengan biaya melatih $k$ kali.
+
+> [!example] Contoh
+> Buatan penulis.
+> Dari 150 baris, 30 disisihkan sebagai test. Pada 5-fold, 120 baris sisanya dibagi menjadi lima partisi berisi 24 baris, sehingga setiap putaran melatih pada 96 baris. Menguji 3 konfigurasi berarti melatih $3\times5=15$ model.
 
 ### Bootstrapping validation
 
-Bootstrapping mengambil sampel dengan pengembalian berukuran sama dengan dataset. Baris yang tidak terambil menjadi test data. Sampel bootstrap lebih banyak tumpang tindih daripada sampel cross validation, dan skema ini paling cocok untuk dataset yang sangat kecil.
+Bootstrapping mengambil sampel dengan pengembalian, artinya baris yang sudah terambil dikembalikan sehingga dapat terambil lagi. Ukuran sampel sama dengan ukuran dataset. Baris yang tidak pernah terambil menjadi test data. Untuk dataset besar, bagian yang tidak terambil sekitar 37 persen. Skema ini cocok untuk dataset yang sangat kecil, dengan sampel yang lebih banyak tumpang tindih daripada cross validation.
 
 ![Perbandingan pembagian data pada hold-out, k-fold cross validation, dan bootstrapping](diagrams/skema-validasi.svg)
 
@@ -35,28 +52,62 @@ Bootstrapping mengambil sampel dengan pengembalian berukuran sama dengan dataset
 
 ## Metrik klasifikasi
 
-Pada klasifikasi biner, kelas positif adalah kelas yang ingin dideteksi. Confusion matrix mencatat empat kemungkinan: true positive (TP), false positive (FP), false negative (FN), dan true negative (TN). Dari keempatnya diperoleh metrik berikut.
+Pada klasifikasi biner, kelas positif adalah kelas yang ingin dideteksi, misalnya sakit atau churn (pelanggan berhenti). Setiap prediksi jatuh ke salah satu dari empat kemungkinan, yang dihimpun dalam confusion matrix.
+
+| | Prediksi positif | Prediksi negatif |
+| --- | --- | --- |
+| Sebenarnya positif | true positive (TP) | false negative (FN) |
+| Sebenarnya negatif | false positive (FP) | true negative (TN) |
+
+Kata kedua pada nama sel menunjukkan prediksi, dan kata pertama menunjukkan apakah prediksi itu benar. Tata letak baris dan kolom dapat berbeda antarsoal, sehingga label sumbu perlu dibaca lebih dahulu.
 
 $$
-\text{Akurasi}=\frac{TP+TN}{TP+TN+FP+FN},\qquad \text{Precision}=\frac{TP}{TP+FP}
+\text{Akurasi}=\frac{TP+TN}{TP+TN+FP+FN}
 $$
 
 $$
-\text{Recall}=TPR=\frac{TP}{TP+FN},\qquad F_1=\frac{2\cdot\text{Precision}\cdot\text{Recall}}{\text{Precision}+\text{Recall}}
+\text{Precision}=\frac{TP}{TP+FP}
+$$
+
+$$
+\text{Recall}=\frac{TP}{TP+FN}
+$$
+
+$$
+\text{Specificity}=\frac{TN}{TN+FP}
+$$
+
+$$
+F_1=\frac{2\cdot\text{Precision}\cdot\text{Recall}}{\text{Precision}+\text{Recall}}
 $$
 
 | Metrik | Pertanyaan yang dijawab |
 | --- | --- |
 | Akurasi | Berapa bagian semua prediksi yang benar? |
 | Precision | Dari yang diprediksi positif, berapa yang benar positif? |
-| Recall (sensitivity, true positive rate) | Dari yang benar positif, berapa yang terdeteksi model? |
-| F1-score | Harmonic mean precision dan recall, sehingga keduanya seimbang |
+| Recall (sensitivity, true positive rate) | Dari yang benar positif, berapa yang terdeteksi? |
+| Specificity | Dari yang benar negatif, berapa yang dikenali negatif? |
+| F1-score | Seberapa tinggi precision dan recall sekaligus? |
 
-Precision dan recall biasanya saling tarik. Model yang hanya menandai positif pada kasus paling yakin akan memiliki precision tinggi, tetapi banyak positif terlewat sehingga recall rendah.
+F1-score adalah harmonic mean, yaitu jenis rata-rata yang ditarik kuat ke nilai terkecil. Karena itu F1 hanya tinggi bila precision dan recall sama-sama tinggi.
+
+> [!example] Contoh
+> Buatan penulis.
+> Dengan $TP=30$, $FN=10$, $FP=20$, dan $TN=40$, diperoleh akurasi $70/100=0{,}7$, precision $30/50=0{,}6$, recall $30/40=0{,}75$, specificity $40/60=0{,}67$, dan $F_1=2(0{,}6)(0{,}75)/1{,}35=0{,}67$.
+
+Precision dan recall biasanya saling tarik. Model yang hanya menandai positif pada kasus paling yakin memiliki precision tinggi, tetapi banyak positif terlewat sehingga recall rendah.
 
 ## ROC dan AUC
 
-Model probabilistik menghasilkan peluang, lalu sebuah threshold mengubah peluang itu menjadi label. Kurva Receiver Operating Characteristic (ROC) memplot true positive rate terhadap false positive rate, $FPR=FP/(FP+TN)$, untuk berbagai threshold. Sisi kiri kurva berasal dari threshold tinggi: recall lebih rendah dan FP lebih sedikit. Sisi kanan berasal dari threshold rendah yang lebih longgar.
+### Threshold
+
+Banyak model tidak langsung memberi label, melainkan skor atau peluang. Threshold adalah ambang yang mengubah skor menjadi label: prediksi positif bila skor tidak kurang dari ambang. Setiap threshold menghasilkan confusion matrix yang berbeda. Kurva Receiver Operating Characteristic (ROC) merangkum semuanya dengan memplot true positive rate (TPR, sama dengan recall) terhadap false positive rate (FPR).
+
+$$
+TPR=\frac{TP}{TP+FN},\qquad FPR=\frac{FP}{FP+TN}
+$$
+
+Titik ideal berada di kiri atas, yaitu $FPR=0$ dan $TPR=1$. Sisi kiri kurva berasal dari threshold tinggi, sedangkan sisi kanan berasal dari threshold rendah yang lebih longgar.
 
 > [!example] Contoh
 > Dari slide.
@@ -64,65 +115,142 @@ Model probabilistik menghasilkan peluang, lalu sebuah threshold mengubah peluang
 
 ![Confusion matrix pada threshold 0,5 dan tiga titik pada kurva ROC](diagrams/confusion-roc.svg)
 
-Area Under Curve (AUC) adalah luas di bawah kurva ROC. Nilai 1,0 berarti sempurna, yaitu TPR selalu 1 dengan FPR 0, sedangkan nilai 0,5 setara dengan tebakan acak. Kelebihan AUC adalah menilai model pada semua threshold sekaligus; kekurangannya, AUC lebih sulit ditafsirkan daripada akurasi. Secara setara, AUC adalah peluang model memberi skor lebih tinggi pada contoh positif acak daripada contoh negatif acak.
+### Menggambar kurva dan menghitung AUC
+
+Area Under Curve (AUC) adalah luas di bawah kurva ROC. Langkah hitung tangannya sebagai berikut.
+
+1. Urutkan data menurut skor dari terbesar.
+2. Mulai dari titik $(0,0)$.
+3. Turunkan threshold melewati setiap skor unik, lalu hitung pasangan $(FPR,TPR)$.
+4. Hubungkan titik sampai $(1,1)$.
+5. Jumlahkan luas trapesium di antara titik yang berurutan.
+
+$$
+AUC=\sum_k(FPR_k-FPR_{k-1})\,\frac{TPR_k+TPR_{k-1}}{2}
+$$
+
+> [!example] Contoh
+> Buatan penulis.
+> Empat data berpasangan (kelas, skor) adalah $(1;\,0{,}9)$, $(0;\,0{,}7)$, $(1;\,0{,}6)$, dan $(0;\,0{,}2)$. Titik $(FPR,TPR)$ berturut-turut $(0,0)$, $(0;\,0{,}5)$, $(0{,}5;\,0{,}5)$, $(0{,}5;\,1)$, dan $(1,1)$. Segmen tegak tidak berluas, sehingga $AUC=0{,}5\cdot0{,}5+0{,}5\cdot1=0{,}75$.
+
+Nilai AUC 1,0 berarti sempurna, sedangkan 0,5 setara dengan tebakan acak. AUC juga sama dengan peluang contoh positif acak diberi skor lebih tinggi daripada contoh negatif acak. Pada contoh di atas, tiga dari empat pasangan positif dan negatif terurut benar, sehingga hasilnya sama, yaitu 0,75. Kelebihan AUC adalah menilai semua threshold sekaligus, sedangkan kekurangannya lebih sulit ditafsirkan daripada akurasi.
 
 [Buka demo pengukuran kinerja](evaluasi-klasifikasi.js). Hitung confusion matrix, titik ROC, AUC, dan uji McNemar.
 
+### Memilih threshold menurut biaya
+
+Bila dua jenis kesalahan tidak sama mahal, threshold 0,5 belum tentu terbaik. Misalkan peluang positif sebuah data adalah $p$, biaya false positive $C_{FP}$, dan biaya false negative $C_{FN}$. Menebak positif berisiko biaya harapan $(1-p)\,C_{FP}$, sedangkan menebak negatif berisiko $p\,C_{FN}$. Menebak positif lebih murah bila peluang memenuhi syarat berikut. Penurunan ini berasal dari penulis.
+
+$$
+p>\frac{C_{FP}}{C_{FP}+C_{FN}}
+$$
+
+> [!example] Contoh
+> Buatan penulis.
+> Bila false negative tiga kali lebih mahal daripada false positive, threshold-nya $1/(1+3)=0{,}25$. Model menjadi lebih mudah menebak positif.
+
 ## Metrik regresi
 
-Untuk regresi, galat diukur dari selisih target $y_i$ dan prediksi $\hat y_i$.
+Pada regresi target berupa angka, sehingga yang diukur adalah selisih target $y_i$ dan tebakan $\hat y_i$ atas $n$ data. Nilai $\bar y$ adalah rata-rata target.
 
 $$
-\begin{gathered}
-MAE=\frac1n\sum_i|y_i-\hat y_i| \\[6pt]
-MSE=\frac1n\sum_i(y_i-\hat y_i)^2 \\[6pt]
-RMSE=\sqrt{MSE}
-\end{gathered}
+MAE=\frac1n\sum_i|y_i-\hat y_i|
 $$
 
 $$
-MAPE=\frac{100\%}{n}\sum_i\left|\frac{y_i-\hat y_i}{y_i}\right|,\qquad R^2=1-\frac{\sum_i(y_i-\hat y_i)^2}{\sum_i(y_i-\bar y)^2}
+MSE=\frac1n\sum_i(y_i-\hat y_i)^2,\qquad RMSE=\sqrt{MSE}
 $$
 
-Contoh slide dengan enam data menghasilkan MAE 0,22, MAPE 24,17%, dan MSE 0,11, sehingga RMSE sekitar 0,33. MSE menghukum galat besar lebih berat karena galat dikuadratkan. Slide juga menyebut metrik untuk clustering (silhouette score, Davies-Bouldin index, inertia) dan untuk time series forecasting (MAPE, MSLE).
+$$
+MAPE=\frac{100\%}{n}\sum_i\left|\frac{y_i-\hat y_i}{y_i}\right|
+$$
+
+$$
+R^2=1-\frac{\sum_i(y_i-\hat y_i)^2}{\sum_i(y_i-\bar y)^2}
+$$
+
+| Metrik | Sifat |
+| --- | --- |
+| MAE | satuan sama dengan target, mudah dibaca |
+| MSE dan RMSE | galat besar dihukum lebih berat |
+| MAPE | galat relatif dalam persen, tidak terdefinisi bila $y_i=0$ |
+| $R^2$ | dibandingkan dengan penebak rata-rata; 1 sempurna |
+
+> [!example] Contoh
+> Buatan penulis.
+> Untuk target $(2,4,6)$ dan tebakan $(3,4,4)$, selisihnya $-1,0,2$. Diperoleh MAE $=1$, MSE $=5/3=1{,}67$, RMSE $=1{,}29$, MAPE $=(50\%+0\%+33{,}3\%)/3=27{,}8\%$, dan $R^2=1-5/8=0{,}375$.
+
+Contoh slide dengan enam data menghasilkan MAE 0,22, MAPE 24,17%, dan MSE 0,11, sehingga RMSE sekitar 0,33. Slide juga menyebut metrik clustering, yaitu silhouette score, Davies-Bouldin index, dan inertia, yang menilai kerapatan dan keterpisahan kelompok, serta metrik peramalan deret waktu, yaitu MAPE dan MSLE (rata-rata kuadrat selisih logaritma).
 
 ## Data tidak seimbang
 
-Akurasi dapat menipu ketika proporsi kelas tidak seimbang. Contoh slide memakai prediksi churn dengan rasio positif dan negatif 1:9. Classifier A dan B sama-sama berakurasi 80% pada sampel seimbang 500:500. Namun, A mengenali semua positif dan hanya 30% negatif, sedangkan B mengenali semua negatif dan hanya 30% positif.
+Data disebut tidak seimbang bila satu kelas jauh lebih banyak daripada yang lain. Pada keadaan itu akurasi dapat menipu. Contoh slide memakai prediksi churn dengan rasio positif dan negatif 1:9 pada populasi asli. Dua classifier diuji pada sampel yang dibuat seimbang, yaitu 500 positif dan 500 negatif.
+
+| Classifier | TP | FN | FP | TN | Akurasi sampel seimbang |
+| --- | --- | --- | --- | --- | --- |
+| A | 500 | 0 | 200 | 300 | 80% |
+| B | 300 | 200 | 0 | 500 | 80% |
+
+Classifier A tidak pernah melewatkan pelanggan yang churn, tetapi sering salah menuduh. Classifier B tidak pernah salah menuduh, tetapi banyak melewatkan churn. Recall A adalah 100% dan specificity-nya 60%, sedangkan B sebaliknya.
+
+Pada populasi representatif, bobot kedua kelas berubah. Akurasi dapat dihitung ulang dari recall dan specificity.
+
+$$
+\text{Akurasi}=\frac{R\cdot P+S\cdot N}{P+N}
+$$
+
+Pada rumus ini $R$ adalah recall, $S$ specificity, $P$ banyak data positif, dan $N$ banyak data negatif.
 
 > [!example] Contoh
-> Dari slide, dengan perhitungan penulis.
-> Pada populasi representatif berisi 100 positif dan 900 negatif, A benar pada $100+0{,}3\times900=370$ data, sehingga akurasinya 37%. B benar pada $0{,}3\times100+900=930$ data, sehingga akurasinya 93%.
+> Data dari slide, perhitungan dari penulis.
+> Pada 100 positif dan 900 negatif, A benar pada $100+0{,}6\cdot900=640$ data (64%), sedangkan B benar pada $0{,}6\cdot100+900=960$ data (96%).
 
-Akurasi yang sama pada sampel seimbang ternyata menyembunyikan jenis kesalahan yang sangat berbeda. Oleh karena itu, metrik dipilih sesuai distribusi data nyata dan biaya setiap jenis kesalahan.
+> [!warning] Miskonsepsi umum
+> Teks slide menulis bahwa A hanya mengenali 30% negatif dan akurasinya menjadi 37%, sedangkan B 93%. Angka 30% tersebut adalah 300 data dibagi seluruh 1.000 data, bukan dibagi 500 data negatif. Tabel pada slide yang sama menunjukkan 300 dari 500 negatif, yaitu 60%. Bila soal secara eksplisit menyatakan specificity 30%, barulah hasilnya 37% dan 93%.
+
+Akurasi yang sama pada sampel seimbang ternyata menyembunyikan jenis kesalahan yang sangat berbeda. Karena itu metrik dipilih sesuai distribusi data nyata dan biaya setiap jenis kesalahan.
 
 ## Uji statistik McNemar
 
-Uji statistik memeriksa apakah hasil dua classifier berbeda secara signifikan. Langkahnya adalah sebagai berikut.
+Selisih skor dua classifier dapat muncul hanya karena kebetulan pemilihan data. Uji statistik memeriksa apakah selisih itu cukup besar untuk dipercaya.
 
-1. Tulis null hypothesis $H_0$ bahwa perbedaan tidak signifikan.
-2. Pilih level of significance $\alpha$.
-3. Pilih uji yang sesuai, misalnya McNemar test.
-4. Hitung statistik, lalu bandingkan dengan critical value chi-square berderajat bebas 1.
+| Istilah | Arti |
+| --- | --- |
+| Null hypothesis $H_0$ | anggapan awal bahwa kedua model tidak berbeda |
+| Level of significance $\alpha$ | batas peluang keliru menolak $H_0$ yang masih diterima |
+| Statistik uji | angka ringkasan dari data |
+| Critical value | ambang statistik untuk $\alpha$ tertentu |
+| Derajat bebas | parameter bentuk distribusi chi-square; di sini 1 |
 
-McNemar memakai tabel dua baris dua kolom berisi benar dan salah kedua model. Hanya sel ketidaksepakatan yang dipakai: $b$ adalah banyak kasus model pertama benar dan model kedua salah, sedangkan $c$ adalah kebalikannya.
+McNemar dipakai bila kedua model diuji pada data yang sama. Hasilnya disusun dalam tabel dua kali dua.
+
+| | Model 2 benar | Model 2 salah |
+| --- | --- | --- |
+| Model 1 benar | $a$ | $b$ |
+| Model 1 salah | $c$ | $d$ |
+
+Sel $a$ dan $d$ tidak membedakan kedua model, sehingga hanya sel ketidaksepakatan $b$ dan $c$ yang dipakai.
 
 $$
 \chi^2=\frac{(b-c)^2}{b+c}
 $$
 
-Jika $\chi^2$ lebih besar daripada critical value, $H_0$ ditolak dan perbedaan dianggap signifikan. Critical value untuk derajat bebas 1 adalah 3,841 pada $\alpha=0{,}05$, 6,635 pada $\alpha=0{,}01$, dan 10,828 pada $\alpha=0{,}001$.
+| $\alpha$ | 0,05 | 0,01 | 0,001 |
+| --- | --- | --- | --- |
+| Critical value | 3,841 | 6,635 | 10,828 |
+
+Langkahnya adalah menulis $H_0$, memilih $\alpha$, menghitung $\chi^2$, lalu membandingkannya. Jika $\chi^2$ lebih besar daripada critical value, $H_0$ ditolak dan perbedaan dianggap signifikan. Jika tidak, $H_0$ tidak dapat ditolak.
 
 > [!example] Contoh
 > Dari slide.
 > Statistik $(121-59)^2/(121+59)=21{,}35$ lebih besar daripada 10,828, sehingga pada $\alpha=0{,}001$ $H_0$ ditolak. Statistik $(6-16)^2/(6+16)=4{,}55$ tidak melebihi 6,635, sehingga pada $\alpha=0{,}01$ $H_0$ diterima.
 
-Uji statistik tidak membuktikan bahwa hipotesis benar; uji hanya menunjukkan seberapa banyak sampel mendukung hipotesis tersebut.
+Uji statistik tidak membuktikan bahwa hipotesis benar; uji hanya menunjukkan seberapa kuat sampel menentangnya.
 
 ## Evaluasi dan analisis hasil
 
-Setelah eksperimen selesai, hasil ditinjau terhadap target kinerja, model-model dibandingkan, pentingnya feature diperiksa, dan trade-off seperti waktu komputasi dipertimbangkan. Analisis error kemudian memeriksa confusion matrix atau residual untuk mencari pola kesalahan. Pada contoh slide, classifier kucing sering gagal pada kucing putih, anjing yang mirip kucing, dan latar gelap; perbaikan dimulai dari kelompok error terbesar agar dampaknya paling besar.
+Setelah eksperimen selesai, hasil ditinjau terhadap target kinerja, model-model dibandingkan, pentingnya feature diperiksa, dan trade-off (hal yang harus dikorbankan untuk memperoleh hal lain) seperti waktu komputasi dipertimbangkan. Analisis error kemudian memeriksa confusion matrix atau residual, yaitu selisih target dan tebakan, untuk mencari pola kesalahan. Pada contoh slide, classifier kucing sering gagal pada kucing putih, anjing yang mirip kucing, dan latar gelap; perbaikan dimulai dari kelompok error terbesar.
 
-Evaluasi juga harus selaras dengan tujuan bisnis, mengidentifikasi risiko seperti bias atau sensitivitas terhadap outlier beserta mitigasinya, dan memperhatikan aspek etis seperti diskriminasi. Selain error, kriteria pemilihan algoritma mencakup risiko, waktu dan ruang pelatihan, waktu dan ruang pengujian, interpretability, dan kemudahan pemrograman. Karena pembelajaran mesin bersifat iteratif, eksperimen pertama sebaiknya memakai tidak lebih dari 25% sumber daya, dan seluruh proses perlu didokumentasikan.
+Evaluasi juga harus selaras dengan tujuan bisnis, mengidentifikasi risiko seperti bias atau sensitivitas terhadap outlier (data yang jauh menyimpang) beserta mitigasinya, dan memperhatikan aspek etis seperti diskriminasi. Selain error, kriteria pemilihan algoritma mencakup risiko, waktu dan ruang pelatihan, waktu dan ruang pengujian, interpretability (kemudahan hasil dijelaskan), dan kemudahan pemrograman. Karena pembelajaran mesin bersifat iteratif, eksperimen pertama sebaiknya memakai tidak lebih dari 25% sumber daya, dan seluruh proses perlu didokumentasikan.
 
 Soal terkait ada pada Peta Soal, bagian Latihan Pengukuran Kinerja Model.

@@ -137,11 +137,41 @@ ID3 dasar memiliki beberapa keterbatasan. Slide merangkumnya dalam lima isu: ove
 
 ![Peta lima isu DTL beserta solusi dan rumusnya](diagrams/peta-isu-dtl.svg)
 
+### Istilah yang dipakai pada bagian isu
+
+Bagian isu masuk ujian, sedangkan ID3 tidak. Namun, kelima isu memakai istilah ID3, sehingga ringkasannya dikumpulkan di sini.
+
+| Istilah | Arti |
+| --- | --- |
+| Root | simpul pertama pohon |
+| Decision node | simpul yang menguji sebuah attribute |
+| Branch | cabang untuk satu nilai atau hasil uji |
+| Leaf | simpul ujung yang memberi kelas |
+| Subtree | sebuah simpul beserta semua turunannya |
+| Plurality value | kelas terbanyak pada kumpulan contoh |
+| Training set | contoh untuk menumbuhkan pohon |
+| Validation set | contoh yang disisihkan untuk memutuskan pemangkasan |
+| Test set | contoh untuk menilai pohon akhir |
+
+Notasi $S$ adalah kumpulan contoh di sebuah simpul, $|S|$ banyak anggotanya, $A$ sebuah attribute, dan $S_v$ bagian dari $S$ yang nilai $A$-nya $v$. Dua ukuran berikut dipakai berulang, dengan $p_i$ adalah proporsi kelas ke-$i$.
+
+$$
+H(S)=-\sum_i p_i\log_2p_i
+$$
+
+$$
+Gain(S,A)=H(S)-\sum_v\frac{|S_v|}{|S|}H(S_v)
+$$
+
+Entropy $H$ mengukur seberapa campur kelasnya: 0 bila seragam dan 1 bila dua kelas terbagi rata. Gain mengukur penurunan entropy akibat membagi contoh menurut $A$. Notasi $H(9,5)$ berarti entropy untuk 9 contoh satu kelas dan 5 contoh kelas lain. Bila kalkulator hanya memiliki logaritma basis 10, pakai $\log_2x=\log x/\log 2$.
+
 ## Overfitting
 
 Isu pertama adalah overfitting. Misalkan $h$ dan $h'$ adalah dua hipotesis dari hypothesis space $H$, dengan $error_{train}$ sebagai galat pada training example dan $error_D$ sebagai galat pada seluruh distribusi data $D$. Hipotesis $h$ dikatakan overfit terhadap training data bila:
 
 $$error_{train}(h)<error_{train}(h')\quad\text{tetapi}\quad error_D(h)>error_D(h').$$
+
+Hypothesis $h$ di sini berarti satu pohon tertentu, sedangkan hypothesis space $H$ adalah semua pohon yang mungkin dibentuk (huruf $H$ ini berbeda arti dengan entropy). Distribusi $D$ adalah seluruh data yang mungkin muncul, termasuk yang belum pernah dilihat. Karena $error_D$ tidak dapat dihitung langsung, nilainya diperkirakan dari data yang disisihkan.
 
 Artinya, $h$ tampak lebih baik pada training data, tetapi justru lebih buruk pada data secara umum. Slide mengilustrasikannya dengan contoh D15, yaitu data yang mengandung noise: `Outlook = Sunny`, `Temperature = Hot`, `Humidity = Normal`, `Wind = Strong`, `PlayTennis = No`. Untuk menyesuaikan diri dengan contoh yang menyimpang tersebut, pohon harus bertambah rumit.
 
@@ -162,6 +192,8 @@ Kedua pendekatan membutuhkan kriteria untuk menentukan ukuran akhir pohon yang t
 2. Memakai seluruh data untuk training, lalu melakukan uji statistik, misalnya chi-square test, untuk menilai apakah memperluas atau memangkas node memberi perbaikan.
 3. Memakai ukuran kompleksitas eksplisit untuk mengodekan training example dan pohon, yang dikenal sebagai Minimum Description Length Principle.
 
+Pada kriteria kedua, chi-square test memeriksa apakah pembagian oleh sebuah attribute berbeda nyata dari pembagian kebetulan. Pada kriteria ketiga, Minimum Description Length memilih pohon yang total panjang kode untuk pohon beserta data yang salah ditebaknya paling pendek, sehingga pohon besar hanya diterima bila mengurangi banyak kesalahan.
+
 Dua teknik post-pruning dibahas pada slide. Teknik pertama adalah reduced-error pruning, yang memerlukan pemisahan data menjadi training set dan validation set. Setiap decision node dipertimbangkan sebagai kandidat pemangkasan: node (beserta subtree di bawahnya) diganti dengan leaf berisi klasifikasi paling umum pada node tersebut. Ulangi langkah berikut selama pemangkasan belum merugikan: evaluasi dampak pemangkasan setiap node terhadap validation set, lalu secara greedy pangkas node yang paling meningkatkan akurasi validation set. Teknik ini efektif bila data tersedia cukup banyak.
 
 > [!example] Contoh
@@ -175,6 +207,8 @@ Teknik kedua adalah rule post-pruning, yang dipakai pada C4.5 (pengembangan ID3)
 > Aturan `If Outlook = Sunny and Humidity = High then No` dapat dipangkas menjadi `If Outlook = Sunny then No` atau `If Humidity = High then No`. Versi yang dipertahankan adalah yang meningkatkan akurasi pada validation set (atau pada training set, bila memakai C4.5).
 
 Mengubah pohon menjadi aturan memiliki tiga keuntungan menurut slide: setiap jalur yang berbeda menjadi aturan yang berbeda sehingga dapat dipangkas secara independen, tidak ada pembedaan antara pengujian di dekat root dan di dekat leaf, dan aturan lebih mudah dibaca.
+
+Sebuah aturan berbentuk jika-maka. Bagian setelah kata jika terdiri atas precondition, yaitu syarat yang digabung dengan "dan", sedangkan bagian setelah maka adalah kelasnya. Membuang precondition membuat aturan lebih umum, karena lebih banyak data yang memenuhinya.
 
 ![Pohon Play Tennis diubah menjadi aturan lalu precondition dicoba dibuang](diagrams/rule-post-pruning.svg)
 
@@ -238,6 +272,24 @@ Strategi kedua membutuhkan kelas contoh, sehingga tidak langsung dapat dipakai u
 > [!warning] Miskonsepsi umum
 > Nilai hilang tidak selalu berarti hal yang sama. Kadar gula darah dapat hilang justru karena nilainya sangat tinggi atau sangat rendah. Atribut IsPregnant yang kosong untuk pasien laki-laki bermakna "tidak" (tidak berlaku), sedangkan kosong untuk perempuan berusia 25 tahun bermakna "tidak diketahui". Menyamakan keduanya sebagai satu nilai `?` dapat menyesatkan.
 
+### Menghitung gain dengan missing value
+
+Cara C4.5 berjalan dalam tiga langkah. Pertama, hitung entropy dan gain hanya dari contoh yang nilai $A$-nya diketahui. Kedua, kalikan gain tersebut dengan proporsi contoh yang diketahui, ditulis $F$. Ketiga, saat membagi contoh, sebarkan contoh yang nilainya hilang ke setiap cabang dengan bobot proporsi cabang.
+
+$$
+Gain(S,A)=F\cdot Gain(S_{known},A)
+$$
+
+> [!example] Contoh
+> Buatan penulis.
+> Ada enam contoh. Lima diketahui: cabang $v_1$ berisi Yes, Yes, No dan cabang $v_2$ berisi No, No. Contoh keenam berkelas No dan nilai $A$-nya hilang.
+>
+> Dari lima contoh diketahui, entropy awalnya $H(2,3)=0{,}971$, entropy cabang $v_1$ adalah $H(2,1)=0{,}918$, dan cabang $v_2$ bernilai 0. Gain-nya $0{,}971-\tfrac35(0{,}918)=0{,}420$.
+>
+> Karena $F=5/6$, diperoleh $Gain(S,A)=\tfrac56(0{,}420)=0{,}350$.
+>
+> Untuk contoh yang hilang, strategi pertama mengisinya dengan $v_1$ (tiga dari lima). Strategi kedua mengisinya dengan $v_2$, karena di antara contoh kelas No, dua bernilai $v_2$ dan satu $v_1$. Strategi ketiga mengirim bobot 0,6 ke $v_1$ dan 0,4 ke $v_2$.
+
 Entropy seluruh dataset perlu dibedakan dari entropy yang dipakai untuk gain attribute yang memiliki missing value. Bila yang hilang hanya nilai attribute, kelas contoh itu tetap diketahui, sehingga $H(S)$ memakai semua contoh. Sebaliknya, gain attribute tersebut pada cara C4.5 dihitung dari contoh yang nilainya diketahui, lalu dikalikan proporsinya.
 
 ## Gain ratio sebagai ukuran alternatif
@@ -249,6 +301,12 @@ Solusi dari C4.5 adalah gain ratio, yaitu gain yang dinormalisasi dengan informa
 $$SplitInfo(S,A)=-\sum_v \frac{|S_v|}{|S|}\log_2\frac{|S_v|}{|S|},\qquad GainRatio(S,A)=\frac{Gain(S,A)}{SplitInfo(S,A)}.$$
 
 Attribute dengan banyak branch kecil memiliki SplitInfo besar, sehingga rasionya turun. Sebaliknya, bila SplitInfo sama dengan nol atau sangat kecil (karena $|S_i|\approx|S|$), gain ratio tidak terdefinisi atau menjadi sangat besar. Sebagai heuristik, slide menyarankan menerapkan gain ratio hanya pada attribute dengan gain di atas rata-rata.
+
+SplitInfo adalah entropy dari ukuran cabang, bukan dari kelas. Nilainya makin besar bila contoh tersebar ke makin banyak cabang.
+
+> [!example] Contoh
+> Buatan penulis dengan data Play Tennis.
+> Outlook membagi 14 contoh menjadi 5, 4, dan 5, sehingga SplitInfo-nya $H(5,4,5)=1{,}577$ dan gain ratio-nya $0{,}247/1{,}577=0{,}156$. Attribute Date membagi menjadi 14 cabang berisi satu contoh, sehingga gain-nya $0{,}940$, SplitInfo-nya $\log_214=3{,}807$, dan gain ratio-nya $0{,}247$. Penalti memangkas skor Date dari 0,940 menjadi 0,247, tetapi di contoh ini Date masih mengungguli Outlook. Jadi gain ratio mengurangi bias, tidak menghapusnya.
 
 Ringkasnya, C4.5 adalah pengembangan ID3 yang memakai gain ratio untuk mengurangi bias dan overfitting, serta mampu menangani input continuous. Namun, hal ini tidak menjamin bebas dari overfitting.
 
@@ -266,3 +324,9 @@ Slide menunjukkan dua contoh skor, dengan $w\in[0,1]$ mengatur seberapa penting 
 $$\frac{Gain(S,A)^2}{Cost(A)}\qquad\text{dan}\qquad\frac{2^{Gain(S,A)}-1}{(Cost(A)+1)^w}.$$
 
 Rumus pertama mensyaratkan $Cost(A)>0$, sedangkan rumus kedua tetap terdefinisi bila biaya tidak negatif. Kedua skor tersebut adalah alternatif pemilihan attribute, bukan definisi information gain standar.
+
+> [!example] Contoh
+> Buatan penulis, dengan biaya rekaan.
+> Outlook memiliki gain 0,247 dengan biaya 10, sedangkan Humidity memiliki gain 0,152 dengan biaya 2. Rumus pertama memberi $0{,}247^2/10=0{,}0061$ dan $0{,}152^2/2=0{,}0116$. Rumus kedua dengan $w=1$ memberi $(2^{0{,}247}-1)/11=0{,}017$ dan $(2^{0{,}152}-1)/3=0{,}037$. Keduanya memilih Humidity, walaupun gain murninya lebih kecil. Dengan $w=0$, penyebut rumus kedua menjadi 1 sehingga biaya diabaikan.
+
+Soal terkait ada pada Peta Soal, bagian Latihan Decision Tree Learning.
