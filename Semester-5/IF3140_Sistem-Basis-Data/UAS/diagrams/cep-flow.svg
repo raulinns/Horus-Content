@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 276" width="760" height="276" role="img" aria-labelledby="t d">
+  <title id="t">Alur complex event processing</title>
+  <desc id="d">Event source berupa sistem, proses bisnis, sensor, BAM, dan sumber lain mengirim events ke event processor. Event processor melakukan operasi pada event dengan menggabungkan data dari banyak sumber untuk mengenali event yang bermakna. Event processor lalu mengirim actions ke event consumer berupa alert, pemicu workflow, atau aksi otomatis.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="274" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="20" y="34" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#59687d" letter-spacing=".04em">EVENT SOURCE</text>
+  <rect x="20" y="48" width="160" height="38" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="100" y="72" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#18212f">sistem</text>
+  <path d="M180 67L268 130" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="20" y="96" width="160" height="38" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="100" y="120" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#18212f">proses bisnis</text>
+  <path d="M180 115L268 130" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="20" y="144" width="160" height="38" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="100" y="168" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#18212f">sensor</text>
+  <path d="M180 163L268 130" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="20" y="192" width="160" height="38" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="100" y="216" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#18212f">BAM dan lainnya</text>
+  <path d="M180 211L268 130" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="224" y="70" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">events</text>
+  <rect x="270" y="90" width="220" height="80" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="380" y="116" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Event processor</text>
+  <text x="380" y="136" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">operasi pada event:</text>
+  <text x="380" y="152" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">gabungkan sumber, kenali pola</text>
+  <text x="580" y="34" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#59687d" letter-spacing=".04em">EVENT CONSUMER</text>
+  <path d="M490 130L578 79" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="580" y="60" width="160" height="38" rx="6" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="660" y="84" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#18212f">alert</text>
+  <path d="M490 130L578 133" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="580" y="114" width="160" height="38" rx="6" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="660" y="138" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#18212f">pemicu workflow</text>
+  <path d="M490 130L578 187" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="580" y="168" width="160" height="38" rx="6" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="660" y="192" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#18212f">aksi otomatis</text>
+  <text x="534" y="70" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">actions</text>
+  <text x="380" y="258" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Tantangan: laju event tinggi dan volume data sangat besar yang beragam.</text>
+</svg>

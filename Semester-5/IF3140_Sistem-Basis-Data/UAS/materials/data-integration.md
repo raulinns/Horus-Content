@@ -20,6 +20,10 @@ DII memungkinkan fungsi dasar data management yang diandalkan oleh sebagian besa
 
 DII sangat penting pada bidang data warehousing dan business intelligence. Keduanya berfokus pada transformasi dan integrasi data dari sistem sumber ke data hub yang terkonsolidasi. Gambar pada slide menunjukkan alur tersebut. Operational system (Marketing, Sales, ERP, SCM) dan external data dialirkan melalui ETL ke integration layer (ODS), lalu melalui ETL lagi ke data warehouse (data vault), dan akhirnya ke data mart serta strategic mart untuk pelaporan, eksplorasi, dan data mining. Setiap panah perpindahan antarlapisan adalah proses ETL.
 
+Gambar berikut merekonstruksi alur tersebut.
+
+![Alur DII dari operational system dan external data melalui ODS dan data warehouse ke data mart](diagrams/dw-pipeline.svg)
+
 ### DII pada distributed system
 
 DII juga muncul pada distributed system, tempat data tersebar di beberapa mesin (site atau node), mesin dihubungkan oleh jaringan, dan data dipakai bersama oleh pengguna di banyak mesin. Ada dua cara menyebarkan data.
@@ -127,6 +131,10 @@ Pemrosesan paralel menyediakan beberapa cara meningkatkan kinerja ETL ketika vol
 | Pipeline | Menjalankan beberapa komponen secara bersamaan pada aliran data yang sama. | Mencari nilai pada record 1 bersamaan dengan menjumlahkan dua field pada record 2. |
 | Component | Menjalankan beberapa proses secara bersamaan pada aliran data yang berbeda dalam job yang sama. | Mengurutkan satu file input sambil menghapus duplikat pada file lain. |
 
+Gambar berikut memperlihatkan ketiga jenis paralelisme tersebut.
+
+![Data, pipeline, dan component parallelism pada ETL](diagrams/etl-parallelism.svg)
+
 ### Failure recovery
 
 Proses ETL besar biasanya dipecah menjadi bagian kecil yang berjalan berurutan atau paralel. Setiap baris data ditandai dengan `row_id` dan setiap bagian proses ditandai dengan `run_id`, sehingga jika terjadi kegagalan, kedua ID ini membantu rollback dan menjalankan ulang bagian yang gagal. Praktik baik lainnya adalah memakai checkpoint ketika fase tertentu selesai; pada checkpoint, semua data ditulis ke disk, file sementara dibersihkan, dan state dicatat di log.
@@ -141,6 +149,10 @@ Jika sistem target memiliki kemampuan transformasi yang lebih besar daripada sis
 | Tempat transformasi | Di area staging atau aplikasi perantara. | Di sistem target. |
 | Data mentah di target | Tidak tersimpan; target hanya menerima data hasil transformasi. | Tersimpan sebagai raw data dan dapat dipakai ulang oleh proses lain. |
 | Cocok jika | Target tidak memiliki kemampuan transformasi yang besar. | Target lebih kuat daripada sumber dan perantara, misalnya data warehouse modern. |
+
+Gambar berikut membandingkan urutan proses dan peran data store pada ETL dan ELT.
+
+![Urutan proses ETL dengan staging datastore dan ELT dengan transformasi di target datastore](diagrams/etl-elt.svg)
 
 > [!warning] Miskonsepsi umum
 > ELT bukan berarti transformasi dihilangkan. Transformasi tetap dilakukan, tetapi dipindahkan ke sistem target setelah data mentah dimuat.
@@ -253,6 +265,10 @@ Pada model Enterprise Application Integration (EAI), modul perangkat lunak berin
 
 Enterprise Service Bus (ESB) adalah sistem yang bertindak sebagai perantara antarsistem dan meneruskan pesan di antara sistem-sistem tersebut. Aplikasi dapat mengirim dan menerima pesan atau file melalui ESB, dan aplikasi tersebut terenkapsulasi dari proses lain yang ada di ESB. Gambar pada slide menunjukkan Application 1 sampai Application n, Service 1 sampai Service n, serta process orchestration manager yang semuanya terhubung dua arah ke satu bus.
 
+Gambar berikut membandingkan tight coupling dengan loose coupling dan memperlihatkan susunan ESB.
+
+![Tight coupling, loose coupling melalui service, dan enterprise service bus](diagrams/coupling-esb.svg)
+
 ### Service-Oriented Architecture
 
 Pada Service-Oriented Architecture (SOA), fungsi menyediakan atau memperbarui data, atau layanan data lain, disediakan melalui pemanggilan layanan yang terdefinisi dengan baik antaraplikasi. SOA memberikan independensi aplikasi dan memungkinkan organisasi mengganti sistem tanpa perubahan besar pada sistem yang berinteraksi dengannya. Gambar pada slide menempatkan SOA di pusat, terhubung dengan lima unsur: services, best practices, process, users, dan platform.
@@ -264,6 +280,10 @@ Tujuan SOA adalah interaksi yang terdefinisi dengan baik antara modul perangkat 
 Event processing adalah metode menelusuri dan menganalisis (memproses) aliran informasi (data) tentang hal-hal yang terjadi (event) lalu menarik kesimpulan darinya. Complex Event Processing (CEP) menggabungkan data dari banyak sumber untuk mengidentifikasi event yang bermakna, misalnya peluang atau ancaman, guna memprediksi perilaku atau aktivitas dan memicu respons real-time secara otomatis. Contoh event-nya adalah sales lead, klik web, pesanan, panggilan layanan pelanggan, berita, pesan teks, unggahan media sosial, data pasar saham, laporan lalu lintas, dan laporan cuaca.
 
 Gambar pada slide menggambarkan alurnya: event source (sistem, proses bisnis, sensor, BAM, dan sumber lain) mengirim events ke event processor yang melakukan operasi pada event, lalu event processor mengirim actions ke event consumer berupa alert, pemicu workflow, atau aksi otomatis. CEP menghadirkan dua tantangan data. Pertama, laju kemunculan event sering membuat pengambilan data tambahan yang diperlukan untuk menafsirkan event saat event terjadi menjadi tidak praktis. Kedua, CEP membutuhkan lingkungan yang mampu mengintegrasikan data dalam jumlah sangat besar dengan beragam jenis.
+
+Gambar berikut merekonstruksi alur tersebut.
+
+![Alur complex event processing dari event source ke event processor lalu ke event consumer](diagrams/cep-flow.svg)
 
 ### Data federation dan virtualization
 

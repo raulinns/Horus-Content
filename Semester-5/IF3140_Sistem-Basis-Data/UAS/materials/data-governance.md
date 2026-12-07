@@ -105,6 +105,10 @@ DAMA-DMBOK (Data Management Body of Knowledge), yang memuat DAMA-DMBOK framework
 
 Gambar pertama adalah DAMA Wheel, yang mendefinisikan knowledge area yang membentuk cakupan data management. Data governance berada di tengah karena semua area lain membutuhkan aturan, dan sepuluh knowledge area lain mengelilinginya.
 
+Gambar berikut merekonstruksi DAMA Wheel tersebut.
+
+![DAMA Wheel dengan Data Governance di pusat dan sepuluh knowledge area di sekelilingnya](diagrams/dama-wheel.svg)
+
 | Knowledge area | Isi singkat (dari kuliah tamu) |
 | --- | --- |
 | Data Governance | Aturan main dan pengawasan untuk semua area lain. |
@@ -140,6 +144,10 @@ Framework Peter Aiken memakai area fungsional DMBOK untuk menggambarkan situasi 
 | Fase 2 | Organisasi mulai menemukan masalah kualitas data. | Data quality. |
 | Fase 3 | Organisasi sadar membutuhkan aturan. | Data governance, metadata, data architecture. |
 | Fase 4 | Organisasi baru mampu melakukan praktik lanjutan. | Reference and master data, data warehousing and business intelligence, document and content, serta advanced practices seperti mining, analytics, big data, dan AI. |
+
+Gambar berikut menyusun keempat fase tersebut sebagai piramida yang dibaca dari bawah.
+
+![DAMA Pyramid Aiken dari fase 1 di dasar sampai fase 4 di puncak](diagrams/dama-pyramid.svg)
 
 > [!warning] Miskonsepsi umum
 > Data governance tidak muncul di puncak piramida. Analitik canggih justru berada di puncak, karena analitik baru dapat diandalkan setelah fondasi basis data, kualitas data, dan governance tersedia.
@@ -244,6 +252,10 @@ Bagan pada slide membagi organisasi menjadi dua sisi. Sisi legislatif dan yudika
 | Data Stewardship Teams | Komunitas yang berfokus pada satu atau lebih subject area atau proyek; berkolaborasi dengan tim proyek dalam definisi data dan standar data management. Anggotanya business data steward, technical data steward, dan data analyst. |
 | Local Data Governance Committee | Organisasi besar dapat memiliki council divisi atau departemen di bawah DGC enterprise; organisasi kecil sebaiknya menghindari kompleksitas ini. |
 
+Gambar berikut menempatkan badan-badan tersebut pada dua sisi organisasi data governance.
+
+![Organisasi data governance: sisi Chief Data Officer dan sisi Chief Information Officer](diagrams/governance-organization.svg)
+
 ## Operating model data governance
 
 Slide membahas tiga jenis operating model data governance.
@@ -332,6 +344,10 @@ IBM Data Governance Maturity Model diterbitkan pada Oktober 2007 dan didasarkan 
 | 4 | Quantitatively managed | Diukur dan dikendalikan secara kuantitatif. |
 | 5 | Optimizing | Berfokus pada perbaikan proses yang berkelanjutan. |
 
+Gambar berikut memperlihatkan kelima level sebagai anak tangga.
+
+![Lima level IBM Data Governance Maturity Model dari Initial sampai Optimizing](diagrams/maturity-levels.svg)
+
 Model IBM membantu menilai dan mengukur kemajuan pada 11 domain data governance yang tersusun dalam empat kelompok. Kelompok outcomes berisi data risk management and compliance serta value creation. Kelompok enablers berisi organizational structures and awareness, policy, dan stewardship. Kelompok core disciplines berisi data quality management, information life-cycle management, serta information security and privacy. Kelompok supporting disciplines berisi data architecture, classification and metadata, serta audit information, logging and reporting. Kelompok bawah mendukung kelompok di atasnya, sedangkan kelompok atas membutuhkan kelompok di bawahnya.
 
 Stanford Data Governance Maturity Model dikembangkan pada 2011 oleh Data Governance Office Stanford University dan diadaptasi dari model lain seperti IBM dan CMM. Model ini didasarkan pada struktur program data governance Stanford dengan fokus pada aspek fondasi dan aspek proyek. Komponen fondasinya adalah awareness, formalization, dan metadata, sedangkan komponen proyeknya adalah stewardship, data quality, dan master data. Setiap komponen dinilai pada tiga dimensi, yaitu people, policies, dan capabilities, dengan pertanyaan panduan untuk setiap pasangan.
@@ -404,6 +420,10 @@ Bagian ini dan bagian selanjutnya merangkum contoh dari kuliah tamu. Kuliah tamu
 | Use | Data dipakai. | Mencetak transkrip, menghitung IPK. |
 | Enhance | Data diperkaya, lalu kembali ke Plan. | Menggabungkan data nilai dan data alumni. |
 | Dispose | Menghapus atau mengarsipkan data yang tidak diperlukan lagi. | Menghapus data pendaftar yang tidak lolos. |
+
+Gambar berikut memperlihatkan urutan tahap tersebut sebagai siklus.
+
+![Siklus hidup data dari Plan sampai Enhance, dengan Dispose sebagai akhir data](diagrams/data-lifecycle.svg)
 
 Tahap Design and Enable, Store and Maintain, dan Use adalah tahap yang paling banyak dibahas pada IF3140.
 

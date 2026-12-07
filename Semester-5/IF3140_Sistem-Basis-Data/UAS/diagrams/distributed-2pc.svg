@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380" role="img" aria-labelledby="t d">
+  <title id="t">Distributed database dan two-phase commit</title>
+  <desc id="d">Bagian kiri: site A, B, dan C terhubung melalui jaringan; setiap site menjalankan DBMS lokal dan memiliki autonomy. Local transaction hanya mengakses data di site asalnya, sedangkan global transaction mengakses data di site lain atau di beberapa site. Bagian kanan: pada two-phase commit, setiap site mengeksekusi transaksi sampai tepat sebelum commit lalu menyerahkan keputusan kepada coordinator. Coordinator kemudian memutuskan commit atau abort, dan setiap site wajib mengikuti keputusan itu walaupun terjadi kegagalan saat menunggu.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="378" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="30" y="36" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#59687d" letter-spacing=".04em">DISTRIBUTED SYSTEM</text>
+  <rect x="120" y="160" width="140" height="48" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="190" y="189" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">jaringan</text>
+  <rect x="30" y="60" width="120" height="56" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="90" y="84" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">site A</text>
+  <text x="90" y="102" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">DBMS lokal</text>
+  <rect x="230" y="60" width="120" height="56" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="290" y="84" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">site B</text>
+  <text x="290" y="102" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">DBMS lokal</text>
+  <rect x="130" y="270" width="120" height="56" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="190" y="294" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">site C</text>
+  <text x="190" y="312" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">DBMS lokal</text>
+  <path d="M90 116L160 158" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M290 116L222 158" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M190 208L190 268" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M40 116C10 140 10 60 34 64" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="20" y="150" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#18212f">local</text>
+  <path d="M150 84H226" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)" stroke-dasharray="6 4"/>
+  <text x="190" y="76" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">global</text>
+  <text x="30" y="352" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">local: data di site asal; global: data di site lain</text>
+  <text x="400" y="36" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#59687d" letter-spacing=".04em">TWO-PHASE COMMIT</text>
+  <rect x="410" y="52" width="100" height="32" rx="6" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="460" y="73" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">coordinator</text>
+  <path d="M460 84L460 226" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="550" y="52" width="100" height="32" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="600" y="73" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#18212f">site 1</text>
+  <path d="M600 84L600 226" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="650" y="52" width="100" height="32" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="700" y="73" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#18212f">site 2</text>
+  <path d="M700 84L700 226" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="400" y="128" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#59687d">FASE 1</text>
+  <path d="M600 120L462 120" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M700 140L462 140" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="530" y="112" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">siap commit</text>
+  <text x="400" y="198" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#59687d">FASE 2</text>
+  <path d="M460 190L598 190" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M460 210L698 210" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="530" y="182" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">commit atau abort</text>
+  <rect x="400" y="244" width="340" height="52" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="570" y="264" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">Fase 1: site mengeksekusi sampai tepat sebelum</text>
+  <text x="570" y="282" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">commit, lalu menyerahkan keputusan ke coordinator</text>
+  <rect x="400" y="306" width="340" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="570" y="326" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">Fase 2: coordinator memutuskan commit atau abort;</text>
+  <text x="570" y="344" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">site wajib mengikuti walaupun gagal saat menunggu</text>
+</svg>

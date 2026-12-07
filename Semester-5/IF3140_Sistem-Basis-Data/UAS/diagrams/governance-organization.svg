@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img" aria-labelledby="t d">
+  <title id="t">Organisasi data governance</title>
+  <desc id="d">Organisasi data governance memiliki fungsi seperti legislatif (kebijakan, standar, enterprise data architecture), yudikatif (manajemen isu dan eskalasi), dan eksekutif (melindungi, melayani, administrasi). Sisi legislatif dan yudikatif, do the right things, dipimpin Chief Data Officer: Data Governance Steering Committee sebagai otoritas tertinggi yang memberi pengawasan dan pendanaan, Data Governance Council yang mengelola inisiatif, isu, dan eskalasi, Data Governance Office yang menjaga definisi dan standar data enterprise, serta Data Stewardship Teams per subject area. Organisasi besar dapat menambah Local Data Governance Committee di bawah council. Sisi eksekutif, do things right, dipimpin Chief Information Officer dan berisi organisasi IT atau eksekutif data management, program management, data management services, program steering committee, project management office, dan proyek.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="438" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="20" y="34" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#59687d" letter-spacing=".04em">DO THE RIGHT THINGS</text>
+  <text x="20" y="52" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">legislatif dan yudikatif</text>
+  <text x="440" y="34" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#59687d" letter-spacing=".04em">DO THINGS RIGHT</text>
+  <text x="440" y="52" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">eksekutif</text>
+  <rect x="20" y="64" width="360" height="40" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="200" y="89" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Chief Data Officer</text>
+  <rect x="440" y="64" width="300" height="40" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="590" y="89" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Chief Information Officer</text>
+  <path d="M140 106L140 122" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="30" y="124" width="260" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="160" y="144" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">Steering Committee</text>
+  <text x="160" y="162" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">otoritas tertinggi, pengawasan, dana</text>
+  <path d="M140 172L140 188" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="30" y="190" width="260" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="160" y="210" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">Data Governance Council</text>
+  <text x="160" y="228" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">inisiatif, kebijakan, isu, eskalasi</text>
+  <path d="M140 238L140 254" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="30" y="256" width="260" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="160" y="276" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">Data Governance Office</text>
+  <text x="160" y="294" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">definisi dan standar data enterprise</text>
+  <path d="M140 304L140 320" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="30" y="322" width="260" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="160" y="342" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">Data Stewardship Teams</text>
+  <text x="160" y="360" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">per subject area atau proyek</text>
+  <path d="M290 214H310V302" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="300" y="304" width="90" height="66" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="345" y="324" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Local DG</text>
+  <text x="345" y="340" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Committee</text>
+  <text x="345" y="356" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">org. besar</text>
+  <rect x="460" y="124" width="260" height="34" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="590" y="146" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#18212f">organisasi IT / eksekutif DM</text>
+  <rect x="460" y="166" width="260" height="34" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="590" y="188" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#18212f">program management</text>
+  <rect x="460" y="208" width="260" height="34" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="590" y="230" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#18212f">data management services</text>
+  <rect x="460" y="250" width="260" height="34" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="590" y="272" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#18212f">program steering committee</text>
+  <rect x="460" y="292" width="260" height="34" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="590" y="314" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#18212f">project management office</text>
+  <rect x="460" y="334" width="260" height="34" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="590" y="356" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#18212f">proyek</text>
+  <path d="M590 104L590 122" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M410 40L410 400" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="380" y="424" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Keduanya tersebar pada tingkat enterprise, divisi dan program, serta lokal.</text>
+</svg>

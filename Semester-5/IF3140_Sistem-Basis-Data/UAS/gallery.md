@@ -121,3 +121,93 @@ Rekonstruksi berdasarkan 11-Recovery-System.pdf, halaman 32–36; bukan gambar a
 ![Remote backup system dan titik commit pada one-safe, two-very-safe, dan two-safe](diagrams/remote-backup.svg)
 
 Diagram penulis berdasarkan 11-Recovery-System.pdf, halaman 39–43; bukan gambar asli slide.
+
+## Struktur proses transaction server
+
+![Struktur proses transaction server: user process, server process, shared memory, writer, checkpoint, process monitor, dan lock manager](diagrams/transaction-server-processes.svg)
+
+Rekonstruksi berdasarkan 13-Database-Architecture.pdf, halaman 10–18; bukan gambar asli slide.
+
+## Transaction server dan data server
+
+![Transaction server mengirim request SQL dan hasil, sedangkan data server mengirim page atau item data ke client](diagrams/server-types.svg)
+
+Diagram penulis berdasarkan 13-Database-Architecture.pdf, halaman 9–11 dan 19–21; bukan gambar asli slide.
+
+## Speedup dan scaleup
+
+![Grafik linear dan sublinear speedup serta linear dan sublinear scaleup](diagrams/speedup-scaleup.svg)
+
+Rekonstruksi berdasarkan 13-Database-Architecture.pdf, halaman 23–24; bukan gambar asli slide.
+
+## Interconnection network
+
+![Interconnection network bus, mesh 3 kali 3, dan hypercube tiga dimensi](diagrams/interconnection-networks.svg)
+
+Rekonstruksi berdasarkan 13-Database-Architecture.pdf, halaman 27; bukan gambar asli slide.
+
+## Distributed database dan two-phase commit
+
+![Site distributed database dengan local dan global transaction serta dua fase two-phase commit](diagrams/distributed-2pc.svg)
+
+Diagram penulis berdasarkan 13-Database-Architecture.pdf, halaman 33–37; bukan gambar asli slide.
+
+## DII pada data warehouse
+
+![Alur DII dari operational system dan external data melalui ODS dan data warehouse ke data mart](diagrams/dw-pipeline.svg)
+
+Rekonstruksi berdasarkan 14-Data-Integration-and-Interoperability.pdf, halaman 5; bukan gambar asli slide.
+
+## ETL dan ELT
+
+![Urutan proses ETL dengan staging datastore dan ELT dengan transformasi di target datastore](diagrams/etl-elt.svg)
+
+Rekonstruksi berdasarkan 14-Data-Integration-and-Interoperability.pdf, halaman 8–11 dan 18; bukan gambar asli slide.
+
+## Paralelisme ETL
+
+![Data, pipeline, dan component parallelism pada ETL](diagrams/etl-parallelism.svg)
+
+Diagram penulis berdasarkan 14-Data-Integration-and-Interoperability.pdf, halaman 16; bukan gambar asli slide.
+
+## Application coupling dan ESB
+
+![Tight coupling, loose coupling melalui service, dan enterprise service bus](diagrams/coupling-esb.svg)
+
+Rekonstruksi berdasarkan 14-Data-Integration-and-Interoperability.pdf, halaman 32 dan 35; bukan gambar asli slide.
+
+## Complex event processing
+
+![Alur complex event processing dari event source ke event processor lalu ke event consumer](diagrams/cep-flow.svg)
+
+Rekonstruksi berdasarkan 14-Data-Integration-and-Interoperability.pdf, halaman 38–39; bukan gambar asli slide.
+
+## DAMA Wheel
+
+![DAMA Wheel dengan Data Governance di pusat dan sepuluh knowledge area di sekelilingnya](diagrams/dama-wheel.svg)
+
+Rekonstruksi berdasarkan 15a-Data-Management.pdf, halaman 20, dan 15c-Data-Management-and-Data-Governance.pdf, halaman 17; bukan gambar asli slide.
+
+## DAMA Pyramid
+
+![DAMA Pyramid Aiken dari fase 1 di dasar sampai fase 4 di puncak](diagrams/dama-pyramid.svg)
+
+Rekonstruksi berdasarkan 15a-Data-Management.pdf, halaman 23, dan 15c-Data-Management-and-Data-Governance.pdf, halaman 20; bukan gambar asli slide.
+
+## Organisasi data governance
+
+![Organisasi data governance: sisi Chief Data Officer dan sisi Chief Information Officer](diagrams/governance-organization.svg)
+
+Diagram penulis berdasarkan 15b-Data-Governance.pdf, halaman 14–17; bukan gambar asli slide.
+
+## Siklus hidup data
+
+![Siklus hidup data dari Plan sampai Enhance, dengan Dispose sebagai akhir data](diagrams/data-lifecycle.svg)
+
+Rekonstruksi berdasarkan 15c-Data-Management-and-Data-Governance.pdf, halaman 16; bukan gambar asli slide.
+
+## Level data governance maturity
+
+![Lima level IBM Data Governance Maturity Model dari Initial sampai Optimizing](diagrams/maturity-levels.svg)
+
+Diagram penulis berdasarkan 15b-Data-Governance.pdf, halaman 25–26 dan 36; bukan gambar asli slide.

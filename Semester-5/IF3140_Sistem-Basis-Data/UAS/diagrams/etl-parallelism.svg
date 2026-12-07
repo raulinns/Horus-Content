@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-labelledby="t d">
+  <title id="t">Tiga jenis paralelisme ETL</title>
+  <desc id="d">Data parallelism: satu file sekuensial besar dipecah menjadi beberapa file kecil yang diproses paralel. Pipeline parallelism: beberapa komponen berjalan bersamaan pada aliran data yang sama; komponen pertama menjumlahkan dua field pada record 2 sementara komponen berikutnya mencari nilai pada record 1. Component parallelism: beberapa proses berjalan bersamaan pada aliran data berbeda dalam job yang sama, misalnya mengurutkan file A sambil menghapus duplikat pada file B.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="298" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="20" y="34" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#59687d" letter-spacing=".04em">DATA</text>
+  <rect x="60" y="50" width="150" height="40" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="135" y="75" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">file besar</text>
+  <path d="M135 90L55 128" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="20" y="130" width="70" height="36" rx="6" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="55" y="152" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">bagian 1</text>
+  <path d="M55 166L55 188" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="20" y="190" width="70" height="36" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="55" y="212" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">proses</text>
+  <path d="M135 90L133 128" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="98" y="130" width="70" height="36" rx="6" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="133" y="152" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">bagian 2</text>
+  <path d="M133 166L133 188" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="98" y="190" width="70" height="36" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="133" y="212" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">proses</text>
+  <path d="M135 90L211 128" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="176" y="130" width="70" height="36" rx="6" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="211" y="152" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">bagian 3</text>
+  <path d="M211 166L211 188" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="176" y="190" width="70" height="36" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="211" y="212" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">proses</text>
+  <text x="125" y="260" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">file dipecah, bagian diakses paralel</text>
+  <text x="275" y="34" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#59687d" letter-spacing=".04em">PIPELINE</text>
+  <rect x="285" y="50" width="200" height="36" rx="6" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="385" y="72" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">aliran record: 3, 2, 1</text>
+  <path d="M385 86L385 104" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="285" y="106" width="200" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="385" y="126" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">jumlahkan dua field</text>
+  <text x="385" y="144" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">sedang memproses record 2</text>
+  <path d="M385 154L385 172" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="285" y="174" width="200" height="48" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="385" y="194" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">cari nilai</text>
+  <text x="385" y="212" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">sedang memproses record 1</text>
+  <text x="385" y="260" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">komponen berbeda, aliran sama, bersamaan</text>
+  <text x="520" y="34" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#59687d" letter-spacing=".04em">COMPONENT</text>
+  <rect x="520" y="46" width="220" height="190" rx="10" fill="#ffffff" stroke="#dce2e9" stroke-width="1" stroke-dasharray="6 4"/>
+  <text x="630" y="66" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">satu job</text>
+  <rect x="528" y="82" width="100" height="36" rx="6" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="578" y="104" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">file A</text>
+  <path d="M578 118L578 150" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="528" y="152" width="100" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="578" y="180" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">urutkan</text>
+  <rect x="632" y="82" width="100" height="36" rx="6" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="682" y="104" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">file B</text>
+  <path d="M682 118L682 150" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="632" y="152" width="100" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="682" y="180" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">hapus duplikat</text>
+  <text x="630" y="260" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">aliran berbeda dalam job yang sama</text>
+</svg>

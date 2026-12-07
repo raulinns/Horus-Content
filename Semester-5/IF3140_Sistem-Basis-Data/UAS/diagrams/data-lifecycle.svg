@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380" role="img" aria-labelledby="t d">
+  <title id="t">Siklus hidup data</title>
+  <desc id="d">Siklus hidup data dengan contoh sistem akademik kampus: Plan menentukan data yang dibutuhkan dan aturannya, lalu Design and Enable merancang struktur dan menyiapkan sistem, lalu Create and Obtain membuat atau mengumpulkan data, lalu Store and Maintain menyimpan, mem-backup, dan menjaga data, lalu Use memakai data, lalu Enhance memperkaya data dan kembali ke Plan. Dispose menghapus atau mengarsipkan data yang tidak diperlukan lagi.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="378" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <rect x="30" y="50" width="200" height="64" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="130" y="77" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Plan</text>
+  <text x="130" y="97" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">nilai perlu disimpan</text>
+  <rect x="280" y="50" width="200" height="64" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="380" y="77" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Design and Enable</text>
+  <text x="380" y="97" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">ERD, normalisasi, CREATE TABLE</text>
+  <rect x="530" y="50" width="200" height="64" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="630" y="77" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Create and Obtain</text>
+  <text x="630" y="97" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">dosen memasukkan nilai</text>
+  <rect x="530" y="200" width="200" height="64" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="630" y="227" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Store and Maintain</text>
+  <text x="630" y="247" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">SIAKAD, backup, index</text>
+  <rect x="280" y="200" width="200" height="64" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="380" y="227" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Use</text>
+  <text x="380" y="247" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">transkrip, menghitung IPK</text>
+  <rect x="30" y="200" width="200" height="64" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="130" y="227" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Enhance</text>
+  <text x="130" y="247" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">gabung data nilai dan alumni</text>
+  <path d="M230 82L278 82" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M480 82L528 82" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M630 114L630 198" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M530 232L482 232" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M280 232L232 232" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M130 200L130 116" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M630 264L630 288" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)" stroke-dasharray="6 4"/>
+  <rect x="530" y="290" width="200" height="64" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="630" y="317" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Dispose</text>
+  <text x="630" y="337" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">hapus pendaftar tidak lolos</text>
+  <text x="30" y="300" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">Tahap biru paling banyak dibahas pada IF3140.</text>
+  <text x="30" y="318" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">Enhance kembali ke Plan; Dispose mengakhiri data.</text>
+</svg>

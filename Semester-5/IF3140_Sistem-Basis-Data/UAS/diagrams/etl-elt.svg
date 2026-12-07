@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370" width="760" height="370" role="img" aria-labelledby="t d">
+  <title id="t">Perbandingan ETL dan ELT</title>
+  <desc id="d">ETL: extract process membaca source datastore dan menulis ke staging datastore; transform process membaca dan menulis staging datastore dengan bantuan lookup dan mapping; load process membaca staging datastore dan menulis ke target datastore. ELT: extract process langsung diikuti load process ke target datastore tanpa staging; transform process lalu bekerja pada target datastore dengan bantuan lookup dan mapping, sehingga data mentah tetap tersimpan di target.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="368" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="20" y="34" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#59687d" letter-spacing=".04em">ETL: TRANSFORM SEBELUM LOAD</text>
+  <rect x="20" y="50" width="120" height="48" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="80" y="79" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">source</text>
+  <rect x="180" y="50" width="110" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="235" y="79" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Extract</text>
+  <rect x="330" y="50" width="120" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="390" y="71" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Transform</text>
+  <text x="390" y="88" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">lookup, mapping</text>
+  <rect x="490" y="50" width="100" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="540" y="79" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Load</text>
+  <rect x="630" y="50" width="110" height="48" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="685" y="79" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">target</text>
+  <path d="M140 74L178 74" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M590 74L628 74" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="180" y="136" width="410" height="40" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="385" y="161" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">staging datastore</text>
+  <path d="M235 98L235 134" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M380 98L380 134" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M400 136L400 100" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M540 136L540 100" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="20" y="222" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#59687d" letter-spacing=".04em">ELT: LOAD SEBELUM TRANSFORM</text>
+  <rect x="20" y="238" width="120" height="48" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="80" y="267" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">source</text>
+  <rect x="180" y="238" width="110" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="235" y="267" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Extract</text>
+  <rect x="330" y="238" width="100" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="380" y="267" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Load</text>
+  <rect x="470" y="238" width="270" height="48" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="605" y="260" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">target datastore</text>
+  <text x="605" y="277" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">raw data dan hasil transformasi</text>
+  <path d="M140 262L178 262" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M290 262L328 262" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M430 262L468 262" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="545" y="310" width="120" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="605" y="331" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Transform</text>
+  <text x="605" y="348" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">lookup, mapping</text>
+  <path d="M585 286L585 308" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M625 310L625 288" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="20" y="330" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">tanpa staging; transformasi</text>
+  <text x="20" y="346" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">memakai kemampuan sistem target</text>
+</svg>

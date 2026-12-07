@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" width="760" height="500" role="img" aria-labelledby="t d">
+  <title id="t">DAMA Wheel</title>
+  <desc id="d">Data Governance berada di pusat DAMA Wheel karena semua knowledge area lain membutuhkan aturan. Sepuluh knowledge area mengelilinginya searah jarum jam dari atas: Data Architecture, Data Modeling and Design, Data Storage and Operations, Data Security, Data Integration and Interoperability, Document and Content Management, Reference and Master Data, Data Warehousing and Business Intelligence, Metadata, dan Data Quality.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="498" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <path d="M380 250L380 50" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M380 250L545.7554411464774 88.19660112501052" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M380 250L648.1979375952333 188.19660112501052" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M380 250L648.1979375952333 311.80339887498945" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M380 250L545.7554411464774 411.8033988749895" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M380 250L380 450" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M380 250L214.24455885352262 411.8033988749895" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M380 250L111.80206240476673 311.8033988749895" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M380 250L111.80206240476673 188.19660112501046" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M380 250L214.24455885352253 88.19660112501055" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <circle cx="380" cy="250" r="82" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="380" y="246" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#18212f">Data</text>
+  <text x="380" y="266" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#18212f">Governance</text>
+  <rect x="304" y="26" width="152" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="380" y="55" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#18212f">Data Architecture</text>
+  <rect x="470" y="64" width="152" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="546" y="85" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#18212f">Data Modeling</text>
+  <text x="546" y="102" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#18212f">and Design</text>
+  <rect x="572" y="164" width="152" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="648" y="185" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#18212f">Data Storage</text>
+  <text x="648" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#18212f">and Operations</text>
+  <rect x="572" y="288" width="152" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="648" y="317" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#18212f">Data Security</text>
+  <rect x="470" y="388" width="152" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="546" y="409" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#18212f">Data Integration and</text>
+  <text x="546" y="426" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#18212f">Interoperability</text>
+  <rect x="304" y="426" width="152" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="380" y="447" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#18212f">Document and</text>
+  <text x="380" y="464" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#18212f">Content Management</text>
+  <rect x="138" y="388" width="152" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="214" y="409" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#18212f">Reference and</text>
+  <text x="214" y="426" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#18212f">Master Data</text>
+  <rect x="36" y="288" width="152" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="112" y="309" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#18212f">Data Warehousing</text>
+  <text x="112" y="326" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#18212f">and BI</text>
+  <rect x="36" y="164" width="152" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="112" y="193" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#18212f">Metadata</text>
+  <rect x="138" y="64" width="152" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="214" y="93" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#18212f">Data Quality</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380" role="img" aria-labelledby="t d">
+  <title id="t">DAMA Pyramid menurut Aiken</title>
+  <desc id="d">Piramida dibaca dari bawah sebagai urutan fase. Fase 1: organisasi memiliki aplikasi dan basis data, dengan data modeling and design, data storage and operations, data security, serta data integration and interoperability. Fase 2: organisasi mulai menemukan masalah kualitas data, dengan data quality. Fase 3: organisasi sadar membutuhkan aturan, dengan data governance, metadata, dan data architecture. Fase 4 di puncak: organisasi baru mampu melakukan praktik lanjutan, dengan reference and master data, data warehousing and business intelligence, document and content, serta advanced practices seperti mining, analytics, big data, dan AI.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="378" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <rect x="200" y="24" width="400" height="76" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="400" y="48" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Fase 4: praktik lanjutan</text>
+  <text x="400" y="68" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">reference and master data, DW dan BI, document and content,</text>
+  <text x="400" y="84" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">advanced practices: mining, analytics, big data, AI</text>
+  <rect x="150" y="108" width="500" height="76" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="400" y="132" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Fase 3: sadar butuh aturan</text>
+  <text x="400" y="152" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">data governance, metadata, data architecture</text>
+  <rect x="100" y="192" width="600" height="76" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="400" y="216" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Fase 2: menemukan masalah kualitas data</text>
+  <text x="400" y="236" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">data quality</text>
+  <rect x="50" y="276" width="700" height="76" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="400" y="300" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Fase 1: memiliki aplikasi dan basis data</text>
+  <text x="400" y="320" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">data modeling and design, data storage and operations,</text>
+  <text x="400" y="336" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">data security, data integration and interoperability</text>
+  <path d="M36 350L36 40" fill="none" stroke="#59687d" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="46" y="362" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">urutan fase dibaca dari bawah</text>
+</svg>

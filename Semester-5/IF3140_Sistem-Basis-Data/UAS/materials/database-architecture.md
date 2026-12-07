@@ -63,6 +63,10 @@ Transaction server yang umum terdiri atas beberapa proses yang mengakses data di
 
 Shared memory berisi struktur data bersama, yaitu buffer pool, query plan cache, log buffer, dan lock table. Log writer process menulis isi log buffer ke log disk, sedangkan database writer process menulis blok dari buffer pool ke data disk. Untuk menghindari overhead komunikasi antarproses pada setiap lock request dan lock grant, setiap proses basis data langsung mengoperasikan lock table, alih-alih mengirim request ke lock manager process. Karena banyak proses mengakses shared memory secara bersamaan, akses tersebut harus dilindungi dengan mutual exclusion.
 
+Gambar berikut merangkum hubungan proses-proses tersebut dengan shared memory dan disk.
+
+![Struktur proses transaction server: user process, server process, shared memory, writer, checkpoint, process monitor, dan lock manager](diagrams/transaction-server-processes.svg)
+
 > [!warning] Miskonsepsi umum
 > Lock manager process tidak menangani setiap lock request pada desain ini. Setiap proses basis data memperbarui lock table secara langsung, sedangkan lock manager process hanya dipakai untuk deadlock detection.
 
@@ -87,6 +91,10 @@ Perbandingan kedua jenis server dirangkum dalam tabel berikut agar mudah dipakai
 | Yang dikirim | Request SQL dan hasil query. | Page atau item data. |
 | Kebutuhan client | Front-end saja. | Fungsionalitas back-end lengkap. |
 | Pemakaian umum | Sistem basis data relasional. | Sistem basis data berorientasi objek, LAN cepat, pekerjaan compute-intensive. |
+
+Gambar berikut memperlihatkan arah pengiriman pada kedua jenis server.
+
+![Transaction server mengirim request SQL dan hasil, sedangkan data server mengirim page atau item data ke client](diagrams/server-types.svg)
 
 ## Parallel system
 
@@ -113,6 +121,10 @@ $$
 $$
 
 Scaleup disebut linear jika nilainya sama dengan $1$. Grafik pada slide memplot rasio $T_S/T_L$ (elapsed time sistem kecil dibagi elapsed time sistem besar) terhadap problem size: garis datar menunjukkan linear scaleup, sedangkan kurva yang menurun ke kanan menunjukkan sublinear scaleup.
+
+Gambar berikut merekonstruksi kedua grafik pada slide beserta rumusnya.
+
+![Grafik linear dan sublinear speedup serta linear dan sublinear scaleup](diagrams/speedup-scaleup.svg)
 
 > [!example] Contoh
 > Dibuat penulis. Sebuah query membutuhkan 100 detik pada sistem 4 prosesor dan 30 detik pada sistem 16 prosesor dengan data yang sama. Sistemnya 4 kali lebih besar, sehingga linear speedup bernilai $4$, sedangkan speedup yang tercapai adalah $100/30 \approx 3{,}33$. Speedup ini sublinear. Jika data juga diperbesar 4 kali dan sistem 16 prosesor membutuhkan 125 detik, scaleup bernilai $100/125 = 0{,}8$, yaitu juga sublinear karena kurang dari $1$.
@@ -148,6 +160,10 @@ Komponen parallel system dihubungkan dengan salah satu dari tiga arsitektur jari
 | Bus | Semua komponen mengirim dan menerima data melalui satu bus komunikasi. | Tidak dapat diskalakan dengan baik ketika paralelisme bertambah. |
 | Mesh | Komponen disusun sebagai node pada grid, dan setiap komponen terhubung ke semua komponen yang bersebelahan. | Jumlah link komunikasi bertambah seiring jumlah komponen sehingga skalanya lebih baik, tetapi pengiriman pesan ke suatu node mungkin membutuhkan $2(\sqrt{n}-1)$ hop (atau $\sqrt{n}$ dengan wraparound connection di tepi grid). |
 | Hypercube | Komponen diberi nomor biner, dan dua komponen terhubung jika representasi binernya berbeda tepat satu bit. | Setiap komponen dari $n$ komponen terhubung ke $\log(n)$ komponen lain dan dapat menjangkau komponen mana pun melalui paling banyak $\log(n)$ link, sehingga delay komunikasi berkurang. |
+
+Gambar berikut membandingkan bentuk ketiga interconnection network.
+
+![Interconnection network bus, mesh 3 kali 3, dan hypercube tiga dimensi](diagrams/interconnection-networks.svg)
 
 ### Parallel database architecture
 
@@ -199,6 +215,10 @@ Keuntungan tersebut dibayar dengan empat kerugian:
 ### Isu implementasi distributed database
 
 Atomicity tetap dibutuhkan bahkan untuk transaksi yang memperbarui data di beberapa site. Two-phase commit protocol (2PC) dipakai untuk menjamin atomicity tersebut. Ide dasarnya adalah setiap site mengeksekusi transaksi sampai tepat sebelum commit, lalu menyerahkan keputusan akhir kepada coordinator. Setiap site harus mengikuti keputusan coordinator, bahkan jika terjadi kegagalan ketika site sedang menunggu keputusan tersebut.
+
+Gambar berikut memperlihatkan site pada distributed system dan dua fase two-phase commit.
+
+![Site distributed database dengan local dan global transaction serta dua fase two-phase commit](diagrams/distributed-2pc.svg)
 
 2PC tidak selalu tepat, sehingga model transaksi lain berbasis persistent messaging dan workflow juga dipakai. Selain itu, distributed system memerlukan distributed concurrency control dan deadlock detection, dan item data dapat direplikasi untuk meningkatkan ketersediaan data. Detail isu ini dibahas pada bab 19 buku acuan.
 

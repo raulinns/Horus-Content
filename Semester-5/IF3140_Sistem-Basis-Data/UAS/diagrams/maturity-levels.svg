@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" role="img" aria-labelledby="t d">
+  <title id="t">Lima level IBM Data Governance Maturity Model</title>
+  <desc id="d">Lima level berbasis Capability Maturity Model, naik dari kiri ke kanan: level 1 Initial dengan proses yang tidak dapat diprediksi, kurang terkendali, dan reaktif; level 2 Managed, terdefinisi untuk proyek dan dapat dikelola; level 3 Defined, terdefinisi untuk organisasi dan proaktif; level 4 Quantitatively managed, diukur dan dikendalikan secara kuantitatif; level 5 Optimizing, berfokus pada perbaikan proses yang berkelanjutan.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="318" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <path d="M20 290L740 290" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <rect x="20" y="210" width="136" height="80" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="88" y="234" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">1. Initial</text>
+  <text x="88" y="254" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">tidak dapat diprediksi,</text>
+  <text x="88" y="270" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">reaktif</text>
+  <path d="M88 290L88 290" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="166" y="170" width="136" height="80" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="234" y="194" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">2. Managed</text>
+  <text x="234" y="214" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">terdefinisi per proyek,</text>
+  <text x="234" y="230" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">dapat dikelola</text>
+  <path d="M234 250L234 290" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="312" y="130" width="136" height="80" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="380" y="154" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">3. Defined</text>
+  <text x="380" y="174" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">terdefinisi untuk</text>
+  <text x="380" y="190" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">organisasi, proaktif</text>
+  <path d="M380 210L380 290" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="458" y="90" width="136" height="80" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="526" y="114" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">4. Quantitatively</text>
+  <text x="526" y="134" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">managed: diukur dan</text>
+  <text x="526" y="150" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">dikendalikan kuantitatif</text>
+  <path d="M526 170L526 290" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="604" y="50" width="136" height="80" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="672" y="74" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">5. Optimizing</text>
+  <text x="672" y="94" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">perbaikan proses</text>
+  <text x="672" y="110" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">berkelanjutan</text>
+  <path d="M672 130L672 290" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="20" y="36" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#59687d" letter-spacing=".04em">IBM, BERBASIS CMM</text>
+  <text x="20" y="56" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">kematangan naik ke kanan</text>
+</svg>
