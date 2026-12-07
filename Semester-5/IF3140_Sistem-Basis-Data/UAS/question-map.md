@@ -246,6 +246,49 @@ Operasi Tx, Ty, dan Tz datang dengan urutan berikut dan timestamp $(T_x, T_y, T_
 >
 > `R3(B); W3(C); W3(B); C3; W2(D); C2.`
 
+
+### UAS 2021/2022 no. 6: validation-based protocol pada Tx, Ty, Tz
+
+Urutan kedatangan operasi: Rx(A); Ry(A); Rz(B); Rx(B); Rz(C); Rx(C); Wx(B); Wy(C); Wx(C); Cx; Wz(B); Cz; Wy(A); Cy. Setiap transaksi dimulai tepat saat operasi pertamanya diterima. Jelaskan tahapan eksekusi dengan validation-based protocol sampai semua transaksi tuntas. Jika sebuah transaksi di-rollback, DBMS memprioritaskan eksekusi ulang transaksi tersebut.
+
+> [!example]- Jawaban
+>
+> Asumsi: waktu dihitung dari nomor urut operasi, dan write phase selesai pada saat yang sama dengan validasi.
+>
+> Read set dan write set: RS(Tx) = {A, B, C}, WS(Tx) = {B, C}; RS(Ty) = {A}, WS(Ty) = {C, A}; RS(Tz) = {B, C}, WS(Tz) = {B}.
+>
+> StartTS: Tx = 1, Ty = 2, Tz = 3. Semua write pada langkah 7–9 hanya ditulis ke variabel lokal.
+>
+> **Langkah 10, Cx**
+>
+> ValidationTS(Tx) = 10. Belum ada transaksi lain yang tervalidasi, sehingga Tx lolos, menjalankan write phase, dan FinishTS(Tx) = 10.
+>
+> **Langkah 12, Cz**
+>
+> ValidationTS(Tz) = 12. Uji terhadap Tx: kondisi 1, FinishTS(Tx) = 10 < StartTS(Tz) = 3, tidak terpenuhi.
+>
+> Kondisi 2: StartTS(Tz) = 3 < FinishTS(Tx) = 10 < ValidationTS(Tz) = 12 terpenuhi, tetapi $WS(T_x) \cap RS(T_z) = \{B, C\}$, tidak kosong.
+>
+> Hasil: Tz gagal validasi dan di-rollback. Write lokal Wz(B) dibuang tanpa menyentuh basis data.
+>
+> **Eksekusi ulang Tz (langkah 13–16)**
+>
+> Tz dijalankan ulang: Rz(B) dengan StartTS baru = 13, Rz(C), Wz(B), lalu Cz dengan ValidationTS = 16.
+>
+> Uji terhadap Tx: FinishTS(Tx) = 10 < StartTS(Tz) = 13, sehingga kondisi 1 terpenuhi. Tz lolos, FinishTS(Tz) = 16.
+>
+> **Langkah 17–18, Wy(A) dan Cy**
+>
+> ValidationTS(Ty) = 18. Uji terhadap Tx: kondisi 2 terpenuhi karena 2 < 10 < 18 dan $WS(T_x) \cap RS(T_y) = \{B, C\} \cap \{A\} = \emptyset$.
+>
+> Uji terhadap Tz: kondisi 2 terpenuhi karena 2 < 16 < 18 dan $WS(T_z) \cap RS(T_y) = \{B\} \cap \{A\} = \emptyset$.
+>
+> Hasil: Ty lolos dan commit.
+>
+> **Kesimpulan**
+>
+> Tx commit, Tz di-rollback sekali lalu commit, dan Ty commit. Urutan serial yang ekuivalen mengikuti ValidationTS: Tx, Tz, Ty.
+
 ## Latihan Multiversion, Snapshot Isolation, dan Phantom
 
 Jawaban pada bagian ini adalah turunan penulis yang diperiksa dengan skrip, bukan kunci resmi. Pada multiversion timestamp ordering, transaksi yang di-rollback di-restart dengan timestamp baru, versi yang dibuatnya dihapus, dan instruksinya sampai titik abort dieksekusi ulang lebih dahulu.
@@ -339,7 +382,11 @@ Urutan instruksi: R1(A), R2(C), R3(A), R2(B), W1(A), R3(C), W2(C), R1(C), W1(C),
 > [!example]- Jawaban
 > Empat read pertama membaca versi awal dan membuat $\text{R-TS}(A_0) = 3$, $\text{R-TS}(C_0) = 2$, serta $\text{R-TS}(B_0) = 2$.
 >
-> W1(A) gagal karena $TS(T_1) = 1 < \text{R-TS}(A_0) = 3$. T1 di-rollback dan mendapat timestamp 4. Eksekusi ulang R1(A) membaca $A_0$, lalu W1(A) membuat $A_4$.
+> W1(A) gagal karena $TS(T_1) = 1 < \text{R-TS}(A_0) = 3$.
+>
+> T1 di-rollback dan mendapat timestamp 4.
+>
+> Eksekusi ulang R1(A) membaca $A_0$, lalu W1(A) membuat $A_4$.
 >
 > R3(C) membaca $C_0$ dan membuat $\text{R-TS}(C_0) = 3$. W2(C) gagal karena $2 < 3$. T2 di-rollback dan mendapat timestamp 5.
 >
@@ -385,6 +432,40 @@ T1 menjalankan `SELECT AVG(IPK) FROM mahasiswa WHERE jurusan = 'IF'` tanpa commi
 > Insert T2 harus memperoleh X-lock pada leaf yang terdampak, sehingga konflik terdeteksi.
 >
 > Isolation level serializable pada DBMS yang mendukungnya juga mencegah fenomena ini.
+
+
+### UAS 2021/2022 no. 8: snapshot isolation dengan nilai data
+
+Nilai awal A = 10, B = 20, C = 30, D = 40. Urutan kedatangan: R1(A); R2(C); R3(A); R2(B); T1: A := A + 0.1A; W1(A); R3(C); T2: C := C + 0.1B; W2(C); R1(C); T1: C := A + 10; W1(C); Commit T1; R2(D); T2: D := D + C; W2(D); Commit T2; R3(D); T3: D := 0.5A + 0.5C; W3(D); Commit T3. Setiap transaksi dimulai tepat sebelum instruksi pertamanya. Jalankan dengan snapshot isolation (first-committer-wins), tuliskan versi dan nilainya, lalu status akhir setiap transaksi.
+
+> [!example]- Jawaban
+>
+> Snapshot setiap transaksi diambil saat transaksi mulai, yaitu sebelum ada transaksi yang commit, sehingga ketiganya melihat A = 10, B = 20, C = 30, D = 40.
+>
+> | No. | Operasi | Proses | Nilai |
+> | --- | --- | --- | --- |
+> | 1 | R1(A) | Baca snapshot T1 | A = 10 |
+> | 2 | R2(C) | Baca snapshot T2 | C = 30 |
+> | 3 | R3(A) | Baca snapshot T3 | A = 10 |
+> | 4 | R2(B) | Baca snapshot T2 | B = 20 |
+> | 5 | W1(A) | Salinan privat T1: 10 + 0,1(10) | A = 11 |
+> | 6 | R3(C) | Baca snapshot T3 | C = 30 |
+> | 7 | W2(C) | Salinan privat T2: 30 + 0,1(20) | C = 32 |
+> | 8 | R1(C) | Tulisan T2 belum commit, sehingga T1 membaca snapshot | C = 30 |
+> | 9 | W1(C) | Salinan privat T1: A + 10 = 11 + 10 | C = 21 |
+> | 10 | Commit T1 | Write set {A, C}; belum ada transaksi konkuren yang commit | Commit: A1 = 11, C1 = 21 |
+> | 11 | R2(D) | Baca snapshot T2 | D = 40 |
+> | 12 | W2(D) | Salinan privat T2: 40 + 32 | D = 72 |
+> | 13 | Commit T2 | Write set {C, D}; T1 konkuren dan sudah commit dengan menulis C | Abort |
+> | 14 | R3(D) | Baca snapshot T3 | D = 40 |
+> | 15 | W3(D) | Salinan privat T3: 0,5(10) + 0,5(30) | D = 20 |
+> | 16 | Commit T3 | Write set {D}; T1 menulis A dan C, T2 abort | Commit: D3 = 20 |
+>
+> Status akhir: T1 commit, T2 abort, T3 commit.
+>
+> Versi akhir: A0 = 10 dan A1 = 11; B0 = 20; C0 = 30 dan C1 = 21; D0 = 40 dan D3 = 20. Versi C = 32 dan D = 72 milik T2 dibuang.
+>
+> T3 tetap commit walaupun memakai nilai A dan C lama, karena snapshot isolation hanya memeriksa irisan write set.
 
 ## Latihan Recovery System
 
@@ -568,6 +649,117 @@ Pakai schedule hasil soal Thomas' Write Rule di atas. (a) Tuliskan isi log denga
 > WAL: sebelum blok data di main memory ditulis ke disk, semua log record untuk data pada blok itu harus sudah ada di stable storage.
 >
 > Alasannya, jawaban lengkap ada pada kelompok Write-ahead logging di bawah.
+
+### UAS 2018/2019 no. 1b–c: log dengan checkpoint dan nilai data
+
+Urutan instruksi T1–T4: R1(A); R2(B); T2: B := B + 6; W2(B); R1(D); T1: $D := D \times 0{,}6A$; W1(D); R4(D); T4: $D := D - 10$; W4(D); T3: C := 40; W3(C); R4(A); T4: $A := A - 10$; W4(A); R2(D); T2: D := D + 0,5B; W2(D); R3(D); T3: Display(D). Start tepat sebelum instruksi pertama dan commit tepat setelah instruksi terakhir setiap transaksi. Nilai awal A, B, C, D adalah 30, 12, 30, 20, dan checkpoint terjadi tepat setelah T1 commit. (b) Tuliskan isi log dengan immediate database modification. (c) Jika system failure terjadi tepat setelah W2(D), jelaskan proses recovery.
+
+> [!example]- Jawaban
+>
+> **(b)**
+>
+> Asumsi: $D := D \times 0{,}6A$ dibaca sebagai $D \times 0{,}6 \times A = 20 \times 0{,}6 \times 30 = 360$.
+>
+> Soal (a) tentang automatic acquisition of locks termasuk materi lock-based protocol dan tidak dibahas di sini.
+>
+> | No. | Log record |
+> | --- | --- |
+> | 1 | `<T1 start>` |
+> | 2 | `<T2 start>` |
+> | 3 | `<T2, B, 12, 18>` |
+> | 4 | `<T1, D, 20, 360>` |
+> | 5 | `<T1 commit>` |
+> | 6 | `<checkpoint {T2}>` |
+> | 7 | `<T4 start>` |
+> | 8 | `<T4, D, 360, 350>` |
+> | 9 | `<T3 start>` |
+> | 10 | `<T3, C, 30, 40>` |
+> | 11 | `<T4, A, 30, 20>` |
+> | 12 | `<T4 commit>` |
+> | 13 | `<T2, D, 350, 359>` |
+> | 14 | `<T2 commit>` |
+> | 15 | `<T3 commit>` |
+>
+> Nilai W2(D) dihitung dari $350 + 0{,}5 \times 18 = 359$.
+>
+> **(c)**
+>
+> Log saat failure berakhir pada record 13. Langkah pertama adalah menelusuri log mundur sampai `<checkpoint {T2}>`, sehingga undo-list awal = {T2}.
+>
+> Redo phase dari checkpoint ke depan:
+>
+> | Record | Aksi | Undo-list |
+> | --- | --- | --- |
+> | `<T4 start>` | Tambah T4 | {T2, T4} |
+> | `<T4, D, 360, 350>` | D = 350 | {T2, T4} |
+> | `<T3 start>` | Tambah T3 | {T2, T4, T3} |
+> | `<T3, C, 30, 40>` | C = 40 | {T2, T4, T3} |
+> | `<T4, A, 30, 20>` | A = 20 | {T2, T4, T3} |
+> | `<T4 commit>` | Hapus T4 | {T2, T3} |
+> | `<T2, D, 350, 359>` | D = 359 | {T2, T3} |
+>
+> Undo phase dari akhir log ke belakang sampai start semua transaksi di undo-list ditemukan:
+>
+> | Record | Aksi |
+> | --- | --- |
+> | `<T2, D, 350, 359>` | D = 350, tulis `<T2, D, 350>` |
+> | `<T3, C, 30, 40>` | C = 30, tulis `<T3, C, 30>` |
+> | `<T3 start>` | Tulis `<T3 abort>`, hapus T3 |
+> | `<T2, B, 12, 18>` | B = 12, tulis `<T2, B, 12>` |
+> | `<T2 start>` | Tulis `<T2 abort>`, hapus T2 |
+>
+> Nilai akhir: A = 20, B = 12, C = 30, D = 350. T1 dan T4 tetap committed, sedangkan T2 dan T3 dibatalkan.
+
+### UAS 2021/2022 no. 3: log dengan abort, restart, dan checkpoint
+
+Urutan instruksi T1–T4: R1(A); R2(A); R3(B); R1(B); R3(C); W4(C); W2(C); A2; R2(A); W2(C); R1(C); A1; R1(A); R1(B); R1(C); R2(D); W3(B); A3; R3(B); R3(C); W3(B); W2(D). Start tepat sebelum instruksi pertama, commit tepat setelah instruksi terakhir, dan transaksi yang abort di-restart tepat setelah abort. Nilai awal A0, B0, C0, D0; setiap write mengubah $Q_i$ menjadi $Q_{i+1}$. Checkpoint tepat setelah W(C) pertama T2. (a) Tuliskan isi log. (b) Jika system failure terjadi tepat setelah W2(D), jelaskan recovery dan tuliskan log final.
+
+> [!example]- Jawaban
+>
+> **(a)**
+>
+> | No. | Instruksi | Log record |
+> | --- | --- | --- |
+> | 1 | R1(A), R2(A), R3(B) | `<T1 start>`, `<T2 start>`, `<T3 start>` |
+> | 2 | W4(C) | `<T4 start>`, `<T4, C, C0, C1>`, `<T4 commit>` |
+> | 3 | W2(C) | `<T2, C, C1, C2>` |
+> | 4 | Checkpoint | `<checkpoint {T1, T2, T3}>` |
+> | 5 | A2 | `<T2, C, C1>`, `<T2 abort>` |
+> | 6 | Restart T2, W2(C) | `<T2 start>`, `<T2, C, C1, C2>` |
+> | 7 | A1 | `<T1 abort>` (T1 belum menulis) |
+> | 8 | Restart T1, R1(A), R1(B), R1(C) | `<T1 start>`, `<T1 commit>` |
+> | 9 | W3(B), A3 | `<T3, B, B0, B1>`, `<T3, B, B0>`, `<T3 abort>` |
+> | 10 | Restart T3, W3(B) | `<T3 start>`, `<T3, B, B0, B1>`, `<T3 commit>` |
+> | 11 | W2(D) | `<T2, D, D0, D1>` |
+>
+> **(b)**
+>
+> Undo-list awal dari checkpoint = {T1, T2, T3}. Redo phase dari checkpoint ke depan:
+>
+> | Record | Aksi | Undo-list |
+> | --- | --- | --- |
+> | `<T2, C, C1>` | C = C1 | {T1, T2, T3} |
+> | `<T2 abort>` | Hapus T2 | {T1, T3} |
+> | `<T2 start>` | Tambah T2 | {T1, T3, T2} |
+> | `<T2, C, C1, C2>` | C = C2 | {T1, T3, T2} |
+> | `<T1 abort>` | Hapus T1 | {T3, T2} |
+> | `<T1 start>` lalu `<T1 commit>` | Tambah lalu hapus T1 | {T3, T2} |
+> | `<T3, B, B0, B1>` lalu `<T3, B, B0>` | B = B1, lalu B = B0 | {T3, T2} |
+> | `<T3 abort>` | Hapus T3 | {T2} |
+> | `<T3 start>` sampai `<T3 commit>` | B = B1; tambah lalu hapus T3 | {T2} |
+> | `<T2, D, D0, D1>` | D = D1 | {T2} |
+>
+> Undo phase dari akhir log untuk T2:
+>
+> | Record | Aksi |
+> | --- | --- |
+> | `<T2, D, D0, D1>` | D = D0, tulis `<T2, D, D0>` |
+> | `<T2, C, C1, C2>` | C = C1, tulis `<T2, C, C1>` |
+> | `<T2 start>` | Tulis `<T2 abort>`; undo selesai |
+>
+> Log final adalah log pada jawaban (a), diikuti `<T2, D, D0>`, `<T2, C, C1>`, dan `<T2 abort>`.
+>
+> Nilai akhir: A = A0, B = B1, C = C1, D = D0.
 
 ### Write-ahead logging
 
@@ -966,6 +1158,104 @@ UPT E-Learning ITB mengelola data course, materi per course, mahasiswa, dosen, d
 >
 > dan view dengan identitas pengguna agar mahasiswa hanya membaca datanya sendiri (slide 58).
 
+
+### DAC: model akses pegawai perusahaan
+
+Skema: Pegawai = (IDPegawai, Nama, TanggalLahir, Gaji, IDManajer, IDJabatan); Departemen = (IDDepartemen, NamaDepartemen, IDLokasi, Anggaran); Lokasi = (IDLokasi, Kota, Provinsi, Negara); Jabatan = (IDJabatan, NamaJabatan, GajiMin, GajiMax, IDDepartemen). Pegawai.IDManajer merujuk Pegawai, Pegawai.IDJabatan merujuk Jabatan, Departemen.IDLokasi merujuk Lokasi, dan Jabatan.IDDepartemen merujuk Departemen. User: Devan (manajer pegawai 101–105, dengan IDPegawai 120), Jimmy (staf HRD Provinsi Jawa Barat), Karin (direktur utama), dan aplikasi SIP (menampilkan data pegawai). Dengan DAC, buatlah model akses semua user terhadap relasi atau view, termasuk script view dan asumsi.
+
+> [!example]- Jawaban
+>
+> Asumsi: DBA pemilik semua relasi; Devan hanya membaca bawahannya; Jimmy mengelola pegawai Jawa Barat; Karin membaca semua data; SIP tidak perlu gaji.
+>
+> View untuk Devan:
+>
+> `CREATE VIEW V_Bawahan_Devan AS SELECT IDPegawai, Nama, TanggalLahir, Gaji, IDJabatan FROM Pegawai WHERE IDManajer = 120;`
+>
+> View untuk Jimmy, dengan lokasi dari rantai Pegawai, Jabatan, Departemen, Lokasi:
+>
+> `CREATE VIEW V_Pegawai_Jabar AS SELECT * FROM Pegawai WHERE IDJabatan IN (SELECT j.IDJabatan FROM Jabatan j`
+>
+> `JOIN Departemen d ON j.IDDepartemen = d.IDDepartemen JOIN Lokasi l ON d.IDLokasi = l.IDLokasi WHERE l.Provinsi = 'Jawa Barat') WITH CHECK OPTION;`
+>
+> View untuk SIP tanpa gaji:
+>
+> `CREATE VIEW V_Pegawai_SIP AS SELECT p.IDPegawai, p.Nama, j.NamaJabatan, d.NamaDepartemen, l.Kota FROM Pegawai p`
+>
+> `JOIN Jabatan j ON p.IDJabatan = j.IDJabatan JOIN Departemen d ON j.IDDepartemen = d.IDDepartemen JOIN Lokasi l ON d.IDLokasi = l.IDLokasi;`
+>
+> Matriks akses (S = SELECT, I = INSERT, U = UPDATE, D = DELETE):
+>
+> | User | Pegawai | Departemen | Lokasi | Jabatan | V_Bawahan_Devan | V_Pegawai_Jabar | V_Pegawai_SIP |
+> | --- | --- | --- | --- | --- | --- | --- | --- |
+> | Devan | - | - | - | - | S | - | - |
+> | Jimmy | - | S | S | S | - | S, I, U, D | - |
+> | Karin | S | S | S | S | - | - | - |
+> | SIP | - | - | - | - | - | - | S |
+>
+> `WITH CHECK OPTION` mencegah Jimmy memasukkan atau mengubah pegawai sehingga keluar dari lingkup Jawa Barat.
+>
+> Perintah GRANT mengikuti matriks, misalnya `GRANT SELECT ON V_Bawahan_Devan TO Devan;` dan `GRANT SELECT ON Pegawai TO Karin;`.
+
+### MAC: data karyawan dengan security class
+
+Security class: TS $\ge$ S $\ge$ C $\ge$ U. Tabel karyawan dengan MAC berisi dua tuple. Tuple pertama: IDKaryawan 1234567891 (S), Nama Jonathan Christie (U), TanggalLahir 15 September 1997 (C), NilaiKinerja Sangat Baik (S). Tuple kedua: IDKaryawan 1235674120 (S), Nama Anthony Sinisuka (C), TanggalLahir 20 Oktober 1996 (C), NilaiKinerja Baik (S). (1) Data apa yang dilihat Harry dengan klasifikasi Secret? (2) Data apa yang dilihat Edward dengan klasifikasi Unclassified? (3) Apakah Harry dapat menulis tanggal lahir dengan klasifikasi C?
+
+> [!example]- Jawaban
+>
+> **(1)**
+>
+> Simple security property: subject boleh membaca object jika $class(S) \ge class(O)$.
+>
+> Harry (S) dapat membaca atribut S, C, dan U, sehingga kedua tuple terlihat lengkap.
+>
+> **(2)**
+>
+> Edward (U) hanya dapat membaca atribut berklasifikasi U.
+>
+> Turunan penulis:
+>
+> Edward hanya melihat Nama Jonathan Christie; atribut lain bernilai NULL, dan tuple kedua tidak tampil karena tidak ada atributnya yang berklasifikasi U.
+>
+> **(3)**
+>
+> Tidak. Star property melarang write down: subject hanya boleh menulis object jika $class(S) \le class(O)$.
+>
+> Harry (S) menulis ke atribut C berarti S lebih tinggi daripada C, sehingga informasi rahasia dapat mengalir ke level yang lebih rendah.
+
+### GRANT dan REVOKE pada data Instruktur, Pelajaran, dan Pengajaran
+
+Tuliskan perintah SQL untuk: (a) user A dapat membaca data Instruktur, Pelajaran, dan Pengajaran tanpa mengubahnya; (b) instruktur kepala, yaitu user B dan C, dapat menambah, mengubah, dan menghapus data Instruktur serta meneruskan hak itu; (c) user D hanya membaca Pengajaran dengan IDInstruktur = 12345 pada Tahun = 2014; (d) mencabut hak A membaca Pengajaran; (e) mencabut semua hak B atas Instruktur beserta hak user lain yang menerimanya dari B.
+
+> [!example]- Jawaban
+>
+> **(a)**
+>
+> `GRANT SELECT ON Instruktur TO A;`
+>
+> `GRANT SELECT ON Pelajaran TO A;`
+>
+> `GRANT SELECT ON Pengajaran TO A;`
+>
+> **(b)**
+>
+> `GRANT INSERT, UPDATE, DELETE ON Instruktur TO B, C WITH GRANT OPTION;`
+>
+> **(c)**
+>
+> `CREATE VIEW Pengajaran_D AS SELECT * FROM Pengajaran WHERE IDInstruktur = 12345 AND Tahun = 2014;`
+>
+> `GRANT SELECT ON Pengajaran_D TO D;`
+>
+> **(d)**
+>
+> `REVOKE SELECT ON Pengajaran FROM A;`
+>
+> **(e)**
+>
+> `REVOKE INSERT, UPDATE, DELETE ON Instruktur FROM B CASCADE;`
+>
+> `CASCADE` juga mencabut hak yang diturunkan B kepada user lain, kecuali user itu menerima hak yang sama dari jalur lain, misalnya dari C.
+
 ## Latihan Database System Architecture
 
 Jawaban pada bagian ini adalah turunan penulis dari slide 13, bukan kunci resmi.
@@ -1224,6 +1514,78 @@ Jelaskan yang kamu ketahui tentang interoperability pada open data.
 >
 > Dengan standar yang sama, pengguna dapat menggabungkan data dari banyak penerbit, dan biaya integrasi turun.
 
+
+### ETL dari basis data operasional supermarket
+
+Basis data operasional supermarket: Supplier (supplier_code, name, address, city, country, level); Product (product_code, name, supplier_code, product_category_code, price_per_unit, is_active); Product_Category (product_category_code, name, group, subgroup); Store (store_code, name, type, address, city, country); Order (order_no, date, store_code); Order_Details (order_no, sequence_no, product_code, purchase_amount, price_per_unit, discount, total_purchase). Basis data analitik untuk analisis triwulanan: Product_Dim (product_id, product_name, supplier_name, supplier_city, supplier_country, product_category_name, product_group, product_subgroup); Store_Dim (store_id, store_name, store_city, store_country); Date_Dim (date_id, day, month, year, quarter, season); Order_Fact (product_id, store_id, date_id, purchase_amount, price_per_unit, discount, total_purchase). Product_Dim diisi dari Product, Product_Category, dan Supplier; Store_Dim dari Store; Date_Dim dari atribut date pada Order; Order_Fact dari Order dan Order_Details. Atribut product_id, store_id, dan date_id adalah artificial key bertipe integer yang dibangkitkan otomatis. (a) Tuliskan satu urutan pengisian tabel analitik yang masuk akal beserta alasannya. (b) Tuliskan mapping untuk setiap tabel analitik dengan format tabel target, tabel sumber, frekuensi load, dan deskripsi mapping (SQL). (c) Apakah loading sebaiknya batch, near-real-time, stream, atau real-time? Berikan alasan, minimal terkait latency. (d) Jelaskan tiga tantangan proses ETL pada sistem ini.
+
+> [!example]- Jawaban
+>
+> **(a)**
+>
+> Isi Product_Dim, Store_Dim, dan Date_Dim terlebih dahulu, lalu Order_Fact terakhir.
+>
+> Alasan: Order_Fact memuat product_id, store_id, dan date_id yang merujuk ketiga dimensi. Ketiga dimensi tidak saling bergantung, sehingga dapat diisi paralel.
+>
+> **(b)**
+>
+> Turunan penulis: kode operasional tidak disimpan di dimensi.
+>
+> Karena itu, dipakai tabel lookup `Map_Product(product_code, product_id)` dan `Map_Store(store_code, store_id)`.
+>
+> | Tabel target | Tabel sumber | Frekuensi load |
+> | --- | --- | --- |
+> | Product_Dim | Product, Supplier, Product_Category | Harian, malam hari |
+> | Store_Dim | Store | Harian, malam hari |
+> | Date_Dim | Order (atribut date) | Harian |
+> | Order_Fact | Order, Order_Details, lookup dimensi | Harian, hanya order hari sebelumnya |
+>
+> Mapping Product_Dim:
+>
+> `INSERT INTO Product_Dim (product_name, supplier_name, supplier_city, supplier_country, product_category_name, product_group, product_subgroup)`
+>
+> `SELECT p.name, s.name, s.city, s.country, c.name, c."group", c.subgroup FROM Product p JOIN Supplier s ON p.supplier_code = s.supplier_code`
+>
+> `JOIN Product_Category c ON p.product_category_code = c.product_category_code;`
+>
+> Mapping Store_Dim:
+>
+> `INSERT INTO Store_Dim (store_name, store_city, store_country) SELECT name, city, country FROM Store;`
+>
+> Mapping Date_Dim, dengan season dihitung dari bulan:
+>
+> `INSERT INTO Date_Dim (day, month, year, quarter, season) SELECT DISTINCT EXTRACT(DAY FROM date), EXTRACT(MONTH FROM date),`
+>
+> `EXTRACT(YEAR FROM date), EXTRACT(QUARTER FROM date), CASE WHEN EXTRACT(MONTH FROM date) IN (12, 1, 2) THEN 'Winter'`
+>
+> `WHEN EXTRACT(MONTH FROM date) IN (3, 4, 5) THEN 'Spring' WHEN EXTRACT(MONTH FROM date) IN (6, 7, 8) THEN 'Summer' ELSE 'Autumn' END FROM "Order";`
+>
+> Mapping Order_Fact:
+>
+> `INSERT INTO Order_Fact SELECT mp.product_id, ms.store_id, dd.date_id, SUM(od.purchase_amount), AVG(od.price_per_unit), AVG(od.discount), SUM(od.total_purchase)`
+>
+> `FROM "Order" o JOIN Order_Details od ON o.order_no = od.order_no JOIN Map_Product mp ON od.product_code = mp.product_code`
+>
+> `JOIN Map_Store ms ON o.store_code = ms.store_code JOIN Date_Dim dd ON dd.day = EXTRACT(DAY FROM o.date)`
+>
+> `AND dd.month = EXTRACT(MONTH FROM o.date) AND dd.year = EXTRACT(YEAR FROM o.date)`
+>
+> `WHERE o.date = CURRENT_DATE - 1 GROUP BY mp.product_id, ms.store_id, dd.date_id;`
+>
+> **(c)**
+>
+> Batch. Analisis dilakukan per triwulan, sehingga latency tinggi tidak menjadi masalah.
+>
+> Batch di luar jam sibuk juga tidak membebani sistem operasional supermarket, dan cocok untuk volume Order_Details yang besar dengan bulk load.
+>
+> **(d)**
+>
+> Keunikan key: kode operasional berbeda dari artificial key analitik, sehingga tabel lookup harus konsisten agar fakta tidak salah atau ganda.
+>
+> Variasi dan kualitas data: supplier atau kategori kosong hilang saat inner join, penulisan kota tidak seragam, dan season tidak punya sumber langsung.
+>
+> Kinerja dan ketergantungan job: load paling lambat, dan Order_Fact tidak dapat dimuat sebelum ketiga dimensi selesai.
+
 ## Latihan Data Management dan Data Governance
 
 Jawaban pada bagian ini adalah turunan penulis dari slide 15a, 15b, dan 15c, bukan kunci resmi.
@@ -1317,3 +1679,33 @@ Tabel `mahasiswa(nim, status, sks_lulus, ips)` berisi baris dengan `ips = 4.12`,
 > Nilai 3.20 berada dalam rentang valid, sehingga lolos semua constraint walaupun salah.
 >
 > Kesalahan seperti ini perlu proses data quality dan data steward, misalnya rekonsiliasi IPS dengan tabel nilai.
+
+### Tugas kelas: tata kelola data sebuah organisasi
+
+Pilih satu organisasi atau perusahaan selain ITB dan Kementerian Kesehatan. Jelaskan secara ringkas tata kelola data (data governance) di organisasi tersebut dengan mengacu pada peraturan tata kelola data yang terkait dan best practice yang dilakukan. Tuliskan juga pandangan atau insight pribadi dari kuliah tamu Data Management dan Data Governance.
+
+> [!example]- Jawaban
+>
+> Kerangka jawaban turunan penulis; isi faktual organisasi harus diverifikasi dari sumber resmi organisasi tersebut.
+>
+> Bagian 1, regulasi: sebutkan regulasi eksternal dan aturan internal, lalu petakan ke aspek governance.
+>
+> Contoh untuk BPJS Kesehatan:
+>
+> UU No. 24 Tahun 2011 (mandat pengelolaan data dan nomor identitas tunggal peserta) dan UU PDP (BPJS sebagai pengendali data pribadi).
+>
+> Bagian 2, prinsip dan organisasi: jelaskan prinsip tata kelola, unit yang menjalankan governance, dan peran data steward.
+>
+> Kaitkan dengan operating model (centralized, replicated, atau federated).
+>
+> Bagian 3, best practice, misalnya:
+>
+> - single source of truth melalui data warehouse, kontrol akses berbasis peran dan masking, jalur berbagi data yang tercatat, dan sertifikasi keamanan informasi.
+>
+> Bagian 4, pemetaan ke DAMA-DMBOK: pasangkan setiap praktik dengan knowledge area.
+>
+> Misalnya, nomor identitas tunggal dengan reference and master data, dan masking dengan data security.
+>
+> Bagian 5, insight: hubungkan dengan konsep kuliah tamu.
+>
+> Misalnya, data valid belum tentu benar, separation of duty, dan governance yang sustainable, embedded, serta measured.
