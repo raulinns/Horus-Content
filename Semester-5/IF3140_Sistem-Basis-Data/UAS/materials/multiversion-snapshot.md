@@ -30,6 +30,10 @@ Misalkan $T_i$ meminta `read(Q)` atau `write(Q)`. Langkah pertama adalah menentu
 
 Akibat aturan ini, read selalu berhasil. Write oleh $T_i$ ditolak hanya jika ada transaksi $T_j$ yang, menurut urutan timestamp, seharusnya membaca hasil write $T_i$ tetapi sudah terlanjur membaca versi dari transaksi yang lebih tua daripada $T_i$. Protokol ini menjamin serializability.
 
+Gambar berikut memakai contoh soal UAS 2017/2018 di bawah untuk memperlihatkan pemilihan versi dan perbandingannya dengan TSO satu versi.
+
+![Pemilihan versi item Y pada multiversion timestamp ordering](diagrams/mvto-versions.svg)
+
 > [!example] Contoh
 > Diadaptasi dari soal UAS 2017/2018 nomor 1b. Dengan $TS(T_1, T_2, T_3) = (10, 20, 30)$, operasi $W_3(Y)$ membuat versi $Y_{30}$. Ketika $R_2(Y)$ datang, versi dengan W-timestamp terbesar yang $\le 20$ adalah $Y_0$, sehingga $T_2$ membaca $Y_0$. Pada TSO biasa, read yang sama menyebabkan $T_2$ di-rollback karena $20 < \text{W-TS}(Y) = 30$. Penelusuran ini diturunkan penulis dan diperiksa dengan skrip.
 
@@ -71,6 +75,10 @@ Karena dua transaksi konkuren bekerja pada snapshot masing-masing, keduanya dapa
 
 Varian first-updater-wins memeriksa update konkuren pada saat write terjadi dengan mengunci item. Lock tersebut harus ditahan sampai semua transaksi konkuren selesai. Kedua varian hanya berbeda pada saat abort terjadi; selain itu, keduanya ekuivalen. Oracle memakai first-updater-wins dengan beberapa fitur tambahan.
 
+Gambar berikut menelusuri contoh slide 10d halaman 12 yang juga dijelaskan pada contoh di bawah.
+
+![Garis waktu snapshot isolation dengan T1, T2, dan T3 serta rollback T2 oleh first-committer-wins](diagrams/snapshot-isolation.svg)
+
 > [!example] Contoh
 > Dari slide 10d halaman 12. $T_1$ menulis $Y := 1$ lalu commit. Setelah itu $T_2$ mulai, membaca $X = 0$ dan $Y = 1$, karena $Y = 1$ sudah commit sebelum $T_2$ mulai. $T_3$ yang konkuren menulis $X := 2$ dan $Z := 3$ lalu commit, tetapi $T_2$ tetap membaca $Z = 0$ karena perubahan $T_3$ tidak masuk snapshot $T_2$. Ketika $T_2$ menulis $X := 3$ dan meminta commit, $T_3$ sudah lebih dahulu commit dengan menulis $X$, sehingga $T_2$ bukan first committer untuk $X$ dan di-rollback.
 
@@ -83,6 +91,10 @@ Meskipun demikian, snapshot isolation tidak selalu menghasilkan eksekusi yang se
 ### Write skew
 
 Anomali ini disebut write skew. Snapshot isolation melanggar serializability ketika dua transaksi mengubah item yang berbeda, dan masing-masing mengubah berdasarkan keadaan lama item yang diubah oleh transaksi lainnya. Karena write set kedua transaksi tidak beririsan, first-committer-wins tidak mendeteksi konflik.
+
+Gambar berikut memperlihatkan alur contoh write skew di bawah.
+
+![Write skew: dua transaksi dengan write set berbeda sama-sama commit dan menghasilkan keadaan yang tidak serializable](diagrams/write-skew.svg)
 
 > [!example] Contoh
 > Dari slide 10d halaman 15, dengan nilai akhir diturunkan penulis. Awalnya $A = 3$ dan $B = 17$. $T_i$ membaca $A$ dan $B$ lalu menulis $A := B$, sedangkan $T_j$ membaca $A$ dan $B$ lalu menulis $B := A$. Eksekusi serial $T_i, T_j$ menghasilkan $A = B = 17$, sedangkan $T_j, T_i$ menghasilkan $A = B = 3$. Jika keduanya mulai bersamaan dengan snapshot isolation, $T_i$ menulis $A = 17$ dan $T_j$ menulis $B = 3$, sehingga hasil akhirnya $A = 17$ dan $B = 3$. Hasil ini tidak sama dengan eksekusi serial mana pun.
@@ -130,6 +142,10 @@ Index locking protocol memberi concurrency yang lebih baik dengan aturan berikut
 5. Aturan two-phase locking tetap harus dipatuhi.
 
 Dengan aturan ini, phantom phenomenon tidak akan terjadi, karena insert yang akan memunculkan tuple baru pada rentang lookup harus memperoleh X-lock pada leaf yang sudah di-S-lock oleh transaksi pemindai.
+
+Gambar berikut membandingkan tuple lock saja dengan index locking pada contoh instructor Physics.
+
+![Phantom pada tuple lock dan pencegahannya dengan index locking](diagrams/phantom-index-locking.svg)
 
 > [!warning] Miskonsepsi umum
 > Phantom bukan dirty read. Pada phantom, tidak ada transaksi yang membaca data uncommitted; masalahnya adalah himpunan tuple yang memenuhi predicate berubah di antara dua predicate read.

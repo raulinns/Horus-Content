@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" width="760" height="470" role="img" aria-labelledby="t d">
+  <title id="t">Phantom phenomenon dan index locking</title>
+  <desc id="d">Bagian atas: T1 menghitung instructor dengan dept_name Physics dan memperoleh 2 dengan lock pada dua tuple yang ada. T2 menyisipkan instructor Physics baru; tuple ini belum ada saat T1 membaca, sehingga tidak ada lock yang konflik dan T2 commit. Ketika T1 membaca ulang, hasilnya 3. Bagian bawah: dengan index locking, T1 memperoleh S-lock pada leaf index yang memuat rentang Physics. Insert oleh T2 harus memperbarui leaf yang sama dan meminta X-lock, sehingga konflik dengan S-lock T1 dan T2 menunggu sampai T1 selesai.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="468" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="30" y="36" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#59687d" letter-spacing=".04em">HANYA TUPLE LOCK: PHANTOM TERJADI</text>
+  <svg x="35.84" y="77.39" width="16.33" height="13.23" xmlns="http://www.w3.org/2000/svg" viewBox="0 -677 1020.6 827"><g stroke="#18212f" fill="#18212f" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msub"><g data-mml-node="mi"><path data-c="1D447" d="M40 437Q21 437 21 445Q21 450 37 501T71 602L88 651Q93 669 101 677H569H659Q691 677 697 676T704 667Q704 661 687 553T668 444Q668 437 649 437Q640 437 637 437T631 442L629 445Q629 451 635 490T641 551Q641 586 628 604T573 629Q568 630 515 631Q469 631 457 630T439 622Q438 621 368 343T298 60Q298 48 386 46Q418 46 427 45T436 36Q436 31 433 22Q429 4 424 1L422 0Q419 0 415 0Q410 0 363 1T228 2Q99 2 64 0H49Q43 6 43 9T45 27Q49 40 55 46H83H94Q174 46 189 55Q190 56 191 56Q196 59 201 76T241 233Q258 301 269 344Q339 619 339 625Q339 630 310 630H279Q212 630 191 624Q146 614 121 583T67 467Q60 445 57 441T43 437H40Z"></path></g><g data-mml-node="mn" transform="translate(617,-150) scale(0.707)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path></g></g></g></g></svg>
+  <svg x="35.84" y="147.38" width="16.33" height="13.23" xmlns="http://www.w3.org/2000/svg" viewBox="0 -677 1020.6 827"><g stroke="#18212f" fill="#18212f" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msub"><g data-mml-node="mi"><path data-c="1D447" d="M40 437Q21 437 21 445Q21 450 37 501T71 602L88 651Q93 669 101 677H569H659Q691 677 697 676T704 667Q704 661 687 553T668 444Q668 437 649 437Q640 437 637 437T631 442L629 445Q629 451 635 490T641 551Q641 586 628 604T573 629Q568 630 515 631Q469 631 457 630T439 622Q438 621 368 343T298 60Q298 48 386 46Q418 46 427 45T436 36Q436 31 433 22Q429 4 424 1L422 0Q419 0 415 0Q410 0 363 1T228 2Q99 2 64 0H49Q43 6 43 9T45 27Q49 40 55 46H83H94Q174 46 189 55Q190 56 191 56Q196 59 201 76T241 233Q258 301 269 344Q339 619 339 625Q339 630 310 630H279Q212 630 191 624Q146 614 121 583T67 467Q60 445 57 441T43 437H40Z"></path></g><g data-mml-node="mn" transform="translate(617,-150) scale(0.707)"><path data-c="32" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"></path></g></g></g></g></svg>
+  <path d="M80 84L700 84" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M260 154L470 154" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <rect x="100" y="64" width="170" height="40" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="185" y="80" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">count Physics = 2</text>
+  <text x="185" y="96" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">lock 2 tuple yang ada</text>
+  <rect x="270" y="134" width="190" height="40" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="365" y="150" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">insert instructor Physics</text>
+  <text x="365" y="166" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">tuple baru, tidak ada konflik</text>
+  <text x="490" y="158" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">commit</text>
+  <rect x="520" y="64" width="180" height="40" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="610" y="80" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">count Physics = 3</text>
+  <text x="610" y="96" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">hasil berubah: phantom</text>
+  <text x="30" y="222" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#59687d" letter-spacing=".04em">INDEX LOCKING: PHANTOM DICEGAH</text>
+  <rect x="300" y="238" width="160" height="40" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="380" y="263" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">root B+-tree dept_name</text>
+  <path d="M380 278L160 318" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="80" y="320" width="160" height="44" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="160" y="347" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">leaf: Comp. Sci.</text>
+  <path d="M380 278L380 318" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="300" y="320" width="160" height="44" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="380" y="347" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">leaf: Finance</text>
+  <path d="M380 278L600 318" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="520" y="320" width="160" height="44" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="600" y="347" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">leaf: Physics</text>
+  <rect x="30" y="400" width="300" height="52" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="180" y="420" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">T1 lookup Physics</text>
+  <text x="180" y="440" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">S-lock pada leaf yang diakses</text>
+  <rect x="430" y="400" width="300" height="52" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="580" y="420" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">T2 insert Physics</text>
+  <text x="580" y="440" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">minta X-lock pada leaf yang sama: menunggu</text>
+  <path d="M180 400V382H560V366" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M580 400V384H640V366" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)" stroke-dasharray="6 4"/>
+</svg>

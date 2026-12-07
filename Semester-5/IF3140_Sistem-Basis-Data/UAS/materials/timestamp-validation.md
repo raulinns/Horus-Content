@@ -41,6 +41,10 @@ Misalkan $T_i$ meminta `write(Q)`. Sistem memeriksa dua kemungkinan pelanggaran 
 
 Transaksi yang di-rollback kemudian di-restart dengan timestamp baru. Karena timestamp baru lebih besar daripada semua timestamp yang ada, transaksi tersebut kini diperlakukan sebagai transaksi termuda.
 
+Gambar berikut merangkum aturan read dan write tersebut, termasuk perbedaan perlakuan write usang pada TSO dan pada Thomas' Write Rule yang dibahas di bawah.
+
+![Diagram keputusan aturan read dan write pada timestamp-ordering protocol serta Thomas' Write Rule](diagrams/tso-rules.svg)
+
 > [!example] Contoh
 > Dari slide 10c halaman 7. Awalnya $\text{R-TS}(Q) = \text{W-TS}(Q) = 0$, $TS(T_{27}) = 27$, dan $TS(T_{28}) = 28$. Operasi datang dengan urutan `read(Q)` oleh $T_{27}$, `write(Q)` oleh $T_{28}$, lalu `write(Q)` oleh $T_{27}$. Read pertama berhasil dan membuat $\text{R-TS}(Q) = 27$. Write oleh $T_{28}$ berhasil karena $28 \ge 27$ dan $28 \ge 0$, sehingga $\text{W-TS}(Q) = 28$. Write oleh $T_{27}$ gagal karena $27 < \text{W-TS}(Q) = 28$, sehingga $T_{27}$ di-rollback. Hasil ini diturunkan penulis dari aturan pada slide.
 
@@ -121,6 +125,10 @@ Validation test untuk $T_j$ membandingkan $T_j$ dengan setiap transaksi $T_i$ ya
 Jika tidak ada kondisi yang terpenuhi untuk salah satu $T_i$, validasi gagal dan $T_j$ di-abort.
 
 Kedua kondisi tersebut memiliki alasan yang berbeda. Kondisi pertama berlaku ketika eksekusi tidak konkuren: write $T_i$ selesai sebelum $T_j$ mulai membaca, sehingga tidak dapat mengganggu read $T_j$. Kondisi kedua berlaku ketika eksekusi konkuren: write $T_i$ selesai sebelum $T_j$ divalidasi, sehingga write $T_i$ tidak menimpa write $T_j$, dan karena $T_j$ tidak membaca item yang ditulis $T_i$, read $T_j$ juga tidak terpengaruh.
+
+Gambar berikut menempatkan kedua kondisi pada garis waktu fase transaksi.
+
+![Dua kondisi validation test pada garis waktu transaksi Ti dan Tj](diagrams/validation-test.svg)
 
 > [!example] Contoh
 > Dari slide 10c halaman 18. $T_{25}$ membaca $B$ dan $A$, lalu menampilkan $A + B$. $T_{26}$ membaca $B$ dan $A$, menghitung $B - 50$ dan $A + 50$ secara lokal, lalu menulis $B$ dan $A$ setelah validasi. Karena $T_{25}$ divalidasi lebih dahulu dan tidak menulis apa pun, $T_{26}$ lolos validasi. Selain itu, $T_{25}$ membaca nilai lama $A$ dan $B$ karena write $T_{26}$ baru diterapkan setelah validasi $T_{26}$, sehingga $T_{25}$ tidak melihat keadaan setengah jadi.

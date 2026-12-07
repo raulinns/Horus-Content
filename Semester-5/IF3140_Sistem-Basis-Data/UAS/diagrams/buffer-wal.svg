@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" width="760" height="520" role="img" aria-labelledby="t d">
+  <title id="t">Kebijakan buffer dan write-ahead logging</title>
+  <desc id="d">Matriks kebijakan: no-steal dan force tidak memerlukan undo maupun redo tetapi commit lambat dan buffer cepat penuh; no-steal dan no-force memerlukan redo; steal dan force memerlukan undo; steal dan no-force memerlukan undo dan redo, dan kombinasi ini dipakai sistem pada umumnya. Output blok dengan WAL berjalan dalam empat langkah: peroleh exclusive latch pada blok, lakukan log flush, output blok ke disk, lalu lepaskan latch. Contoh: tanpa WAL, blok A = 950 dapat sampai ke disk sementara log record T0, A, 1000, 950 hilang bersama log buffer, sehingga A tidak dapat dikembalikan. Dengan WAL, log record tersebut sudah ada di stable storage, sehingga recovery mengembalikan A ke 1000.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="518" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="30" y="38" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#59687d" letter-spacing=".04em">KEBIJAKAN DATABASE BUFFERING</text>
+  <text x="300" y="58" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#59687d">FORCE</text>
+  <text x="300" y="74" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">semua blok ditulis saat commit</text>
+  <text x="550" y="58" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#59687d">NO-FORCE</text>
+  <text x="550" y="74" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">blok boleh ditulis setelah commit</text>
+  <text x="100" y="112" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#59687d">NO-STEAL</text>
+  <text x="100" y="128" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">blok aktif tidak ditulis</text>
+  <text x="100" y="184" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#59687d">STEAL</text>
+  <text x="100" y="200" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">blok aktif boleh ditulis</text>
+  <rect x="180" y="82" width="240" height="64" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="300" y="109" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">tanpa undo dan redo</text>
+  <text x="300" y="129" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">commit lambat, buffer cepat penuh</text>
+  <rect x="430" y="82" width="240" height="64" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="550" y="109" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">perlu redo</text>
+  <text x="550" y="129" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">commit tidak menunggu output blok</text>
+  <rect x="180" y="156" width="240" height="64" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="300" y="183" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">perlu undo</text>
+  <text x="300" y="203" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">blok uncommitted dapat di disk</text>
+  <rect x="430" y="156" width="240" height="64" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="550" y="183" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">perlu undo dan redo</text>
+  <text x="550" y="203" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">dipakai sistem pada umumnya</text>
+  <text x="30" y="266" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#59687d" letter-spacing=".04em">OUTPUT BLOK DENGAN WAL</text>
+  <rect x="20" y="280" width="160" height="56" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="100" y="303" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">1. exclusive latch</text>
+  <text x="100" y="323" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">tidak ada update berjalan</text>
+  <path d="M180 308L198 308" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="200" y="280" width="160" height="56" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="280" y="303" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">2. log flush</text>
+  <text x="280" y="323" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">log ke stable storage</text>
+  <path d="M360 308L378 308" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="380" y="280" width="160" height="56" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="460" y="303" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">3. output blok</text>
+  <text x="460" y="323" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">blok ditulis ke disk</text>
+  <path d="M540 308L558 308" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="560" y="280" width="160" height="56" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="640" y="303" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">4. lepas latch</text>
+  <text x="640" y="323" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">update boleh lanjut</text>
+  <text x="30" y="376" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#59687d" letter-spacing=".04em">CONTOH: BLOK A DI-OUTPUT SAAT T0 AKTIF</text>
+  <rect x="20" y="390" width="350" height="110" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="195" y="414" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Tanpa WAL</text>
+  <text x="195" y="436" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">disk: A = 950, log record masih di log buffer</text>
+  <text x="195" y="456" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">crash: log buffer hilang</text>
+  <text x="195" y="480" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">A tidak dapat dikembalikan, uang 50 hilang</text>
+  <rect x="390" y="390" width="350" height="110" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="565" y="414" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Dengan WAL</text>
+  <text x="565" y="436" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">log record T0, A, 1000, 950 sudah stabil</text>
+  <text x="565" y="456" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">baru kemudian blok A di-output</text>
+  <text x="565" y="480" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">recovery mengembalikan A ke 1000</text>
+</svg>

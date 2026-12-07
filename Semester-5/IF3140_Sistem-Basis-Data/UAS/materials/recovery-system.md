@@ -37,6 +37,10 @@ Jika kegagalan terjadi di tengah transfer, kedua salinan dapat menjadi tidak kon
 
 Blok fisik berada di disk, sedangkan buffer block berada sementara di main memory. Operasi `input(A)` memindahkan blok fisik $A$ ke main memory, dan `output(B)` memindahkan buffer block $B$ ke disk. Setiap transaksi memiliki work area pribadi; `read(X)` menyalin nilai $X$ dari buffer ke variabel lokal, sedangkan `write(Y)` menyalin nilai variabel lokal ke buffer. Akibatnya, `write` tidak langsung mengubah disk; perubahan baru tersimpan di disk setelah blok yang bersangkutan di-output.
 
+Gambar berikut memperlihatkan perpindahan data tersebut beserta tiga jenis storage.
+
+![Perpindahan data antara work area, buffer, dan disk melalui read, write, input, dan output](diagrams/storage-access.svg)
+
 ## Recovery dan atomicity
 
 Pada contoh transfer 50 dari $A$ ke $B$, mengubah basis data secara langsung tanpa informasi tambahan tidak menjamin atomicity. Untuk menjamin atomicity, sistem harus lebih dahulu menuliskan informasi tentang perubahan ke stable storage sebelum mengubah basis data. Slide membahas dua pendekatan: log-based recovery sebagai mekanisme utama, serta shadow-copy dan shadow paging sebagai alternatif yang jarang dipakai.
@@ -78,6 +82,10 @@ Operasi `undo(Ti)` mengembalikan semua item yang diubah $T_i$ ke nilai lamanya, 
 
 Transaksi yang sudah abort ikut di-redo karena log-nya sudah memuat record undo `<Ti, X, V>`. Redo terhadap seluruh record tersebut mengulang pembatalan, sehingga hasil akhirnya tetap nilai lama.
 
+Gambar berikut menelusuri contoh slide 11 halaman 18 di bawah untuk tiga waktu crash.
+
+![Undo dan redo untuk tiga waktu crash pada log T0 dan T1](diagrams/undo-redo-crash.svg)
+
 > [!example] Contoh
 > Dari slide 11 halaman 18, untuk tiga kemungkinan waktu crash. Jika log berakhir setelah `<T0, B, 2000, 2050>`, $T_0$ di-undo: $B$ dikembalikan ke 2000 dan dicatat `<T0, B, 2000>`, $A$ dikembalikan ke 1000 dan dicatat `<T0, A, 1000>`, lalu ditulis `<T0 abort>`. Jika log berakhir setelah `<T1, C, 700, 600>`, $T_0$ di-redo ($A = 950$, $B = 2050$) dan $T_1$ di-undo ($C = 700$, dicatat `<T1, C, 700>` dan `<T1 abort>`). Jika log berakhir setelah `<T1 commit>`, $T_0$ dan $T_1$ sama-sama di-redo.
 
@@ -93,6 +101,10 @@ Tanpa checkpoint, recovery harus memindai seluruh log dan me-redo banyak transak
 3. Tulis log record `<checkpoint L>` ke stable storage, dengan $L$ daftar semua transaksi yang aktif saat checkpoint.
 
 Saat recovery, sistem memindai log mundur dari akhir untuk menemukan `<checkpoint L>` terbaru. Hanya transaksi yang ada di $L$ atau mulai setelah checkpoint yang perlu di-redo atau di-undo, karena transaksi yang commit atau abort sebelum checkpoint sudah meng-output semua update-nya ke stable storage. Sebagian log sebelum checkpoint mungkin masih dibutuhkan untuk undo, sehingga pemindaian mundur dilanjutkan sampai `<Ti start>` ditemukan untuk setiap $T_i$ di $L$. Bagian log sebelum `<Ti start>` paling awal tersebut tidak dibutuhkan lagi dan dapat dihapus.
+
+Gambar berikut memperlihatkan pengelompokan transaksi terhadap checkpoint dan waktu kegagalan.
+
+![Klasifikasi transaksi T1 sampai T4 terhadap checkpoint dan system failure](diagrams/checkpoint-classification.svg)
 
 > [!example] Contoh
 > Dari slide 11 halaman 21. $T_1$ selesai sebelum checkpoint, sehingga dapat diabaikan. $T_2$ dan $T_3$ commit setelah checkpoint tetapi sebelum system failure, sehingga di-redo. $T_4$ belum selesai saat system failure, sehingga di-undo.
@@ -131,6 +143,10 @@ Setelah undo phase selesai, pemrosesan transaksi normal dapat dimulai kembali.
 > [!example] Contoh
 > Dari slide 11 halaman 27. Log berisi `<T0 start>`, `<T0, B, 2000, 2050>`, `<T1 start>`, `<checkpoint {T0, T1}>`, `<T1, C, 700, 600>`, `<T1 commit>`, `<T2 start>`, `<T2, A, 500, 400>`, `<T0, B, 2000>`, dan `<T0 abort>`, lalu terjadi crash. Rollback $T_0$ sudah terjadi selama operasi normal. Redo phase mulai dengan undo-list $\{T_0, T_1\}$, menghapus $T_1$ saat commit, menambah $T_2$ saat start, lalu menghapus $T_0$ saat abort, sehingga undo-list akhir adalah $\{T_2\}$. Undo phase mengembalikan $A$ ke 500, menulis `<T2, A, 500>`, lalu menulis `<T2 abort>`.
 
+Gambar berikut menelusuri contoh tersebut record demi record, termasuk isi undo-list selama redo phase.
+
+![Penelusuran redo phase dan undo phase pada contoh slide 11 halaman 27](diagrams/recovery-trace.svg)
+
 > [!warning] Miskonsepsi umum
 > Undo phase tidak berhenti di record checkpoint. Pemindaian mundur berlanjut sampai `<Ti start>` setiap transaksi di undo-list ditemukan, walaupun record start tersebut berada sebelum checkpoint.
 
@@ -166,6 +182,10 @@ Agar tidak ada update yang berlangsung ketika blok di-output, sistem menjalankan
 3. Output blok ke disk.
 4. Lepaskan latch pada blok.
 
+Gambar berikut merangkum kedua pasang kebijakan, langkah output blok, dan contoh WAL dari bagian sebelumnya.
+
+![Matriks kebijakan force dan steal, langkah output blok dengan WAL, dan contoh dengan serta tanpa WAL](diagrams/buffer-wal.svg)
+
 > [!warning] Miskonsepsi umum
 > Steal tidak berarti data uncommitted bocor ke transaksi lain. Steal hanya mengatur kapan blok boleh ditulis ke disk; visibilitas antartransaksi tetap diatur concurrency control, misalnya strict two-phase locking.
 
@@ -174,6 +194,10 @@ Agar tidak ada update yang berlangsung ketika blok di-output, sistem menjalankan
 Shadow-copy dan shadow paging adalah alternatif log-based recovery yang jarang dipakai. Pada shadow-copy, sebuah `db-pointer` menunjuk salinan basis data saat ini; update dilakukan pada salinan baru, lalu `db-pointer` dialihkan ke salinan baru tersebut.
 
 Shadow paging menerapkan gagasan yang sama pada tingkat page dan berguna jika transaksi dijalankan secara serial. Selama transaksi berjalan, sistem memelihara dua page table, yaitu current page table dan shadow page table. Shadow page table disimpan di non-volatile storage dan tidak pernah diubah selama eksekusi, sehingga keadaan sebelum transaksi selalu dapat dipulihkan. Pada awalnya, kedua page table identik, dan hanya current page table yang dipakai untuk mengakses data. Ketika sebuah page akan ditulis untuk pertama kalinya, page tersebut disalin ke page yang tidak terpakai, current page table diarahkan ke salinan itu, lalu update dilakukan pada salinan.
+
+Gambar berikut merekonstruksi contoh slide setelah transaksi menulis page 4.
+
+![Shadow page table dan current page table setelah write ke page 4](diagrams/shadow-paging.svg)
 
 ### Commit pada shadow paging
 
@@ -227,6 +251,10 @@ Durability dapat dijamin dengan menunda commit sampai update tercatat di backup,
 | One-safe | Segera setelah commit log record ditulis di primary. | Update mungkin belum tiba di backup ketika backup mengambil alih. |
 | Two-very-safe | Setelah commit log record ditulis di primary dan backup. | Availability turun karena transaksi tidak dapat commit jika salah satu site gagal. |
 | Two-safe | Seperti two-very-safe jika kedua site aktif; jika hanya primary aktif, commit segera setelah log ditulis di primary. | Availability lebih baik daripada two-very-safe dan menghindari transaksi hilang pada one-safe. |
+
+Gambar berikut memperlihatkan hubungan primary site dengan backup site serta titik commit pada ketiga mode.
+
+![Remote backup system dan titik commit pada one-safe, two-very-safe, dan two-safe](diagrams/remote-backup.svg)
 
 > [!warning] Miskonsepsi umum
 > Two-safe tidak sama dengan two-very-safe. Two-safe tetap mengizinkan commit ketika backup tidak aktif, sedangkan two-very-safe menolak commit selama salah satu site gagal.

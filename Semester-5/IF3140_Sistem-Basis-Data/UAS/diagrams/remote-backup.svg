@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" role="img" aria-labelledby="t d">
+  <title id="t">Remote backup system dan tingkat durability</title>
+  <desc id="d">Primary site mengirim log record ke remote backup site, dan kedua site bertukar heart-beat message melalui beberapa communication link. Backup site memakai log tersebut untuk menjaga salinan basis data tetap mutakhir dan mengambil alih jika primary gagal. Urutan commit record: ditulis di primary, dikirim ke backup, lalu ditulis di backup. One-safe commit setelah langkah pertama, sehingga update dapat hilang saat backup mengambil alih. Two-very-safe commit setelah langkah ketiga, sehingga transaksi tidak dapat commit jika salah satu site gagal. Two-safe commit setelah langkah ketiga jika kedua site aktif, dan setelah langkah pertama jika hanya primary yang aktif.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="418" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <rect x="30" y="40" width="230" height="80" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="145" y="72" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Primary site</text>
+  <text x="145" y="94" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">memproses transaksi, menulis log</text>
+  <rect x="500" y="40" width="230" height="80" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="615" y="72" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Remote backup site</text>
+  <text x="615" y="94" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">salinan basis data, terapkan redo</text>
+  <path d="M260 66L498 66" fill="none" stroke="#59687d" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="380" y="58" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">log record</text>
+  <path d="M260 96L498 96" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)" stroke-dasharray="6 4"/>
+  <path d="M498 108L262 108" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)" stroke-dasharray="6 4"/>
+  <text x="380" y="90" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">heart-beat, beberapa link</text>
+  <text x="380" y="140" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">jika primary gagal: backup me-redo transaksi selesai, me-rollback yang belum, lalu menjadi primary</text>
+  <text x="30" y="186" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#59687d" letter-spacing=".04em">KAPAN TRANSAKSI COMMIT</text>
+  <text x="30" y="224" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#18212f">One-safe</text>
+  <text x="30" y="242" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">update dapat hilang</text>
+  <rect x="190" y="206" width="140" height="40" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="260" y="231" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">ditulis di primary</text>
+  <path d="M330 226L348 226" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="350" y="206" width="140" height="40" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="420" y="231" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">dikirim ke backup</text>
+  <path d="M490 226L508 226" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="510" y="206" width="140" height="40" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="580" y="231" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">ditulis di backup</text>
+  <path d="M340 200L340 252" fill="none" stroke="#59687d" stroke-width="3"/>
+  <text x="340" y="266" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">commit</text>
+  <text x="30" y="300" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#18212f">Two-very-safe</text>
+  <text x="30" y="318" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">availability turun</text>
+  <rect x="190" y="282" width="140" height="40" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="260" y="307" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">ditulis di primary</text>
+  <path d="M330 302L348 302" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="350" y="282" width="140" height="40" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="420" y="307" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">dikirim ke backup</text>
+  <path d="M490 302L508 302" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="510" y="282" width="140" height="40" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="580" y="307" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">ditulis di backup</text>
+  <path d="M666 276L666 328" fill="none" stroke="#59687d" stroke-width="3"/>
+  <text x="674" y="307" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#18212f">commit</text>
+  <text x="30" y="376" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#18212f">Two-safe</text>
+  <text x="30" y="394" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">kompromi keduanya</text>
+  <rect x="190" y="358" width="140" height="40" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="260" y="383" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">ditulis di primary</text>
+  <path d="M330 378L348 378" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="350" y="358" width="140" height="40" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="420" y="383" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">dikirim ke backup</text>
+  <path d="M490 378L508 378" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="510" y="358" width="140" height="40" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="580" y="383" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">ditulis di backup</text>
+  <path d="M666 352L666 404" fill="none" stroke="#59687d" stroke-width="3"/>
+  <text x="674" y="383" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#18212f">commit</text>
+  <path d="M340 352L340 404" fill="none" stroke="#59687d" stroke-width="3" stroke-dasharray="6 4"/>
+  <text x="340" y="418" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">commit jika hanya primary aktif</text>
+</svg>
