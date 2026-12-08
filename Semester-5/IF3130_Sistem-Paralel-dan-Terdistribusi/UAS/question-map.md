@@ -45,17 +45,19 @@ Peta ini merangkum soal UAS bagian sistem terdistribusi dari Bundel Soal Sistem 
 | 35 | Raft saat tidak ada mayoritas | Raft | UAS 2021/2022 PG no. 7 |
 | 36 | Contoh pelanggaran fallacy "network is reliable" | Pengantar Sistem Terdistribusi | UAS 2021/2022 Modul 2 no. 1 |
 | 37 | Data hilang: pelanggaran liveness atau safety | Model Sistem Terdistribusi | UAS 2021/2022 Modul 2 no. 2 |
-| 38 | Fungsi stub dan perbandingan client stub dengan server stub | Komunikasi dan RPC | UAS 2024/2025 Q1 |
-| 39 | NTP: RTT, offset, dan waktu terkoreksi | Sinkronisasi Clock | UAS 2024/2025 Q2 |
-| 40 | Memilih NFS, AFS, GFS, atau HDFS untuk klasifikasi video dan analisis CAP | Distributed File System; Model Sistem Terdistribusi | UAS 2024/2025 Q3 |
-| 41 | Paxos pada channel lambat: liveness atau safety | Paxos; Model Sistem Terdistribusi | UAS 2024/2025 Q4 |
-| 42 | Kelebihan dan kekurangan API/RPC dibanding messaging | Arsitektur Sistem Terdistribusi; Komunikasi dan RPC | UAS 2024/2025 Q5 |
-| 43 | Memilih DFS untuk distribusi dokumen kebijakan nasional | Distributed File System | UAS 2025/2026 Q1 |
-| 44 | Naming dan failover untuk "ServiceX" | Naming dan Distributed Hash Table | UAS 2025/2026 Q2 |
-| 45 | Leader Raft dan nasib entri 9 | Raft | UAS 2025/2026 Q3 |
-| 46 | NTP: RTT dan waktu terkoreksi | Sinkronisasi Clock | UAS 2025/2026 Q4 |
-| 47 | Kriteria dan peran super-peer | Arsitektur Sistem Terdistribusi | UAS 2025/2026 Q5 |
-| 48 | CAP pada tiga data center saat partisi | Model Sistem Terdistribusi | UAS 2025/2026 Q6 |
+| 38 | Dua alasan GFS tidak cocok untuk file system sehari-hari atau laptop | Distributed File System | UAS 2021/2022 Modul 2 no. 3 |
+| 39 | Dua alasan AFS lebih scalable daripada NFS | Distributed File System | UAS 2021/2022 Modul 2 no. 4 |
+| 40 | Fungsi stub dan perbandingan client stub dengan server stub | Komunikasi dan RPC | UAS 2024/2025 Q1 |
+| 41 | NTP: RTT, offset, dan waktu terkoreksi | Sinkronisasi Clock | UAS 2024/2025 Q2 |
+| 42 | Memilih NFS, AFS, GFS, atau HDFS untuk klasifikasi video dan analisis CAP | Distributed File System; Model Sistem Terdistribusi | UAS 2024/2025 Q3 |
+| 43 | Paxos pada channel lambat: liveness atau safety | Paxos; Model Sistem Terdistribusi | UAS 2024/2025 Q4 |
+| 44 | Kelebihan dan kekurangan API/RPC dibanding messaging | Arsitektur Sistem Terdistribusi; Komunikasi dan RPC | UAS 2024/2025 Q5 |
+| 45 | Memilih DFS untuk distribusi dokumen kebijakan nasional | Distributed File System | UAS 2025/2026 Q1 |
+| 46 | Naming dan failover untuk "ServiceX" | Naming dan Distributed Hash Table | UAS 2025/2026 Q2 |
+| 47 | Leader Raft dan nasib entri 9 | Raft | UAS 2025/2026 Q3 |
+| 48 | NTP: RTT dan waktu terkoreksi | Sinkronisasi Clock | UAS 2025/2026 Q4 |
+| 49 | Kriteria dan peran super-peer | Arsitektur Sistem Terdistribusi | UAS 2025/2026 Q5 |
+| 50 | CAP pada tiga data center saat partisi | Model Sistem Terdistribusi | UAS 2025/2026 Q6 |
 
 Halaman UAS 2021/2022 pada bundel berupa hasil scan dengan coretan jawaban mahasiswa; coretan itu bukan kunci dan pada satu soal tampak keliru. Gambar soal UAS 2020/2021 no. 8 dan no. 15 serta tabel UAS 2015/2016 no. 5 tidak ikut di bundel, sehingga jawabannya hanya berupa metode. Diagram log soal UAS 2025/2026 Q3 tidak memuat term; rekonstruksinya ada pada bagian Latihan Raft.
 
@@ -595,6 +597,44 @@ UAS 2020/2021 no. 10. Pilih yang benar: (a) NFS memakai cache di client dan serv
 > Cache AFS ada di disk lokal dan bersifat permanen.
 >
 > Opsi d salah: client GFS tidak meng-cache data karena file terlalu besar dan dibaca secara streaming; yang di-cache hanya metadata dari master.
+
+### GFS untuk file system sehari-hari
+
+UAS 2021/2022 Modul 2 no. 3. Sebutkan dua alasan GFS tidak cocok dipakai sebagai file system sehari-hari atau pada komputer laptop secara umum.
+
+> [!example]- Jawaban
+> Alasan pertama: GFS dirancang untuk pola akses yang berbeda dari pemakaian sehari-hari.
+>
+> GFS mengasumsikan file berukuran ratusan MB atau lebih, ditulis sekali lalu di-append, dan dibaca secara streaming.
+>
+> Karena itu throughput diutamakan di atas latency.
+>
+> Pemakaian sehari-hari didominasi banyak file kecil yang dibuka dan diubah secara acak dan interaktif.
+>
+> Pada pola itu, chunk 64 MB dan ketiadaan cache data di client justru memperlambat akses.
+>
+> Alasan kedua: GFS membutuhkan sebuah cluster, yaitu satu master dan banyak chunkserver dengan replikasi tiga kali, sedangkan laptop hanya satu mesin.
+>
+> Selain itu, GFS memakai API khusus dan relaxed consistency, bukan antarmuka file system UNIX biasa.
+>
+> Akibatnya, aplikasi umum tidak dapat memakainya secara langsung.
+
+### AFS dan NFS
+
+UAS 2021/2022 Modul 2 no. 4. Sebutkan dua alasan AFS dianggap lebih scalable daripada NFS.
+
+> [!example]- Jawaban
+> Alasan pertama: whole-file caching yang permanen di disk client.
+>
+> Setelah file diambil saat open, read dan write berjalan pada salinan lokal tanpa kontak ke server, dan server hanya dihubungi lagi saat close jika file berubah.
+>
+> Pada NFS, client mengirim RPC per blok, sehingga beban server tumbuh sebanding dengan jumlah operasi baca dan tulis.
+>
+> Alasan kedua: callback promise.
+>
+> Server AFS memberi tahu client ketika file berubah, sehingga client tidak perlu bertanya ke server selama promise masih valid.
+>
+> NFS memvalidasi cache secara berkala dengan getattr, sehingga setiap client terus menambah lalu lintas ke server walaupun file tidak berubah.
 
 ### Klasifikasi video dengan AI
 
