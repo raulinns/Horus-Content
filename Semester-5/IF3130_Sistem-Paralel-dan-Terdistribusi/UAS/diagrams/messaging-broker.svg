@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" width="760" height="260" role="img" aria-labelledby="t d">
+  <title id="t">Message queue dan message broker</title>
+  <desc id="d">Sender memasukkan pesan ke queue sumber, pesan diteruskan melalui communication server atau broker, lalu disimpan di queue tujuan sampai receiver mengambilnya. Broker juga dapat mengubah format pesan antaraplikasi sesuai rule. Sender dan receiver tidak harus aktif bersamaan.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="258" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <rect x="30" y="90" width="120" height="60" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="90.0" y="116.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Sender</text>
+  <text x="90.0" y="134.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">put()</text>
+  <rect x="190" y="90" width="110" height="60" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="245.0" y="116.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Queue</text>
+  <text x="245.0" y="134.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">sumber</text>
+  <rect x="340" y="70" width="150" height="100" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="415.0" y="98.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Broker</text>
+  <text x="415.0" y="116.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">routing, simpan,</text>
+  <text x="415.0" y="134.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">ubah format</text>
+  <text x="415.0" y="152.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">sesuai rule</text>
+  <rect x="530" y="90" width="110" height="60" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="585.0" y="116.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Queue</text>
+  <text x="585.0" y="134.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">tujuan</text>
+  <rect x="670" y="90" width="70" height="60" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="705.0" y="116.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Recv</text>
+  <text x="705.0" y="134.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">get()</text>
+  <path d="M152 120L188 120" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M302 120L338 120" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M492 120L528 120" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M642 120L668 120" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="380" y="210" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Persistent: pesan menunggu di queue selama receiver belum aktif.</text>
+  <text x="380" y="230" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Loosely coupled dalam waktu dan ruang, tetapi tidak ada jaminan pesan segera diproses.</text>
+</svg>

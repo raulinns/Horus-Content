@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img" aria-labelledby="t d">
+  <title id="t">Jenis komunikasi: transient atau persistent, synchronous atau asynchronous</title>
+  <desc id="d">Persistent: middleware menyimpan pesan sampai dapat dikirim, sehingga sender dan receiver tidak harus aktif bersamaan; contoh message queue. Transient: pesan dibuang jika tidak terkirim, sehingga keduanya harus aktif; contoh MPI dan socket. Synchronization point bisa saat request diterima middleware, saat request sampai di receiver, atau setelah request diproses (response); asynchronous berarti sender lanjut tanpa menunggu, synchronous berarti sender terblok sampai titik sinkronisasi.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="328" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <rect x="30" y="40" width="340" height="110" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="200.0" y="73.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Transient</text>
+  <text x="200.0" y="91.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">pesan dibuang bila tidak terkirim</text>
+  <text x="200.0" y="109.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">sender dan receiver harus aktif</text>
+  <text x="200.0" y="127.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">contoh: MPI, socket TCP/UDP</text>
+  <rect x="390" y="40" width="340" height="110" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="560.0" y="73.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Persistent</text>
+  <text x="560.0" y="91.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">middleware menyimpan pesan</text>
+  <text x="560.0" y="109.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">tidak harus aktif bersamaan</text>
+  <text x="560.0" y="127.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">contoh: message queue, broker</text>
+  <text x="30" y="185" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">TITIK SINKRONISASI SENDER</text>
+  <rect x="30" y="220" width="120" height="44" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="90.0" y="247.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Sender</text>
+  <rect x="620" y="220" width="120" height="44" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="680.0" y="247.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Receiver</text>
+  <rect x="320" y="220" width="120" height="44" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="380.0" y="247.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Middleware</text>
+  <path d="M152 242L318 242" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M442 242L618 242" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="235" y="282" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">(1) submit diterima</text>
+  <text x="530" y="282" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">(2) tiba di receiver</text>
+  <text x="680" y="282" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">(3) diproses</text>
+  <text x="380" y="312" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Asynchronous: lanjut setelah (1) atau tanpa menunggu. Synchronous: blok sampai (1), (2), atau (3).</text>
+</svg>

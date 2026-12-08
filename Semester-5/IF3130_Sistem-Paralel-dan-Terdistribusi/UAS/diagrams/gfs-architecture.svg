@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380" role="img" aria-labelledby="t d">
+  <title id="t">Arsitektur dan alur write GFS</title>
+  <desc id="d">Satu GFS master menyimpan metadata di memori: namespace, mapping file ke chunk, dan lokasi replika; ada operation log dan shadow master. Client meminta lokasi chunk ke master (1) dan master menjawab chunk handle serta lokasi replika (2). Data hanya mengalir antara client dan chunkserver, tidak melalui master. Untuk write, client mendorong data ke semua replika (3), mengirim perintah write ke primary yang memegang lease (4), primary menentukan urutan serial dan meneruskan ke secondary (5), secondary menjawab primary (6), dan primary menjawab client (7). Chunk berukuran 64 MB dan direplikasi tiga kali.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="378" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <rect x="30" y="150" width="150" height="70" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="105.0" y="172.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">GFS client</text>
+  <text x="105.0" y="190.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">cache metadata,</text>
+  <text x="105.0" y="208.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">tidak cache data</text>
+  <rect x="300" y="30" width="200" height="70" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="400.0" y="52.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">GFS master</text>
+  <text x="400.0" y="70.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">metadata di memori</text>
+  <text x="400.0" y="88.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">operation log, lease</text>
+  <rect x="560" y="130" width="170" height="50" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="645.0" y="151.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Primary</text>
+  <text x="645.0" y="169.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">chunkserver, lease</text>
+  <rect x="560" y="220" width="170" height="50" rx="8" fill="#ffffff" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="645.0" y="250.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Secondary A</text>
+  <rect x="560" y="300" width="170" height="50" rx="8" fill="#ffffff" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="645.0" y="330.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Secondary B</text>
+  <path d="M182 160L298 80" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="220" y="108" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="#59687d">1 file, chunk index</text>
+  <path d="M300 92L184 172" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="262" y="150" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">2 handle, lokasi</text>
+  <path d="M182 200L558 245" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <path d="M182 210L558 320" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <path d="M182 190L558 160" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <text x="250" y="300" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">3 push data ke semua replika</text>
+  <path d="M182 176L558 146" fill="none" stroke="#1d5c9b" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="470" y="136" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">4 write</text>
+  <path d="M700 182L700 218" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M720 182L720 298" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="690" y="205" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="#18212f">5</text>
+  <path d="M580 218L580 184" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="570" y="205" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="#18212f">6</text>
+  <text x="380" y="365" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">7 primary menjawab client. Master hanya untuk kontrol; data tidak pernah melewati master.</text>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img" aria-labelledby="t d">
+  <title id="t">Architecture style sistem terdistribusi</title>
+  <desc id="d">Empat gaya. Layered: request turun dari layer N ke layer bawah dan response naik kembali. Object-based: objek saling memanggil method lewat jaringan. Publish/subscribe: komponen publish dan subscribe ke event bus sehingga terpisah dalam ruang (decouple in space). Shared data space: komponen menulis dan membaca data persisten bersama sehingga terpisah dalam ruang dan waktu.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="328" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="30" y="40" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">LAYERED</text>
+  <text x="210" y="40" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">OBJECT-BASED</text>
+  <text x="390" y="40" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">PUBLISH/SUBSCRIBE</text>
+  <text x="570" y="40" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">SHARED DATA SPACE</text>
+  <rect x="30" y="60" width="160" height="44" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="110.0" y="87.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Layer N</text>
+  <rect x="30" y="130" width="160" height="44" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="110.0" y="157.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Layer N-1</text>
+  <rect x="30" y="200" width="160" height="44" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="110.0" y="227.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Layer 1</text>
+  <path d="M90 104L90 128" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M130 128L130 106" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M90 174L90 198" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M130 198L130 176" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="110" y="290" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">request turun, response naik</text>
+  <path d="M250 90L330 90" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M250 90L250 210" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M330 90L330 210" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M250 210L330 210" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M330 90L250 210" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <circle cx="250" cy="90" r="24" fill="#ffffff" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="250" y="94.5" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">obj</text>
+  <circle cx="330" cy="90" r="24" fill="#ffffff" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="330" y="94.5" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">obj</text>
+  <circle cx="250" cy="210" r="24" fill="#ffffff" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="250" y="214.5" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">obj</text>
+  <circle cx="330" cy="210" r="24" fill="#ffffff" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="330" y="214.5" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">obj</text>
+  <text x="290" y="290" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">method call lewat jaringan</text>
+  <rect x="390" y="150" width="160" height="40" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="470.0" y="175.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Event bus</text>
+  <rect x="394" y="70" width="52" height="36" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="420.0" y="93.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">pub</text>
+  <path d="M420 106L420 148" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="494" y="70" width="52" height="36" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="520.0" y="93.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">sub</text>
+  <path d="M520 148L520 108" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="394" y="230" width="52" height="36" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="420.0" y="253.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">sub</text>
+  <rect x="494" y="230" width="52" height="36" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="520.0" y="253.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">pub</text>
+  <path d="M420 192L420 228" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M520 228L520 192" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="470" y="290" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">decouple in space</text>
+  <rect x="590" y="140" width="120" height="60" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="650.0" y="166.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Shared</text>
+  <text x="650.0" y="184.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">data space</text>
+  <rect x="590" y="70" width="44" height="36" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="612.0" y="93.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">C</text>
+  <rect x="670" y="70" width="44" height="36" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="692.0" y="93.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">C</text>
+  <rect x="590" y="230" width="44" height="36" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="612.0" y="253.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">C</text>
+  <rect x="670" y="230" width="44" height="36" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="692.0" y="253.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">C</text>
+  <path d="M612 106L630 138" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M692 106L674 138" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M630 202L612 228" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M674 202L692 228" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="650" y="290" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">decouple in space dan time</text>
+</svg>

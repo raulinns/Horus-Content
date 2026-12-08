@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" role="img" aria-labelledby="t d">
+  <title id="t">Alur open dan close pada AFS</title>
+  <desc id="d">open: Venus memeriksa cache lokal; bila file tidak ada atau callback promise tidak valid, Venus meminta file ke Vice server, yang mengirim seluruh salinan file beserta callback promise. read dan write dilakukan pada salinan lokal. close: jika salinan berubah, Venus mengirim file ke Vice; Vice mengganti isi file dan mengirim callback (break callback) ke client lain yang memegang callback promise. Salinan tetap tersimpan di cache client.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="338" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <rect x="30" y="40" width="150" height="60" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="105.0" y="66.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">User program</text>
+  <text x="105.0" y="84.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">open/read/write/close</text>
+  <rect x="230" y="40" width="150" height="60" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="305.0" y="66.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Venus</text>
+  <text x="305.0" y="84.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">cache client</text>
+  <rect x="560" y="40" width="170" height="60" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="645.0" y="66.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Vice</text>
+  <text x="645.0" y="84.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">server custodian</text>
+  <rect x="560" y="230" width="170" height="60" rx="8" fill="#ffffff" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="645.0" y="256.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Client lain</text>
+  <text x="645.0" y="274.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">memegang callback</text>
+  <path d="M182 70L228 70" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="240" y="130" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#18212f">open: cache ada dan callback valid?</text>
+  <text x="240" y="148" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">tidak: Fetch(fid)</text>
+  <text x="240" y="178" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#18212f">Vice kirim seluruh file</text>
+  <text x="240" y="196" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">+ callback promise</text>
+  <text x="240" y="226" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#18212f">read/write: pada salinan lokal</text>
+  <text x="240" y="244" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">tanpa kontak server</text>
+  <text x="240" y="274" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#18212f">close: file berubah?</text>
+  <text x="240" y="292" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">ya: Store(fid) ke Vice</text>
+  <path d="M382 60L558 60" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="470" y="52" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Fetch</text>
+  <path d="M558 82L382 82" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="470" y="98" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">file + callback promise</text>
+  <path d="M645 102L645 228" fill="none" stroke="#1d5c9b" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="655" y="170" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#18212f">BreakCallback</text>
+  <text x="655" y="188" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">saat file diganti</text>
+  <text x="380" y="325" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Whole-file caching, cache permanen di disk lokal: make the common case fast.</text>
+</svg>

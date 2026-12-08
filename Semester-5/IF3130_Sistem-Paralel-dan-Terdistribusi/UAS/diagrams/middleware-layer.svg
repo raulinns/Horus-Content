@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" width="760" height="310" role="img" aria-labelledby="t d">
+  <title id="t">Sistem terdistribusi sebagai lapisan middleware</title>
+  <desc id="d">Empat komputer terhubung ke satu jaringan. Setiap komputer menjalankan sistem operasi lokalnya sendiri, yaitu Local OS 1 sampai Local OS 4. Di atas keempat sistem operasi lokal terdapat satu lapisan bersama, distributed system layer atau middleware, yang membentang melintasi semua komputer. Di atas middleware berjalan aplikasi: Appl. A pada komputer 1, Application B yang tersebar pada komputer 2 dan 3, serta Appl. C pada komputer 4. Aplikasi hanya berinteraksi dengan middleware sehingga perbedaan komputer dan sistem operasi tersembunyi.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="308" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <rect x="40" y="40" width="155" height="210" rx="10" fill="#ffffff" stroke="#dce2e9" stroke-width="1"/>
+  <text x="117.5" y="60" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Computer 1</text>
+  <rect x="215" y="40" width="155" height="210" rx="10" fill="#ffffff" stroke="#dce2e9" stroke-width="1"/>
+  <text x="292.5" y="60" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Computer 2</text>
+  <rect x="390" y="40" width="155" height="210" rx="10" fill="#ffffff" stroke="#dce2e9" stroke-width="1"/>
+  <text x="467.5" y="60" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Computer 3</text>
+  <rect x="565" y="40" width="155" height="210" rx="10" fill="#ffffff" stroke="#dce2e9" stroke-width="1"/>
+  <text x="642.5" y="60" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Computer 4</text>
+  <rect x="52" y="72" width="131" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="117.5" y="101" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Appl. A</text>
+  <rect x="227" y="72" width="306" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="380" y="101" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Application B</text>
+  <rect x="577" y="72" width="131" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="642.5" y="101" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Appl. C</text>
+  <rect x="52" y="134" width="656" height="48" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="380" y="163" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Distributed system layer (middleware)</text>
+  <rect x="52" y="196" width="131" height="40" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="117.5" y="221" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Local OS 1</text>
+  <path d="M117.5 250L117.5 272" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <rect x="227" y="196" width="131" height="40" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="292.5" y="221" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Local OS 2</text>
+  <path d="M292.5 250L292.5 272" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <rect x="402" y="196" width="131" height="40" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="467.5" y="221" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Local OS 3</text>
+  <path d="M467.5 250L467.5 272" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <rect x="577" y="196" width="131" height="40" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="642.5" y="221" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Local OS 4</text>
+  <path d="M642.5 250L642.5 272" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M40 272L720 272" fill="none" stroke="#59687d" stroke-width="2"/>
+  <text x="720" y="294" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="#59687d">Network</text>
+</svg>

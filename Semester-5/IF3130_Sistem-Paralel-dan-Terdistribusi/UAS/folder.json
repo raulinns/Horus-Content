@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "order": {
+    "materials": [
+      "guide",
+      "pengantar",
+      "model-sistem",
+      "arsitektur",
+      "komunikasi",
+      "naming",
+      "sinkronisasi-clock",
+      "distributed-file-system",
+      "fault-tolerance",
+      "paxos",
+      "raft",
+      "laboratory",
+      "question-map",
+      "gallery",
+      "sources"
+    ],
+    "demos": ["clock-sync", "logical-clock", "chord-lookup", "paxos", "raft-log"]
+  }
+}

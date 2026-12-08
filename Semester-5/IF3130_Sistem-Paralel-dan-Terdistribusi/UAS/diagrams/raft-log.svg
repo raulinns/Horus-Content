@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img" aria-labelledby="t d">
+  <title id="t">Struktur log Raft</title>
+  <desc id="d">Log lima server dengan index 1 sampai 10; angka dalam sel adalah term entri. Leader term 3 menyimpan term 1, 1, 1, 2, 2, 3, 3, 3, 3, 3. Follower A menyimpan 7 entri pertama, follower B menyimpan 10 entri yang sama dengan leader, follower C menyimpan 2 entri, dan follower D menyimpan 8 entri. Entri 1 sampai 8 committed karena tersimpan di paling sedikit tiga dari lima server; entri 9 dan 10 hanya ada di leader dan follower B sehingga belum committed.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="328" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="196" y="40" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">1</text>
+  <text x="248" y="40" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">2</text>
+  <text x="300" y="40" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">3</text>
+  <text x="352" y="40" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">4</text>
+  <text x="404" y="40" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">5</text>
+  <text x="456" y="40" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">6</text>
+  <text x="508" y="40" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">7</text>
+  <text x="560" y="40" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">8</text>
+  <text x="612" y="40" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">9</text>
+  <text x="664" y="40" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">10</text>
+  <text x="158" y="40" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="#59687d">index</text>
+  <text x="158" y="72" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="end" fill="#18212f">Leader term 3</text>
+  <rect x="170" y="50" width="52" height="34" rx="0" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="196" y="72" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">1</text>
+  <rect x="222" y="50" width="52" height="34" rx="0" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="248" y="72" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">1</text>
+  <rect x="274" y="50" width="52" height="34" rx="0" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="300" y="72" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">1</text>
+  <rect x="326" y="50" width="52" height="34" rx="0" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="352" y="72" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">2</text>
+  <rect x="378" y="50" width="52" height="34" rx="0" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="404" y="72" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">2</text>
+  <rect x="430" y="50" width="52" height="34" rx="0" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="456" y="72" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">3</text>
+  <rect x="482" y="50" width="52" height="34" rx="0" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="508" y="72" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">3</text>
+  <rect x="534" y="50" width="52" height="34" rx="0" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="560" y="72" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">3</text>
+  <rect x="586" y="50" width="52" height="34" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="612" y="72" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">3</text>
+  <rect x="638" y="50" width="52" height="34" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="664" y="72" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">3</text>
+  <text x="158" y="118" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="end" fill="#18212f">Follower A</text>
+  <rect x="170" y="96" width="52" height="34" rx="0" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="196" y="118" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">1</text>
+  <rect x="222" y="96" width="52" height="34" rx="0" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="248" y="118" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">1</text>
+  <rect x="274" y="96" width="52" height="34" rx="0" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="300" y="118" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">1</text>
+  <rect x="326" y="96" width="52" height="34" rx="0" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="352" y="118" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">2</text>
+  <rect x="378" y="96" width="52" height="34" rx="0" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="404" y="118" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">2</text>
+  <rect x="430" y="96" width="52" height="34" rx="0" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="456" y="118" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">3</text>
+  <rect x="482" y="96" width="52" height="34" rx="0" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="508" y="118" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">3</text>
+  <rect x="534" y="96" width="52" height="34" rx="0" fill="#ffffff" stroke="#dce2e9" stroke-width="1"/>
+  <rect x="586" y="96" width="52" height="34" rx="0" fill="#ffffff" stroke="#dce2e9" stroke-width="1"/>
+  <rect x="638" y="96" width="52" height="34" rx="0" fill="#ffffff" stroke="#dce2e9" stroke-width="1"/>
+  <text x="158" y="164" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="end" fill="#18212f">Follower B</text>
+  <rect x="170" y="142" width="52" height="34" rx="0" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="196" y="164" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">1</text>
+  <rect x="222" y="142" width="52" height="34" rx="0" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="248" y="164" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">1</text>
+  <rect x="274" y="142" width="52" height="34" rx="0" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="300" y="164" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">1</text>
+  <rect x="326" y="142" width="52" height="34" rx="0" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="352" y="164" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">2</text>
+  <rect x="378" y="142" width="52" height="34" rx="0" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="404" y="164" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">2</text>
+  <rect x="430" y="142" width="52" height="34" rx="0" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="456" y="164" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">3</text>
+  <rect x="482" y="142" width="52" height="34" rx="0" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="508" y="164" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">3</text>
+  <rect x="534" y="142" width="52" height="34" rx="0" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="560" y="164" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">3</text>
+  <rect x="586" y="142" width="52" height="34" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="612" y="164" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">3</text>
+  <rect x="638" y="142" width="52" height="34" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="664" y="164" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">3</text>
+  <text x="158" y="210" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="end" fill="#18212f">Follower C</text>
+  <rect x="170" y="188" width="52" height="34" rx="0" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="196" y="210" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">1</text>
+  <rect x="222" y="188" width="52" height="34" rx="0" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="248" y="210" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">1</text>
+  <rect x="274" y="188" width="52" height="34" rx="0" fill="#ffffff" stroke="#dce2e9" stroke-width="1"/>
+  <rect x="326" y="188" width="52" height="34" rx="0" fill="#ffffff" stroke="#dce2e9" stroke-width="1"/>
+  <rect x="378" y="188" width="52" height="34" rx="0" fill="#ffffff" stroke="#dce2e9" stroke-width="1"/>
+  <rect x="430" y="188" width="52" height="34" rx="0" fill="#ffffff" stroke="#dce2e9" stroke-width="1"/>
+  <rect x="482" y="188" width="52" height="34" rx="0" fill="#ffffff" stroke="#dce2e9" stroke-width="1"/>
+  <rect x="534" y="188" width="52" height="34" rx="0" fill="#ffffff" stroke="#dce2e9" stroke-width="1"/>
+  <rect x="586" y="188" width="52" height="34" rx="0" fill="#ffffff" stroke="#dce2e9" stroke-width="1"/>
+  <rect x="638" y="188" width="52" height="34" rx="0" fill="#ffffff" stroke="#dce2e9" stroke-width="1"/>
+  <text x="158" y="256" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="end" fill="#18212f">Follower D</text>
+  <rect x="170" y="234" width="52" height="34" rx="0" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="196" y="256" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">1</text>
+  <rect x="222" y="234" width="52" height="34" rx="0" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="248" y="256" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">1</text>
+  <rect x="274" y="234" width="52" height="34" rx="0" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="300" y="256" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">1</text>
+  <rect x="326" y="234" width="52" height="34" rx="0" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="352" y="256" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">2</text>
+  <rect x="378" y="234" width="52" height="34" rx="0" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="404" y="256" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">2</text>
+  <rect x="430" y="234" width="52" height="34" rx="0" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="456" y="256" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">3</text>
+  <rect x="482" y="234" width="52" height="34" rx="0" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="508" y="256" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">3</text>
+  <rect x="534" y="234" width="52" height="34" rx="0" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="560" y="256" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">3</text>
+  <rect x="586" y="234" width="52" height="34" rx="0" fill="#ffffff" stroke="#dce2e9" stroke-width="1"/>
+  <rect x="638" y="234" width="52" height="34" rx="0" fill="#ffffff" stroke="#dce2e9" stroke-width="1"/>
+  <path d="M170 284H586" fill="none" stroke="#1d5c9b" stroke-width="2.5"/>
+  <text x="378" y="302" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">committed entries: index 1 sampai 8 (ada di 3 dari 5 server)</text>
+  <text x="380" y="322" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Angka dalam sel adalah term. Kotak biru: entri committed. Command tiap entri tidak ditampilkan.</text>
+</svg>

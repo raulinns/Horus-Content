@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-labelledby="t d">
+  <title id="t">Two-phase commit</title>
+  <desc id="d">Fase 1: koordinator mengirim prepare ke semua partisipan, partisipan menjawab OK atau Not OK. Fase 2: koordinator mengirim keputusan commit jika semua OK, abort jika ada yang Not OK; partisipan menerapkan keputusan dan mengirim ack. Jika koordinator gagal saat fase 2, partisipan yang sudah OK terblok menunggu keputusan.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="298" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="80" y="50" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Koordinator</text>
+  <text x="380" y="50" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Partisipan 1</text>
+  <text x="560" y="50" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Partisipan 2</text>
+  <path d="M80 60L80 270" fill="none" stroke="#bcc7d4" stroke-width="2"/>
+  <path d="M380 60L380 270" fill="none" stroke="#bcc7d4" stroke-width="2"/>
+  <path d="M560 60L560 270" fill="none" stroke="#bcc7d4" stroke-width="2"/>
+  <text x="620" y="90" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">FASE 1</text>
+  <text x="620" y="190" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">FASE 2</text>
+  <path d="M80 80L378 100" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M80 80L558 110" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="230" y="82" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">prepare</text>
+  <path d="M380 120L82 140" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M560 125L82 150" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="230" y="156" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">OK / Not OK</text>
+  <path d="M80 180L378 200" fill="none" stroke="#1d5c9b" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M80 180L558 210" fill="none" stroke="#1d5c9b" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="230" y="182" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">commit / abort</text>
+  <path d="M380 225L82 245" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M560 230L82 255" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="230" y="262" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">ack</text>
+  <text x="380" y="290" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Blocking: partisipan yang sudah menjawab OK harus menunggu jika koordinator mati di fase 2.</text>
+</svg>

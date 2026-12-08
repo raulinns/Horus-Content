@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" aria-labelledby="t d">
+  <title id="t">Arsitektur hybrid BitTorrent</title>
+  <desc id="d">Client node melakukan lookup file F pada halaman web BitTorrent di web server. Halaman itu memberi referensi ke file server yang menyimpan berkas torrent untuk F. Berkas torrent memberi referensi ke tracker, dan tracker memberi daftar node yang menyimpan F. Client mendapat K dari N node, lalu bergabung dengan swarm: client mengunduh chunk secara paralel dari node-node tersebut sambil membagikan chunk yang sudah dimiliki kepada node lain. Bagian pencarian bersifat client-server, sedangkan bagian pertukaran chunk bersifat peer-to-peer.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="248" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <rect x="30" y="30" width="120" height="44" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="90" y="57" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Client node</text>
+  <rect x="30" y="120" width="160" height="52" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="110" y="142" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Web server</text>
+  <text x="110" y="160" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">halaman BitTorrent</text>
+  <rect x="230" y="120" width="160" height="52" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="310" y="142" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">File server</text>
+  <text x="310" y="160" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">berkas .torrent</text>
+  <rect x="430" y="120" width="160" height="52" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="510" y="142" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Tracker</text>
+  <text x="510" y="160" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">daftar node</text>
+  <path d="M90 74L90 118" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="54.8" y="88" width="70.5" height="18" rx="3" fill="#ffffff"/>
+  <text x="90" y="100" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Lookup(F)</text>
+  <path d="M190 146L228 146" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M390 146L428 146" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="209" y="194" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">ref. file server</text>
+  <text x="409" y="194" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">ref. tracker</text>
+  <rect x="650" y="40" width="90" height="36" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="695" y="63" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Node 1</text>
+  <path d="M590 146L646 58" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="650" y="110" width="90" height="36" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="695" y="133" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Node 2</text>
+  <path d="M590 146L646 128" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="650" y="180" width="90" height="36" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="695" y="203" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Node N</text>
+  <path d="M590 146L646 198" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M510 120V52H154" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)" stroke-dasharray="6 4"/>
+  <rect x="281.3" y="40" width="97.4" height="18" rx="3" fill="#ffffff"/>
+  <text x="330" y="52" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">K dari N node</text>
+  <text x="380" y="236" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Pencarian: client-server. Pertukaran chunk dalam swarm: peer-to-peer.</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" aria-labelledby="t d">
+  <title id="t">Waktu respons komunikasi sinkron dan asinkron</title>
+  <desc id="d">Komunikasi sinkron: event producer mengirim request REST ke event consumer dengan latency 50 ms, menunggu consumer memproses selama 3000 ms, lalu menerima balasan 50 ms. Producer menunggu total 3100 ms. Komunikasi asinkron: producer menaruh event ke antrean dalam 25 ms lalu langsung melanjutkan pekerjaan, sehingga waktu respons producer hanya 25 ms; antrean meneruskan event ke consumer yang memproses selama 3000 ms tanpa ditunggu producer.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="248" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="30" y="34" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#59687d" letter-spacing=".04em">SINKRON</text>
+  <rect x="30" y="46" width="130" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="95" y="75" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Producer</text>
+  <rect x="560" y="46" width="130" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="625" y="75" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Consumer</text>
+  <rect x="573.0" y="100" width="104.1" height="18" rx="3" fill="#ffffff"/>
+  <text x="625" y="112" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">proses 3000 ms</text>
+  <rect x="170" y="52" width="90" height="36" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="215" y="75" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">3100 ms</text>
+  <text x="215" y="104" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">waktu respons</text>
+  <path d="M262 60L556 60" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="341.2" y="48" width="137.7" height="18" rx="3" fill="#ffffff"/>
+  <text x="410" y="60" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">request REST, 50 ms</text>
+  <path d="M556 82L262 82" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="297.5" y="74" width="225.0" height="18" rx="3" fill="#ffffff"/>
+  <text x="410" y="86" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">reply, 50 ms (producer menunggu)</text>
+  <text x="30" y="148" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#59687d" letter-spacing=".04em">ASINKRON</text>
+  <rect x="30" y="160" width="130" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="95" y="189" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Producer</text>
+  <rect x="560" y="160" width="130" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="625" y="189" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Consumer</text>
+  <rect x="573.0" y="214" width="104.1" height="18" rx="3" fill="#ffffff"/>
+  <text x="625" y="226" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">proses 3000 ms</text>
+  <rect x="170" y="166" width="90" height="36" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="215" y="189" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">25 ms</text>
+  <text x="215" y="218" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">waktu respons</text>
+  <rect x="380" y="168" width="60" height="32" rx="4" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="410" y="189" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">queue</text>
+  <path d="M262 184L378 184" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="298.2" y="164" width="43.6" height="18" rx="3" fill="#ffffff"/>
+  <text x="320" y="176" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">25 ms</text>
+  <path d="M442 184L556 184" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)" stroke-dasharray="6 4"/>
+  <rect x="461.4" y="164" width="77.2" height="18" rx="3" fill="#ffffff"/>
+  <text x="500" y="176" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">diteruskan</text>
+</svg>

@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 364" width="760" height="364" role="img" aria-labelledby="t d">
+  <title id="t">Log tiga node pada soal Raft</title>
+  <desc id="d">Dua kasus log tiga node. Angka dalam sel adalah nomor entri atau request, dan tanda segitiga menunjukkan commit index. Kasus soal b: node 1 menyimpan entri 1 sampai 9 dengan commit index 8, node 2 menyimpan entri 1 sampai 8 dengan commit index 8, node 3 menyimpan entri 1 sampai 7 dengan commit index 7. Kasus soal c: node 1 dan node 2 menyimpan entri 1 sampai 9 dengan commit index 8, node 3 menyimpan entri 1 sampai 8 dengan commit index 8. Gambar soal tidak mencantumkan term.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="362" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="30" y="34" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#59687d" letter-spacing=".04em">SOAL B</text>
+  <text x="118" y="70" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="end" fill="#18212f">Node 1</text>
+  <rect x="130" y="48" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="150" y="70" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">1</text>
+  <rect x="170" y="48" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="190" y="70" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">2</text>
+  <rect x="210" y="48" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="230" y="70" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">3</text>
+  <rect x="250" y="48" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="270" y="70" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">4</text>
+  <rect x="290" y="48" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="310" y="70" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">5</text>
+  <rect x="330" y="48" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="350" y="70" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">6</text>
+  <rect x="370" y="48" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="390" y="70" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">7</text>
+  <rect x="410" y="48" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="430" y="70" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">8</text>
+  <rect x="450" y="48" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="470" y="70" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">9</text>
+  <rect x="490" y="48" width="40" height="30" rx="0" fill="#ffffff" stroke="#dce2e9" stroke-width="1"/>
+  <path d="M424 90L430 81L436 90Z" fill="none" stroke="#1d5c9b" stroke-width="1.5"/>
+  <text x="560" y="68" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">commit index 8</text>
+  <text x="118" y="114" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="end" fill="#18212f">Node 2</text>
+  <rect x="130" y="92" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="150" y="114" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">1</text>
+  <rect x="170" y="92" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="190" y="114" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">2</text>
+  <rect x="210" y="92" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="230" y="114" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">3</text>
+  <rect x="250" y="92" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="270" y="114" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">4</text>
+  <rect x="290" y="92" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="310" y="114" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">5</text>
+  <rect x="330" y="92" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="350" y="114" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">6</text>
+  <rect x="370" y="92" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="390" y="114" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">7</text>
+  <rect x="410" y="92" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="430" y="114" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">8</text>
+  <rect x="450" y="92" width="40" height="30" rx="0" fill="#ffffff" stroke="#dce2e9" stroke-width="1"/>
+  <rect x="490" y="92" width="40" height="30" rx="0" fill="#ffffff" stroke="#dce2e9" stroke-width="1"/>
+  <path d="M424 134L430 125L436 134Z" fill="none" stroke="#1d5c9b" stroke-width="1.5"/>
+  <text x="560" y="112" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">commit index 8</text>
+  <text x="118" y="158" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="end" fill="#18212f">Node 3</text>
+  <rect x="130" y="136" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="150" y="158" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">1</text>
+  <rect x="170" y="136" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="190" y="158" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">2</text>
+  <rect x="210" y="136" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="230" y="158" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">3</text>
+  <rect x="250" y="136" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="270" y="158" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">4</text>
+  <rect x="290" y="136" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="310" y="158" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">5</text>
+  <rect x="330" y="136" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="350" y="158" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">6</text>
+  <rect x="370" y="136" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="390" y="158" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">7</text>
+  <rect x="410" y="136" width="40" height="30" rx="0" fill="#ffffff" stroke="#dce2e9" stroke-width="1"/>
+  <rect x="450" y="136" width="40" height="30" rx="0" fill="#ffffff" stroke="#dce2e9" stroke-width="1"/>
+  <rect x="490" y="136" width="40" height="30" rx="0" fill="#ffffff" stroke="#dce2e9" stroke-width="1"/>
+  <path d="M384 178L390 169L396 178Z" fill="none" stroke="#1d5c9b" stroke-width="1.5"/>
+  <text x="560" y="156" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">commit index 7</text>
+  <text x="30" y="200" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#59687d" letter-spacing=".04em">SOAL C</text>
+  <text x="118" y="236" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="end" fill="#18212f">Node 1</text>
+  <rect x="130" y="214" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="150" y="236" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">1</text>
+  <rect x="170" y="214" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="190" y="236" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">2</text>
+  <rect x="210" y="214" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="230" y="236" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">3</text>
+  <rect x="250" y="214" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="270" y="236" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">4</text>
+  <rect x="290" y="214" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="310" y="236" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">5</text>
+  <rect x="330" y="214" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="350" y="236" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">6</text>
+  <rect x="370" y="214" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="390" y="236" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">7</text>
+  <rect x="410" y="214" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="430" y="236" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">8</text>
+  <rect x="450" y="214" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="470" y="236" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">9</text>
+  <rect x="490" y="214" width="40" height="30" rx="0" fill="#ffffff" stroke="#dce2e9" stroke-width="1"/>
+  <path d="M424 256L430 247L436 256Z" fill="none" stroke="#1d5c9b" stroke-width="1.5"/>
+  <text x="560" y="234" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">commit index 8</text>
+  <text x="118" y="280" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="end" fill="#18212f">Node 2</text>
+  <rect x="130" y="258" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="150" y="280" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">1</text>
+  <rect x="170" y="258" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="190" y="280" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">2</text>
+  <rect x="210" y="258" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="230" y="280" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">3</text>
+  <rect x="250" y="258" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="270" y="280" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">4</text>
+  <rect x="290" y="258" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="310" y="280" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">5</text>
+  <rect x="330" y="258" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="350" y="280" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">6</text>
+  <rect x="370" y="258" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="390" y="280" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">7</text>
+  <rect x="410" y="258" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="430" y="280" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">8</text>
+  <rect x="450" y="258" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="470" y="280" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">9</text>
+  <rect x="490" y="258" width="40" height="30" rx="0" fill="#ffffff" stroke="#dce2e9" stroke-width="1"/>
+  <path d="M424 300L430 291L436 300Z" fill="none" stroke="#1d5c9b" stroke-width="1.5"/>
+  <text x="560" y="278" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">commit index 8</text>
+  <text x="118" y="324" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="end" fill="#18212f">Node 3</text>
+  <rect x="130" y="302" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="150" y="324" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">1</text>
+  <rect x="170" y="302" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="190" y="324" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">2</text>
+  <rect x="210" y="302" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="230" y="324" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">3</text>
+  <rect x="250" y="302" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="270" y="324" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">4</text>
+  <rect x="290" y="302" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="310" y="324" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">5</text>
+  <rect x="330" y="302" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="350" y="324" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">6</text>
+  <rect x="370" y="302" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="390" y="324" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">7</text>
+  <rect x="410" y="302" width="40" height="30" rx="0" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="430" y="324" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">8</text>
+  <rect x="450" y="302" width="40" height="30" rx="0" fill="#ffffff" stroke="#dce2e9" stroke-width="1"/>
+  <rect x="490" y="302" width="40" height="30" rx="0" fill="#ffffff" stroke="#dce2e9" stroke-width="1"/>
+  <path d="M424 344L430 335L436 344Z" fill="none" stroke="#1d5c9b" stroke-width="1.5"/>
+  <text x="560" y="322" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">commit index 8</text>
+</svg>

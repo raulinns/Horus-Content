@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img" aria-labelledby="t d">
+  <title id="t">Penambahan dan penghapusan node pada ring 16 posisi</title>
+  <desc id="d">Panel kiri: ring 16 posisi dengan node 3, 8, 10, dan 14. Node 3 menyimpan key 15, 0, 1, 2, 3; node 8 key 4 sampai 8; node 10 key 9 dan 10; node 14 key 11 sampai 14. Panel tengah: node 6 ditambahkan; key 4, 5, dan 6 dipindahkan dari node 8 ke node 6, sehingga node 8 tinggal key 7 dan 8. Panel kanan: node 10 dihapus; key 9 dan 10 dialihkan ke successor-nya, node 14, sehingga node 14 menyimpan key 9 sampai 14.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="328" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="130" y="34" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#59687d" letter-spacing=".04em">AWAL</text>
+  <circle cx="130" cy="160" r="80" fill="none" stroke="#bcc7d4" stroke-width="1.5"/>
+  <circle cx="130.0" cy="80.0" r="2.5" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <circle cx="160.6" cy="86.1" r="2.5" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <circle cx="186.6" cy="103.4" r="2.5" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <circle cx="203.9" cy="129.4" r="13" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="203.9" y="134.4" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">3</text>
+  <circle cx="210.0" cy="160.0" r="2.5" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <circle cx="203.9" cy="190.6" r="2.5" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <circle cx="186.6" cy="216.6" r="2.5" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <circle cx="160.6" cy="233.9" r="2.5" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <circle cx="130.0" cy="240.0" r="13" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="130.0" y="245.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">8</text>
+  <circle cx="99.4" cy="233.9" r="2.5" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <circle cx="73.4" cy="216.6" r="13" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="73.4" y="221.6" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">10</text>
+  <circle cx="56.1" cy="190.6" r="2.5" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <circle cx="50.0" cy="160.0" r="2.5" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <circle cx="56.1" cy="129.4" r="2.5" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <circle cx="73.4" cy="103.4" r="13" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="73.4" y="108.4" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">14</text>
+  <circle cx="99.4" cy="86.1" r="2.5" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="130" y="268" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">3: 15, 0-3</text>
+  <text x="130" y="284" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">8: 4-8</text>
+  <text x="130" y="300" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">10: 9-10</text>
+  <text x="130" y="316" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">14: 11-14</text>
+  <text x="380" y="34" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#59687d" letter-spacing=".04em">NODE 6 BERGABUNG</text>
+  <circle cx="380" cy="160" r="80" fill="none" stroke="#bcc7d4" stroke-width="1.5"/>
+  <circle cx="380.0" cy="80.0" r="2.5" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <circle cx="410.6" cy="86.1" r="2.5" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <circle cx="436.6" cy="103.4" r="2.5" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <circle cx="453.9" cy="129.4" r="13" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="453.9" y="134.4" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">3</text>
+  <circle cx="460.0" cy="160.0" r="2.5" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <circle cx="453.9" cy="190.6" r="2.5" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <circle cx="436.6" cy="216.6" r="13" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="436.6" y="221.6" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">6</text>
+  <circle cx="410.6" cy="233.9" r="2.5" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <circle cx="380.0" cy="240.0" r="13" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="380.0" y="245.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">8</text>
+  <circle cx="349.4" cy="233.9" r="2.5" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <circle cx="323.4" cy="216.6" r="13" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="323.4" y="221.6" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">10</text>
+  <circle cx="306.1" cy="190.6" r="2.5" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <circle cx="300.0" cy="160.0" r="2.5" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <circle cx="306.1" cy="129.4" r="2.5" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <circle cx="323.4" cy="103.4" r="13" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="323.4" y="108.4" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">14</text>
+  <circle cx="349.4" cy="86.1" r="2.5" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="380" y="268" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">*6: 4-6 (dari node 8)</text>
+  <text x="380" y="284" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">*8: tinggal 7-8</text>
+  <text x="380" y="300" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">3, 10, 14: tetap</text>
+  <text x="630" y="34" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#59687d" letter-spacing=".04em">NODE 10 KELUAR</text>
+  <circle cx="630" cy="160" r="80" fill="none" stroke="#bcc7d4" stroke-width="1.5"/>
+  <circle cx="630.0" cy="80.0" r="2.5" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <circle cx="660.6" cy="86.1" r="2.5" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <circle cx="686.6" cy="103.4" r="2.5" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <circle cx="703.9" cy="129.4" r="13" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="703.9" y="134.4" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">3</text>
+  <circle cx="710.0" cy="160.0" r="2.5" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <circle cx="703.9" cy="190.6" r="2.5" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <circle cx="686.6" cy="216.6" r="13" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="686.6" y="221.6" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">6</text>
+  <circle cx="660.6" cy="233.9" r="2.5" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <circle cx="630.0" cy="240.0" r="13" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="630.0" y="245.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">8</text>
+  <circle cx="599.4" cy="233.9" r="2.5" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <circle cx="573.4" cy="216.6" r="13" fill="none" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="573.4" y="221.6" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">x</text>
+  <circle cx="556.1" cy="190.6" r="2.5" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <circle cx="550.0" cy="160.0" r="2.5" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <circle cx="556.1" cy="129.4" r="2.5" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <circle cx="573.4" cy="103.4" r="13" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="573.4" y="108.4" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">14</text>
+  <circle cx="599.4" cy="86.1" r="2.5" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="630" y="268" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">*14: 9-14 (ambil 9-10)</text>
+  <text x="630" y="284" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">3, 6, 8: tetap</text>
+</svg>

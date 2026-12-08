@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-labelledby="t d">
+  <title id="t">Spektrum consistency model</title>
+  <desc id="d">Dari yang paling kuat ke paling lemah: linearizable consistency, sequential consistency, causal consistency, eventual consistency. Client-centric consistency dijamin per sesi client. Model yang lebih kuat lebih mudah dipahami tetapi butuh koordinasi lebih banyak sehingga latency lebih tinggi; model lemah memberi latency rendah dan tetap available saat partition.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="298" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="30" y="40" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">STRONG</text>
+  <text x="650" y="40" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">WEAK</text>
+  <rect x="30" y="60" width="160" height="80" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="110.0" y="87.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Linearizable</text>
+  <text x="110.0" y="105.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">atomik, sesuai</text>
+  <text x="110.0" y="123.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">urutan real-time</text>
+  <path d="M192 100L210 100" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="212" y="60" width="160" height="80" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="292.0" y="87.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Sequential</text>
+  <text x="292.0" y="105.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">atomik, satu urutan</text>
+  <text x="292.0" y="123.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">sama di semua client</text>
+  <path d="M374 100L392 100" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="394" y="60" width="160" height="80" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="474.0" y="87.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Causal</text>
+  <text x="474.0" y="105.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">hanya operasi yang</text>
+  <text x="474.0" y="123.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">berhubungan terurut</text>
+  <path d="M556 100L574 100" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="576" y="60" width="160" height="80" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="656.0" y="87.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Eventual</text>
+  <text x="656.0" y="105.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">replika sama</text>
+  <text x="656.0" y="123.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">pada akhirnya</text>
+  <path d="M40 170L720 170" fill="none" stroke="#59687d" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="380" y="192" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">makin ke kanan: koordinasi berkurang, latency turun, availability saat partition naik</text>
+  <rect x="200" y="215" width="360" height="64" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="380.0" y="234.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Client-centric consistency</text>
+  <text x="380.0" y="252.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">dijamin per sesi client, misalnya tulisan sendiri</text>
+  <text x="380.0" y="270.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">tidak pernah hilang atau kembali ke versi lama</text>
+</svg>

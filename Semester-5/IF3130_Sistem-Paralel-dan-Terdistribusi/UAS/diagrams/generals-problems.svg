@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" role="img" aria-labelledby="t d">
+  <title id="t">Two Generals Problem dan Byzantine Generals Problem</title>
+  <desc id="d">Panel kiri, Two Generals Problem: jenderal A mengirim pesan serang saat pagi melalui kurir ke jenderal B, B membalas konfirmasi, A membalas konfirmasi atas konfirmasi, dan seterusnya. Setiap pesan dapat hilang karena kurir tertangkap, sehingga pengirim pesan terakhir tidak pernah tahu pesannya sampai. Rantai konfirmasi tidak pernah berakhir, sehingga tidak ada solusi deterministik. Panel kanan, Byzantine Generals Problem dengan lima jenderal: dua jenderal loyal memilih serang, dua jenderal loyal memilih bertahan, dan satu pengkhianat mengirim serang kepada dua jenderal pertama tetapi bertahan kepada dua jenderal lainnya. Jenderal loyal yang memilih serang melihat tiga suara serang dan dua suara bertahan, sedangkan jenderal loyal yang memilih bertahan melihat tiga suara bertahan dan dua suara serang, sehingga keputusan mereka berbeda. Syarat toleransi menurut Lamport, Shostak, dan Pease adalah n lebih besar atau sama dengan 3t ditambah 1, dengan n jumlah proses dan t jumlah pengkhianat.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="428" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="30" y="34" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#59687d" letter-spacing=".04em">TWO GENERALS PROBLEM</text>
+  <rect x="40" y="52" width="110" height="40" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="95" y="77" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Jenderal A</text>
+  <rect x="250" y="52" width="110" height="40" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="305" y="77" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Jenderal B</text>
+  <path d="M95 92L95 360" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <path d="M305 92L305 360" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <path d="M97 112L302 146" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="137.9" y="121" width="124.2" height="18" rx="3" fill="#ffffff"/>
+  <text x="200" y="133" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Serang saat pagi!</text>
+  <path d="M303 164L98 198" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="124.4" y="173" width="151.1" height="18" rx="3" fill="#ffffff"/>
+  <text x="200" y="185" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Ok, serang saat pagi!</text>
+  <path d="M97 216L302 250" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="144.6" y="225" width="110.8" height="18" rx="3" fill="#ffffff"/>
+  <text x="200" y="237" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Ok, ok, serang!</text>
+  <path d="M303 268L98 302" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="131.2" y="277" width="137.7" height="18" rx="3" fill="#ffffff"/>
+  <text x="200" y="289" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Ok, ok, ok, serang!</text>
+  <rect x="50.5" y="316" width="299.0" height="18" rx="3" fill="#ffffff"/>
+  <text x="200" y="328" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">... rantai konfirmasi tidak pernah berakhir</text>
+  <text x="30" y="384" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">Setiap kurir dapat tertangkap, sehingga pengirim pesan</text>
+  <text x="30" y="401" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">terakhir selalu ragu: tidak ada solusi deterministik.</text>
+  <path d="M392 30L392 410" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="412" y="34" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#59687d" letter-spacing=".04em">BYZANTINE GENERALS PROBLEM</text>
+  <rect x="406" y="60" width="68" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="440" y="80" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">L1</text>
+  <text x="440" y="98" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">serang</text>
+  <rect x="486" y="60" width="68" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="520" y="80" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">L2</text>
+  <text x="520" y="98" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">serang</text>
+  <rect x="566" y="60" width="68" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="600" y="80" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">L3</text>
+  <text x="600" y="98" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">bertahan</text>
+  <rect x="646" y="60" width="68" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="680" y="80" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">L4</text>
+  <text x="680" y="98" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">bertahan</text>
+  <rect x="526" y="188" width="88" height="48" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="570" y="208" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">T</text>
+  <text x="570" y="226" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">pengkhianat</text>
+  <path d="M570 188L440 110" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)" stroke-dasharray="6 4"/>
+  <path d="M570 188L520 110" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)" stroke-dasharray="6 4"/>
+  <path d="M570 188L600 110" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)" stroke-dasharray="6 4"/>
+  <path d="M570 188L680 110" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)" stroke-dasharray="6 4"/>
+  <rect x="424.7" y="144" width="90.6" height="18" rx="3" fill="#ffffff"/>
+  <text x="470" y="156" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">kirim serang</text>
+  <rect x="620.0" y="144" width="104.1" height="18" rx="3" fill="#ffffff"/>
+  <text x="672" y="156" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">kirim bertahan</text>
+  <rect x="412" y="262" width="156" height="64" rx="8" fill="#ffffff" stroke="#dce2e9" stroke-width="1"/>
+  <text x="490" y="284" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">L1 dan L2 melihat</text>
+  <text x="490" y="302" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">3 serang, 2 bertahan</text>
+  <text x="490" y="318" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">keputusan: serang</text>
+  <rect x="584" y="262" width="156" height="64" rx="8" fill="#ffffff" stroke="#dce2e9" stroke-width="1"/>
+  <text x="662" y="284" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">L3 dan L4 melihat</text>
+  <text x="662" y="302" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">3 bertahan, 2 serang</text>
+  <text x="662" y="318" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">keputusan: bertahan</text>
+  <text x="576" y="352" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Satu putaran voting gagal: jenderal loyal tidak sepakat.</text>
+  <text x="576" y="376" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Syarat toleransi Lamport, Shostak, dan Pease:</text>
+  <svg x="539.87" y="391.57" width="72.27" height="12.86" xmlns="http://www.w3.org/2000/svg" viewBox="0 -666 4517 804"><g stroke="#18212f" fill="#18212f" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D45B" d="M21 287Q22 293 24 303T36 341T56 388T89 425T135 442Q171 442 195 424T225 390T231 369Q231 367 232 367L243 378Q304 442 382 442Q436 442 469 415T503 336T465 179T427 52Q427 26 444 26Q450 26 453 27Q482 32 505 65T540 145Q542 153 560 153Q580 153 580 145Q580 144 576 130Q568 101 554 73T508 17T439 -10Q392 -10 371 17T350 73Q350 92 386 193T423 345Q423 404 379 404H374Q288 404 229 303L222 291L189 157Q156 26 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 112 180T152 343Q153 348 153 366Q153 405 129 405Q91 405 66 305Q60 285 60 284Q58 278 41 278H27Q21 284 21 287Z"></path></g><g data-mml-node="mo" transform="translate(877.8,0)"><path data-c="2265" d="M83 616Q83 624 89 630T99 636Q107 636 253 568T543 431T687 361Q694 356 694 346T687 331Q685 329 395 192L107 56H101Q83 58 83 76Q83 77 83 79Q82 86 98 95Q117 105 248 167Q326 204 378 228L626 346L360 472Q291 505 200 548Q112 589 98 597T83 616ZM84 -118Q84 -108 99 -98H678Q694 -104 694 -118Q694 -130 679 -138H98Q84 -131 84 -118Z"></path></g><g data-mml-node="mn" transform="translate(1933.6,0)"><path data-c="33" d="M127 463Q100 463 85 480T69 524Q69 579 117 622T233 665Q268 665 277 664Q351 652 390 611T430 522Q430 470 396 421T302 350L299 348Q299 347 308 345T337 336T375 315Q457 262 457 175Q457 96 395 37T238 -22Q158 -22 100 21T42 130Q42 158 60 175T105 193Q133 193 151 175T169 130Q169 119 166 110T159 94T148 82T136 74T126 70T118 67L114 66Q165 21 238 21Q293 21 321 74Q338 107 338 175V195Q338 290 274 322Q259 328 213 329L171 330L168 332Q166 335 166 348Q166 366 174 366Q202 366 232 371Q266 376 294 413T322 525V533Q322 590 287 612Q265 626 240 626Q208 626 181 615T143 592T132 580H135Q138 579 143 578T153 573T165 566T175 555T183 540T186 520Q186 498 172 481T127 463Z"></path></g><g data-mml-node="mi" transform="translate(2433.6,0)"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z"></path></g><g data-mml-node="mo" transform="translate(3016.8,0)"><path data-c="2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"></path></g><g data-mml-node="mn" transform="translate(4017,0)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path></g></g></g></svg>
+</svg>

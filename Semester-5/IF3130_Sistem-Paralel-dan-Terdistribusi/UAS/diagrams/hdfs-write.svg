@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-labelledby="t d">
+  <title id="t">Alur write HDFS</title>
+  <desc id="d">Langkah 1: HDFS client memanggil create pada DistributedFileSystem. Langkah 2: DistributedFileSystem meminta namenode membuat file. Langkah 3: client menulis ke FSDataOutputStream. Langkah 4: paket data dikirim ke datanode pertama, diteruskan ke datanode kedua, lalu ke datanode ketiga dalam pipeline. Langkah 5: acknowledgement mengalir balik dari datanode ketiga ke kedua, ke pertama, lalu ke output stream. Langkah 6: client menutup stream. Langkah 7: DistributedFileSystem memberi tahu namenode bahwa penulisan selesai (complete).</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="298" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <rect x="20" y="24" width="400" height="130" rx="10" fill="#ffffff" stroke="#dce2e9" stroke-width="1"/>
+  <text x="220" y="44" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Client node</text>
+  <rect x="40" y="60" width="120" height="44" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="100" y="87" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">HDFS client</text>
+  <rect x="200" y="56" width="200" height="36" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="300" y="79" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">DistributedFileSystem</text>
+  <rect x="200" y="104" width="200" height="36" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="300" y="127" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">FSDataOutputStream</text>
+  <path d="M160 74L198 74" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="170.6" y="56" width="16.7" height="18" rx="3" fill="#ffffff"/>
+  <text x="179" y="68" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">1</text>
+  <path d="M160 96L198 118" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="157.6" y="104" width="36.9" height="18" rx="3" fill="#ffffff"/>
+  <text x="176" y="116" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">3, 6</text>
+  <rect x="560" y="50" width="170" height="56" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="645" y="74" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">NameNode</text>
+  <text x="645" y="94" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">metadata</text>
+  <path d="M400 70L558 70" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="448.1" y="52" width="63.8" height="18" rx="3" fill="#ffffff"/>
+  <text x="480" y="64" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">2 create</text>
+  <path d="M400 86L558 92" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)" stroke-dasharray="6 4"/>
+  <rect x="441.4" y="92" width="77.2" height="18" rx="3" fill="#ffffff"/>
+  <text x="480" y="104" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">7 complete</text>
+  <rect x="50" y="210" width="140" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="120" y="239" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">DataNode 1</text>
+  <rect x="290" y="210" width="140" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="360" y="239" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">DataNode 2</text>
+  <rect x="530" y="210" width="140" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="600" y="239" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">DataNode 3</text>
+  <path d="M260 140L130 208" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="118.0" y="166" width="104.1" height="18" rx="3" fill="#ffffff"/>
+  <text x="170" y="178" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">4 write packet</text>
+  <path d="M190 226L288 226" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M430 226L528 226" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M528 244L430 244" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)" stroke-dasharray="6 4"/>
+  <path d="M288 244L190 244" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)" stroke-dasharray="6 4"/>
+  <path d="M110 210L250 142" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)" stroke-dasharray="6 4"/>
+  <rect x="238.2" y="180" width="43.6" height="18" rx="3" fill="#ffffff"/>
+  <text x="260" y="192" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">5 ack</text>
+  <text x="380" y="286" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Garis penuh: paket data. Garis putus-putus: acknowledgement yang mengalir balik melalui pipeline.</text>
+</svg>

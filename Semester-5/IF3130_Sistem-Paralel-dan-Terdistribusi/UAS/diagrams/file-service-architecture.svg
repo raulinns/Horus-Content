@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" aria-labelledby="t d">
+  <title id="t">Arsitektur file service</title>
+  <desc id="d">Di client computer, beberapa application program memanggil client module seperti memanggil file system lokal. Client module berkomunikasi melalui RPC dengan dua layanan di server computer: directory service yang memetakan nama teks ke UFID, dan flat file service yang membaca dan menulis isi file berdasarkan UFID.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="248" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <rect x="20" y="30" width="330" height="200" rx="10" fill="#ffffff" stroke="#dce2e9" stroke-width="1"/>
+  <text x="185" y="50" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Client computer</text>
+  <rect x="40" y="66" width="130" height="44" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="105" y="93" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Application</text>
+  <rect x="200" y="66" width="130" height="44" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="265" y="93" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Application</text>
+  <rect x="70" y="160" width="230" height="48" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="185" y="189" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Client module</text>
+  <path d="M105 110L150 158" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M265 110L220 158" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="410" y="30" width="330" height="200" rx="10" fill="#ffffff" stroke="#dce2e9" stroke-width="1"/>
+  <text x="575" y="50" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Server computer</text>
+  <rect x="450" y="66" width="250" height="56" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="575" y="90" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Directory service</text>
+  <text x="575" y="110" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">nama teks ke UFID</text>
+  <rect x="450" y="150" width="250" height="56" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="575" y="174" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Flat file service</text>
+  <text x="575" y="194" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">isi file berdasarkan UFID</text>
+  <path d="M300 176L448 96" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M300 186L448 178" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="358.9" y="116" width="30.2" height="18" rx="3" fill="#ffffff"/>
+  <text x="374" y="128" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">RPC</text>
+</svg>

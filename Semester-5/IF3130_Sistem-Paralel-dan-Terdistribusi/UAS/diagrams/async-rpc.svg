@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" role="img" aria-labelledby="t d">
+  <title id="t">RPC biasa, asynchronous RPC, dan deferred synchronous RPC</title>
+  <desc id="d">Tiga garis waktu client dan server. RPC biasa: client memanggil prosedur remote, request dikirim, client menunggu sampai server selesai menjalankan prosedur dan mengirim reply. Asynchronous RPC: server langsung mengirim accept request, client kembali dari pemanggilan dan melanjutkan pekerjaan, sedangkan server menjalankan prosedur setelahnya. Deferred synchronous RPC: seperti asynchronous RPC, tetapi ketika hasil siap server memanggil client dengan one-way RPC untuk mengembalikan hasil, client diinterupsi, lalu client mengirim acknowledge.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="418" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="30" y="42" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#59687d" letter-spacing=".04em">RPC BIASA</text>
+  <text x="70" y="60" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="#18212f">Client</text>
+  <text x="70" y="130" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="#18212f">Server</text>
+  <path d="M80 56L730 56" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M80 126L730 126" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M130 56L170 126" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="121.5" y="74" width="57.0" height="18" rx="3" fill="#ffffff"/>
+  <text x="150" y="86" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">request</text>
+  <path d="M170 126H360" fill="none" stroke="#1d5c9b" stroke-width="5"/>
+  <rect x="202.9" y="134" width="124.2" height="18" rx="3" fill="#ffffff"/>
+  <text x="265" y="146" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">jalankan prosedur</text>
+  <path d="M360 126L400 56" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="358.2" y="84" width="43.6" height="18" rx="3" fill="#ffffff"/>
+  <text x="380" y="96" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">reply</text>
+  <path d="M130 56H400" fill="none" stroke="#59687d" stroke-width="3" stroke-dasharray="6 4"/>
+  <rect x="209.6" y="38" width="110.8" height="18" rx="3" fill="#ffffff"/>
+  <text x="265" y="50" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">client menunggu</text>
+  <text x="30" y="172" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#59687d" letter-spacing=".04em">ASYNCHRONOUS RPC</text>
+  <text x="70" y="190" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="#18212f">Client</text>
+  <text x="70" y="260" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="#18212f">Server</text>
+  <path d="M80 186L730 186" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M80 256L730 256" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M130 186L170 256" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="121.5" y="204" width="57.0" height="18" rx="3" fill="#ffffff"/>
+  <text x="150" y="216" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">request</text>
+  <path d="M175 256L205 186" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="170.8" y="218" width="50.3" height="18" rx="3" fill="#ffffff"/>
+  <text x="196" y="230" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">accept</text>
+  <path d="M130 186H205" fill="none" stroke="#59687d" stroke-width="3" stroke-dasharray="6 4"/>
+  <path d="M205 186H470" fill="none" stroke="#205c4a" stroke-width="5"/>
+  <rect x="264.4" y="168" width="151.1" height="18" rx="3" fill="#ffffff"/>
+  <text x="340" y="180" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">client lanjut bekerja</text>
+  <path d="M215 256H420" fill="none" stroke="#1d5c9b" stroke-width="5"/>
+  <rect x="255.9" y="264" width="124.2" height="18" rx="3" fill="#ffffff"/>
+  <text x="318" y="276" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">jalankan prosedur</text>
+  <text x="30" y="302" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#59687d" letter-spacing=".04em">DEFERRED SYNCHRONOUS RPC</text>
+  <text x="70" y="320" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="#18212f">Client</text>
+  <text x="70" y="390" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="#18212f">Server</text>
+  <path d="M80 316L730 316" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M80 386L730 386" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M130 316L170 386" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="121.5" y="334" width="57.0" height="18" rx="3" fill="#ffffff"/>
+  <text x="150" y="346" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">request</text>
+  <path d="M175 386L205 316" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="170.8" y="348" width="50.3" height="18" rx="3" fill="#ffffff"/>
+  <text x="196" y="360" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">accept</text>
+  <path d="M130 316H205" fill="none" stroke="#59687d" stroke-width="3" stroke-dasharray="6 4"/>
+  <path d="M205 316H470" fill="none" stroke="#205c4a" stroke-width="5"/>
+  <rect x="264.4" y="298" width="151.1" height="18" rx="3" fill="#ffffff"/>
+  <text x="340" y="310" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">client lanjut bekerja</text>
+  <path d="M215 386H420" fill="none" stroke="#1d5c9b" stroke-width="5"/>
+  <rect x="255.9" y="394" width="124.2" height="18" rx="3" fill="#ffffff"/>
+  <text x="318" y="406" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">jalankan prosedur</text>
+  <path d="M420 386L470 316" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="381.2" y="334" width="137.7" height="18" rx="3" fill="#ffffff"/>
+  <text x="450" y="346" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">hasil (one-way RPC)</text>
+  <path d="M500 316L540 386" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="504.9" y="354" width="30.2" height="18" rx="3" fill="#ffffff"/>
+  <text x="520" y="366" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">ack</text>
+  <text x="470" y="296" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">interupsi client</text>
+  <text x="745" y="410" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="#59687d">waktu</text>
+</svg>

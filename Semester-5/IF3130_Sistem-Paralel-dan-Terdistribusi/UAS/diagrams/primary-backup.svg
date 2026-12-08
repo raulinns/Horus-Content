@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" role="img" aria-labelledby="t d">
+  <title id="t">Replikasi primary/backup synchronous dan asynchronous</title>
+  <desc id="d">Synchronous: client mengirim write ke primary, primary meneruskan ke backup, menunggu ack backup, baru menjawab client; tidak ada update hilang tetapi latency lebih tinggi. Asynchronous: primary langsung menjawab client lalu mengirim log ke backup belakangan; latency rendah tetapi update dapat hilang jika primary gagal sebelum log terkirim. Jika koneksi primary dan backup putus, keduanya bisa merasa primary (split-brain).</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="318" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="30" y="36" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">SYNCHRONOUS (EAGER)</text>
+  <text x="60" y="70" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Client</text>
+  <text x="195" y="70" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Primary</text>
+  <text x="330" y="70" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Backup</text>
+  <path d="M60 80L60 270" fill="none" stroke="#bcc7d4" stroke-width="2"/>
+  <path d="M195 80L195 270" fill="none" stroke="#bcc7d4" stroke-width="2"/>
+  <path d="M330 80L330 270" fill="none" stroke="#bcc7d4" stroke-width="2"/>
+  <text x="400" y="36" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">ASYNCHRONOUS (LAZY)</text>
+  <text x="430" y="70" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Client</text>
+  <text x="565" y="70" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Primary</text>
+  <text x="700" y="70" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">Backup</text>
+  <path d="M430 80L430 270" fill="none" stroke="#bcc7d4" stroke-width="2"/>
+  <path d="M565 80L565 270" fill="none" stroke="#bcc7d4" stroke-width="2"/>
+  <path d="M700 80L700 270" fill="none" stroke="#bcc7d4" stroke-width="2"/>
+  <path d="M60 100L193 120" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="120" y="100" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">write</text>
+  <path d="M195 130L328 150" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="260" y="130" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">update</text>
+  <path d="M330 170L197 190" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="265" y="196" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">ack</text>
+  <path d="M195 210L62 230" fill="none" stroke="#1d5c9b" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="125" y="240" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">ok</text>
+  <path d="M430 100L563 120" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="490" y="100" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">write</text>
+  <path d="M565 130L432 150" fill="none" stroke="#1d5c9b" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="495" y="160" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">ok</text>
+  <path d="M565 190L698 210" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <text x="630" y="190" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">log menyusul</text>
+  <text x="195" y="300" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">aman, tetapi client menunggu backup</text>
+  <text x="565" y="300" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">cepat, tetapi update bisa hilang</text>
+</svg>

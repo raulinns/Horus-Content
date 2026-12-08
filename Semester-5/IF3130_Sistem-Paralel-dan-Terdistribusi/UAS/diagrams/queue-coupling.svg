@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" aria-labelledby="t d">
+  <title id="t">Empat kombinasi sender dan receiver pada message queuing</title>
+  <desc id="d">Empat panel menunjukkan sender di atas, queue di tengah, dan receiver di bawah. Kotak garis penuh berarti proses sedang berjalan, kotak garis putus-putus berarti proses pasif atau tidak aktif. Panel a: sender dan receiver sama-sama berjalan, pesan mengalir dari sender ke queue lalu ke receiver. Panel b: sender berjalan dan receiver pasif, pesan masuk queue dan menunggu. Panel c: sender pasif dan receiver berjalan, receiver mengambil pesan yang sudah ada di queue. Panel d: keduanya pasif, pesan tetap tersimpan di queue.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="248" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="100" y="34" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">(a)</text>
+  <rect x="45" y="46" width="110" height="36" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="100" y="69" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Sender</text>
+  <rect x="60" y="112" width="80" height="30" rx="4" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="100" y="132" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">queue</text>
+  <rect x="45" y="172" width="110" height="36" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="100" y="195" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Receiver</text>
+  <path d="M100 82L100 110" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M100 142L100 170" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="100" y="230" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">sender aktif, receiver aktif</text>
+  <text x="287" y="34" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">(b)</text>
+  <rect x="232" y="46" width="110" height="36" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="287" y="69" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Sender</text>
+  <rect x="247" y="112" width="80" height="30" rx="4" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="287" y="132" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">queue</text>
+  <rect x="232" y="172" width="110" height="36" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="287" y="195" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Receiver</text>
+  <path d="M287 82L287 110" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="287" y="230" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">sender aktif, receiver pasif</text>
+  <text x="474" y="34" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">(c)</text>
+  <rect x="419" y="46" width="110" height="36" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="474" y="69" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Sender</text>
+  <rect x="434" y="112" width="80" height="30" rx="4" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="474" y="132" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">queue</text>
+  <rect x="419" y="172" width="110" height="36" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="474" y="195" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Receiver</text>
+  <path d="M474 142L474 170" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="474" y="230" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">sender pasif, receiver aktif</text>
+  <text x="661" y="34" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">(d)</text>
+  <rect x="606" y="46" width="110" height="36" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="661" y="69" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Sender</text>
+  <rect x="621" y="112" width="80" height="30" rx="4" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="661" y="132" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">queue</text>
+  <rect x="606" y="172" width="110" height="36" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="661" y="195" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Receiver</text>
+  <text x="661" y="230" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">sender pasif, receiver pasif</text>
+</svg>

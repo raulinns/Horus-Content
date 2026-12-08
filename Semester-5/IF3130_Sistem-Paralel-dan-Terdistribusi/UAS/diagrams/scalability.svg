@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img" aria-labelledby="t d">
+  <title id="t">Dimensi dan teknik skalabilitas</title>
+  <desc id="d">Skalabilitas diukur dalam tiga dimensi: size scalability yaitu jumlah pengguna atau proses, geographical scalability yaitu jarak maksimum antarnode, dan administrative scalability yaitu jumlah domain administratif. Tiga teknik untuk mencapai skalabilitas: menyembunyikan communication latency dengan komunikasi asinkron dan handler terpisah untuk respons, distribusi dengan mempartisi data dan komputasi ke banyak mesin, memindahkan komputasi ke client, dan desentralisasi data seperti DNS, serta replikasi dan caching seperti replicated file server, web cache, web mirror, dan file cache.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="328" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <rect x="280" y="24" width="200" height="48" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="380" y="53" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Skalabilitas</text>
+  <text x="190" y="104" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#59687d" letter-spacing=".04em">DIMENSI YANG DIUKUR</text>
+  <text x="570" y="104" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#59687d" letter-spacing=".04em">TEKNIK</text>
+  <path d="M330 72L190 88" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M430 72L570 88" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="40" y="118" width="300" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="190" y="139" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Size scalability</text>
+  <text x="190" y="157" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">jumlah pengguna atau proses</text>
+  <rect x="40" y="180" width="300" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="190" y="201" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Geographical scalability</text>
+  <text x="190" y="219" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">jarak maksimum antarnode</text>
+  <rect x="40" y="242" width="300" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="190" y="263" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Administrative scalability</text>
+  <text x="190" y="281" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">jumlah domain administratif</text>
+  <rect x="400" y="118" width="340" height="48" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="570" y="139" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Hide communication latency</text>
+  <text x="570" y="157" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">komunikasi asinkron, handler respons terpisah</text>
+  <rect x="400" y="180" width="340" height="48" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="570" y="201" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Distribution</text>
+  <text x="570" y="219" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">partisi data dan komputasi, komputasi di client, DNS</text>
+  <rect x="400" y="242" width="340" height="48" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="570" y="263" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Replication dan caching</text>
+  <text x="570" y="281" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">replicated file server, web cache, file cache</text>
+  <text x="380" y="316" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Tidak semua aplikasi cocok dengan komunikasi asinkron; replikasi menimbulkan masalah konsistensi.</text>
+</svg>
