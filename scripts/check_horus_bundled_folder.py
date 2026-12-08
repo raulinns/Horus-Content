@@ -86,6 +86,7 @@ def split_frontmatter(text):
     return [], text
 
 
+MODES = ("pola-ujian", "mendalam", "sekadar-tahu")
 PROVENANCE_LABEL = re.compile(r">\s*\**\s*(?:dibuat penulis|dari materi|dari slide|dari bundel|disusun penulis|adaptasi)\b", re.I)
 PRACTICE_HEADING = re.compile(r"#{2,6}\s+(?:latihan|soal)\b", re.I)
 
@@ -104,6 +105,9 @@ def check_markdown(path, label, errors, kind="page"):
             errors.append(f"{label}: title berawalan angka")
         if PLACEHOLDER.search(line):
             errors.append(f"{label}: placeholder tersisa di frontmatter")
+        mode = re.match(r"mode:\s*[\"']?(.*?)[\"']?\s*$", line)
+        if mode and kind == "material" and mode.group(1) not in MODES:
+            errors.append(f"{label}: mode {mode.group(1)!r} tidak dikenal; pilih {', '.join(MODES)} (references/depth-modes.md)")
     code_free = blank_code(body)
     plain = blank_math(code_free)
     for number, (line, raw) in enumerate(zip(plain.split("\n"), code_free.split("\n")), 1):
