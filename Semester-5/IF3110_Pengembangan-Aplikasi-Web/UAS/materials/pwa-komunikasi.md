@@ -308,6 +308,8 @@ Soal pada pola ini memberi skenario aplikasi lalu meminta teknik komunikasi yang
 5. Periksa lingkungan jaringan. Bila proxy atau firewall memutus atau membuffer koneksi panjang, pakai long polling dengan waktu tunggu di bawah timeout proxy sebagai fallback, atau atur buffering dan timeout proxy untuk SSE dan WebSocket.
 6. Tulis jawaban per aliran data: nama teknik, arah, dan satu alasan dari langkah 2 sampai 5. Untuk soal esai arsitektur, susun jawaban sebagai daftar komponen (klien, kanal realtime, API, penyimpanan) beserta teknik dan alasannya, seperti pada Langkah pengerjaan bagian WebSocket.
 
+Demo terkait: Simulasi Teknik Komunikasi di Laboratorium membandingkan keempat teknik untuk pola event yang dapat diubah.
+
 ## Short Polling
 
 Teknik paling sederhana untuk mendapatkan update adalah bertanya berulang-ulang. Pada short polling, browser meminta update secara berkala, misalnya setiap lima detik. Server menjawab segera, baik dengan record baru maupun dengan hasil kosong. Browser memperbarui antarmuka, menunggu, lalu mengirim request berikutnya.

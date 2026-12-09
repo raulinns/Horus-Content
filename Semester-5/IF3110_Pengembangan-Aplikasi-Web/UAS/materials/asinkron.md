@@ -359,6 +359,8 @@ Eksperimen ketiga menaikkan `REPORT_MS` menjadi 20000 agar satu job berjalan lam
 
 Eksperimen ini menghubungkan dua konsep kuliah. Saat client menerima `202`, laporan belum selesai: API benar karena job sudah tercatat, worker benar karena job sedang berjalan, dan inbox benar karena email memang belum dikirim, sehingga setiap komponen benar pada momennya masing-masing sesuai eventual consistency. Walaupun response HTTP sudah berakhir, client tetap memperoleh pembaruan melalui salah satu dari tiga cara: polling, SSE, atau webhook. SSE cocok untuk UI yang terbuka dan ingin menampilkan progres, polling paling sederhana dan tahan terhadap proxy, sedangkan webhook cocok ketika client adalah server lain yang tidak terus membuka koneksi.
 
+Demo terkait: Simulasi Antrean Job di Laboratorium menjalankan ulang eksperimen ini dengan jumlah worker, durasi job, dan pola kegagalan yang dapat diubah.
+
 ## Eksperimen Skala, Retry, dan Dead-Letter Queue
 
 Dua eksperimen terakhir menguji aturan *decouple with messages* dan *design for retries*: apa yang terjadi bila jumlah worker diubah atau worker dimatikan, dan apa yang terjadi bila pekerjaan sering gagal.
