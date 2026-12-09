@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" role="img" aria-labelledby="t d">
+  <title id="t">Panggilan multiparty: mesh dibanding SFU</title>
+  <desc id="d">Perbandingan topologi untuk panggilan empat peserta dengan video 1,5 Mbps per stream. Kiri, mesh peer-to-peer: setiap peserta terhubung langsung ke tiga peserta lain, ada enam peer connection, dan setiap peserta mengunggah tiga stream atau 4,5 Mbps. Kanan, SFU: setiap peserta mengunggah satu stream (1,5 Mbps) ke SFU, lalu SFU meneruskan tiga stream lain ke setiap peserta sehingga unduhan tiap peserta 4,5 Mbps; SFU menerima 6 Mbps dan mengirim 18 Mbps.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker>
+    <marker id="arrk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d5c9b"/></marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="398" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="30" y="36" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">MESH PEER-TO-PEER</text>
+  <text x="410" y="36" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">SFU (SELECTIVE FORWARDING UNIT)</text>
+  <path d="M380 30V370" fill="none" stroke="#dce2e9" stroke-width="1.5"/>
+  <path d="M105.0 92.0L275.0 92.0" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M105.0 252.0L275.0 252.0" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M105.0 92.0L105.0 252.0" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M275.0 92.0L275.0 252.0" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M105.0 92.0L275.0 252.0" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <path d="M275.0 92.0L105.0 252.0" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <rect x="60" y="70" width="90" height="44" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="105.0" y="97.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Peserta 1</text>
+  <rect x="230" y="70" width="90" height="44" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="275.0" y="97.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Peserta 2</text>
+  <rect x="60" y="230" width="90" height="44" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="105.0" y="257.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Peserta 3</text>
+  <rect x="230" y="230" width="90" height="44" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="275.0" y="257.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Peserta 4</text>
+  <text x="30" y="310" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#18212f">6 peer connection</text>
+  <text x="30" y="330" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">upload per peserta: 3 stream = 4,5 Mbps</text>
+  <text x="30" y="348" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">download per peserta: 3 stream = 4,5 Mbps</text>
+  <rect x="520" y="150" width="120" height="48" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="580.0" y="170.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">SFU</text>
+  <text x="580.0" y="188.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">media server</text>
+  <rect x="420" y="64" width="90" height="44" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="465.0" y="91.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Peserta 1</text>
+  <rect x="640" y="64" width="90" height="44" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="685.0" y="91.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Peserta 2</text>
+  <rect x="420" y="236" width="90" height="44" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="465.0" y="263.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Peserta 3</text>
+  <rect x="640" y="236" width="90" height="44" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="685.0" y="263.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Peserta 4</text>
+  <path d="M490 108L540 148" fill="none" stroke="#59687d" stroke-width="1.5" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <path d="M670 108L620 148" fill="none" stroke="#59687d" stroke-width="1.5" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <path d="M490 236L540 200" fill="none" stroke="#59687d" stroke-width="1.5" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <path d="M670 236L620 200" fill="none" stroke="#59687d" stroke-width="1.5" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <text x="580" y="118" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">per peserta:</text>
+  <text x="580" y="134" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">1 naik, 3 turun</text>
+  <text x="410" y="310" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#18212f">4 koneksi ke SFU</text>
+  <text x="410" y="330" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">upload per peserta: 1 stream = 1,5 Mbps</text>
+  <text x="410" y="348" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">download per peserta: 3 stream = 4,5 Mbps</text>
+  <text x="410" y="366" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">SFU: masuk 6 Mbps, keluar 18 Mbps</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img" aria-labelledby="t d">
+<title id="t">Rendering pipeline browser, metrik, dan perbaikan</title>
+<desc id="d">Empat tahap berurutan dari kiri ke kanan: Network (DNS, TLS, TTFB), Parse (HTML, CSS, JS), Render (layout, paint, composite), dan Interactive (event handler siap). TTFB diukur di akhir Network, LCP dan CLS terjadi saat Render, dan INP diukur setelah halaman interaktif. Di bawah tiap tahap tercantum teknik perbaikan: CDN dan preconnect untuk Network, code splitting dan preload untuk Parse, srcset dan dimensi gambar serta font-display untuk Render, serta memecah long task dan Web Worker untuk Interactive.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+<rect x="1" y="1" width="758" height="328" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+<text x="28" y="40" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#59687d">TAHAP</text>
+<rect x="20" y="52" width="162" height="64" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="101.0" y="80.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Network</text>
+<text x="101.0" y="98.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#18212f">DNS, TLS, TTFB</text>
+<path d="M182 84L204 84" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="206" y="52" width="162" height="64" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="287.0" y="80.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Parse</text>
+<text x="287.0" y="98.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#18212f">HTML, CSS, JS</text>
+<path d="M368 84L390 84" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="392" y="52" width="162" height="64" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="473.0" y="80.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Render</text>
+<text x="473.0" y="98.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#18212f">layout, paint, composite</text>
+<path d="M554 84L576 84" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="578" y="52" width="162" height="64" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="659.0" y="80.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Interactive</text>
+<text x="659.0" y="98.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#18212f">event handler siap</text>
+<text x="28" y="150" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#59687d">METRIK YANG TERPENGARUH</text>
+<rect x="20" y="162" width="162" height="44" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+<text x="101.0" y="189.0" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">TTFB</text>
+<rect x="206" y="162" width="162" height="44" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+<text x="287.0" y="189.0" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">unduh dan parse bundle</text>
+<rect x="392" y="162" width="162" height="44" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+<text x="473.0" y="189.0" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">LCP, CLS</text>
+<rect x="578" y="162" width="162" height="44" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+<text x="659.0" y="189.0" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">INP</text>
+<text x="28" y="240" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#59687d">TEKNIK PERBAIKAN</text>
+<rect x="20" y="252" width="162" height="56" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="101.0" y="276.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#18212f">CDN, preconnect</text>
+<text x="101.0" y="294.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#18212f">HTTP cache</text>
+<rect x="206" y="252" width="162" height="56" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="287.0" y="276.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#18212f">code splitting</text>
+<text x="287.0" y="294.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#18212f">preload, tree-shaking</text>
+<rect x="392" y="252" width="162" height="56" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="473.0" y="276.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#18212f">WebP, srcset, width/height</text>
+<text x="473.0" y="294.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#18212f">font-display: swap</text>
+<rect x="578" y="252" width="162" height="56" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="659.0" y="276.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#18212f">pecah long task</text>
+<text x="659.0" y="294.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#18212f">Web Worker, debounce</text>
+</svg>

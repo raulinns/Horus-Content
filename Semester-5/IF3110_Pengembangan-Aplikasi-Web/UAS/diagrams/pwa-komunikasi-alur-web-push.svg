@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 580" width="760" height="580" role="img" aria-labelledby="t d">
+<title id="t">Alur Web Push dengan Firebase Cloud Messaging</title>
+<desc id="d">Empat lajur: Halaman, Service worker, Push service (misalnya FCM), dan Backend. Tahap subscribe: pengguna memberi izin notifikasi, halaman mendaftarkan service worker, halaman melakukan subscribe ke push service dan menerima token, lalu halaman mengirim token ke backend. Setelah tab ditutup: backend mengirim pesan ke push service dengan target token, push service mengirim push event yang membangunkan service worker, service worker menampilkan notifikasi, dan klik pada notifikasi membuka halaman kembali.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+<rect x="1" y="1" width="758" height="578" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+<text x="24" y="28" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="start" fill="#59687d" font-weight="700" letter-spacing=".04em">ALUR WEB PUSH DENGAN FCM</text>
+<rect x="35" y="40" width="150" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="110.0" y="61.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f" font-weight="700">Halaman</text>
+<text x="110.0" y="78.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">tab aplikasi</text>
+<line x1="110" y1="88" x2="110" y2="560" stroke="#59687d" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="215" y="40" width="150" height="48" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="290.0" y="61.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f" font-weight="700">Service worker</text>
+<text x="290.0" y="78.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">sw.js</text>
+<line x1="290" y1="88" x2="290" y2="560" stroke="#59687d" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="395" y="40" width="150" height="48" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+<text x="470.0" y="61.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f" font-weight="700">Push service</text>
+<text x="470.0" y="78.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">misalnya FCM</text>
+<line x1="470" y1="88" x2="470" y2="560" stroke="#59687d" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="575" y="40" width="150" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="650.0" y="61.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f" font-weight="700">Backend</text>
+<text x="650.0" y="78.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">server aplikasi</text>
+<line x1="650" y1="88" x2="650" y2="560" stroke="#59687d" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M112 116 L140 116 L140 130 L114 130" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="148" y="127" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">1. pengguna memberi izin notifikasi</text>
+<path d="M113 168 L287 168" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="109.2" y="149" width="181.6" height="16" fill="#ffffff"/>
+<text x="200.0" y="161" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">2. register service worker</text>
+<path d="M113 208 L467 208" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="199.2" y="189" width="181.6" height="16" fill="#ffffff"/>
+<text x="290.0" y="201" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">3. subscribe, terima token</text>
+<path d="M467 248 L113 248" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<rect x="232.2" y="229" width="115.6" height="16" fill="#ffffff"/>
+<text x="290.0" y="241" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">token registrasi</text>
+<path d="M113 288 L647 288" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="292.5" y="269" width="175.0" height="16" fill="#ffffff"/>
+<text x="380.0" y="281" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">4. kirim token ke backend</text>
+<line x1="24" y1="322" x2="736" y2="322" stroke="#59687d" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="380" y="342" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">tab ditutup; halaman tidak lagi bisa polling atau membuka koneksi</text>
+<path d="M647 374 L473 374" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="479.1" y="355" width="161.8" height="16" fill="#ffffff"/>
+<text x="560.0" y="367" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">5. kirim pesan ke token</text>
+<path d="M467 414 L293 414" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="279.3" y="395" width="201.4" height="16" fill="#ffffff"/>
+<text x="380.0" y="407" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">6. push event membangunkan SW</text>
+<path d="M292 446 L320 446 L320 460 L294 460" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="328" y="457" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">7. showNotification()</text>
+<path d="M287 498 L113 498" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="82.8" y="479" width="234.4" height="16" fill="#ffffff"/>
+<text x="200.0" y="491" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">8. klik notifikasi membuka halaman</text>
+</svg>

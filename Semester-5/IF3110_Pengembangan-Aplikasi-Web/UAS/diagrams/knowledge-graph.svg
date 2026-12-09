@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 424" width="760" height="424" role="img" aria-labelledby="kg-title kg-desc">
+<title id="kg-title">Knowledge graph IF3110 UAS</title>
+<desc id="kg-desc">Materi: Progressive Web App dan Teknik Komunikasi; WebRTC; Asynchronous Processing; Microservices; Performance Engineering; Observability; Keamanan dan Privasi Aplikasi Web; From Classroom to Production. Prasyarat: Progressive Web App dan Teknik Komunikasi mendahului WebRTC; Progressive Web App dan Teknik Komunikasi mendahului Asynchronous Processing; Asynchronous Processing mendahului Microservices; Progressive Web App dan Teknik Komunikasi mendahului Performance Engineering; Microservices mendahului Observability; Progressive Web App dan Teknik Komunikasi mendahului Keamanan dan Privasi Aplikasi Web; Performance Engineering mendahului From Classroom to Production; Keamanan dan Privasi Aplikasi Web mendahului From Classroom to Production; WebRTC mendahului From Classroom to Production.</desc>
+<rect x="0" y="0" width="760" height="424" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+<defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+<text x="24" y="36" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#59687d">Knowledge graph IF3110 UAS</text>
+<line x1="380.0" y1="112.0" x2="80.5" y2="156.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="380.0" y1="112.0" x2="248.0" y2="156.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="248.0" y1="208.0" x2="293.5" y2="252.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="380.0" y1="112.0" x2="454.0" y2="156.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="293.5" y1="304.0" x2="380.0" y2="348.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="380.0" y1="112.0" x2="649.5" y2="156.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="454.0" y1="208.0" x2="451.0" y2="252.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="649.5" y1="208.0" x2="451.0" y2="252.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="80.5" y1="208.0" x2="451.0" y2="252.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<rect x="279.0" y="60.0" width="202" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="380.0" y="82.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Progressive Web App dan</text>
+<text x="380.0" y="99.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Teknik Komunikasi</text>
+<rect x="24.0" y="156.0" width="113" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="80.5" y="187.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">WebRTC</text>
+<rect x="153.0" y="156.0" width="190" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="248.0" y="187.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Asynchronous Processing</text>
+<rect x="230.5" y="252.0" width="126" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="293.5" y="283.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Microservices</text>
+<rect x="359.0" y="156.0" width="190" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="454.0" y="187.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Performance Engineering</text>
+<rect x="317.0" y="348.0" width="126" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="380.0" y="379.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Observability</text>
+<rect x="565.0" y="156.0" width="169" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="649.5" y="178.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Keamanan dan Privasi</text>
+<text x="649.5" y="195.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Aplikasi Web</text>
+<rect x="372.5" y="252.0" width="157" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="451.0" y="274.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">From Classroom to</text>
+<text x="451.0" y="291.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Production</text>
+</svg>

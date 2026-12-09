@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 792 430" width="792" height="430" role="img" aria-labelledby="t d">
+<title id="t">Alur serangan CSRF dan titik pemutusnya</title>
+<desc id="d">Serangan: korban login ke bank.com sehingga cookie sesi tersimpan, korban membuka evil.com, form tersembunyi di evil.com mengirim POST ke bank.com/transfer secara otomatis, dan browser melampirkan cookie bank sehingga transfer terjadi. Pertahanan: SameSite=Lax atau Strict membuat cookie tidak dikirim pada POST lintas situs; anti-CSRF token membuat server menolak request dengan 403 karena token tidak ada; pemeriksaan header Origin menolak request dari situs lain; re-autentikasi menahan aksi sensitif. CORS tidak mencegah CSRF karena request tetap terkirim beserta cookie.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+<rect x="1" y="1" width="790" height="428" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+<text x="20" y="40" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">SERANGAN</text>
+<rect x="20" y="56" width="170" height="72" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="105.0" y="80.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">1. Login</text>
+<text x="105.0" y="98.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">korban login ke bank.com;</text>
+<text x="105.0" y="114.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">cookie sesi tersimpan</text>
+<rect x="214" y="56" width="170" height="72" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="299.0" y="80.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">2. Buka evil.com</text>
+<text x="299.0" y="98.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">lewat tautan di chat</text>
+<text x="299.0" y="114.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">atau iklan</text>
+<rect x="408" y="56" width="170" height="72" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="493.0" y="80.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">3. Form auto-submit</text>
+<text x="493.0" y="98.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">form tersembunyi:</text>
+<text x="493.0" y="114.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">POST bank.com/transfer</text>
+<rect x="602" y="56" width="170" height="72" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="687.0" y="80.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">4. Cookie terlampir</text>
+<text x="687.0" y="98.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">browser menambah cookie</text>
+<text x="687.0" y="114.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">sendiri; transfer terjadi</text>
+<path d="M190 92H210" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M384 92H404" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M578 92H598" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="20" y="160" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">SOP mengizinkan pengiriman form lintas situs; CORS hanya mencegah evil.com membaca respons.</text>
+<text x="20" y="192" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">PERTAHANAN</text>
+<rect x="20" y="226" width="170" height="72" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+<text x="105.0" y="250.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">SameSite=Lax</text>
+<text x="105.0" y="268.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">cookie tidak dikirim</text>
+<text x="105.0" y="284.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">pada POST lintas situs</text>
+<rect x="214" y="226" width="170" height="72" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+<text x="299.0" y="250.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Anti-CSRF token</text>
+<text x="299.0" y="268.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">token acak di form;</text>
+<text x="299.0" y="284.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">hilang atau beda: 403</text>
+<rect x="408" y="226" width="170" height="72" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+<text x="493.0" y="250.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Cek header Origin</text>
+<text x="493.0" y="268.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">tolak POST, PUT, DELETE</text>
+<text x="493.0" y="284.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">dari origin lain</text>
+<rect x="602" y="226" width="170" height="72" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+<text x="687.0" y="250.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Re-autentikasi</text>
+<text x="687.0" y="268.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">minta password ulang</text>
+<text x="687.0" y="284.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">untuk aksi sensitif</text>
+<path d="M105 226V206H687" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M299 226V206" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M493 226V206" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M687 226V132" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<text x="396" y="330" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Garis putus-putus: pertahanan memutus langkah 4 (request palsu ditolak atau tidak membawa cookie).</text>
+<text x="20" y="375" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">ATURAN PENDUKUNG</text>
+<text x="20" y="400" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">GET hanya membaca data; perubahan state memakai POST, PUT, atau DELETE agar bisa diberi token dan dicek Origin-nya.</text>
+</svg>

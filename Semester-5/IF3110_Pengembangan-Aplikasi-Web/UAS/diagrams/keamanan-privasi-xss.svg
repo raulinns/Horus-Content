@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 792 470" width="792" height="470" role="img" aria-labelledby="t d">
+<title id="t">Alur stored XSS dan reflected XSS</title>
+<desc id="d">Stored XSS: penyerang mengirim komentar berisi script, server menyimpannya ke database tanpa encoding, korban membuka halaman sehingga script ikut terkirim dan berjalan di origin situs, lalu script mengirim document.cookie ke server penyerang. Reflected XSS: penyerang menyebarkan tautan berisi payload di parameter URL, korban mengeklik tautan, server memantulkan parameter ke respons tanpa encoding, dan script berjalan di browser korban lalu mengirim cookie ke penyerang. Kedua alur diputus oleh output encoding sesuai konteks, auto-escape framework, sanitasi HTML, CSP, dan cookie HttpOnly.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+<rect x="1" y="1" width="790" height="468" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+<text x="20" y="40" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">STORED XSS</text>
+<rect x="20" y="56" width="170" height="72" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="105.0" y="80.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Penyerang</text>
+<text x="105.0" y="98.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">mengirim komentar atau</text>
+<text x="105.0" y="114.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">profil berisi script</text>
+<rect x="214" y="56" width="170" height="72" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="299.0" y="80.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Server dan database</text>
+<text x="299.0" y="98.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">menyimpan input apa</text>
+<text x="299.0" y="114.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">adanya, tanpa encoding</text>
+<rect x="408" y="56" width="170" height="72" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="493.0" y="80.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Browser korban</text>
+<text x="493.0" y="98.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">membuka halaman; script</text>
+<text x="493.0" y="114.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">berjalan di origin</text>
+<rect x="602" y="56" width="170" height="72" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="687.0" y="80.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Server penyerang</text>
+<text x="687.0" y="98.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">menerima document.cookie</text>
+<text x="687.0" y="114.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">atau data halaman</text>
+<path d="M190 92H210" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M384 92H404" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M578 92H598" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="105" y="150" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">1. kirim payload</text>
+<text x="299" y="150" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">2. disajikan ke semua</text>
+<text x="299" y="166" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">pengunjung</text>
+<text x="493" y="150" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">3. script dieksekusi</text>
+<text x="687" y="150" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">4. data bocor</text>
+<text x="20" y="210" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">REFLECTED XSS</text>
+<rect x="20" y="226" width="170" height="72" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="105.0" y="250.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Penyerang</text>
+<text x="105.0" y="268.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">menyebarkan tautan berisi</text>
+<text x="105.0" y="284.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">payload di parameter URL</text>
+<rect x="214" y="226" width="170" height="72" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="299.0" y="250.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Korban</text>
+<text x="299.0" y="268.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">mengeklik tautan; request</text>
+<text x="299.0" y="284.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">membawa payload</text>
+<rect x="408" y="226" width="170" height="72" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="493.0" y="250.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Server</text>
+<text x="493.0" y="268.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">memantulkan parameter</text>
+<text x="493.0" y="284.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">ke respons tanpa encoding</text>
+<rect x="602" y="226" width="170" height="72" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="687.0" y="250.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Browser korban</text>
+<text x="687.0" y="268.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">script berjalan dan</text>
+<text x="687.0" y="284.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">mengirim cookie keluar</text>
+<path d="M190 262H210" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M384 262H404" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M578 262H598" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="105" y="320" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">payload tidak disimpan</text>
+<text x="493" y="320" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">hanya korban yang mengeklik</text>
+<text x="20" y="370" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">PEMUTUS ALUR</text>
+<rect x="20" y="386" width="752" height="64" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+<text x="396.0" y="406.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Perbaikan</text>
+<text x="396.0" y="424.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">output encoding sesuai konteks, auto-escape framework, sanitasi HTML (DOMPurify);</text>
+<text x="396.0" y="440.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">lapis kedua: Content Security Policy; batasi dampak: cookie HttpOnly</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 772 400" width="772" height="400" role="img" aria-labelledby="t d">
+  <title id="t">Crawler membaca HTML, bukan piksel canvas</title>
+  <desc id="d">Halaman Live Block Tower memiliki empat jenis isi. Teks HTML (h1, paragraf, FAQ) dan JSON-LD schema.org terbaca crawler seperti Googlebot, GPTBot, dan ClaudeBot. Data yang dimuat JavaScript setelah load mungkin terlewat, karena Googlebot merender JS dengan tertunda dan banyak AI crawler tidak merender JS. Canvas WebGL hanya berisi piksel sehingga tidak ada teks untuk diindeks. Crawler mengisi index, lalu index menghasilkan daftar link berperingkat (SEO) dan menjadi sumber jawaban AI dengan sitasi (GEO).</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker><marker id="arrs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="770" height="398" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="24" y="40" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">Isi halaman</text>
+  <text x="320" y="40" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">Pembaca mesin</text>
+  <text x="540" y="40" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">Hasil</text>
+  <rect x="24" y="64" width="230" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="139.0" y="86.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Teks HTML</text>
+  <text x="139.0" y="104.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">h1, paragraf, FAQ</text>
+  <rect x="24" y="140" width="230" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="139.0" y="162.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">JSON-LD</text>
+  <text x="139.0" y="180.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">kosakata schema.org</text>
+  <rect x="24" y="216" width="230" height="52" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="139.0" y="238.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Data dari JavaScript</text>
+  <text x="139.0" y="256.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">dimuat setelah load</text>
+  <rect x="24" y="292" width="230" height="52" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="139.0" y="314.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Canvas WebGL</text>
+  <text x="139.0" y="332.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">hanya piksel</text>
+  <rect x="320" y="120" width="170" height="64" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="405.0" y="139.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Crawler</text>
+  <text x="405.0" y="157.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Googlebot, GPTBot,</text>
+  <text x="405.0" y="175.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">ClaudeBot</text>
+  <path d="M254 90H287V140H320" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M254 166H320" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M254 242H287V172H320" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <text x="294" y="214" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">mungkin terlewat</text>
+  <rect x="320" y="292" width="170" height="52" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="405.0" y="314.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Tidak terindeks</text>
+  <text x="405.0" y="332.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">tidak ada teks</text>
+  <path d="M254 318H320" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <rect x="540" y="120" width="196" height="64" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="638.0" y="148.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Index</text>
+  <text x="638.0" y="166.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">mesin pencari</text>
+  <path d="M490 152H540" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="540" y="222" width="196" height="52" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="638.0" y="244.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Daftar link</text>
+  <text x="638.0" y="262.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">SEO: rank, klik</text>
+  <rect x="540" y="300" width="196" height="52" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="638.0" y="322.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Jawaban AI + sitasi</text>
+  <text x="638.0" y="340.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">GEO: dikutip AI</text>
+  <path d="M638 184V222" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M736 152H752V326H736" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="24" y="380" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">Perbaikan: taruh makna di HTML; teks yang sama juga membantu screen reader.</text>
+</svg>

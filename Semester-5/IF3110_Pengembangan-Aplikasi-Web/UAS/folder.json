@@ -1,0 +1,24 @@
+{
+  "id": "if3110-pengembangan-aplikasi-web-uas",
+  "name": "IF3110 Pengembangan Aplikasi Web - UAS",
+  "version": 1,
+  "noteIdPrefix": "if3110-uas",
+  "order": {
+    "materials": [
+      "guide",
+      "pwa-komunikasi",
+      "webrtc",
+      "asinkron",
+      "microservices",
+      "performa",
+      "observability",
+      "keamanan-privasi",
+      "produksi",
+      "laboratory",
+      "question-map",
+      "gallery",
+      "sources"
+    ],
+    "demos": []
+  }
+}

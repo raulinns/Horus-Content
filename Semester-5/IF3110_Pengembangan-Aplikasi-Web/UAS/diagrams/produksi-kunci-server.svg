@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" role="img" aria-labelledby="t d">
+  <title id="t">Kunci API tetap di server</title>
+  <desc id="d">Pola salah: main.js yang dikirim ke browser memuat kunci API dan memanggil API pihak ketiga langsung, sehingga siapa pun yang membuka DevTools tab Network dapat menyalin kunci. Pola benar: browser memanggil /api/data pada backend atau serverless function milik sendiri; backend membaca kunci dari environment variable, memanggil API pihak ketiga, lalu mengembalikan hasil JSON ke browser. Kunci tidak pernah sampai ke browser.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker><marker id="arrs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="418" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="24" y="36" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">Salah: kunci ikut terkirim ke browser</text>
+  <rect x="24" y="56" width="210" height="56" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="129.0" y="80.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Browser</text>
+  <text x="129.0" y="98.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">main.js memuat kunci</text>
+  <rect x="526" y="56" width="210" height="56" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="631.0" y="80.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">API pihak ketiga</text>
+  <text x="631.0" y="98.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">api.example.com</text>
+  <path d="M234 84H526" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="380" y="76" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">fetch(.../data?key=sk_live_123)</text>
+  <rect x="290" y="132" width="220" height="52" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="400.0" y="154.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Siapa pun</text>
+  <text x="400.0" y="172.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">DevTools, tab Network</text>
+  <path d="M129 112V158H290" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <text x="200" y="178" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">kunci tersalin</text>
+  <path d="M24 210H736" fill="none" stroke="#dce2e9" stroke-width="1.5"/>
+  <text x="24" y="240" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">Benar: browser memanggil backend sendiri</text>
+  <rect x="24" y="262" width="180" height="56" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="114.0" y="286.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Browser</text>
+  <text x="114.0" y="304.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">tanpa kunci</text>
+  <rect x="290" y="262" width="190" height="56" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="385.0" y="286.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Backend Anda</text>
+  <text x="385.0" y="304.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">/api/data, serverless</text>
+  <rect x="566" y="262" width="170" height="56" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="651.0" y="286.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">API pihak ketiga</text>
+  <text x="651.0" y="304.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">menerima kunci</text>
+  <rect x="290" y="350" width="190" height="48" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="385.0" y="370.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Environment variable</text>
+  <text x="385.0" y="388.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">API_KEY hanya di server</text>
+  <path d="M204 280H290" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M480 280H566" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M290 302H204" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M566 302H480" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="247" y="256" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">GET /api/data</text>
+  <text x="523" y="256" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">request + kunci</text>
+  <text x="247" y="334" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">JSON</text>
+  <text x="523" y="334" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">JSON</text>
+  <path d="M385 350V318" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+</svg>

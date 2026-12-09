@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" role="img" aria-labelledby="t d">
+  <title id="t">Orkestrasi dan koreografi pembelian tiket</title>
+  <desc id="d">Kiri, orkestrasi: Purchase orchestrator memerintah Payment (1 charge), Ticket (2 issue ticket), dan Notify (3 email). Kelebihannya alur terlihat di satu tempat; kekurangannya orchestrator bisa menjadi god service. Kanan, koreografi: Payment menerbitkan event PaymentConfirmed; Notify dan Ticket bereaksi terhadap event itu lalu menerbitkan NotificationSent dan TicketIssued. Kelebihannya loosely coupled; kekurangannya alur implisit dan sulit dilacak.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="428" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="20" y="40" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">ORKESTRASI · TOLONG LAKUKAN</text>
+  <text x="394" y="40" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">KOREOGRAFI · INI TERJADI</text>
+  <path d="M380 56V410" fill="none" stroke="#dce2e9" stroke-width="1.5"/>
+  <rect x="95" y="64" width="200" height="48" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="195.0" y="93.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Purchase orchestrator</text>
+  <path d="M195 112L80 198" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="30" y="200" width="100" height="44" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="80.0" y="227.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Payment</text>
+  <text x="80" y="268" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">1 charge</text>
+  <path d="M195 112L195 198" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="145" y="200" width="100" height="44" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="195.0" y="227.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Ticket</text>
+  <text x="195" y="268" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">2 issue ticket</text>
+  <path d="M195 112L310 198" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="260" y="200" width="100" height="44" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="310.0" y="227.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Notify</text>
+  <text x="310" y="268" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">3 email</text>
+  <text x="195" y="340" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">+ alur terlihat di satu tempat,</text>
+  <text x="195" y="358" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">mudah diikuti dan diubah</text>
+  <text x="195" y="384" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">- orchestrator bisa tumbuh menjadi</text>
+  <text x="195" y="402" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">god service terpusat</text>
+  <rect x="400" y="64" width="110" height="44" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="455.0" y="91.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Payment</text>
+  <path d="M510 86L548 86" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <polygon points="550.0,86 564.0,66.0 716.0,66.0 730.0,86 716.0,106.0 564.0,106.0" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="640" y="91" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">PaymentConfirmed</text>
+  <path d="M620 106L480 198" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M660 106L650 198" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="430" y="200" width="100" height="44" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="480.0" y="227.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Notify</text>
+  <rect x="600" y="200" width="100" height="44" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="650.0" y="227.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Ticket</text>
+  <path d="M480 244L480 268" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M650 244L650 268" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <polygon points="400.0,290 414.0,270.0 546.0,270.0 560.0,290 546.0,310.0 414.0,310.0" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="480" y="295" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">NotificationSent</text>
+  <polygon points="575.0,290 589.0,270.0 711.0,270.0 725.0,290 711.0,310.0 589.0,310.0" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="650" y="295" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">TicketIssued</text>
+  <text x="570" y="340" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">+ loosely coupled; consumer baru</text>
+  <text x="570" y="358" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">cukup subscribe tanpa mengubah yang lain</text>
+  <text x="570" y="384" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">- alur implisit; lebih sulit</text>
+  <text x="570" y="402" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">dilihat dan dilacak</text>
+</svg>

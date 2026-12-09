@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 416" width="760" height="416" role="img" aria-labelledby="t d">
+  <title id="t">Arsitektur dasar WebRTC dengan signaling, STUN, dan TURN</title>
+  <desc id="d">Arsitektur dasar WebRTC. Signaling server di atas bertukar offer, answer, dan ICE candidate dengan Browser A dan Browser B; signaling server tidak membawa media. Browser A dan Browser B masing-masing memiliki RTCPeerConnection dan saling mengirim audio, video, dan data secara langsung. Di bawah, ICE server terdiri atas STUN server yang membantu setiap browser menemukan alamat IP dan port publiknya tanpa membawa media, dan TURN server yang me-relay media bila koneksi langsung gagal. Kedua browser mengumpulkan candidate dari ICE server; TURN baru dipakai bila jalur langsung tidak berhasil.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker>
+    <marker id="arrk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d5c9b"/></marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="414" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="380" y="36" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="middle" fill="#59687d">JALUR SIGNALING (TIDAK MEMBAWA MEDIA)</text>
+  <rect x="250" y="52" width="260" height="52" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="380.0" y="74.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Signaling server</text>
+  <text x="380.0" y="92.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">WebSocket, HTTP, REST, dan lain-lain</text>
+  <rect x="30" y="178" width="180" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="120.0" y="200.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Browser A</text>
+  <text x="120.0" y="218.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">RTCPeerConnection</text>
+  <rect x="550" y="178" width="180" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="640.0" y="200.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Browser B</text>
+  <text x="640.0" y="218.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">RTCPeerConnection</text>
+  <path d="M248 90L170 176" fill="none" stroke="#59687d" stroke-width="1.5" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <path d="M512 90L590 176" fill="none" stroke="#59687d" stroke-width="1.5" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <text x="150" y="120" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">offer, answer,</text>
+  <text x="150" y="136" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">ICE candidate</text>
+  <text x="610" y="120" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">offer, answer,</text>
+  <text x="610" y="136" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">ICE candidate</text>
+  <path d="M212 204H548" fill="none" stroke="#1d5c9b" stroke-width="3" marker-start="url(#arrk)" marker-end="url(#arrk)"/>
+  <text x="380" y="194" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">audio / video / data</text>
+  <text x="380" y="222" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">jalur langsung bila tersedia</text>
+  <text x="380" y="292" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="middle" fill="#59687d">ICE SERVER</text>
+  <rect x="190" y="302" width="380" height="96" rx="8" fill="#ffffff" stroke="#bcc7d4" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="206" y="314" width="166" height="52" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="289.0" y="336.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">STUN server</text>
+  <text x="289.0" y="354.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">temukan IP dan port publik</text>
+  <rect x="388" y="314" width="166" height="52" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="471.0" y="336.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">TURN server</text>
+  <text x="471.0" y="354.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">relay media bila P2P gagal</text>
+  <text x="289" y="386" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">tidak membawa media</text>
+  <text x="471" y="386" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">membawa media (relay)</text>
+  <path d="M120 232L188 340" fill="none" stroke="#59687d" stroke-width="1.5" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <path d="M640 232L572 340" fill="none" stroke="#59687d" stroke-width="1.5" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <text x="110" y="300" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="#59687d">kumpulkan</text>
+  <text x="110" y="316" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="#59687d">candidate</text>
+  <text x="650" y="300" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">kumpulkan</text>
+  <text x="650" y="316" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">candidate</text>
+</svg>

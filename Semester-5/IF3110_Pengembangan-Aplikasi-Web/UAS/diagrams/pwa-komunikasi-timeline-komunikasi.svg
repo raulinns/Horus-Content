@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 704" width="760" height="704" role="img" aria-labelledby="t d">
+<title id="t">Pola pesan short polling, long polling, SSE, dan WebSocket</title>
+<desc id="d">Empat lajur waktu, masing-masing dengan Server di atas dan Browser di bawah. Short polling: browser mengirim GET, server langsung menjawab kosong atau data, browser menunggu satu interval lalu mengulang. Long polling: server menahan request sampai ada data atau timeout, lalu browser langsung mengirim request baru. Server-Sent Events: browser mengirim satu GET, respons tetap terbuka, dan server mengirim beberapa event ke browser. WebSocket: setelah handshake Upgrade dan jawaban 101, pesan mengalir dua arah secara bersamaan.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+<rect x="1" y="1" width="758" height="702" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+<text x="24" y="30" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="start" fill="#59687d" font-weight="700" letter-spacing=".04em">SHORT POLLING</text>
+<text x="96" y="64" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="end" fill="#18212f" font-weight="700">Server</text>
+<text x="96" y="134" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="end" fill="#18212f" font-weight="700">Browser</text>
+<line x1="110" y1="60" x2="736" y2="60" stroke="#59687d" stroke-width="1.5"/>
+<path d="M110 130 L736 130" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="732" y="148" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="#59687d">waktu</text>
+<text x="110" y="168" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">Klien bertanya tiap interval; server langsung menjawab, sering dengan hasil kosong.</text>
+<path d="M140 128 L158 63" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="143.0" y="99.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="#59687d">GET</text>
+<path d="M166 62 L184 127" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="181.0" y="99.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">kosong</text>
+<text x="258" y="122" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">tunggu interval</text>
+<path d="M330 128 L348 63" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M356 62 L374 127" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="371.0" y="99.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">kosong</text>
+<text x="448" y="122" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">tunggu interval</text>
+<path d="M520 128 L538 63" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M546 62 L564 127" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="561.0" y="99.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">data</text>
+<text x="24" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="start" fill="#59687d" font-weight="700" letter-spacing=".04em">LONG POLLING</text>
+<text x="96" y="236" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="end" fill="#18212f" font-weight="700">Server</text>
+<text x="96" y="306" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="end" fill="#18212f" font-weight="700">Browser</text>
+<line x1="110" y1="232" x2="736" y2="232" stroke="#59687d" stroke-width="1.5"/>
+<path d="M110 302 L736 302" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="732" y="320" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="#59687d">waktu</text>
+<text x="110" y="340" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">Server menahan request sampai ada data atau timeout; klien langsung mengirim request baru.</text>
+<path d="M140 300 L158 235" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="143.0" y="271.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="#59687d">GET</text>
+<line x1="162" y1="224" x2="330" y2="224" stroke="#59687d" stroke-width="2"/>
+<text x="246" y="218" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">ditahan</text>
+<path d="M334 234 L352 299" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="337.0" y="271.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="#59687d">data</text>
+<path d="M360 300 L378 235" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="382" y1="224" x2="580" y2="224" stroke="#59687d" stroke-width="2"/>
+<text x="481" y="218" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">ditahan sampai timeout</text>
+<path d="M584 234 L602 299" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="587.0" y="271.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="#59687d">null</text>
+<path d="M610 300 L628 235" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="632" y1="224" x2="720" y2="224" stroke="#59687d" stroke-width="2"/>
+<text x="24" y="374" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="start" fill="#59687d" font-weight="700" letter-spacing=".04em">SERVER-SENT EVENTS</text>
+<text x="96" y="408" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="end" fill="#18212f" font-weight="700">Server</text>
+<text x="96" y="478" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="end" fill="#18212f" font-weight="700">Browser</text>
+<line x1="110" y1="404" x2="736" y2="404" stroke="#59687d" stroke-width="1.5"/>
+<path d="M110 474 L736 474" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="732" y="492" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="#59687d">waktu</text>
+<text x="110" y="512" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">Satu respons HTTP tetap terbuka; server menulis event kapan saja (satu arah).</text>
+<path d="M140 472 L158 407" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="143.0" y="443.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="#59687d">GET /events</text>
+<line x1="162" y1="396" x2="720" y2="396" stroke="#59687d" stroke-width="2"/>
+<text x="440" y="390" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">respons text/event-stream tetap terbuka</text>
+<path d="M250 406 L268 471" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="265.0" y="443.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">event</text>
+<path d="M380 406 L398 471" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M470 406 L488 471" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M620 406 L638 471" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="24" y="546" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="start" fill="#59687d" font-weight="700" letter-spacing=".04em">WEBSOCKET</text>
+<text x="96" y="580" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="end" fill="#18212f" font-weight="700">Server</text>
+<text x="96" y="650" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="end" fill="#18212f" font-weight="700">Browser</text>
+<line x1="110" y1="576" x2="736" y2="576" stroke="#59687d" stroke-width="1.5"/>
+<path d="M110 646 L736 646" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="732" y="664" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="#59687d">waktu</text>
+<text x="110" y="684" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">Setelah handshake Upgrade, kedua pihak mengirim pesan kapan saja (full-duplex).</text>
+<path d="M140 644 L158 579" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="143.0" y="615.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="#59687d">Upgrade</text>
+<path d="M166 578 L184 643" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="181.0" y="615.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">101</text>
+<path d="M300 644 L340 579" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M300 578 L340 643" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M450 644 L490 579" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M450 578 L490 643" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M600 644 L640 579" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M600 578 L640 643" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="320" y="664" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">pesan dua arah</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 792 420" width="792" height="420" role="img" aria-labelledby="t d">
+<title id="t">SQL injection: konkatenasi string dibandingkan prepared statement</title>
+<desc id="d">Input yang sama, yaitu ' OR 1=1-- pada field acct, masuk ke dua jalur. Jalur rentan menempelkan input ke string query sehingga query akhir menjadi SELECT * FROM accounts WHERE acct = '' OR 1=1--' dan database mengembalikan semua baris akun karena kondisi selalu benar. Jalur aman mengirim template query dengan placeholder tanda tanya terlebih dahulu, lalu mengirim input sebagai data terpisah, sehingga database mencari akun yang nomornya persis string tersebut dan mengembalikan nol baris.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+<rect x="1" y="1" width="790" height="418" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+<rect x="20" y="170" width="150" height="80" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="95.0" y="198.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Input form</text>
+<text x="95.0" y="216.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">field acct berisi</text>
+<text x="95.0" y="232.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">' OR 1=1--</text>
+<path d="M170 195C185 195 185 110 196 110" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M170 225C185 225 185 310 196 310" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="200" y="40" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">KONKATENASI STRING (RENTAN)</text>
+<rect x="200" y="60" width="182" height="100" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="291.0" y="82.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Kode</text>
+<text x="291.0" y="100.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">query = teks awal</text>
+<text x="291.0" y="116.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">+ input + petik</text>
+<text x="291.0" y="132.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">query digabung</text>
+<text x="291.0" y="148.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">sebelum dikirim</text>
+<rect x="402" y="60" width="182" height="100" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="493.0" y="90.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Query akhir</text>
+<text x="493.0" y="108.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">SELECT * FROM accounts</text>
+<text x="493.0" y="124.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">WHERE acct = ''</text>
+<text x="493.0" y="140.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">OR 1=1--'</text>
+<rect x="604" y="60" width="172" height="100" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="690.0" y="90.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Database</text>
+<text x="690.0" y="108.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">OR 1=1 selalu benar;</text>
+<text x="690.0" y="124.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">-- membuang sisa query;</text>
+<text x="690.0" y="140.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">semua akun dikembalikan</text>
+<path d="M382 110H398" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M584 110H600" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="200" y="240" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">PREPARED STATEMENT (AMAN)</text>
+<rect x="200" y="260" width="182" height="100" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="291.0" y="290.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Kode</text>
+<text x="291.0" y="308.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">prepare: WHERE acct = ?</text>
+<text x="291.0" y="324.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">execute: kirim input</text>
+<text x="291.0" y="340.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">sebagai parameter</text>
+<rect x="402" y="260" width="182" height="100" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="493.0" y="290.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Dua kiriman terpisah</text>
+<text x="493.0" y="308.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">template query</text>
+<text x="493.0" y="324.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">dan data parameter;</text>
+<text x="493.0" y="340.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">input tidak di-parse</text>
+<rect x="604" y="260" width="172" height="100" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+<text x="690.0" y="290.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Database</text>
+<text x="690.0" y="308.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">mencari acct yang persis</text>
+<text x="690.0" y="324.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">bernilai ' OR 1=1--;</text>
+<text x="690.0" y="340.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">hasil: 0 baris</text>
+<path d="M382 310H398" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M584 310H600" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="396" y="395" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Query dan data berjalan terpisah, sehingga input tidak pernah berubah menjadi perintah SQL.</text>
+</svg>

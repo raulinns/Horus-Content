@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 772 352" width="772" height="352" role="img" aria-labelledby="t d">
+  <title id="t">Perjalanan dari kelas ke produksi</title>
+  <desc id="d">Empat tahap berurutan: Build, lalu Ship, lalu Get discovered, lalu Measure and improve. Build memakai public API, Three.js di atas WebGL, dan kunci API di server. Ship memberi URL publik dengan HTTPS di GitHub Pages atau Netlify serta penanganan kegagalan. Get discovered menaruh makna di teks HTML, meta tag, JSON-LD, robots.txt, dan sitemap. Measure and improve memakai Core Web Vitals, WCAG 2.2 AA, dan event GA4 dengan consent. Panah putus-putus dari Measure kembali ke Build menyatakan bahwa data pengukuran menjadi keputusan untuk iterasi berikutnya.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker><marker id="arrs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="770" height="350" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="24" y="36" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">Empat tahap dari laptop ke pengguna</text>
+  <rect x="24" y="56" width="160" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="104.0" y="78.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Build</text>
+  <text x="104.0" y="96.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">membangun</text>
+  <rect x="24" y="124" width="160" height="92" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="104" y="150" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Public API + fetch</text>
+  <text x="104" y="174" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Three.js di atas WebGL</text>
+  <text x="104" y="198" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">kunci API di server</text>
+  <path d="M104 108V124" fill="none" stroke="#bcc7d4" stroke-width="1.5"/>
+  <path d="M184 82H212" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="212" y="56" width="160" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="292.0" y="78.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Ship</text>
+  <text x="292.0" y="96.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">menayangkan</text>
+  <rect x="212" y="124" width="160" height="92" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="292" y="150" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">URL publik + HTTPS</text>
+  <text x="292" y="174" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">GitHub Pages, Netlify</text>
+  <text x="292" y="198" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">try/catch + fallback</text>
+  <path d="M292 108V124" fill="none" stroke="#bcc7d4" stroke-width="1.5"/>
+  <path d="M372 82H400" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="400" y="56" width="160" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="480.0" y="78.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Get discovered</text>
+  <text x="480.0" y="96.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">agar ditemukan</text>
+  <rect x="400" y="124" width="160" height="92" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="480" y="150" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">makna di teks HTML</text>
+  <text x="480" y="174" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">meta tag, JSON-LD</text>
+  <text x="480" y="198" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">robots.txt, sitemap</text>
+  <path d="M480 108V124" fill="none" stroke="#bcc7d4" stroke-width="1.5"/>
+  <path d="M560 82H588" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="588" y="56" width="160" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="668.0" y="78.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Measure + improve</text>
+  <text x="668.0" y="96.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">mengukur</text>
+  <rect x="588" y="124" width="160" height="92" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="668" y="150" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Core Web Vitals</text>
+  <text x="668" y="174" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">WCAG 2.2 AA</text>
+  <text x="668" y="198" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">event GA4 + consent</text>
+  <path d="M668 108V124" fill="none" stroke="#bcc7d4" stroke-width="1.5"/>
+  <path d="M668 216V262H104V216" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <text x="386" y="282" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">data menjadi keputusan: perbaiki atau bangun fitur berikutnya</text>
+  <text x="386" y="316" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Jika tidak online, aplikasi tidak ada. Jika tidak diukur, aplikasi tidak bisa diperbaiki.</text>
+</svg>

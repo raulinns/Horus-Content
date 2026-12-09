@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" width="760" height="390" role="img" aria-labelledby="t d">
+  <title id="t">Timeline request sinkron dan asinkron</title>
+  <desc id="d">Pada request sinkron, client mengirim request, API mengerjakan pekerjaan lambat di dalam request, lalu client baru menerima result; client menunggu sampai pekerjaan selesai. Pada request asinkron, client mengirim request dan segera menerima 202 beserta job ID, lalu berhenti menunggu; worker menjalankan pekerjaan kemudian sampai status ready. Saat diterima dan saat selesai menjadi dua momen terpisah.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="388" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="30" y="36" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">SINKRON</text>
+  <rect x="30" y="50" width="110" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="85.0" y="79.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">request</text>
+  <path d="M140 74h12" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="154" y="50" width="386" height="48" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="347.0" y="70.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">slow work di dalam API</text>
+  <text x="347.0" y="88.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">query, hitung, render, upload, email</text>
+  <path d="M540 74h12" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="554" y="50" width="110" height="48" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="609.0" y="79.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">result</text>
+  <path d="M30 122H664" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <text x="347" y="140" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">client menunggu sampai pekerjaan selesai</text>
+  <text x="30" y="182" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">ASINKRON</text>
+  <rect x="30" y="196" width="110" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="85.0" y="225.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">request</text>
+  <path d="M140 220h12" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="154" y="196" width="150" height="48" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="229.0" y="216.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">202 + job ID</text>
+  <text x="229.0" y="234.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">pekerjaan tercatat</text>
+  <path d="M30 268H304" fill="none" stroke="#59687d" stroke-width="1.5"/>
+  <text x="167" y="286" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">client berhenti menunggu</text>
+  <path d="M304 244C330 250 330 300 352 310" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="354" y="286" width="186" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="447.0" y="306.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">worker berjalan</text>
+  <text x="447.0" y="324.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">kemudian, di luar request</text>
+  <path d="M540 310h12" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="554" y="286" width="110" height="48" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="609.0" y="315.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">ready</text>
+  <path d="M304 186V350" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <path d="M664 40V350" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <path d="M30 362H730" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="304" y="380" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">saat diterima (asinkron)</text>
+  <text x="664" y="380" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">saat selesai</text>
+  <text x="730" y="352" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="#59687d">waktu</text>
+</svg>

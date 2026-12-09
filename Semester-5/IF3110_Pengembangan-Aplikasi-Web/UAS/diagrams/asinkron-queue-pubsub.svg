@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" width="760" height="470" role="img" aria-labelledby="t d">
+  <title id="t">Queue dengan competing consumers dan pub/sub dengan fan-out</title>
+  <desc id="d">Panel atas: producer mengirim message ke satu queue; tiga worker bersaing mengambil message, dan setiap message (m1, m2, m3) diterima tepat satu worker. Menambah worker menaikkan throughput, tetapi urutan penyelesaian menjadi lebih sulit dijaga. Panel bawah: Order API menerbitkan event OrderCompleted; setiap subscription (Email, Analytics, Audit) menerima salinannya sendiri dan maju secara independen.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="468" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="30" y="36" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">QUEUE: SATU MESSAGE, SATU WORKER</text>
+  <rect x="30" y="106" width="130" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="95.0" y="126.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">PRODUCER</text>
+  <text x="95.0" y="144.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">membuat job</text>
+  <path d="M160 130h48" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="210" y="96" width="200" height="68" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="310.0" y="126.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">QUEUE</text>
+  <text x="310.0" y="144.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">m1  m2  m3  m4  m5</text>
+  <path d="M410 116C470 116 480 74 568 74" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M410 130H568" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M410 144C470 144 480 186 568 186" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="540" y="66" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">m1</text>
+  <text x="540" y="122" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">m2</text>
+  <text x="540" y="202" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">m3</text>
+  <rect x="570" y="50" width="160" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="650.0" y="79.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">WORKER 1</text>
+  <rect x="570" y="106" width="160" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="650.0" y="135.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">WORKER 2</text>
+  <rect x="570" y="162" width="160" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="650.0" y="191.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">WORKER 3</text>
+  <text x="380" y="236" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Competing consumers berbagi pekerjaan: throughput naik, urutan selesai bisa berbeda.</text>
+  <path d="M30 256H730" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="30" y="288" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">PUB/SUB: SATU EVENT, BANYAK CONSUMER</text>
+  <rect x="30" y="356" width="130" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="95.0" y="376.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">ORDER API</text>
+  <text x="95.0" y="394.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">producer</text>
+  <path d="M160 380h48" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="210" y="346" width="200" height="68" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="310.0" y="376.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">OrderCompleted</text>
+  <text x="310.0" y="394.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">event di topic</text>
+  <path d="M410 366C470 366 480 324 568 324" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M410 380H568" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M410 394C470 394 480 436 568 436" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="530" y="316" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">salinan</text>
+  <text x="530" y="372" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">salinan</text>
+  <text x="530" y="454" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">salinan</text>
+  <rect x="570" y="300" width="160" height="48" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="650.0" y="320.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">EMAIL</text>
+  <text x="650.0" y="338.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">subscription sendiri</text>
+  <rect x="570" y="356" width="160" height="48" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="650.0" y="376.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">ANALYTICS</text>
+  <text x="650.0" y="394.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">subscription sendiri</text>
+  <rect x="570" y="412" width="160" height="48" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="650.0" y="432.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">AUDIT</text>
+  <text x="650.0" y="450.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">subscription sendiri</text>
+</svg>

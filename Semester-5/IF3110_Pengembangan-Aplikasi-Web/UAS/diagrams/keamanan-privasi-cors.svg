@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" width="760" height="560" role="img" aria-labelledby="t d">
+<title id="t">Urutan CORS preflight untuk request PUT lintas origin</title>
+<desc id="d">Halaman di https://app.com ingin mengirim PUT ke api.shop.com/cart dengan body JSON. Browser lebih dulu mengirim OPTIONS /cart dengan header Origin, Access-Control-Request-Method PUT, dan Access-Control-Request-Headers content-type. Server menjawab 204 No Content dengan Access-Control-Allow-Origin https://app.com, Allow-Methods GET, PUT, DELETE, Allow-Headers content-type, dan Max-Age 600. Browser memeriksa kecocokan izin; bila cocok, PUT asli dikirim dan respons 200 dengan Allow-Origin boleh dibaca JavaScript. Bila tidak cocok, browser memblokir dan PUT asli tidak dikirim. Server tetap wajib memeriksa autentikasi dan otorisasi.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+<rect x="1" y="1" width="758" height="558" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+<rect x="60" y="30" width="180" height="56" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="150.0" y="54.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Browser</text>
+<text x="150.0" y="72.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">halaman di https://app.com</text>
+<rect x="520" y="30" width="180" height="56" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+<text x="610.0" y="54.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Server</text>
+<text x="610.0" y="72.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">api.shop.com</text>
+<path d="M150 86V516" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M610 86V516" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M150 180H606" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="166" y="122" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#18212f">1. Preflight: OPTIONS /cart</text>
+<text x="166" y="142" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">Origin: https://app.com</text>
+<text x="166" y="158" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">Access-Control-Request-Method: PUT</text>
+<text x="166" y="174" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">Access-Control-Request-Headers: content-type</text>
+<path d="M610 300H154" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="166" y="226" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#18212f">2. Jawaban: 204 No Content</text>
+<text x="166" y="246" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">Access-Control-Allow-Origin: https://app.com</text>
+<text x="166" y="262" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">Access-Control-Allow-Methods: GET, PUT, DELETE</text>
+<text x="166" y="278" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">Access-Control-Allow-Headers: content-type</text>
+<text x="166" y="294" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">Access-Control-Max-Age: 600 (cache 10 menit)</text>
+<rect x="20" y="318" width="260" height="48" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="150.0" y="338.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">3. Browser memeriksa izin</text>
+<text x="150.0" y="356.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">origin, method, dan header cocok?</text>
+<path d="M150 430H606" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="166" y="388" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#18212f">4. Request asli: PUT /cart</text>
+<text x="166" y="408" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">Origin: https://app.com</text>
+<text x="166" y="424" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">Content-Type: application/json</text>
+<path d="M610 500H154" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="166" y="474" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#18212f">5. 200 OK</text>
+<text x="166" y="494" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">Access-Control-Allow-Origin: https://app.com: JS boleh membaca</text>
+<text x="380" y="542" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Tidak cocok pada langkah 3: browser memblokir dan PUT asli tidak pernah dikirim.</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" role="img" aria-labelledby="t d">
+  <title id="t">Menjangkau Ethereum melalui gateway</title>
+  <desc id="d">Aplikasi web di browser bertukar JSON-RPC over HTTPS dengan gateway (RPC provider seperti PublicNode, Infura, Alchemy). Gateway meneruskan permintaan ke jaringan Ethereum yang terdiri atas ribuan node. Jalur baca seperti eth_blockNumber tidak memerlukan wallet. Jalur tulis putus-putus: aplikasi meminta wallet seperti MetaMask agar user menandatangani transaksi, lalu transaksi bertanda tangan dengan gas dikirim ke jaringan dan tidak dapat dibatalkan.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker><marker id="arrs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="398" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="24" y="36" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">Baca: tanpa wallet</text>
+  <rect x="24" y="60" width="220" height="60" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="134.0" y="86.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Aplikasi web</text>
+  <text x="134.0" y="104.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">di browser (fetch POST)</text>
+  <rect x="500" y="60" width="236" height="60" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="618.0" y="86.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Gateway (RPC provider)</text>
+  <text x="618.0" y="104.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">PublicNode, Infura, Alchemy</text>
+  <path d="M244 90H500" fill="none" stroke="#59687d" stroke-width="1.5" marker-start="url(#arrs)" marker-end="url(#arr)"/>
+  <text x="372" y="80" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">JSON-RPC over HTTPS</text>
+  <text x="372" y="110" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">eth_blockNumber, eth_getBlockByNumber</text>
+  <rect x="470" y="196" width="266" height="124" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <circle cx="530" cy="236" r="14" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+  <circle cx="603" cy="236" r="14" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+  <circle cx="676" cy="236" r="14" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+  <circle cx="530" cy="280" r="14" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+  <circle cx="603" cy="280" r="14" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+  <circle cx="676" cy="280" r="14" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+  <text x="603" y="340" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Jaringan Ethereum: ribuan node</text>
+  <path d="M618 120V196" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="626" y="162" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">meneruskan</text>
+  <rect x="24" y="200" width="220" height="56" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="134.0" y="224.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Wallet</text>
+  <text x="134.0" y="242.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">mis. MetaMask</text>
+  <path d="M134 120V200" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <text x="142" y="164" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">tulis: user menandatangani</text>
+  <path d="M244 228H470" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <text x="357" y="220" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">transaksi + gas</text>
+  <text x="357" y="246" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">tidak dapat dibatalkan</text>
+  <text x="24" y="372" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">Node sendiri butuh lebih dari 1 TB dan sinkronisasi berjam-jam sampai berhari-hari.</text>
+</svg>

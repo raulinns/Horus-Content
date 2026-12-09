@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" width="760" height="560" role="img" aria-labelledby="t d">
+  <title id="t">Alur offer, answer, dan ICE</title>
+  <desc id="d">Urutan offer, answer, dan ICE antara Browser A, signaling server, dan Browser B. Langkah 1: Browser A memanggil createOffer lalu setLocalDescription. Langkah 2: offer SDP dikirim lewat signaling ke Browser B. Langkah 3: Browser B memanggil setRemoteDescription dengan offer, lalu createAnswer dan setLocalDescription. Langkah 4: answer SDP dikirim lewat signaling ke Browser A, yang memasang answer dengan setRemoteDescription. Langkah 5: kedua browser saling mengirim ICE candidate lewat signaling, berulang selama candidate ditemukan. Langkah 6: ICE memilih pasangan jalur yang berhasil dan connectionState menjadi connected; setelah itu media mengalir langsung antara Browser A dan Browser B tanpa melewati signaling server.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker>
+    <marker id="arrk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d5c9b"/></marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="558" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <rect x="50" y="24" width="160" height="44" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="130.0" y="51.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Browser A</text>
+  <rect x="300" y="24" width="160" height="44" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="380.0" y="51.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Signaling server</text>
+  <rect x="550" y="24" width="160" height="44" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="630.0" y="51.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Browser B</text>
+  <path d="M130 70V500" fill="none" stroke="#bcc7d4" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <path d="M380 70V500" fill="none" stroke="#bcc7d4" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <path d="M630 70V500" fill="none" stroke="#bcc7d4" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="14" y="92" width="24" height="24" rx="12" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="26" y="109" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">1</text>
+  <rect x="50" y="86" width="160" height="40" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="130" y="103" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">createOffer</text>
+  <text x="130" y="119" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">setLocalDescription</text>
+  <rect x="14" y="148" width="24" height="24" rx="12" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="26" y="165" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">2</text>
+  <path d="M132 160H376" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M384 160H626" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="254" y="152" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">offer (SDP)</text>
+  <text x="506" y="152" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">offer diteruskan</text>
+  <rect x="722" y="202" width="24" height="24" rx="12" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="734" y="219" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">3</text>
+  <rect x="540" y="188" width="180" height="56" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="630" y="206" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">setRemoteDescription</text>
+  <text x="630" y="222" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">createAnswer</text>
+  <text x="630" y="238" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">setLocalDescription</text>
+  <rect x="14" y="264" width="24" height="24" rx="12" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="26" y="281" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">4</text>
+  <path d="M628 276H384" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M376 276H134" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="506" y="268" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">answer (SDP)</text>
+  <text x="254" y="268" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">answer diteruskan</text>
+  <rect x="50" y="288" width="160" height="28" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="130" y="307" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#18212f">setRemoteDescription</text>
+  <rect x="14" y="340" width="24" height="24" rx="12" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="26" y="357" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">5</text>
+  <path d="M134 346H376" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <path d="M384 346H626" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <path d="M134 366H376" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <path d="M384 366H626" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <text x="380" y="390" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">ICE candidate dua arah, berulang (onicecandidate)</text>
+  <rect x="14" y="412" width="24" height="24" rx="12" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="26" y="429" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#18212f">6</text>
+  <rect x="250" y="404" width="260" height="40" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="380" y="429" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">connectionState = connected</text>
+  <path d="M130 470V490Q130 500 140 500H620Q630 500 630 490V470" fill="none" stroke="#1d5c9b" stroke-width="3" marker-start="url(#arrk)" marker-end="url(#arrk)"/>
+  <text x="380" y="524" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#18212f">Media mengalir langsung antar-browser,</text>
+  <text x="380" y="542" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">tidak melewati signaling server</text>
+</svg>

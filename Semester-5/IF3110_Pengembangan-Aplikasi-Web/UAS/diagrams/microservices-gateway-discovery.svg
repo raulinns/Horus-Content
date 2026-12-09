@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 672" width="760" height="672" role="img" aria-labelledby="t d">
+  <title id="t">API gateway, service discovery, dan database per service</title>
+  <desc id="d">Bagian atas: Web app dan Mobile app mengirim request ke API Gateway yang menangani routing, authentication, rate limiting, dan TLS; gateway meneruskan request ke service Catalog, Ticket, dan Payment, dan setiap service memiliki database sendiri (events db, tickets db, payments db). Bagian bawah: Payment pertama mencari nama ticket di service registry, lalu memanggil load balancer yang meneruskan ke salah satu dari tiga instance Ticket (10.0.1.5, 10.0.1.6, 10.0.1.7). Setiap instance mendaftar ke registry dan mengirim heartbeat.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="670" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="20" y="36" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">TEPI SISTEM · API GATEWAY</text>
+  <rect x="20" y="80" width="120" height="44" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="80.0" y="107.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Web app</text>
+  <rect x="20" y="170" width="120" height="44" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="80.0" y="197.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Mobile app</text>
+  <rect x="180" y="56" width="180" height="200" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="270" y="80" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">API Gateway</text>
+  <rect x="195" y="94" width="150" height="32" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="270" y="115" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#18212f">Routing</text>
+  <rect x="195" y="134" width="150" height="32" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="270" y="155" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#18212f">Authentication</text>
+  <rect x="195" y="174" width="150" height="32" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="270" y="195" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#18212f">Rate limiting</text>
+  <rect x="195" y="214" width="150" height="32" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="270" y="235" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#18212f">TLS</text>
+  <path d="M140 102L178 102" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M140 192L178 192" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M360 86L418 86" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="420" y="64" width="120" height="44" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="480.0" y="91.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Catalog</text>
+  <path d="M540 86L598 86" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="600" y="64" width="140" height="44" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="670.0" y="91.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">events db</text>
+  <path d="M360 156L418 156" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="420" y="134" width="120" height="44" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="480.0" y="161.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Ticket</text>
+  <path d="M540 156L598 156" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="600" y="134" width="140" height="44" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="670.0" y="161.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">tickets db</text>
+  <path d="M360 226L418 226" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="420" y="204" width="120" height="44" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="480.0" y="231.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Payment</text>
+  <path d="M540 226L598 226" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="600" y="204" width="140" height="44" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="670.0" y="231.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">payments db</text>
+  <text x="380" y="286" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Gateway menangani urusan tepi untuk semua client; aturan bisnis tetap di service.</text>
+  <text x="380" y="304" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Setiap service memiliki database sendiri dan hanya diakses lewat API-nya.</text>
+  <path d="M20 324H740" fill="none" stroke="#dce2e9" stroke-width="1.5"/>
+  <text x="20" y="352" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">DI DALAM SISTEM · SERVICE DISCOVERY</text>
+  <rect x="20" y="470" width="110" height="44" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="75.0" y="497.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Payment</text>
+  <rect x="180" y="470" width="150" height="44" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="255.0" y="497.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Load balancer</text>
+  <path d="M130 492L178 492" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="154" y="462" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">2 call</text>
+  <path d="M75 470L75 384L675 384L675 406" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="300" y="376" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">1 lookup nama ticket</text>
+  <path d="M330 492L388 424" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="390" y="400" width="140" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="460.0" y="421.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Ticket</text>
+  <text x="460.0" y="439.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">10.0.1.5</text>
+  <path d="M530 424L598 450" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <path d="M330 492L388 496" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="390" y="472" width="140" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="460.0" y="493.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Ticket</text>
+  <text x="460.0" y="511.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">10.0.1.6</text>
+  <path d="M530 496L598 495" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <path d="M330 492L388 568" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="390" y="544" width="140" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="460.0" y="565.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Ticket</text>
+  <text x="460.0" y="583.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">10.0.1.7</text>
+  <path d="M530 568L598 540" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <rect x="600" y="408" width="150" height="156" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="675" y="434" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Service registry</text>
+  <text x="675" y="466" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">ticket → 10.0.1.5</text>
+  <text x="675" y="496" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">ticket → 10.0.1.6</text>
+  <text x="675" y="526" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">ticket → 10.0.1.7</text>
+  <text x="20" y="612" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">Garis putus-putus: instance mendaftar ke registry dan mengirim heartbeat.</text>
+  <text x="20" y="632" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">Client-side discovery: pemanggil bertanya ke registry lalu memilih instance sendiri.</text>
+  <text x="20" y="652" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">Server-side discovery: pemanggil memakai nama stabil; load balancer atau DNS meneruskan.</text>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 604" width="760" height="604" role="img" aria-labelledby="t d">
+  <title id="t">Investigasi checkout lambat secara full-stack</title>
+  <desc id="d">Alur investigasi dari atas ke bawah. Pemicu: pukul 10.47 pengguna mengeluh halaman order terus berputar dan tidak ada alert. Langkah 1 metrics di Prometheus: error rate POST /api/orders naik dari 0 ke 42 persen dan p95 Order Service naik dari 200 ke 8.200 ms, sedangkan API Gateway dan Notif Service normal. Langkah 2 traces di Jaeger untuk req-8b2f: span acquire-db-conn 8.180 ms dari total 8.243 ms dan notif-service tidak pernah dipanggil. Langkah 3 logs dengan request_id req-8b2f: db pool exhausted dengan pool_size 10 dan error too many clients. Langkah 4 health: /health melaporkan database error dan seharusnya mengembalikan 503. Langkah 5 browser RUM: web-vitals mengirim LCP, INP, CLS beserta request_id. Hasil: root cause adalah pool koneksi 10 untuk sekitar 80 request konkuren; perbaikannya memperbesar pool atau menambah cache Redis.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="602" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <rect x="24" y="24" width="712" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="380.0" y="44.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Pemicu, 10.47: "Halaman order saya terus berputar."</text>
+  <text x="380.0" y="62.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">Tidak ada alert yang menyala</text>
+  <rect x="24" y="100" width="230" height="56" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="139.0" y="124.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Metrics</text>
+  <text x="139.0" y="142.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">Prometheus: ada apa, di mana?</text>
+  <rect x="276" y="100" width="460" height="56" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="506.0" y="124.0" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#18212f">POST /api/orders: error rate 0% menjadi 42%</text>
+  <text x="506.0" y="142.0" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#18212f">p95 Order Service 200 ms menjadi 8.200 ms; layanan lain normal</text>
+  <path d="M254 128H274" fill="none" stroke="#bcc7d4" stroke-width="1.5"/>
+  <path d="M139 72V98" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="24" y="182" width="230" height="56" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="139.0" y="206.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Traces</text>
+  <text x="139.0" y="224.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">Jaeger: span mana yang lambat?</text>
+  <rect x="276" y="182" width="460" height="56" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="506.0" y="206.0" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#18212f">Trace req-8b2f total 8.243 ms; acquire-db-conn 8.180 ms</text>
+  <text x="506.0" y="224.0" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#18212f">notif-service tidak pernah dipanggil</text>
+  <path d="M254 210H274" fill="none" stroke="#bcc7d4" stroke-width="1.5"/>
+  <path d="M139 154V180" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="24" y="264" width="230" height="56" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="139.0" y="288.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Logs</text>
+  <text x="139.0" y="306.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">Loki/slog: mengapa?</text>
+  <rect x="276" y="264" width="460" height="56" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="506.0" y="288.0" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#18212f">Cari request_id req-8b2f: db pool exhausted, pool_size 10</text>
+  <text x="506.0" y="306.0" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#18212f">wait_ms 8180, lalu error pq: too many clients</text>
+  <path d="M254 292H274" fill="none" stroke="#bcc7d4" stroke-width="1.5"/>
+  <path d="M139 236V262" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="24" y="346" width="230" height="56" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="139.0" y="370.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Health</text>
+  <text x="139.0" y="388.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">/health: mengapa tak terdeteksi?</text>
+  <rect x="276" y="346" width="460" height="56" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="506.0" y="370.0" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#18212f">database: error, tetapi instance tetap menerima traffic</text>
+  <text x="506.0" y="388.0" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#18212f">Seharusnya 503, load balancer berhenti merouting</text>
+  <path d="M254 374H274" fill="none" stroke="#bcc7d4" stroke-width="1.5"/>
+  <path d="M139 318V344" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="24" y="428" width="230" height="56" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="139.0" y="452.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Browser RUM</text>
+  <text x="139.0" y="470.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">web-vitals: dampak ke pengguna?</text>
+  <rect x="276" y="428" width="460" height="56" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="506.0" y="452.0" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#18212f">LCP, INP, CLS dari pengguna nyata dikirim ke /api/vitals</text>
+  <text x="506.0" y="470.0" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#18212f">beserta request_id dari cookie rid</text>
+  <path d="M254 456H274" fill="none" stroke="#bcc7d4" stroke-width="1.5"/>
+  <path d="M139 400V426" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M139 484V514" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="24" y="516" width="712" height="64" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="380.0" y="544.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Root cause: pool koneksi DB berukuran 10 melayani sekitar 80 request konkuren</text>
+  <text x="380.0" y="562.0" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#59687d">Perbaikan: perbesar pool atau tambah cache Redis; buat /health mengembalikan 503</text>
+</svg>

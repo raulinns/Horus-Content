@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380" role="img" aria-labelledby="t d">
+  <title id="t">Retry dengan backoff dan dead-letter queue</title>
+  <desc id="d">Message keluar dari main queue menuju attempt 1. Bila gagal, worker menunggu 1 s lalu menjalankan attempt 2; bila gagal lagi, worker menunggu 5 s lalu menjalankan attempt 3. Attempt yang sukses mengirim ACK sehingga message selesai. Setelah attempt 3 gagal, message dipindahkan ke dead-letter queue agar message lain tetap diproses; operator memeriksa, memperbaiki, lalu me-replay message itu ke main queue.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="378" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <rect x="190" y="40" width="540" height="48" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="460.0" y="60.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">SUKSES: ACK ke broker</text>
+  <text x="460.0" y="78.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">message dianggap selesai dan tidak dikirim ulang</text>
+  <rect x="20" y="166" width="130" height="48" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="85.0" y="195.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">MAIN QUEUE</text>
+  <path d="M150 190h38" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="190" y="166" width="110" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="245.0" y="195.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">ATTEMPT 1</text>
+  <path d="M300 190h98" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="349" y="182" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">gagal, 1 s</text>
+  <rect x="400" y="166" width="110" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="455.0" y="195.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">ATTEMPT 2</text>
+  <path d="M510 190h98" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="559" y="182" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">gagal, 5 s</text>
+  <rect x="610" y="166" width="120" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="670.0" y="195.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">ATTEMPT 3</text>
+  <path d="M245 166V90" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M455 166V90" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M670 166V90" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="253" y="132" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">sukses</text>
+  <text x="463" y="132" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">sukses</text>
+  <text x="678" y="132" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">sukses</text>
+  <path d="M670 214V264" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="678" y="244" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">gagal ke-3</text>
+  <rect x="560" y="266" width="180" height="48" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="650.0" y="286.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">DEAD-LETTER QUEUE</text>
+  <text x="650.0" y="304.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">poison message diparkir</text>
+  <path d="M560 290H85V216" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <text x="320" y="282" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">inspect, fix, replay</text>
+  <text x="380" y="352" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Batas attempt mencegah loop tanpa akhir; DLQ menjaga message lain tetap mengalir.</text>
+</svg>

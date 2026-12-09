@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" role="img" aria-labelledby="t d">
+  <title id="t">Model tradisional dibanding model WebRTC</title>
+  <desc id="d">Perbandingan dua model. Kiri, model tradisional HTTP atau WebSocket: Browser A mengirim media ke server, lalu server meneruskannya ke Browser B, sehingga server menjadi bottleneck bandwidth, latensi video 500 ms sampai 5 detik, dan stream melewati server sehingga ada risiko privasi. Kanan, model WebRTC peer-to-peer: Browser A dan Browser B bertukar audio dan video secara langsung, latensi dapat di bawah 100 sampai 200 ms, dan server tidak menanggung beban video.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker>
+    <marker id="arrk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d5c9b"/></marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="398" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="30" y="36" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">MODEL TRADISIONAL (HTTP/WS)</text>
+  <text x="410" y="36" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">MODEL WEBRTC (PEER-TO-PEER)</text>
+  <path d="M380 30V370" fill="none" stroke="#dce2e9" stroke-width="1.5"/>
+  <rect x="120" y="64" width="150" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="195.0" y="86.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Server</text>
+  <text x="195.0" y="104.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">semua media lewat sini</text>
+  <rect x="30" y="196" width="140" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="100.0" y="225.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Browser A</text>
+  <rect x="220" y="196" width="140" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="290.0" y="225.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Browser B</text>
+  <path d="M100 196L150 118" fill="none" stroke="#1d5c9b" stroke-width="3" marker-end="url(#arrk)"/>
+  <path d="M240 118L290 196" fill="none" stroke="#1d5c9b" stroke-width="3" marker-end="url(#arrk)"/>
+  <text x="96" y="150" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="#59687d">media</text>
+  <text x="294" y="150" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">media</text>
+  <text x="30" y="280" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#18212f">Server bottleneck</text>
+  <text x="30" y="297" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">bandwidth server naik drastis</text>
+  <text x="30" y="320" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#18212f">Latensi tinggi</text>
+  <text x="30" y="337" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">500 ms sampai 5 detik</text>
+  <text x="30" y="360" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#18212f">Risiko privasi</text>
+  <text x="30" y="377" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">stream melewati dan tersimpan di server</text>
+  <rect x="410" y="146" width="140" height="48" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="480.0" y="175.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Browser A</text>
+  <rect x="600" y="146" width="140" height="48" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="670.0" y="175.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Browser B</text>
+  <path d="M552 170H598" fill="none" stroke="#1d5c9b" stroke-width="3" marker-start="url(#arrk)" marker-end="url(#arrk)"/>
+  <text x="575" y="136" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">audio / video</text>
+  <text x="575" y="216" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">langsung, tanpa server</text>
+  <text x="410" y="280" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#18212f">Direct media stream</text>
+  <text x="410" y="297" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">paket audio/video langsung antar-browser</text>
+  <text x="410" y="320" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#18212f">Latensi sangat rendah</text>
+  <text x="410" y="337" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">dapat di bawah 100 sampai 200 ms</text>
+  <text x="410" y="360" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#18212f">Tanpa biaya server video</text>
+  <text x="410" y="377" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">server tidak menanggung beban video</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 316" width="760" height="316" role="img" aria-labelledby="t d">
+  <title id="t">Saga pembelian tiket dengan compensating transaction</title>
+  <desc id="d">Jalur normal saga pembelian tiket: 1. Charge payment menerbitkan PaymentCharged, lalu 2. Issue ticket menerbitkan TicketIssued, lalu 3. Send confirmation menerbitkan ConfirmationSent. Jika langkah 2 gagal karena kursi habis (Ticket: sold out), langkah 1 yang sudah selesai dikompensasi dengan refund (Payment: refunded) dan langkah 3 tidak dijalankan. Tidak ada distributed lock; ada tiga transaksi lokal.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="314" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="20" y="40" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">SAGA PEMBELIAN TIKET · JALUR NORMAL</text>
+  <rect x="20" y="56" width="210" height="56" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="125.0" y="81.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">1. Charge payment</text>
+  <text x="125.0" y="99.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">emits: PaymentCharged</text>
+  <rect x="275" y="56" width="210" height="56" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="380.0" y="81.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">2. Issue ticket</text>
+  <text x="380.0" y="99.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">emits: TicketIssued</text>
+  <rect x="530" y="56" width="210" height="56" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="635.0" y="81.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">3. Send confirmation</text>
+  <text x="635.0" y="99.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">emits: ConfirmationSent</text>
+  <path d="M230 84L273 84" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M485 84L528 84" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="20" y="160" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">JIKA LANGKAH 2 GAGAL (KURSI HABIS)</text>
+  <rect x="275" y="176" width="210" height="56" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="380.0" y="201.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Ticket: sold out</text>
+  <text x="380.0" y="219.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">inventory check gagal</text>
+  <rect x="20" y="176" width="210" height="56" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="125.0" y="201.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Payment: refunded</text>
+  <text x="125.0" y="219.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">compensating transaction</text>
+  <path d="M380 112L380 174" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <text x="388" y="148" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">gagal</text>
+  <path d="M275 204L232 204" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <text x="635" y="200" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">langkah 3 tidak dijalankan</text>
+  <text x="20" y="272" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">Tanpa distributed lock: setiap langkah commit transaksi lokalnya sendiri lalu publish event.</text>
+  <text x="20" y="292" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">Saat gagal: langkah yang sudah selesai menjalankan compensating transaction, di sini refund.</text>
+</svg>

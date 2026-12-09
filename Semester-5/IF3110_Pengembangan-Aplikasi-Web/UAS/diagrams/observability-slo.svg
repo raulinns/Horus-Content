@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" role="img" aria-labelledby="t d">
+  <title id="t">Dari SLI ke SLO, error budget, dan alert</title>
+  <desc id="d">Alur dari atas ke bawah. SLI adalah metrik yang diukur, contohnya p95 latency GET /api/products dari histogram Prometheus. SLI menentukan SLO, yaitu target yang disepakati, contohnya p95 di bawah 500 ms selama 99,9 persen waktu. SLO menghasilkan error budget, yaitu sisa toleransi kegagalan: 0,1 persen dari 30 hari sama dengan 43,2 menit. Error budget dijaga oleh alert, contohnya HighP95Latency yang aktif bila p95 di atas 0,5 detik selama 5 menit. Secara opsional (garis putus-putus) SLO dapat dibawa ke SLA, yaitu kontrak dengan pengguna yang memuat penalti bila SLO terlewati.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="478" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="56" y="44" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">KONSEP</text>
+  <text x="300" y="44" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">CONTOH</text>
+  <rect x="56" y="60" width="200" height="56" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="156.0" y="84.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">SLI</text>
+  <text x="156.0" y="102.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">metrik yang diukur</text>
+  <rect x="300" y="60" width="436" height="56" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="518.0" y="84.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#18212f">p95 latency GET /api/products</text>
+  <text x="518.0" y="102.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#18212f">dihitung dari histogram Prometheus</text>
+  <path d="M256 88H298" fill="none" stroke="#bcc7d4" stroke-width="1.5"/>
+  <path d="M156 116V140" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="56" y="142" width="200" height="56" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="156.0" y="166.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">SLO</text>
+  <text x="156.0" y="184.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">target yang disepakati</text>
+  <rect x="300" y="142" width="436" height="56" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="518.0" y="166.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#18212f">p95 di bawah 500 ms</text>
+  <text x="518.0" y="184.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#18212f">berlaku untuk 99,9% dari waktu</text>
+  <path d="M256 170H298" fill="none" stroke="#bcc7d4" stroke-width="1.5"/>
+  <path d="M156 198V222" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="56" y="224" width="200" height="56" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="156.0" y="248.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Error budget</text>
+  <text x="156.0" y="266.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">sisa toleransi kegagalan</text>
+  <rect x="300" y="224" width="436" height="56" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="518.0" y="248.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#18212f">0,1% dari 30 hari (43.200 menit)</text>
+  <text x="518.0" y="266.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#18212f">adalah 43,2 menit</text>
+  <path d="M256 252H298" fill="none" stroke="#bcc7d4" stroke-width="1.5"/>
+  <path d="M156 280V304" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="56" y="306" width="200" height="56" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="156.0" y="330.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Alert</text>
+  <text x="156.0" y="348.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">peringatan dini</text>
+  <rect x="300" y="306" width="436" height="56" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="518.0" y="330.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#18212f">HighP95Latency: p95 di atas 0,5 s</text>
+  <text x="518.0" y="348.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#18212f">bertahan 5 menit, severity warning</text>
+  <path d="M256 334H298" fill="none" stroke="#bcc7d4" stroke-width="1.5"/>
+  <rect x="56" y="388" width="200" height="56" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="156.0" y="412.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">SLA</text>
+  <text x="156.0" y="430.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">kontrak dengan pengguna</text>
+  <rect x="300" y="388" width="436" height="56" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="518.0" y="412.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#18212f">Bila SLO terlewati,</text>
+  <text x="518.0" y="430.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#18212f">penalti berlaku</text>
+  <path d="M256 416H298" fill="none" stroke="#bcc7d4" stroke-width="1.5"/>
+  <path d="M56 170H32V416H54" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+</svg>

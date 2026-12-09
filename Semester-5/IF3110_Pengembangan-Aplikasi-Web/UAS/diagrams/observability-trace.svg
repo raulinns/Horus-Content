@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img" aria-labelledby="t d">
+  <title id="t">Waterfall span pada trace req-7f3a</title>
+  <desc id="d">Trace req-7f3a terdiri atas empat span pada sumbu waktu 0 sampai 100 milidetik. API Gateway 0 sampai 5 ms. Order Service, anak API Gateway, 5 sampai 80 ms. DB query, anak Order Service, 10 sampai 65 ms dan merupakan span terpanjang di dalam Order Service. Notif Service, anak Order Service, 70 sampai 95 ms.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="328" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="24" y="40" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">TRACE req-7f3a</text>
+  <path d="M230 70V262" fill="none" stroke="#dce2e9" stroke-width="1"/>
+  <text x="230" y="64" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">0 ms</text>
+  <path d="M330 70V262" fill="none" stroke="#dce2e9" stroke-width="1"/>
+  <text x="330" y="64" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">20 ms</text>
+  <path d="M430 70V262" fill="none" stroke="#dce2e9" stroke-width="1"/>
+  <text x="430" y="64" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">40 ms</text>
+  <path d="M530 70V262" fill="none" stroke="#dce2e9" stroke-width="1"/>
+  <text x="530" y="64" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">60 ms</text>
+  <path d="M630 70V262" fill="none" stroke="#dce2e9" stroke-width="1"/>
+  <text x="630" y="64" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">80 ms</text>
+  <path d="M730 70V262" fill="none" stroke="#dce2e9" stroke-width="1"/>
+  <text x="730" y="64" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">100 ms</text>
+  <text x="28" y="101" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#18212f">API Gateway</text>
+  <rect x="230" y="82" width="25" height="28" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="263" y="101" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#18212f">0-5 ms</text>
+  <text x="50" y="147" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#18212f">Order Service</text>
+  <rect x="255" y="128" width="375" height="28" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="442.5" y="147" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#18212f">5-80 ms</text>
+  <text x="72" y="193" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#18212f">DB query</text>
+  <rect x="280" y="174" width="275" height="28" rx="6" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="417.5" y="193" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#18212f">10-65 ms</text>
+  <text x="72" y="239" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#18212f">Notif Service</text>
+  <rect x="580" y="220" width="125" height="28" rx="6" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="642.5" y="239" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#18212f">70-95 ms</text>
+  <text x="380" y="290" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">Panjang batang adalah durasi span; indentasi nama menunjukkan hubungan parent dan child.</text>
+  <text x="380" y="310" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">Span DB query (biru) memakan 55 dari 75 ms waktu Order Service.</text>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" width="760" height="560" role="img" aria-labelledby="t d">
+  <title id="t">Tiga pilar observability dan correlation ID</title>
+  <desc id="d">Tiga sinyal observability dan kegunaannya: logs menjawab apa yang terjadi secara rinci dan dipakai untuk debugging serta root cause; metrics menjawab berapa banyak dan seberapa sering dan dipakai untuk alerting serta deteksi anomali; traces menjawab bagaimana request berjalan dan dipakai untuk profiling serta rincian latency. Correlation ID yang sama ditulis pada setiap log line dan dilekatkan pada setiap span; hubungan ke metrics bersifat tidak langsung (garis putus-putus), lewat jendela waktu dan label layanan. Bagian bawah: Go Service mengirim spans dan structured logs berisi trace_id ke OTel Collector, yang meneruskan traces ke Jaeger dan logs ke Loki, sedangkan metrics dikumpulkan Prometheus.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+  <rect x="1" y="1" width="758" height="558" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+  <text x="24" y="40" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">SINYAL DAN KEGUNAANNYA</text>
+  <rect x="24" y="128" width="150" height="72" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="99.0" y="151.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Correlation ID</text>
+  <text x="99.0" y="169.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">trace ID / request ID</text>
+  <text x="99.0" y="187.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">contoh: req-7f3a</text>
+  <rect x="240" y="64" width="230" height="56" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="355.0" y="88.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Logs</text>
+  <text x="355.0" y="106.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">Apa yang terjadi secara rinci</text>
+  <rect x="540" y="64" width="196" height="56" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="638.0" y="88.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Debugging</text>
+  <text x="638.0" y="106.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">mencari root cause</text>
+  <path d="M470 92H538" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="240" y="140" width="230" height="56" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="355.0" y="164.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Metrics</text>
+  <text x="355.0" y="182.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">Berapa banyak, seberapa sering</text>
+  <rect x="540" y="140" width="196" height="56" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="638.0" y="164.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Alerting</text>
+  <text x="638.0" y="182.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">deteksi anomali</text>
+  <path d="M470 168H538" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="240" y="216" width="230" height="56" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="355.0" y="240.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Traces</text>
+  <text x="355.0" y="258.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">Bagaimana request berjalan</text>
+  <rect x="540" y="216" width="196" height="56" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="638.0" y="240.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Profiling</text>
+  <text x="638.0" y="258.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">rincian latency</text>
+  <path d="M470 244H538" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M174 150C205 150 205 92 238 92" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M174 178C205 178 205 244 238 244" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M174 164H238" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <text x="380" y="300" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">Satu ID cukup untuk menarik semua log dan span milik satu request pengguna.</text>
+  <text x="24" y="344" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" text-anchor="start" fill="#59687d">ALUR PENYIMPANAN SINYAL (CONTOH SLIDE)</text>
+  <rect x="24" y="380" width="150" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+  <text x="99.0" y="400.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Go Service</text>
+  <text x="99.0" y="418.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">slog, OTel SDK, /metrics</text>
+  <rect x="290" y="380" width="180" height="48" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+  <text x="380.0" y="400.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">OTel Collector</text>
+  <text x="380.0" y="418.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">penerima dan penerus</text>
+  <rect x="590" y="352" width="146" height="48" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="663.0" y="372.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Jaeger</text>
+  <text x="663.0" y="390.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">penyimpan traces</text>
+  <rect x="590" y="420" width="146" height="48" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="663.0" y="440.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Loki</text>
+  <text x="663.0" y="458.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">penyimpan logs</text>
+  <rect x="590" y="488" width="146" height="48" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+  <text x="663.0" y="508.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Prometheus</text>
+  <text x="663.0" y="526.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">penyimpan metrics</text>
+  <path d="M174 404H288" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="231" y="396" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">spans + logs</text>
+  <text x="231" y="422" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">berisi trace_id</text>
+  <path d="M99 428V512H588" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="300" y="504" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">metrics (Prometheus melakukan scrape ke /metrics)</text>
+  <path d="M470 398H528V376H588" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="558" y="368" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">traces</text>
+  <path d="M470 410H528V444H588" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="558" y="438" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#59687d">logs</text>
+</svg>
