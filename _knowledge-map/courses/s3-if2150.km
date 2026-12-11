@@ -1,0 +1,208 @@
+course if2150 | IF2150 Rekayasa Perangkat Lunak | Semester-3/IF2150_Rekayasa-Perangkat-Lunak | 3 | rekayasa
+note Belum ada catatan Horus. Catatan lama berakhir di Desain Arsitektur, sehingga UTS disimpulkan sampai dek 06 dan UAS mulai dek 07.
+
+topic pengantar-rpl | Pengantar RPL | UTS/inferred | -
+  src 01a-Pendahuluan.pdf
+  concept karakteristik-pl | Karakteristik Perangkat Lunak
+  concept domain-aplikasi | Domain Aplikasi Perangkat Lunak
+  concept legacy | Legacy Software
+  concept rekayasa-pl | Definisi Rekayasa Perangkat Lunak
+  rel karakteristik-pl -> rekayasa-pl : sifat PL menuntut pendekatan rekayasa yang disiplin
+  rel karakteristik-pl -> legacy : PL tidak aus tetapi memburuk karena perubahan
+
+topic model-proses | Model Proses | UTS/inferred | -
+  src 01b-Model-Proses.pdf
+  concept generic-framework | Generic Process Framework
+  concept umbrella | Umbrella Activities
+  concept process-flow | Process Flow
+  concept waterfall | Waterfall
+  concept incremental-evolusioner | Model Incremental dan Evolusioner
+  rel generic-framework -> umbrella : umbrella activities berjalan di sepanjang framework
+  rel generic-framework -> process-flow : process flow mengatur urutan aktivitas framework
+  rel process-flow -> waterfall : waterfall = alur linear
+  rel process-flow -> incremental-evolusioner : alur iteratif dan paralel
+
+topic kebutuhan-pl | Kebutuhan Perangkat Lunak | UTS/inferred | -
+  src 02a-Kebutuhan-Perangkat-Lunak.pdf
+  concept kebutuhan | Definisi Kebutuhan
+  concept pengguna-sistem | Kebutuhan Pengguna dan Sistem
+  concept fungsional | Fungsional dan Non-Fungsional
+  rel kebutuhan -> pengguna-sistem : kebutuhan diabstraksikan di dua tingkat
+  rel kebutuhan -> fungsional : kebutuhan dibedakan menjadi layanan dan batasan
+
+topic rekayasa-kebutuhan | Rekayasa Kebutuhan | UTS/inferred | -
+  src 02b-Rekayasa-Kebutuhan.pdf
+  concept proses-re | Proses Rekayasa Kebutuhan
+  concept elisitasi | Elisitasi Kebutuhan
+  concept teknik-elisitasi | Wawancara, Stories, Scenario
+  concept spesifikasi | Spesifikasi Kebutuhan
+  rel proses-re -> elisitasi : elisitasi adalah tahap pertama RE
+  rel elisitasi -> teknik-elisitasi : teknik untuk menemukan kebutuhan
+  rel elisitasi -> spesifikasi : hasil elisitasi dituliskan menjadi spesifikasi
+
+topic scenario-based-modeling | Scenario-Based Modeling | UTS/inferred | -
+  src 03a-Scenario-Based-Modeling.pdf
+  src 03b-Scenario-Based-Modeling.pdf
+  concept model-analisis | Model Analisis
+  concept aktor | Aktor
+  concept use-case-diagram | Diagram Use Case
+  concept skenario-use-case | Skenario Use Case
+  concept activity-diagram | Activity Diagram
+  rel model-analisis -> use-case-diagram : use case adalah elemen model analisis berbasis skenario
+  rel aktor -> use-case-diagram : use case menggambarkan interaksi aktor dengan sistem
+  rel use-case-diagram -> skenario-use-case : tiap use case dirinci menjadi skenario utama dan alternatif
+  rel skenario-use-case -> activity-diagram : activity diagram menggambarkan alur skenario
+
+topic class-modeling | Class Modeling | UTS/inferred | -
+  src 04-Class-Modeling.pdf
+  concept terstruktur-vs-objek | Pendekatan Terstruktur vs Objek
+  concept kelas-objek | Kelas dan Objek
+  concept relasi-kelas | Asosiasi, Agregasi, Generalisasi
+  concept class-diagram | Class Diagram
+  rel terstruktur-vs-objek -> kelas-objek : pendekatan objek memodelkan sistem sebagai kelas
+  rel kelas-objek -> relasi-kelas : relasi menghubungkan kelas
+  rel relasi-kelas -> class-diagram : class diagram memuat kelas dan relasinya
+
+topic skpl | Penulisan SKPL | UTS/inferred | -
+  src 05-Penulisan-SKPL.pdf
+  concept struktur-skpl | Struktur Dokumen SKPL
+  concept karakteristik-skpl | Karakteristik SKPL yang Baik
+  concept keterlacakan | Traceability Kebutuhan
+  rel struktur-skpl -> karakteristik-skpl : isi SKPL harus jelas, konsisten, benar, dapat diuji
+  rel karakteristik-skpl -> keterlacakan : traceable adalah salah satu syarat SKPL yang baik
+
+topic desain-arsitektur | Desain Arsitektur | UTS/inferred | -
+  src 06a-Desain-Arsitektur.pdf
+  src 06b-Desain-Arsitektur.pdf
+  concept keputusan-arsitektur | Keputusan Desain Arsitektur
+  concept architectural-views | Architectural Views
+  concept komponen-uml | Komponen UML 2.0
+  concept interface-port | Interface, Port, Dependency
+  rel keputusan-arsitektur -> architectural-views : arsitektur didokumentasikan dari beberapa sudut pandang
+  rel architectural-views -> komponen-uml : view komponen digambar dengan notasi UML
+  rel komponen-uml -> interface-port : komponen berinteraksi lewat interface dan port
+
+topic konsep-desain | Konsep Desain | UAS/inferred | -
+  src 07-Design-Concept.pdf
+  concept model-desain | Model Desain dari Model Analisis
+  concept furps | Atribut Kualitas FURPS
+  concept abstraksi | Abstraksi Data dan Prosedural
+  concept modularitas | Modularitas dan Information Hiding
+  concept independensi-fungsional | Independensi Fungsional
+  rel model-desain -> furps : desain dinilai dengan atribut kualitas
+  rel abstraksi -> modularitas : modul menyembunyikan detail di balik abstraksi
+  rel modularitas -> independensi-fungsional : modul yang baik kohesif dan sedikit bergantung
+
+topic desain-komponen | Desain Level Komponen | UAS/inferred | -
+  src 08-Component-Level-Diagram.pdf
+  concept komponen | Komponen OO dan Konvensional
+  concept kohesi | Kohesi
+  concept kopling | Kopling
+  concept prinsip-desain | Prinsip Desain Komponen
+  concept langkah-desain | Langkah Desain Level Komponen
+  rel komponen -> kohesi : kohesi mengukur fokus satu komponen
+  rel komponen -> kopling : kopling mengukur ketergantungan antarkomponen
+  rel kohesi -> prinsip-desain : prinsip desain mengejar kohesi tinggi
+  rel kopling -> prinsip-desain : prinsip desain mengejar kopling rendah
+  rel prinsip-desain -> langkah-desain : langkah desain menerapkan prinsip ke tiap kelas
+
+topic desain-antarmuka | Desain Antarmuka | UAS/inferred | -
+  src 09-Interface-Design.pdf
+  concept std | State Transition Diagram
+  concept implementasi-std | Implementasi STD dalam Program
+  concept analisis-antarmuka | Analisis Antarmuka
+  rel std -> implementasi-std : STD diterjemahkan menjadi struktur kendali program
+  rel std -> analisis-antarmuka : perilaku antarmuka dimodelkan sebagai perpindahan state
+
+topic evaluasi-perancangan | Evaluasi Hasil Perancangan | UAS/inferred | -
+  src 10-Evaluasi-Hasil-Perancangan.pdf
+  concept verifikasi-validasi | Verifikasi dan Validasi
+  concept design-review | Review, Walkthrough, Peer Review
+  concept kriteria-evaluasi | Kriteria Evaluasi Desain
+  rel verifikasi-validasi -> design-review : review adalah teknik verifikasi desain
+  rel verifikasi-validasi -> kriteria-evaluasi : kriteria menentukan apa yang diverifikasi
+
+topic software-quality | Software Quality | UAS/inferred | -
+  src 11a-Software-Quality.pdf
+  concept definisi-kualitas | Definisi Kualitas
+  concept dimensi-kualitas | Dimensi Kualitas
+  concept iso-9126 | ISO 9126
+  rel definisi-kualitas -> dimensi-kualitas : kualitas diuraikan menjadi dimensi yang terukur
+  rel dimensi-kualitas -> iso-9126 : ISO 9126 membakukan karakteristik kualitas
+
+topic software-testing | Software Testing | UAS/inferred | -
+  src 11b-Software-Testing.pdf
+  concept failure-fault | Failure, Error, Fault, Defect
+  concept tingkat-pengujian | Unit, Integrasi, Sistem
+  concept white-black-box | White-Box dan Black-Box
+  concept debugging | Testing vs Debugging
+  rel failure-fault -> tingkat-pengujian : pengujian mencari failure untuk menemukan fault
+  rel tingkat-pengujian -> white-black-box : tiap tingkat memakai teknik desain kasus uji
+  rel failure-fault -> debugging : debugging menelusuri failure sampai fault
+
+topic scm | SCM dan Version Control | UAS/inferred | -
+  src 12a-SCM.pdf
+  src 12b-VCS.pdf
+  concept sci | Software Configuration Item
+  concept baseline | Baseline
+  concept change-management | Change Management
+  concept vcs | Version Control System
+  concept checkin-merge | Check-Out, Check-In, Merge
+  rel sci -> baseline : baseline = kumpulan SCI yang disetujui
+  rel baseline -> change-management : perubahan terhadap baseline harus melalui kontrol
+  rel sci -> vcs : VCS menyimpan versi tiap SCI
+  rel vcs -> checkin-merge : perubahan paralel digabung lewat merge
+
+topic agile | Agile | UAS/inferred | -
+  src 13-Agile.pdf
+  concept agile-manifesto | Agile Manifesto
+  concept prinsip-agile | Prinsip Agile
+  concept scrum | Scrum
+  rel agile-manifesto -> prinsip-agile : prinsip diturunkan dari nilai manifesto
+  rel prinsip-agile -> scrum : Scrum menerapkan prinsip agile dengan sprint
+
+topic domain-specific-software | Domain-Specific Software | UAS/inferred | -
+  src 14a-Domain-Spesific-SW.pdf
+  concept dsse | Domain-Specific Software Engineering
+  concept tiga-faktor | Tiga Faktor Kunci DSSE
+  rel dsse -> tiga-faktor : domain, reference architecture, dan standar
+
+topic software-product-line | Software Product Line | UAS/inferred | -
+  src 14b-Software-Product-Line.pdf
+  concept mass-customisation | Platform dan Mass Customisation
+  concept product-line-engineering | Product Line Engineering
+  concept software-reuse | Software Reuse
+  rel mass-customisation -> product-line-engineering : produk diturunkan dari platform bersama
+  rel software-reuse -> product-line-engineering : product line adalah reuse yang terencana
+
+topic domain-specific-language | Domain-Specific Language | UAS/inferred | -
+  src 14c-Domain-Spesific-Language.pdf
+  concept gpl | General-Purpose Language
+  concept dsl | Domain-Specific Language
+  rel gpl -> dsl : DSL menukar keumuman GPL dengan ekspresivitas domain
+
+rel pengantar-rpl.rekayasa-pl -> model-proses.generic-framework : RPL dijalankan sebagai proses berkerangka
+rel pengantar-rpl.rekayasa-pl -> kebutuhan-pl.kebutuhan : kebutuhan adalah masukan rekayasa
+rel pengantar-rpl.domain-aplikasi -> domain-specific-software.dsse : DSSE memusatkan rekayasa pada satu domain aplikasi
+rel kebutuhan-pl.pengguna-sistem -> rekayasa-kebutuhan.proses-re : RE menggali kebutuhan pengguna dan sistem
+rel rekayasa-kebutuhan.teknik-elisitasi -> scenario-based-modeling.skenario-use-case : scenario hasil elisitasi dibakukan sebagai use case
+rel scenario-based-modeling.skenario-use-case -> class-modeling.kelas-objek : kelas kandidat diambil dari kata benda skenario
+rel rekayasa-kebutuhan.spesifikasi -> skpl.struktur-skpl : SKPL adalah dokumen spesifikasi kebutuhan
+rel kebutuhan-pl.fungsional -> skpl.struktur-skpl : SKPL memisahkan kebutuhan fungsional dan non-fungsional
+rel skpl.struktur-skpl -> desain-arsitektur.keputusan-arsitektur : keputusan arsitektur menjawab kebutuhan di SKPL
+rel scenario-based-modeling.model-analisis -> konsep-desain.model-desain : model desain diturunkan dari model analisis
+rel class-modeling.class-diagram -> desain-komponen.komponen : komponen OO dirinci dari kelas analisis
+rel konsep-desain.independensi-fungsional -> desain-komponen.kohesi : independensi diukur dengan kohesi
+rel konsep-desain.independensi-fungsional -> desain-komponen.kopling : independensi diukur dengan kopling
+rel desain-arsitektur.interface-port -> desain-komponen.langkah-desain : langkah desain merinci interface komponen
+rel scenario-based-modeling.skenario-use-case -> desain-antarmuka.analisis-antarmuka : antarmuka mengikuti alur skenario pengguna
+rel skpl.keterlacakan -> evaluasi-perancangan.verifikasi-validasi : desain diverifikasi terhadap kebutuhan yang terlacak
+rel konsep-desain.furps -> evaluasi-perancangan.kriteria-evaluasi : atribut kualitas menjadi kriteria evaluasi
+rel konsep-desain.furps -> software-quality.dimensi-kualitas : FURPS adalah salah satu model dimensi kualitas
+rel software-quality.definisi-kualitas -> software-testing.failure-fault : pengujian mengukur kualitas lewat kegagalan
+rel desain-komponen.komponen -> software-testing.tingkat-pengujian : unit testing menguji komponen
+rel model-proses.generic-framework -> scm.change-management : SCM adalah umbrella activity
+rel model-proses.incremental-evolusioner -> agile.prinsip-agile : agile adalah proses inkremental
+rel desain-arsitektur.keputusan-arsitektur -> domain-specific-software.tiga-faktor : DSSE memakai reference architecture domain
+rel domain-specific-software.dsse -> software-product-line.product-line-engineering : product line dibangun untuk satu domain
+rel domain-specific-software.dsse -> domain-specific-language.dsl : DSL adalah bahasa untuk satu domain

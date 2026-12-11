@@ -1,0 +1,204 @@
+course if2123 | IF2123 Aljabar Linear dan Geometri | Semester-3/IF2123_Aljabar-Linear-dan-Geometri | 3 | matematika
+note Belum ada catatan Horus (catatan lama ada di Catatan/). Batas UTS dan UAS disimpulkan dari urutan slide: UTS sampai aplikasi dot product (dek 14), UAS mulai ruang vektor umum (dek 15). Dek 10 (pengantar Java) adalah tutorial alat (T3).
+
+topic matriks | Matriks dan Matriks Eselon | UTS/inferred | -
+  src 01-Review-Matriks.pdf
+  src 02-Matriks-Eselon.pdf
+  concept operasi-matriks | Operasi dan Perkalian Matriks
+  concept matriks-khusus | Matriks Identitas, Diagonal, Segitiga
+  concept eselon-baris | Matriks Eselon Baris
+  concept eselon-tereduksi | Matriks Eselon Baris Tereduksi
+  rel eselon-baris -> eselon-tereduksi : eselon tereduksi menambah syarat nol di atas satu utama
+
+topic spl | Sistem Persamaan Linear | UTS/inferred | -
+  src 03-Sistem-Persamaan-Linear.pdf
+  src 04-Tiga-Kemungkinan-Solusi-SPL.pdf
+  src 05-Sistem-Persamaan-Linier-2-2025.pdf
+  concept matriks-augmented | Matriks Augmented
+  concept obe | Operasi Baris Elementer
+  concept eliminasi-gauss | Eliminasi Gauss
+  concept gauss-jordan | Eliminasi Gauss-Jordan
+  concept tiga-kemungkinan | Tiga Kemungkinan Solusi SPL
+  concept spl-homogen | SPL Homogen
+  concept balikan-obe | Matriks Balikan dengan OBE
+  rel matriks-augmented -> obe : OBE diterapkan pada baris matriks augmented
+  rel obe -> eliminasi-gauss : Gauss = OBE sampai eselon baris lalu substitusi mundur
+  rel eliminasi-gauss -> gauss-jordan : Gauss-Jordan melanjutkan sampai eselon tereduksi
+  rel eliminasi-gauss -> tiga-kemungkinan : bentuk eselon menunjukkan solusi tunggal, banyak, atau tidak ada
+  rel tiga-kemungkinan -> spl-homogen : SPL homogen selalu punya solusi trivial
+  rel gauss-jordan -> balikan-obe : [A | I] direduksi menjadi [I | A⁻¹]
+
+topic aplikasi-spl | Aplikasi SPL | UTS/inferred | -
+  src 06-Aplikasi-SPL-1-2025.pdf
+  src 07-Aplikasi-SPL-2-2025.pdf
+  concept pemodelan-spl | Pemodelan Masalah dengan SPL
+  concept interpolasi-polinom | Interpolasi Polinom
+  concept metode-numerik | Solusi Hampiran Metode Numerik
+  rel pemodelan-spl -> interpolasi-polinom : koefisien polinom interpolasi adalah solusi SPL
+  rel metode-numerik -> interpolasi-polinom : interpolasi memberi nilai hampiran di antara titik data
+
+topic determinan | Determinan | UTS/inferred | -
+  src 08-Determinan-bagian1-2025.pdf
+  src 09-Determinan-bagian2-2025.pdf
+  concept definisi-determinan | Determinan Matriks Persegi
+  concept reduksi-baris | Determinan dengan Reduksi Baris
+  concept kofaktor | Ekspansi Kofaktor
+  concept adjoin | Matriks Adjoin dan Balikan
+  concept cramer | Kaidah Cramer
+  rel definisi-determinan -> reduksi-baris : det berubah tertentu oleh tiap jenis OBE
+  rel definisi-determinan -> kofaktor : det dihitung dengan ekspansi minor sepanjang satu baris
+  rel kofaktor -> adjoin : adj(A) = transpose matriks kofaktor, A⁻¹ = adj(A)/det(A)
+  rel definisi-determinan -> cramer : xᵢ = det(Aᵢ)/det(A)
+
+topic vektor-euclidean | Vektor di Ruang Euclidean | UTS/inferred | -
+  src 11-Vektor-di-Ruang-Euclidean-Bag1-2025.pdf
+  src 12-Vektor-di-Ruang-Euclidean-Bag2-2025.pdf
+  src 13-Vektor-di-Ruang-Euclidean-Bag3-2025.pdf
+  concept vektor-rn | Vektor di Rⁿ
+  concept norma | Norma Vektor
+  concept dot-product | Perkalian Titik
+  concept ortogonal | Ortogonal dan Ortonormal
+  concept proyeksi | Proyeksi Ortogonal
+  concept garis-bidang | Persamaan Garis dan Bidang
+  concept cross-product | Perkalian Silang
+  rel vektor-rn -> norma : panjang vektor = akar jumlah kuadrat komponen
+  rel vektor-rn -> dot-product : u·v = Σ uᵢvᵢ
+  rel dot-product -> ortogonal : ortogonal berarti u·v = 0
+  rel dot-product -> proyeksi : proj = (u·a/‖a‖²)a
+  rel ortogonal -> garis-bidang : bidang didefinisikan oleh vektor normal yang tegak lurus
+  rel dot-product -> cross-product : u×v tegak lurus u dan v, dibuktikan dengan dot product
+
+topic aplikasi-dot-product | Aplikasi Dot Product | UTS/inferred | -
+  src 14-Aplikasi-dot-product-pada-IR-2025.pdf
+  concept model-ruang-vektor | Model Ruang Vektor Dokumen
+  concept kemiripan-kosinus | Kemiripan Kosinus
+  concept temu-balik | Temu-Balik Informasi
+  rel model-ruang-vektor -> kemiripan-kosinus : dokumen dan query dibandingkan sebagai vektor term
+  rel kemiripan-kosinus -> temu-balik : dokumen diurutkan menurut nilai kosinus terhadap query
+
+topic ruang-vektor-umum | Ruang Vektor Umum | UAS/inferred | -
+  src 15-Ruang-vektor-umum-Bagian1-2025.pdf
+  src 16-Ruang-vektor-umum-Bagian2-2025.pdf
+  src 17-Ruang-vektor-umum-Bagian3-2025.pdf
+  src 18-Ruang-vektor-umum-Bagian4-2025.pdf
+  concept aksioma-ruang-vektor | Aksioma Ruang Vektor
+  concept subruang | Subruang
+  concept bebas-linear | Kebebasan Linear dan Rentang
+  concept basis-dimensi | Basis dan Dimensi
+  concept koordinat | Vektor Koordinat
+  concept ruang-baris-kolom | Ruang Baris, Kolom, dan Null
+  concept transformasi-linear | Transformasi Linear
+  rel aksioma-ruang-vektor -> subruang : subruang = himpunan bagian yang tertutup terhadap operasi
+  rel subruang -> bebas-linear : rentang himpunan vektor membentuk subruang
+  rel bebas-linear -> basis-dimensi : basis = himpunan bebas linear yang merentang
+  rel basis-dimensi -> koordinat : koordinat = koefisien kombinasi linear basis
+  rel basis-dimensi -> ruang-baris-kolom : basis ruang baris/kolom/null dicari dari matriks
+  rel aksioma-ruang-vektor -> transformasi-linear : T mempertahankan penjumlahan dan perkalian skalar
+
+topic nilai-eigen | Nilai dan Vektor Eigen | UAS/inferred | -
+  src 19-Nilai-Eigen-dan-Vektor-Eigen.pdf
+  src 20-Nilai-Eigen-dan-Vektor-Eigen.pdf
+  concept eigen | Nilai dan Vektor Eigen
+  concept persamaan-karakteristik | Persamaan Karakteristik
+  concept ruang-eigen | Ruang Eigen
+  concept diagonalisasi | Diagonalisasi
+  concept pangkat-matriks | Perpangkatan Matriks
+  rel eigen -> persamaan-karakteristik : λ memenuhi det(λI − A) = 0
+  rel persamaan-karakteristik -> ruang-eigen : vektor eigen = ruang null (λI − A)
+  rel ruang-eigen -> diagonalisasi : A diagonalisasi jika ada n vektor eigen bebas linear
+  rel diagonalisasi -> pangkat-matriks : Aᵏ = P Dᵏ P⁻¹
+
+topic svd | Singular Value Decomposition | UAS/inferred | -
+  src 21-Singular-value-decomposition-Bagian1-2025.pdf
+  src 22-Singular-value-decomposition-Bagian2-2025.pdf
+  concept matriks-ortogonal | Matriks Ortogonal
+  concept nilai-singular | Nilai Singular
+  concept faktorisasi-svd | Faktorisasi A = UΣVᵀ
+  concept svd-tereduksi | SVD Tereduksi
+  concept kompresi-citra | Pemampatan Citra dengan SVD
+  rel matriks-ortogonal -> faktorisasi-svd : U dan V adalah matriks ortogonal
+  rel nilai-singular -> faktorisasi-svd : Σ memuat nilai singular terurut menurun
+  rel faktorisasi-svd -> svd-tereduksi : hanya r nilai singular tak nol yang dipertahankan
+  rel svd-tereduksi -> kompresi-citra : citra didekati dengan k komponen singular terbesar
+
+topic dekomposisi-lu | Dekomposisi LU | UAS/inferred | -
+  src 23-Dekomposisi-LU-2025.pdf
+  concept faktorisasi-lu | Faktorisasi A = LU
+  concept lu-gauss | Metode LU-Gauss
+  concept substitusi | Substitusi Maju dan Mundur
+  concept pertukaran-baris | Pertukaran Baris (PA = LU)
+  rel lu-gauss -> faktorisasi-lu : U = hasil eliminasi, L = pengali eliminasi
+  rel faktorisasi-lu -> substitusi : Ly = b lalu Ux = y
+  rel faktorisasi-lu -> pertukaran-baris : pivot nol ditangani dengan matriks permutasi
+
+topic dekomposisi-qr | Dekomposisi QR | UAS/inferred | -
+  src 24-Dekomposisi-QR-2025.pdf
+  concept gram-schmidt | Proses Gram-Schmidt
+  concept faktorisasi-qr | Faktorisasi A = QR
+  rel gram-schmidt -> faktorisasi-qr : Q = kolom A yang diortonormalkan, R = QᵀA
+
+topic aljabar-kompleks | Aljabar Kompleks | UAS/inferred | -
+  src 25-Aljabar-Kompleks-2025.pdf
+  concept bilangan-kompleks | Bilangan Kompleks
+  concept diagram-argand | Diagram Argand
+  concept operasi-kompleks | Operasi Aritmetika Kompleks
+  concept bentuk-polar | Bentuk Polar
+  rel bilangan-kompleks -> diagram-argand : z = a + bi digambar sebagai vektor (a, b)
+  rel bilangan-kompleks -> operasi-kompleks : operasi memakai i² = −1 dan sekawan
+  rel diagram-argand -> bentuk-polar : z = r(cos θ + i sin θ)
+
+topic aljabar-quaternion | Aljabar Quaternion | UAS/inferred | -
+  src 26-Aljabar-Quaternion-Bagian1-2025.pdf
+  src 27-Aljabar-Quaternion-Bagian2-2025.pdf
+  concept quaternion | Bilangan Quaternion
+  concept perkalian-quaternion | Perkalian Quaternion
+  concept rotasi-quaternion | Rotasi Vektor dengan Quaternion
+  rel quaternion -> perkalian-quaternion : ij = k, jk = i, ki = j, tidak komutatif
+  rel perkalian-quaternion -> rotasi-quaternion : p' = q p q⁻¹
+
+topic aljabar-geometri | Aljabar Geometri | UAS/inferred | -
+  src 28-Aljabar-Geometri-Bagian1-2025.pdf
+  src 29-Aljabar-Geometri-Bagian2-2025.pdf
+  concept outer-product | Outer Product (Wedge)
+  concept bivektor | Bivektor dan Bilah
+  concept luas-volume | Luas dan Volume dengan Wedge
+  concept perpotongan-garis | Perpotongan Dua Garis
+  rel outer-product -> bivektor : a ∧ b menghasilkan bivektor berarah
+  rel bivektor -> luas-volume : besar bivektor = luas jajaran genjang
+  rel outer-product -> perpotongan-garis : titik potong dihitung dari rasio wedge product
+
+topic perkalian-geometri | Perkalian Geometri | UAS/inferred | -
+  src 30-Perkalian-Geometri-Bagian1-2025.pdf
+  src 31-Perkalian-Geometri-Bagian2-2025.pdf
+  concept perkalian-geometri | Perkalian Geometri ab = a·b + a∧b
+  concept invers-vektor | Balikan Vektor
+  concept operasi-meet | Operasi Meet
+  concept hubungan-cross | Outer Product dan Cross Product
+  rel perkalian-geometri -> invers-vektor : a⁻¹ = a/‖a‖² karena aa = ‖a‖²
+  rel perkalian-geometri -> operasi-meet : meet mencari irisan bilah
+  rel perkalian-geometri -> hubungan-cross : a × b adalah dual dari a ∧ b di R³
+
+rel matriks.eselon-baris -> spl.eliminasi-gauss : Gauss membawa matriks augmented ke eselon baris
+rel matriks.eselon-tereduksi -> spl.gauss-jordan : Gauss-Jordan berakhir di eselon baris tereduksi
+rel matriks.operasi-matriks -> spl.matriks-augmented : SPL ditulis sebagai Ax = b
+rel spl.gauss-jordan -> aplikasi-spl.pemodelan-spl : model diselesaikan dengan eliminasi
+rel matriks.matriks-khusus -> determinan.definisi-determinan : det matriks segitiga = hasil kali diagonal
+rel spl.obe -> determinan.reduksi-baris : reduksi baris memakai OBE
+rel spl.tiga-kemungkinan -> determinan.cramer : Cramer hanya berlaku untuk solusi tunggal (det ≠ 0)
+rel determinan.kofaktor -> vektor-euclidean.cross-product : u×v dihitung sebagai determinan formal 3×3
+rel vektor-euclidean.dot-product -> aplikasi-dot-product.kemiripan-kosinus : cos θ = u·v / (‖u‖‖v‖)
+rel vektor-euclidean.vektor-rn -> ruang-vektor-umum.aksioma-ruang-vektor : Rⁿ adalah contoh ruang vektor
+rel spl.spl-homogen -> ruang-vektor-umum.bebas-linear : bebas linear diuji dengan SPL homogen
+rel matriks.operasi-matriks -> ruang-vektor-umum.transformasi-linear : setiap matriks mendefinisikan transformasi Tₐ
+rel determinan.definisi-determinan -> nilai-eigen.persamaan-karakteristik : polinom karakteristik = det(λI − A)
+rel ruang-vektor-umum.ruang-baris-kolom -> nilai-eigen.ruang-eigen : ruang eigen = ruang null (λI − A)
+rel vektor-euclidean.ortogonal -> svd.matriks-ortogonal : kolom matriks ortogonal saling ortonormal
+rel nilai-eigen.eigen -> svd.nilai-singular : nilai singular = akar nilai eigen AᵀA
+rel spl.eliminasi-gauss -> dekomposisi-lu.lu-gauss : LU mencatat langkah eliminasi Gauss
+rel vektor-euclidean.proyeksi -> dekomposisi-qr.gram-schmidt : Gram-Schmidt mengurangkan proyeksi ke vektor sebelumnya
+rel ruang-vektor-umum.basis-dimensi -> dekomposisi-qr.gram-schmidt : Gram-Schmidt mengubah basis menjadi basis ortonormal
+rel aljabar-kompleks.operasi-kompleks -> aljabar-quaternion.quaternion : quaternion memperluas bilangan kompleks ke tiga satuan imajiner
+rel vektor-euclidean.cross-product -> aljabar-quaternion.perkalian-quaternion : bagian vektor hasil kali memuat dot dan cross product
+rel vektor-euclidean.cross-product -> aljabar-geometri.outer-product : outer product menggeneralisasi cross product ke dimensi lain
+rel vektor-euclidean.dot-product -> perkalian-geometri.perkalian-geometri : bagian skalar perkalian geometri adalah dot product
+rel aljabar-geometri.outer-product -> perkalian-geometri.perkalian-geometri : bagian bivektor perkalian geometri adalah wedge product

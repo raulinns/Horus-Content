@@ -1,0 +1,83 @@
+# Ranah dan relasi lintas kuliah. Format: references/knowledge-map.md di skill learning-workflow
+domain matematika | Matematika dan Statistika
+domain pemrograman | Pemrograman, Algoritma, dan Teori Komputasi
+domain sistem | Sistem Komputer dan Jaringan
+domain data-ai | Data dan Inteligensi Artifisial
+domain rekayasa | Rekayasa Perangkat Lunak dan Sistem Informasi
+domain web | Pengembangan Web
+domain humaniora | Humaniora
+domain ekstra | Ekstrakurikuler
+
+# Relasi lintas kuliah (premis di kuliah semester lebih awal)
+rel if1210/skema-sekuensial.pengulangan -> if2221/brute-force.brute-force : brute force adalah traversal semua kandidat
+rel if1210/stack-queue.queue -> if2221/bfs-dfs.bfs : BFS memakai antrean
+rel if1210/stack-queue.stack -> if2221/bfs-dfs.dfs : DFS memakai stack atau rekursi
+rel if1210/adt-sederhana.konstruktor-selektor -> if2010/konsep-oop.objek-vs-adt : kelas memperluas konsep ADT
+rel if1210/list-berkait.node-pointer -> ext-c/pointer.pointer : node berkait disambung dengan pointer
+rel if1220/rekursi.relasi-rekurens -> if2221/divide-conquer.rekurens-dnc : kompleksitas D&C dinyatakan sebagai relasi rekurens
+rel if1220/induksi.induksi-sederhana -> if2224/dfa-nfa.transisi-diperluas : sifat δ̂ dibuktikan dengan induksi panjang string
+rel if1220/aljabar-boolean.fungsi-boolean -> if2224/pengantar-fa.fa-informal : rangkaian sekuensial dimodelkan sebagai automata
+rel if1221/prolog.rule -> if3170/rule-based-system.rule-implikasi : rule IF-THEN adalah klausa logika
+rel if2120/probabilitas.teorema-bayes -> if3170/bayesnet-naive-bayes.naive-bayes : Naive Bayes menerapkan teorema Bayes
+rel if2120/variabel-random.distribusi-gabungan -> if3170/bayesnet-naive-bayes.joint-distribution : BN memfaktorkan distribusi gabungan
+rel if2120/probabilitas.saling-bebas -> if3170/bayesnet-naive-bayes.independensi-kondisional : independensi kondisional memperluas kejadian saling bebas
+rel if2120/simple-linear-regression.lse -> if3170/linear-logistic-regression.least-square : LSE yang sama dipakai sebagai algoritma learning
+rel if2120/pendahuluan-statistika.populasi-sampel -> if3170/data-preparation.seleksi-sampling : teknik sampling memilih sampel dari populasi
+rel if2120/pengujian-hipotesis.galat-tipe -> if3170/pengukuran-kinerja-model.confusion-matrix : FP dan FN sepadan dengan galat tipe I dan II
+rel if2120/nilai-ekspektasi.variansi -> if3110/performa.persentil : sebaran latency diringkas dengan persentil, bukan rata-rata
+rel if2123/vektor-euclidean.norma -> if3170/knn.euclidean : jarak Euclidean = norma selisih vektor
+rel if2123/vektor-euclidean.dot-product -> if3170/support-vector-machine.hyperplane : hyperplane didefinisikan dengan w·x + b
+rel if2123/spl.balikan-obe -> if3170/linear-logistic-regression.multivariate : solusi normal β = (XᵀX)⁻¹Xᵀy
+rel if2123/matriks.operasi-matriks -> if3130/cuda.tiling : perkalian matriks adalah contoh utama tiling
+rel if2123/vektor-euclidean.ortogonal -> if2120/simple-linear-regression.lse : residual LSE ortogonal terhadap ruang kolom
+rel if2130/thread.thread -> if2010/multithreading.proses-thread : thread OS dipakai oleh thread Java
+rel if2130/thread.thread -> if3130/pthreads.posix-thread : Pthreads adalah thread library POSIX
+rel if2130/thread.implicit-threading -> if3130/openmp.fork-join : OpenMP adalah implicit threading fork-join
+rel if2130/proses.ipc -> if3130/distributed-memory.send-recv : message passing antarproses
+rel if2130/pendahuluan-os.multiprosesor -> if3130/parallel-hw-sw.shared-distributed : SMP dan NUMA adalah sistem shared memory
+rel if2130/proses.ipc -> if3130/komunikasi.transien-persisten : komunikasi terdistribusi memperluas IPC antarmesin
+rel if2130/pendahuluan-os.struktur-penyimpanan -> if3140/storage.media-penyimpanan : hierarki volatile dan nonvolatile
+rel if2150/class-modeling.class-diagram -> if2010/konsep-oop.kelas : kelas analisis diimplementasikan sebagai kelas program
+rel if2150/desain-komponen.prinsip-desain -> if2010/solid.ocp : prinsip desain komponen mencakup OCP, LSP, DIP
+rel if2150/rekayasa-kebutuhan.elisitasi -> if3141/requirement-engineering.elisitasi-si : teknik elisitasi yang sama untuk SI
+rel if2150/software-testing.white-black-box -> if3141/quality-testing.static-dynamic : black-box dan white-box adalah dynamic testing
+rel if2150/model-proses.waterfall -> if3141/sdlc.tahapan-sdlc : SDLC klasik mengikuti alur waterfall
+rel if2150/scenario-based-modeling.skenario-use-case -> if3151/skenario-use-case.use-case-imk : use case IMK memakai notasi yang sama dengan RPL
+rel if2150/desain-arsitektur.keputusan-arsitektur -> if3141/solution-architecture.definisi-arsitektur : arsitektur PL adalah salah satu jenis arsitektur
+rel if2150/desain-arsitektur.keputusan-arsitektur -> if3130/arsitektur.gaya-arsitektur : gaya arsitektur diterapkan pada sistem tersebar
+rel if2010/design-pattern.observer -> if3110/asinkron.event-driven : event-driven memperluas pola observer antarlayanan
+rel if2010/interface-java.interface -> if3110/rest-api.capability : API adalah kontrak antarmuka antarsistem
+rel if2221/greedy.dijkstra -> if2230/routing.shortest-path : link-state routing menjalankan Dijkstra
+rel if2221/greedy.mst -> if2230/internetworking.spanning-tree : spanning tree protocol membangun pohon rentang
+rel if2221/route-planning.a-star -> if3170/beyond-classical-search.classical-vs-local : local search dibandingkan dengan search berbasis jalur
+rel if2221/route-planning.heuristic-function -> if3170/beyond-classical-search.state-landscape : nilai state dihitung dengan fungsi heuristik
+rel if2221/backtracking.fungsi-pembatas -> if3170/constraint-satisfaction-problem.backtracking-csp : CSP diselesaikan dengan backtracking
+rel if2221/regex.notasi-regex -> if2224/regex-fa.regex : regex praktis berdasar regex formal
+rel if2221/p-np.decidable -> if2224/undecidability.undecidable : halting problem sebagai contoh undecidable
+rel if2224/mesin-turing.tm -> if2221/p-np.non-deterministik : kelas kompleksitas didefinisikan dengan mesin Turing
+rel if2224/compiler.analisis-sintaks -> if3110/graphql.schema-kontrak : query GraphQL diparse terhadap grammar dan schema
+rel if2230/application.http-jarkom -> if3110/http.request-response : HTTP dilihat dari sisi aplikasi web
+rel if2230/application.dns -> if3130/naming.resolusi-nama : DNS adalah contoh resolusi nama hierarkis
+rel if2230/transport.port-socket -> if3110/pengantar-web.client-server : aplikasi web berkomunikasi lewat socket TCP
+rel if2230/transport.tcp -> if3110/pwa-komunikasi.websocket : WebSocket berjalan di atas koneksi TCP
+rel if2230/transport.udp -> if3110/webrtc.offer-answer-ice : media WebRTC dikirim di atas UDP
+rel if2230/network-ip.cidr -> if3110/webrtc.stun-turn : STUN menemukan alamat publik di balik NAT
+rel if2230/network-security.cia -> if3110/keamanan-privasi.konsep-keamanan : kontrol keamanan aplikasi melindungi CIA
+rel if2230/network-security.sertifikat-tls -> if3110/keamanan-privasi.cookie-security : cookie Secure hanya dikirim lewat TLS
+rel if2230/transport.handshake -> if3130/komunikasi.rpc : RPC berjalan di atas koneksi transport
+rel if2230/congestion.queuing -> if3110/performa.hukum-performa : antrean menentukan latency di bawah beban
+rel if2240/sql.select-from-where -> if3140/query-processing.langkah-qp : query SQL diparse lalu dioptimasi
+rel if2240/aljabar-relasional.join -> if3140/query-processing.algoritma-join : operator join diimplementasikan dengan algoritma join
+rel if2240/aljabar-relasional.select-project -> if3140/query-optimization.aturan-ekivalensi : aturan ekivalensi berlaku pada ekspresi aljabar
+rel if2240/desain-relasional.nf3 -> if3140/schema-index-tuning.denormalisasi : denormalisasi melonggarkan bentuk normal demi kinerja
+rel if2240/model-relasional.candidate-primary -> if3140/indexing.ordered-index : primary index dibangun atas key pengurut
+rel if2240/sql.view -> if3140/database-security.dac : hak akses dapat diberikan atas view
+rel if2240/data-warehouse.data-cube -> if3140/data-integration.etl : warehouse diisi lewat ETL
+rel if2240/integrity-constraints.integritas-relasional -> if3140/transaksi.acid : consistency menjaga constraint integritas
+rel if2240/er-model.entity-set -> if3141/modelling-technique.three-view : pandangan data dimodelkan dengan ER
+rel if2240/sql.select-from-where -> if3110/keamanan-privasi.injection : SQL injection menyisipkan teks ke query
+rel if3110/microservices.monolith -> ext-horus/keputusan-arsitektur.keputusan-berlaku : Horus dibangun sebagai satu aplikasi statis
+rel if2240/integrity-constraints.integritas-relasional -> if3110/database-integritas-data.invariant-db : invariant ditegakkan dengan constraint integritas
+rel if3140/transaksi.acid -> if3110/database-integritas-data.transaksi-acid : sifat ACID yang sama diterapkan di aplikasi
+rel if2150/software-testing.tingkat-pengujian -> if3110/pengujian-pengiriman.unit-integration : tingkat unit dan integrasi dari RPL
+rel if2010/solid.dip -> if3110/pengujian-pengiriman.test-double : injeksi dependensi memungkinkan test double

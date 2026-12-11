@@ -1,0 +1,68 @@
+course ext-horus | Arsitektur Horus | Extracurricular/Horus | 0 | ekstra
+
+topic konsep-inti | Konsep Inti | -/unknown | materials/konsep-inti
+  concept folder-note | Folder dan Note
+  concept section | Section
+  concept demo | Demo
+  concept identitas-note | Identitas Note
+  rel folder-note -> section : note dibagi per H2 menjadi section
+  rel folder-note -> identitas-note : ID note diturunkan dari path folder dan stem
+  rel folder-note -> demo : demo melekat pada kuliah dan diberi ID unik
+
+topic pipeline-konten | Pipeline Konten | -/unknown | materials/pipeline-konten
+  concept penulisan | Penulisan Konten
+  concept penggabungan-build | Penggabungan saat Build
+  concept pengurutan | Pengurutan
+  concept render | Render
+  rel penulisan -> penggabungan-build : berkas Markdown dibundel saat build
+  rel penggabungan-build -> pengurutan : urutan diambil dari folder.json
+  rel penggabungan-build -> render : bundel dirender menjadi halaman
+
+topic penyimpanan | Penyimpanan | -/unknown | materials/penyimpanan
+  concept sumber-salinan | Sumber dan Salinan Kerja
+  concept sinkronisasi-versi | Sinkronisasi Versi
+  concept rename-folder | Folder yang Diganti Nama
+  concept data-pribadi | Data Pribadi Pengguna
+  rel sumber-salinan -> sinkronisasi-versi : salinan kerja diperbarui saat versi berubah
+  rel sinkronisasi-versi -> rename-folder : rename harus dikenali agar data tidak hilang
+  rel sumber-salinan -> data-pribadi : data pribadi disimpan terpisah dari salinan konten
+
+topic navigasi | Navigasi | -/unknown | materials/navigasi
+  concept rute-dasar | Satu Rute Dasar
+  concept parameter-query | Parameter Query
+  concept rute-folder | Rute Folder dan Struktur Halaman
+  concept pencarian | Pencarian
+  rel rute-dasar -> parameter-query : state halaman disimpan di parameter query
+  rel parameter-query -> rute-folder : folder dan section dipilih lewat parameter
+  rel rute-folder -> pencarian : hasil pencarian menautkan ke rute folder
+
+topic keputusan-arsitektur | Keputusan Arsitektur | -/unknown | materials/keputusan-arsitektur
+  concept keputusan-berlaku | Keputusan yang Berlaku
+  concept keterbatasan | Keterbatasan Terukur
+  concept belum-diputuskan | Hal yang Belum Diputuskan
+  rel keputusan-berlaku -> keterbatasan : setiap keputusan membawa batas yang diukur
+  rel keterbatasan -> belum-diputuskan : batas yang terukur memunculkan keputusan berikutnya
+
+rel konsep-inti.identitas-note -> penyimpanan.rename-folder : rename mengubah identitas note
+rel konsep-inti.folder-note -> pipeline-konten.penulisan : konten ditulis sebagai folder dan note
+rel konsep-inti.section -> navigasi.rute-folder : halaman dalam folder disusun per section
+rel pipeline-konten.render -> keputusan-arsitektur.keputusan-berlaku : keputusan merangkum pipeline, penyimpanan, navigasi
+rel penyimpanan.sinkronisasi-versi -> keputusan-arsitektur.keputusan-berlaku : keputusan merangkum pipeline, penyimpanan, navigasi
+rel navigasi.rute-dasar -> keputusan-arsitektur.keputusan-berlaku : keputusan merangkum pipeline, penyimpanan, navigasi
+
+course ext-c | Bahasa C | Extracurricular/C-Language | 0 | ekstra
+note Catatan Obsidian lama, belum berformat Horus.
+
+topic pointer | Pointer dan Array C | -/unknown | -
+  src Apa itu Pointer?.md
+  src Tipe Pointer dan Array.md
+  src Pointer dan String.md
+  concept alamat-memori | Alamat Memori dan Operator &
+  concept pointer | Pointer dan Dereferensi
+  concept tipe-pointer | Tipe Pointer dan Aritmetika
+  concept pointer-array | Pointer dan Array
+  concept pointer-string | Pointer dan String
+  rel alamat-memori -> pointer : pointer menyimpan alamat, * mengambil isinya
+  rel pointer -> tipe-pointer : tipe menentukan ukuran langkah aritmetika pointer
+  rel tipe-pointer -> pointer-array : a[i] setara dengan *(a + i)
+  rel pointer-array -> pointer-string : string adalah array char diakhiri '\0'

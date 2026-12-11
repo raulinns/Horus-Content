@@ -1,0 +1,171 @@
+course if2240 | IF2240 Basis Data | Semester-4/IF2240_Basis-Data | 4 | data-ai
+note Catatan UTS mencakup pengantar sampai model ER (dek 01–09); UAS disimpulkan mulai reduksi ER ke skema relasional (dek 10a).
+
+topic pengantar-basdat | Pengantar Basis Data | UTS/notes | -
+  src 01-Introduction-to-Database.pdf
+  src Catatan/UTS/Pendahuluan Basis Data.md
+  concept file-processing | Sistem Pemrosesan File
+  concept pendekatan-basis-data | Pendekatan Basis Data
+  concept dbms | DBMS
+  rel file-processing -> pendekatan-basis-data : redundansi dan inkonsistensi file mendorong basis data
+  rel pendekatan-basis-data -> dbms : DBMS mengelola data bersama secara terpusat
+
+topic model-data | Model Data | UTS/notes | -
+  src 02-Data-Model.pdf
+  src Catatan/UTS/Pendahuluan Model Data.md
+  concept pemodelan-data | Pemodelan Data
+  concept jenis-model | Relasional, ER, Objek, Hierarkis
+  rel pemodelan-data -> jenis-model : model data adalah notasi untuk mendeskripsikan data
+
+topic model-relasional | Model Relasional | UTS/notes | -
+  src 03-Relational-Model.pdf
+  src Catatan/UTS/Model Relasional.md
+  src Catatan/UTS/Kunci (Keys) dan Batasan Integritas.md
+  concept relasi | Relasi, Atribut, Tuple
+  concept skema-instans | Skema dan Instans
+  concept superkey | Superkey
+  concept candidate-primary | Candidate dan Primary Key
+  concept foreign-key | Foreign Key
+  rel relasi -> skema-instans : skema mendefinisikan atribut, instans berisi tuple
+  rel relasi -> superkey : superkey mengidentifikasi tuple secara unik
+  rel superkey -> candidate-primary : candidate key = superkey minimal
+  rel candidate-primary -> foreign-key : foreign key merujuk primary key relasi lain
+
+topic aljabar-relasional | Aljabar Relasional | UTS/notes | -
+  src 04-Relational-Algebra-Basic-Operator.pdf
+  src 05-Relational-Algebra-Additional-Operator.pdf
+  src 06-Relational-Algebra-Extended-Modification.pdf
+  concept select-project | Select dan Project
+  concept himpunan-kartesian | Union, Difference, Cartesian Product
+  concept rename | Rename
+  concept join | Natural, Theta, Outer Join
+  concept intersection-assignment | Intersection dan Assignment
+  concept agregasi | Generalized Projection dan Agregasi
+  concept modifikasi | Insert, Delete, Update
+  rel himpunan-kartesian -> join : join = cartesian product diikuti select
+  rel select-project -> join : join = cartesian product diikuti select
+  rel rename -> join : self-join butuh rename
+  rel himpunan-kartesian -> intersection-assignment : intersection diturunkan dari difference
+  rel select-project -> agregasi : generalized projection memperluas project dengan ekspresi
+  rel himpunan-kartesian -> modifikasi : modifikasi ditulis sebagai union dan difference relasi
+
+topic kalkulus-relasional | Kalkulus Relasional | UTS/notes | -
+  src 07-Relational-Calculus.pdf
+  src Catatan/UTS/Kalkulus Relasional.md
+  concept null | Nilai Null dan Multiset
+  concept trc | Tuple Relational Calculus
+  concept drc | Domain Relational Calculus
+  concept safety | Safety of Expressions
+  rel trc -> drc : DRC berkuantor atas domain atribut, bukan tuple
+  rel trc -> safety : ekspresi aman hanya menghasilkan nilai dari domain relasi
+
+topic sql | SQL | UTS/notes | -
+  src 08-SQL.pdf
+  src 08b-SQL-2.pdf
+  src 08c-SQL-3.pdf
+  src 08d-SQL-4&5.pdf
+  src Catatan/UTS/SQL.md
+  concept select-from-where | Struktur SELECT-FROM-WHERE
+  concept agregasi-sql | Group By dan Having
+  concept join-sql | Joined Relations
+  concept subquery | Nested Subquery
+  concept some-all-exists | Some, All, Exists
+  concept view | View dan Materialized View
+  concept modifikasi-sql | Insert, Update, Delete
+  rel select-from-where -> agregasi-sql : agregasi dihitung per kelompok hasil query
+  rel select-from-where -> join-sql : join ditulis di klausa FROM
+  rel select-from-where -> subquery : query bersarang di WHERE atau FROM
+  rel subquery -> some-all-exists : perbandingan himpunan memakai hasil subquery
+  rel select-from-where -> view : view adalah query bernama
+  rel select-from-where -> modifikasi-sql : delete/update memilih tuple dengan WHERE
+
+topic er-model | Desain dengan Model ER | UTS/notes | -
+  src 09-Database-Design-ER-Model.pdf
+  src 09b-Database-Design-ER-Model-2document.pdf
+  src Catatan/UTS/ER Model.md
+  concept entity-set | Entity Set dan Atribut
+  concept relationship-set | Relationship Set dan Role
+  concept atribut-kompleks | Atribut Komposit, Multivalued, Derived
+  concept kardinalitas | Kardinalitas dan Partisipasi
+  concept weak-entity | Weak Entity Set
+  concept spesialisasi | Spesialisasi dan Generalisasi
+  concept agregasi-er | Agregasi
+  rel entity-set -> relationship-set : relationship menghubungkan entity set
+  rel entity-set -> atribut-kompleks : atribut entity dapat komposit atau bernilai banyak
+  rel relationship-set -> kardinalitas : kardinalitas membatasi pasangan relationship
+  rel kardinalitas -> weak-entity : weak entity bergantung total pada identifying relationship
+  rel entity-set -> spesialisasi : subkelas mewarisi atribut superkelas
+  rel relationship-set -> agregasi-er : relationship diperlakukan sebagai entity
+
+topic er-ke-relasional | Reduksi ER ke Skema Relasional | UAS/inferred | -
+  src 10a-Reducing-ER-to-Relational-Schemas.pdf
+  concept pemetaan-entity | Pemetaan Entity Set
+  concept pemetaan-relationship | Pemetaan Relationship Set
+  concept pemetaan-multivalued | Pemetaan Atribut Multivalued
+  rel pemetaan-entity -> pemetaan-relationship : relationship dipetakan memakai key entity yang terlibat
+  rel pemetaan-entity -> pemetaan-multivalued : atribut multivalued menjadi relasi terpisah
+
+topic desain-relasional | Desain Basis Data Relasional | UAS/inferred | -
+  src 10b-Relational-Database-Design.pdf
+  src 10c-Relational-Database-Design-2.pdf
+  src 10d-Relational-Database-Design-2b.pdf
+  src 10e-Relational-Database-Design-3.pdf
+  concept dekomposisi-lossless | Dekomposisi Lossless
+  concept fd | Functional Dependency
+  concept closure | Closure F⁺ dan Atribut
+  concept canonical-cover | Canonical Cover
+  concept dependency-preservation | Dependency Preservation
+  concept nf-dasar | 1NF dan 2NF
+  concept bcnf | BCNF dan Dekomposisinya
+  concept nf3 | 3NF dan Sintesisnya
+  rel fd -> closure : closure menurunkan semua FD dengan aksioma Armstrong
+  rel closure -> dekomposisi-lossless : lossless jika irisan skema adalah superkey salah satu skema
+  rel closure -> canonical-cover : canonical cover = FD minimal yang setara
+  rel closure -> dependency-preservation : FD diuji lewat closure proyeksi
+  rel fd -> nf-dasar : 2NF melarang FD parsial ke non-prime
+  rel nf-dasar -> bcnf : BCNF: setiap FD nontrivial berawal dari superkey
+  rel dekomposisi-lossless -> bcnf : dekomposisi BCNF selalu lossless
+  rel canonical-cover -> nf3 : sintesis 3NF membuat satu skema per FD canonical cover
+  rel dependency-preservation -> nf3 : 3NF menjamin dependency preservation, BCNF tidak
+
+topic integrity-constraints | Integrity Constraints | UAS/inferred | -
+  src 11-Integrity-Constraints.pdf
+  concept klasifikasi-constraint | Type, Attribute, Relation, Database
+  concept state-transition | State vs Transition Constraint
+  concept integritas-relasional | Integritas Entitas dan Referensial
+  rel klasifikasi-constraint -> state-transition : constraint juga dibedakan menurut waktu berlaku
+  rel klasifikasi-constraint -> integritas-relasional : key dan foreign key adalah constraint relasi dan basis data
+
+topic data-warehouse | Data Warehouse | UAS/inferred | -
+  src 12-Multidimensional-Data-Model-and-Data-Warehouse.pdf
+  concept operasional-analitis | Kueri Operasional vs Analitis
+  concept data-cube | Data Cube
+  concept skema-bintang | Star dan Snowflake Schema
+  rel operasional-analitis -> data-cube : kueri analitis meringkas fakta per dimensi
+  rel data-cube -> skema-bintang : cube disimpan sebagai tabel fakta dan dimensi
+
+topic pengembangan-basdat | Proses Pengembangan Basis Data | UAS/inferred | -
+  src 13-Database-Development-Process.pdf
+  concept sdlc-basdat | SDLC Basis Data
+  concept prototyping-basdat | Prototyping Database
+  concept three-schema | Arsitektur Three-Schema
+  rel sdlc-basdat -> prototyping-basdat : prototyping adalah alternatif SDLC yang iteratif
+  rel sdlc-basdat -> three-schema : desain konseptual, logis, fisik mengikuti tiga skema
+
+rel pengantar-basdat.dbms -> model-data.pemodelan-data : DBMS mendukung model data tertentu
+rel model-data.jenis-model -> model-relasional.relasi : model relasional menyajikan data sebagai tabel
+rel model-relasional.relasi -> aljabar-relasional.select-project : operator aljabar bekerja pada relasi
+rel aljabar-relasional.select-project -> kalkulus-relasional.trc : kalkulus setara daya ekspresinya dengan aljabar
+rel aljabar-relasional.join -> sql.join-sql : join SQL diterjemahkan ke join aljabar
+rel aljabar-relasional.agregasi -> sql.agregasi-sql : GROUP BY setara dengan operator agregasi
+rel kalkulus-relasional.trc -> sql.some-all-exists : EXISTS mengikuti kuantor kalkulus
+rel model-data.jenis-model -> er-model.entity-set : model ER adalah model konseptual
+rel er-model.entity-set -> er-ke-relasional.pemetaan-entity : entity set menjadi relasi
+rel er-model.weak-entity -> er-ke-relasional.pemetaan-entity : weak entity menyertakan key pemiliknya
+rel model-relasional.foreign-key -> er-ke-relasional.pemetaan-relationship : relationship dipetakan sebagai foreign key
+rel model-relasional.candidate-primary -> desain-relasional.fd : key didefinisikan ulang lewat FD
+rel er-ke-relasional.pemetaan-relationship -> desain-relasional.dekomposisi-lossless : skema hasil ER diperiksa normalitasnya
+rel model-relasional.foreign-key -> integrity-constraints.integritas-relasional : integritas referensial menjaga foreign key
+rel desain-relasional.nf3 -> data-warehouse.skema-bintang : skema bintang sengaja didenormalisasi
+rel er-model.entity-set -> pengembangan-basdat.three-schema : model ER adalah desain konseptual
+rel kalkulus-relasional.null -> sql.agregasi-sql : fungsi agregat mengabaikan nilai null

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 232" width="760" height="232" role="img" aria-labelledby="kg-title kg-desc">
+<title id="kg-title">Knowledge map IF1220 Matematika Diskrit</title>
+<desc id="kg-desc">Materi: Induksi Matematika; Deretan dan Relasi Rekurens; Aljabar Boolean. Prasyarat: Induksi Matematika mendahului Deretan dan Relasi Rekurens.</desc>
+<rect x="0" y="0" width="760" height="232" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+<defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+<text x="24" y="36" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#59687d">Knowledge map IF1220 Matematika Diskrit</text>
+<line x1="293.0" y1="112.0" x2="293.0" y2="156.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<rect x="211.0" y="60.0" width="164" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="293.0" y="91.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Induksi Matematika</text>
+<rect x="211.0" y="156.0" width="164" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="293.0" y="178.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Deretan dan Relasi</text>
+<text x="293.0" y="195.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Rekurens</text>
+<rect x="407.0" y="60.0" width="142" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="478.0" y="91.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Aljabar Boolean</text>
+</svg>

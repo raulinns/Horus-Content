@@ -1,0 +1,86 @@
+course if2130 | IF2130 Sistem Operasi | Semester-3/IF2130_Sistem-Operasi | 3 | sistem
+note Materi/ hanya memuat dua dek pengantar; topik UTS diambil dari Catatan/ dan Rangkuman UTS. Tidak ada sumber untuk topik UAS, sehingga UAS belum punya topik (aturan T6).
+
+topic pendahuluan-os | Pendahuluan Sistem Operasi | UTS/notes | -
+  src 01-OSIntro.pdf
+  src Catatan/Pendahuluan Sistem Operasi.md
+  concept definisi-os | Definisi dan Peran Sistem Operasi
+  concept organisasi-komputer | Organisasi Sistem Komputer
+  concept interrupt | Interrupt dan Interrupt Vector
+  concept struktur-penyimpanan | Hierarki Penyimpanan
+  concept struktur-io | Struktur I/O dan DMA
+  concept multiprosesor | Multiprosesor, Multicore, NUMA
+  concept dual-mode | Dual-Mode dan Timer
+  concept manajemen-sumber-daya | Manajemen Sumber Daya
+  rel organisasi-komputer -> interrupt : perangkat memberi tahu CPU lewat interrupt
+  rel interrupt -> struktur-io : DMA memberi satu interrupt per blok, bukan per byte
+  rel organisasi-komputer -> struktur-penyimpanan : CPU hanya mengeksekusi dari memori utama
+  rel organisasi-komputer -> multiprosesor : multiprosesor menambah CPU yang berbagi memori
+  rel interrupt -> dual-mode : trap memindahkan CPU ke kernel mode
+  rel definisi-os -> manajemen-sumber-daya : OS sebagai pengalokasi sumber daya
+
+topic struktur-os | Struktur Sistem Operasi | UTS/notes | -
+  src Catatan/Layanan OS.md
+  src Catatan/System Call.md
+  src Catatan/Model Struktur OS.md
+  concept layanan-os | Layanan Sistem Operasi
+  concept system-call | System Call
+  concept api | API dan Tipe System Call
+  concept model-struktur | Monolitik, Layered, Microkernel, Modul
+  rel layanan-os -> system-call : layanan OS diakses program lewat system call
+  rel system-call -> api : API membungkus system call untuk programmer
+  rel layanan-os -> model-struktur : struktur menentukan letak layanan di kernel atau user space
+
+topic proses | Proses dan IPC | UTS/notes | -
+  src Catatan/Konsep Process.md
+  src Catatan/Process Scheduling.md
+  src Catatan/Operasi pada Process dan IPC.md
+  concept proses-state | Proses dan State Proses
+  concept pcb | Process Control Block
+  concept scheduling-queue | Scheduling Queue
+  concept context-switch | Context Switch
+  concept operasi-proses | Penciptaan dan Terminasi Proses
+  concept ipc | Shared Memory dan Message Passing
+  rel proses-state -> pcb : PCB menyimpan state dan konteks proses
+  rel proses-state -> scheduling-queue : proses berpindah antrean sesuai state
+  rel pcb -> context-switch : konteks disimpan dan dimuat dari PCB
+  rel proses-state -> operasi-proses : fork membuat proses anak dengan PCB baru
+  rel operasi-proses -> ipc : proses yang terpisah berkomunikasi lewat IPC
+
+topic thread | Thread | UTS/notes | -
+  src Catatan/Konsep Thread.md
+  concept thread | Thread
+  concept multicore-programming | Multicore Programming
+  concept model-multithreading | Model Pemetaan Multithreading
+  concept thread-library | Thread Library
+  concept implicit-threading | Implicit Threading
+  rel thread -> multicore-programming : thread memungkinkan paralelisme di banyak core
+  rel thread -> model-multithreading : model memetakan user thread ke kernel thread
+  rel model-multithreading -> thread-library : library memakai salah satu model pemetaan
+  rel thread-library -> implicit-threading : thread pool dan fork-join menyembunyikan pembuatan thread
+
+topic penjadwalan-cpu | Penjadwalan CPU | UTS/notes | -
+  src Catatan/Konsep Scheduling.md
+  src Catatan/Algoritma Scheduling.md
+  src Catatan/Algoritma Tingkat Lanjut Scheduling.md
+  concept kriteria | Kriteria Penjadwalan
+  concept fcfs | First-Come, First-Served
+  concept sjf | Shortest-Job-First
+  concept round-robin | Round-Robin
+  concept prioritas | Priority Scheduling
+  concept multilevel | Multilevel Feedback Queue
+  concept penjadwalan-lanjut | Penjadwalan Multiprosesor dan Real-Time
+  rel kriteria -> fcfs : algoritma dibandingkan lewat waiting dan turnaround time
+  rel kriteria -> sjf : SJF optimal untuk rata-rata waiting time
+  rel fcfs -> round-robin : RR = FCFS dengan time quantum dan preemption
+  rel sjf -> prioritas : SJF adalah priority scheduling dengan prioritas = burst
+  rel round-robin -> multilevel : antrean berlapis dengan quantum berbeda
+  rel prioritas -> multilevel : antrean disusun menurut prioritas
+
+rel pendahuluan-os.dual-mode -> struktur-os.system-call : system call berpindah dari user ke kernel mode
+rel pendahuluan-os.manajemen-sumber-daya -> proses.proses-state : proses adalah unit kerja yang dikelola OS
+rel pendahuluan-os.interrupt -> proses.context-switch : interrupt timer memicu context switch
+rel proses.proses-state -> thread.thread : thread adalah unit eksekusi di dalam proses
+rel proses.scheduling-queue -> penjadwalan-cpu.kriteria : scheduler memilih proses dari ready queue
+rel thread.thread -> penjadwalan-cpu.penjadwalan-lanjut : penjadwalan thread dan multiprosesor
+rel pendahuluan-os.multiprosesor -> penjadwalan-cpu.penjadwalan-lanjut : load balancing dan afinitas antarprosesor

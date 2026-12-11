@@ -1,0 +1,251 @@
+course if3130 | IF3130 Sistem Paralel dan Terdistribusi | Semester-5/IF3130_Sistem-Paralel-dan-Terdistribusi | 5 | sistem
+note Catatan UTS (LaTeX, belum Horus) baru mencakup dek 01. Dek 02–09 (komputasi paralel) berada sebelum catatan UAS (dek 10), sehingga fasenya disimpulkan UTS.
+
+topic konsep-paralel | Konsep Komputasi Paralel | UTS/notes | -
+  src 01-Konsep-Dasar-Komputasi -Paralel.pdf.pdf
+  concept tren-prosesor | Tren Prosesor dan Multicore
+  concept komputer-paralel | Komputer Paralel
+  concept speedup-efisiensi | Speedup dan Efisiensi
+  concept hukum-amdahl | Hukum Amdahl
+  rel tren-prosesor -> komputer-paralel : batas frekuensi membuat kinerja dicari lewat banyak core
+  rel komputer-paralel -> speedup-efisiensi : S = Tserial/Tparalel, E = S/p
+  rel speedup-efisiensi -> hukum-amdahl : bagian serial membatasi speedup maksimum
+
+topic parallel-hw-sw | Parallel Hardware dan Software | UTS/inferred | -
+  src 02-Parallel-Hardware-Software.pdf
+  concept ilp | Instruction-Level Parallelism
+  concept pipelining | Pipelining
+  concept multiple-issue | Multiple Issue dan Speculation
+  concept flynn | Taksonomi Flynn SIMD dan MIMD
+  concept shared-distributed | Shared vs Distributed Memory
+  concept cache-coherence | Cache Coherence
+  rel ilp -> pipelining : pipelining tumpang tindih tahap instruksi
+  rel ilp -> multiple-issue : beberapa instruksi dikeluarkan per siklus
+  rel flynn -> shared-distributed : sistem MIMD dibedakan menurut organisasi memori
+  rel shared-distributed -> cache-coherence : cache pribadi atas memori bersama harus koheren
+
+topic distributed-memory | Distributed Memory (MPI) | UTS/inferred | -
+  src 03-Distributed-Memory.pdf
+  concept spmd | Single Program Multiple Data
+  concept rank-communicator | Rank dan Communicator
+  concept send-recv | MPI_Send dan MPI_Recv
+  concept kolektif | Komunikasi Kolektif
+  rel spmd -> rank-communicator : proses bercabang menurut rank
+  rel rank-communicator -> send-recv : pesan dialamatkan ke rank dalam communicator
+  rel send-recv -> kolektif : reduce dan broadcast menggantikan banyak send/recv
+
+topic openmp | Shared Memory dengan OpenMP | UTS/inferred | -
+  src 05a-Shared-Memory-OpenMP.pdf
+  src 05b-Shared-Memory-OpenMP-Additional.pdf
+  concept pragma-clause | Pragma dan Clause
+  concept fork-join | Model Fork-Join
+  concept parallel-for | Parallel For dan Scheduling
+  concept reduction-clause | Reduction Clause
+  concept single-sections-task | Single, Sections, Task
+  rel pragma-clause -> fork-join : pragma parallel membentuk tim thread
+  rel fork-join -> parallel-for : iterasi loop dibagi ke tim thread
+  rel parallel-for -> reduction-clause : hasil parsial tiap thread digabung
+  rel fork-join -> single-sections-task : bentuk kerja selain loop
+
+topic hybrid-mpi-openmp | Hybrid MPI dan OpenMP | UTS/inferred | -
+  src 04-Hybrid-MPI-Open-MP.pdf
+  concept model-hybrid | MPI Antarnode, OpenMP Antarthread
+  concept thread-safety-mpi | Level Thread Safety MPI
+  rel model-hybrid -> thread-safety-mpi : level MPI_THREAD_* menentukan thread mana yang boleh memanggil MPI
+
+topic pthreads | Pthreads dan Sinkronisasi | UTS/inferred | -
+  src 06-Shared-Memory.pdf
+  concept posix-thread | POSIX Threads
+  concept critical-section | Critical Section dan Race Condition
+  concept busy-waiting | Busy-Waiting
+  concept mutex | Mutex
+  concept semaphore | Semaphore
+  concept barrier | Barrier
+  rel posix-thread -> critical-section : thread berbagi variabel global
+  rel critical-section -> busy-waiting : flag dicek berulang sebelum masuk
+  rel critical-section -> mutex : mutex menjamin satu thread di critical section
+  rel mutex -> semaphore : semaphore memperumum mutex dengan hitungan
+  rel semaphore -> barrier : barrier menahan thread sampai semua tiba
+
+topic vectorization | Vectorization | UTS/inferred | -
+  src 07-Vectorization.pdf
+  concept simd-unit | Unit Vektor SIMD
+  concept auto-vectorization | Auto-Vectorization
+  concept loop-dependency | Loop-Carried Dependency
+  concept omp-simd | Hint omp simd
+  rel simd-unit -> auto-vectorization : compiler memetakan loop ke instruksi vektor
+  rel loop-dependency -> auto-vectorization : ketergantungan antariterasi menggagalkan vektorisasi
+  rel auto-vectorization -> omp-simd : programmer menjamin loop aman divektorkan
+
+topic gpu | Arsitektur GPU | UTS/inferred | -
+  src 08-GPU.pdf
+  src 09a-GPU-Cuda-1.pdf
+  concept gpgpu | GPGPU
+  concept throughput-latency | Desain Throughput vs Latency
+  concept streaming-multiprocessor | Streaming Multiprocessor
+  concept host-device | Model Host dan Device
+  rel throughput-latency -> gpgpu : GPU mengorbankan latency demi throughput masif
+  rel gpgpu -> streaming-multiprocessor : GPU tersusun atas banyak SM
+  rel gpgpu -> host-device : CPU host mengirim data dan kernel ke GPU device
+
+topic cuda | Pemrograman CUDA | UTS/inferred | -
+  src 09b-GPU-Cuda-2.pdf
+  src 09c-GPU-Cuda-3.pdf
+  src 09d-GPU-Cuda-4.pdf
+  src 09e-GPU-Cuda-5.pdf
+  src 09f-GPU-Cuda-6.pdf
+  src 09g-GPU-Cuda-7.pdf
+  src 09h-GPU-Cuda-8.pdf
+  concept kernel | Kernel dan Kernel Launch
+  concept grid-block-thread | Grid, Block, Thread
+  concept memori-cuda | Hierarki Memori CUDA
+  concept tiling | Tiling dengan Shared Memory
+  concept warp-divergence | Warp dan Control Divergence
+  concept atomic-histogram | Atomic dan Histogram
+  concept konvolusi | Konvolusi Paralel
+  concept reduction-scan | Reduction dan Prefix Scan
+  rel kernel -> grid-block-thread : launch menentukan dimensi grid dan block
+  rel grid-block-thread -> memori-cuda : tiap level punya ruang memori sendiri
+  rel memori-cuda -> tiling : tile dimuat ke shared memory untuk dipakai ulang
+  rel grid-block-thread -> warp-divergence : 32 thread satu warp mengeksekusi instruksi yang sama
+  rel memori-cuda -> atomic-histogram : update bersama memakai operasi atomic
+  rel tiling -> konvolusi : tile input dengan halo memangkas akses global
+  rel warp-divergence -> reduction-scan : pola indeks reduksi dipilih untuk mengurangi divergence
+
+topic pengantar | Pengantar Sistem Terdistribusi | UAS/notes | UAS/materials/pengantar
+  src 10-Pengantar-Sistem-Terdistribusi.pdf
+  concept definisi-sisdis | Definisi Sistem Terdistribusi
+  concept availability | Performance dan Availability
+  concept sla | Service Level Agreement
+  rel definisi-sisdis -> availability : komponen tersebar dipakai untuk kinerja dan ketersediaan
+  rel availability -> sla : SLA menetapkan target availability yang harus dijamin
+
+topic model-sistem | Model Sistem Terdistribusi | UAS/notes | UAS/materials/model-sistem
+  src 11-Model-Sistem-Terdistribusi.pdf
+  concept model-node | Model Kegagalan Node
+  concept model-komunikasi | Model Link Komunikasi
+  concept model-timing | Sinkron, Asinkron, Partial Synchrony
+  concept safety-liveness | Safety dan Liveness
+  rel model-node -> safety-liveness : kebenaran dinyatakan terhadap asumsi kegagalan
+  rel model-komunikasi -> safety-liveness : kebenaran bergantung pada asumsi link
+  rel model-timing -> safety-liveness : liveness bergantung pada asumsi waktu
+
+topic arsitektur | Arsitektur Sistem Terdistribusi | UAS/notes | UAS/materials/arsitektur
+  src 12-Arsitektur-Sistem-Terdistribusi.pdf
+  concept gaya-arsitektur | Gaya Arsitektur
+  concept layering-arsitektur | Centralized dan Application Layering
+  concept multi-tier | Multi-Tiered Architecture
+  concept service-based | Service-Based Architecture
+  rel gaya-arsitektur -> layering-arsitektur : arsitektur terpusat dibagi menjadi lapisan aplikasi
+  rel layering-arsitektur -> multi-tier : lapisan didistribusikan ke beberapa mesin
+  rel gaya-arsitektur -> service-based : sistem dipecah menjadi layanan independen
+
+topic komunikasi | Komunikasi dan RPC | UAS/notes | UAS/materials/komunikasi
+  src 13-Komunikasi.pdf
+  src 14-RPC-dan-Komunikasi.pdf
+  concept transien-persisten | Komunikasi Transien dan Persisten
+  concept sinkron-asinkron | Komunikasi Sinkron dan Asinkron
+  concept message-queue | Message Queue dan Broker
+  concept rpc | Remote Procedure Call
+  concept marshalling | Parameter Passing dan Marshalling
+  rel transien-persisten -> message-queue : message queue adalah komunikasi persisten asinkron
+  rel sinkron-asinkron -> rpc : RPC klasik memblok pemanggil sampai hasil tiba
+  rel rpc -> marshalling : parameter dikemas ke pesan oleh stub
+
+topic naming | Naming | UAS/notes | UAS/materials/naming
+  src 15-Naming.pdf
+  concept nama-alamat | Nama, Alamat, Identifier
+  concept name-space | Name Space dan Context
+  concept resolusi-nama | Resolusi Nama
+  concept dht | Distributed Hash Table
+  rel nama-alamat -> name-space : nama diorganisasi dalam name space
+  rel name-space -> resolusi-nama : resolusi menelusuri name space sampai alamat
+  rel nama-alamat -> dht : identifier datar dipetakan ke node lewat hash
+
+topic sinkronisasi-clock | Sinkronisasi Clock | UAS/notes | UAS/materials/sinkronisasi-clock
+  src 16-Clock-Synchronization.pdf
+  concept clock-drift | Physical Clock dan Drift
+  concept cristian | Algoritma Cristian
+  concept berkeley | Algoritma Berkeley
+  concept ntp | Network Time Protocol
+  concept logical-clock | Logical Clock Lamport
+  concept vector-clock | Vector Clock
+  rel clock-drift -> cristian : klien mengoreksi drift dengan waktu server dan RTT
+  rel clock-drift -> berkeley : server merata-ratakan clock semua mesin
+  rel cristian -> ntp : NTP memperluas estimasi offset ke hierarki server
+  rel logical-clock -> vector-clock : vector clock menangkap kausalitas penuh
+
+topic distributed-file-system | Distributed File System | UAS/notes | UAS/materials/distributed-file-system
+  src 17-Distributed-File-Systems.pdf
+  src 17b-Andrew-File-System.pdf
+  src 17c-Google-File-System.pdf
+  concept abstraksi-fs | Abstraksi File System
+  concept file-service | Flat File dan Directory Service
+  concept nfs | Network File System
+  concept afs | Andrew File System
+  concept gfs | Google File System
+  rel abstraksi-fs -> file-service : layanan file dipisah menjadi flat file dan direktori
+  rel file-service -> nfs : NFS mengakses file remote per operasi
+  rel file-service -> afs : AFS menyalin seluruh file ke cache klien
+  rel file-service -> gfs : GFS memisahkan master metadata dan chunkserver
+
+topic fault-tolerance | Fault Tolerance dan Replikasi | UAS/notes | UAS/materials/fault-tolerance
+  src 18a-Fault-Tolerant-dan-Consensus.pdf
+  concept dependability | Dependability
+  concept failure-model | Failure Model dan Deteksi
+  concept redundansi | Redundansi dan Failure Masking
+  concept replikasi | Replikasi Sinkron dan Asinkron
+  concept primary-backup | Primary/Backup
+  concept konsensus | Masalah Konsensus
+  rel dependability -> failure-model : sistem andal didefinisikan terhadap jenis kegagalan
+  rel failure-model -> redundansi : kegagalan ditutupi dengan redundansi
+  rel redundansi -> replikasi : replikasi adalah redundansi data/proses
+  rel replikasi -> primary-backup : satu primary meneruskan perubahan ke backup
+  rel replikasi -> konsensus : replika harus sepakat urutan operasi
+
+topic paxos | Paxos | UAS/notes | UAS/materials/paxos
+  src 18c-Paxos.pdf
+  concept flp | FLP Impossibility
+  concept peran-paxos | Proposer, Acceptor, Learner
+  concept dua-fase | Prepare/Promise dan Accept/Accepted
+  concept safety-paxos | Safety Paxos
+  rel flp -> safety-paxos : Paxos menjamin safety, liveness tidak dijamin
+  rel peran-paxos -> dua-fase : proposer menjalankan dua fase ke mayoritas acceptor
+  rel dua-fase -> safety-paxos : mayoritas yang beririsan menjaga nilai terpilih
+
+topic raft | Raft | UAS/notes | UAS/materials/raft
+  src 18b-Raft-Consensus.pdf
+  concept server-state-term | Server State dan Term
+  concept leader-election | Leader Election
+  concept log-replication | Log Replication AppendEntries
+  concept log-matching | Log Matching Property
+  concept leader-completeness | Leader Completeness
+  rel server-state-term -> leader-election : follower menjadi candidate saat timeout term
+  rel leader-election -> log-replication : leader mereplikasi entri log ke follower
+  rel log-replication -> log-matching : consistency check menjaga log identik sampai indeks sama
+  rel leader-election -> leader-completeness : hanya candidate dengan log terbaru yang menang
+
+rel konsep-paralel.komputer-paralel -> parallel-hw-sw.flynn : komputer paralel diklasifikasikan Flynn
+rel parallel-hw-sw.shared-distributed -> distributed-memory.spmd : MPI untuk sistem distributed memory
+rel parallel-hw-sw.shared-distributed -> openmp.fork-join : OpenMP untuk sistem shared memory
+rel distributed-memory.send-recv -> hybrid-mpi-openmp.model-hybrid : MPI menangani komunikasi antarnode
+rel openmp.fork-join -> hybrid-mpi-openmp.model-hybrid : OpenMP menangani paralelisme di dalam node
+rel parallel-hw-sw.shared-distributed -> pthreads.posix-thread : Pthreads untuk shared memory
+rel parallel-hw-sw.flynn -> vectorization.simd-unit : unit vektor adalah SIMD di dalam core
+rel parallel-hw-sw.flynn -> gpu.throughput-latency : GPU memakai model SIMT
+rel gpu.host-device -> cuda.kernel : kernel dijalankan device atas perintah host
+rel vectorization.simd-unit -> cuda.warp-divergence : warp berperilaku seperti unit SIMD
+rel openmp.reduction-clause -> cuda.reduction-scan : pola reduksi yang sama di GPU
+rel konsep-paralel.komputer-paralel -> pengantar.definisi-sisdis : sistem terdistribusi tidak berbagi memori dan clock
+rel pengantar.definisi-sisdis -> model-sistem.model-node : model sistem memformalkan asumsi tentang komponen
+rel pengantar.definisi-sisdis -> arsitektur.gaya-arsitektur : arsitektur menyusun komponen tersebar
+rel arsitektur.layering-arsitektur -> komunikasi.transien-persisten : middleware menyediakan layanan komunikasi
+rel distributed-memory.send-recv -> komunikasi.transien-persisten : message passing adalah komunikasi transien
+rel komunikasi.rpc -> naming.resolusi-nama : klien mencari alamat server lewat name service
+rel model-sistem.model-timing -> sinkronisasi-clock.clock-drift : asinkron berarti tidak ada clock global
+rel komunikasi.rpc -> distributed-file-system.nfs : NFS dibangun di atas RPC
+rel model-sistem.model-node -> fault-tolerance.failure-model : jenis kegagalan menentukan teknik toleransi
+rel fault-tolerance.konsensus -> paxos.peran-paxos : Paxos menyelesaikan konsensus
+rel model-sistem.model-timing -> paxos.flp : FLP berlaku pada model asinkron
+rel fault-tolerance.replikasi -> raft.log-replication : Raft adalah replicated state machine
+rel paxos.safety-paxos -> raft.leader-completeness : Raft menjaga safety setara Paxos dengan desain lebih mudah dipahami

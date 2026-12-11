@@ -1,0 +1,89 @@
+# Format: references/knowledge-map.md di skill learning-workflow
+course if1210 | IF1210 Algoritma dan Pemrograman 1 | Semester-2/IF1210_Algoritma-dan-Pemrograman-1 | 2 | pemrograman
+note Sumber hanya daftar praktikum (Praktikum/README.md); fase ujian tidak diketahui.
+
+topic skema-sekuensial | Skema Pemrosesan Sekuensial | -/unknown | -
+  src Praktikum/01-Praktikum-1
+  concept pengulangan | Pengulangan (Loop)
+  concept skema-mark | Skema dengan Mark
+  concept skema-tanpa-mark | Skema tanpa Mark
+  rel pengulangan -> skema-mark : skema mark memakai loop yang berhenti saat bertemu mark
+  rel pengulangan -> skema-tanpa-mark : skema tanpa mark memakai loop dengan banyak iterasi tetap
+
+topic modularitas | Modularitas Program | -/unknown | -
+  src Praktikum/02-Praktikum-2
+  concept fungsi | Fungsi
+  concept prosedur | Prosedur
+  concept parameter | Parameter Input dan Output
+  rel parameter -> fungsi : fungsi menerima parameter input dan mengembalikan nilai
+  rel parameter -> prosedur : prosedur mengubah keadaan lewat parameter input/output
+
+topic array | Pemrosesan Array | -/unknown | -
+  src Praktikum/03-Praktikum-3
+  concept array | Array
+  concept traversal-array | Traversal Array
+  concept pencarian | Pencarian Sekuensial
+  concept nilai-ekstrem | Nilai Ekstrem
+  rel array -> traversal-array : traversal mengunjungi setiap indeks array
+  rel traversal-array -> pencarian : pencarian adalah traversal yang berhenti saat ketemu
+  rel traversal-array -> nilai-ekstrem : nilai maksimum/minimum dicari lewat traversal
+
+topic file | Pemrosesan File | -/unknown | -
+  src Praktikum/04-Praktikum-4
+  concept file-sekuensial | File Sekuensial
+  concept mark-file | Mark Akhir File
+  concept baca-tulis | Baca dan Tulis File
+  rel file-sekuensial -> baca-tulis : isi file dibaca/ditulis berurutan
+  rel mark-file -> baca-tulis : pembacaan berhenti di mark akhir file
+
+topic adt-sederhana | ADT Sederhana | -/unknown | -
+  src Praktikum/05-Praktikum-5
+  concept tipe-bentukan | Tipe Bentukan
+  concept konstruktor-selektor | Konstruktor dan Selektor
+  concept predikat | Predikat dan Operasi ADT
+  rel tipe-bentukan -> konstruktor-selektor : ADT membungkus tipe bentukan dengan konstruktor dan selektor
+  rel konstruktor-selektor -> predikat : operasi ADT hanya mengakses data lewat selektor
+
+topic list-array | ADT List Berbasis Array | -/unknown | -
+  src Praktikum/06-Praktikum-6
+  src Praktikum/07-Praktikum-7
+  concept list-statis | List Statis
+  concept list-dinamis | List Dinamis
+  concept list-kontigu | List Kontigu
+  concept insert-delete | Insert dan Delete Elemen
+  rel list-statis -> list-dinamis : list dinamis = list statis dengan kapasitas yang dialokasikan saat runtime
+  rel list-statis -> list-kontigu : list kontigu menjaga elemen rapat tanpa celah
+  rel list-kontigu -> insert-delete : insert/delete menggeser elemen agar tetap kontigu
+
+topic matriks | ADT Matrix | -/unknown | -
+  src Praktikum/08-Praktikum-8
+  concept matriks-2d | Matriks Dua Dimensi
+  concept operasi-matriks | Operasi Matriks
+  rel matriks-2d -> operasi-matriks : operasi berjalan lewat traversal baris dan kolom
+
+topic stack-queue | ADT Stack dan Queue | -/unknown | -
+  src Praktikum/09-Praktikum-9
+  concept stack | Stack (LIFO)
+  concept queue | Queue (FIFO)
+  concept queue-sirkular | Queue Sirkular
+  rel queue -> queue-sirkular : indeks head/tail berputar agar ruang array terpakai ulang
+
+topic list-berkait | ADT List Berkait | -/unknown | -
+  src Praktikum/10-Praktikum-10
+  concept node-pointer | Node dan Pointer Next
+  concept alokasi | Alokasi dan Dealokasi Node
+  concept traversal-list | Traversal List Berkait
+  concept insert-delete-node | Insert dan Delete Node
+  rel node-pointer -> traversal-list : traversal mengikuti pointer next sampai NIL
+  rel alokasi -> insert-delete-node : insert membuat node baru, delete membebaskannya
+  rel node-pointer -> insert-delete-node : insert/delete menyambung ulang pointer next
+
+rel skema-sekuensial.pengulangan -> array.traversal-array : traversal array adalah skema sekuensial atas indeks
+rel skema-sekuensial.skema-mark -> file.mark-file : pembacaan file memakai skema dengan mark
+rel modularitas.fungsi -> adt-sederhana.konstruktor-selektor : konstruktor dan selektor ditulis sebagai fungsi
+rel array.array -> list-array.list-statis : list statis disimpan dalam array
+rel array.array -> matriks.matriks-2d : matriks adalah array dua dimensi
+rel adt-sederhana.predikat -> list-array.list-statis : list adalah ADT dengan operasi dan predikat
+rel list-array.list-statis -> stack-queue.stack : stack dan queue adalah list dengan aturan akses khusus
+rel list-array.list-statis -> stack-queue.queue : stack dan queue adalah list dengan aturan akses khusus
+rel list-array.list-dinamis -> list-berkait.alokasi : alokasi memori dinamis dipakai per node

@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge Map Horus</title>
+<style>
+:root {
+  --bg: #f7f7f9; --panel: #ffffff; --panel-2: #f1f2f5; --ink: #1d2230; --muted: #667085; --line: #e3e5ea;
+  --accent: #6d5bd0; --ok: #12a46b; --ready: #c98a00; --edge: rgba(80, 90, 110, .38); --edge-hi: #6d5bd0;
+  --label: #1d2230; --shadow: 0 6px 24px rgba(20, 24, 40, .08); color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17181c; --panel: #1f2026; --panel-2: #272830; --ink: #e6e6ea; --muted: #9a9aa6; --line: #33343c;
+    --accent: #a594ff; --ok: #34d399; --ready: #facc15; --edge: rgba(190, 190, 205, .28); --edge-hi: #a594ff;
+    --label: #dedee4; --shadow: 0 6px 24px rgba(0, 0, 0, .35); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #17181c; --panel: #1f2026; --panel-2: #272830; --ink: #e6e6ea; --muted: #9a9aa6; --line: #33343c;
+  --accent: #a594ff; --ok: #34d399; --ready: #facc15; --edge: rgba(190, 190, 205, .28); --edge-hi: #a594ff;
+  --label: #dedee4; --shadow: 0 6px 24px rgba(0, 0, 0, .35); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+  font: 14px/1.45 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; }
+button, input, select { font: inherit; color: inherit; }
+#graph { position: fixed; inset: 0; }
+.panel { position: fixed; top: 12px; bottom: 12px; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 14px; box-shadow: var(--shadow); overflow: auto; z-index: 5; }
+#side { left: 12px; width: 300px; padding: 14px; }
+#detail { right: 12px; width: 390px; padding: 16px; display: none; }
+#detail.open { display: block; }
+h1 { font-size: 15px; margin: 0 0 2px; }
+.sub { color: var(--muted); font-size: 12px; }
+.section { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.section > .t { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
+.seg { display: flex; background: var(--panel-2); border-radius: 9px; padding: 3px; gap: 2px; }
+.seg button { flex: 1; border: 0; background: transparent; padding: 7px 4px; border-radius: 7px; cursor: pointer; font-size: 13px; }
+.seg button.on { background: var(--panel); box-shadow: 0 1px 3px rgba(0,0,0,.12); font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 3px 9px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.chip.on { background: var(--panel-2); border-color: var(--accent); }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0; font-size: 13px; }
+.row input[type=range] { width: 130px; accent-color: var(--accent); }
+.row input[type=checkbox] { accent-color: var(--accent); width: 15px; height: 15px; }
+select, .search { width: 100%; background: var(--panel-2); border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; }
+.searchbox { position: relative; margin-top: 12px; }
+#results { position: absolute; left: 0; right: 0; top: 40px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); max-height: 340px; overflow: auto; display: none; z-index: 9; }
+#results div { padding: 7px 10px; cursor: pointer; border-bottom: 1px solid var(--line); }
+#results div:hover, #results div.act { background: var(--panel-2); }
+#results small { color: var(--muted); display: block; font-size: 11px; }
+.progress { height: 7px; background: var(--panel-2); border-radius: 99px; overflow: hidden; margin: 6px 0 4px; }
+.progress > div { height: 100%; background: var(--ok); width: 0; transition: width .3s; }
+.btn { border: 1px solid var(--line); background: var(--panel-2); border-radius: 9px; padding: 6px 10px; cursor: pointer; font-size: 12.5px; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.crumb { font-size: 12px; color: var(--muted); }
+.crumb a { color: inherit; cursor: pointer; text-decoration: underline dotted; }
+.title { font-size: 19px; font-weight: 650; margin: 4px 0 6px; line-height: 1.25; }
+.badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+.badge { font-size: 11px; padding: 2px 8px; border-radius: 99px; background: var(--panel-2); border: 1px solid var(--line); }
+.rel { padding: 7px 9px; border-radius: 9px; background: var(--panel-2); margin-bottom: 6px; cursor: pointer; border: 1px solid transparent; }
+.rel:hover { border-color: var(--accent); }
+.rel b { font-weight: 600; }
+.rel .why { color: var(--muted); font-size: 12.5px; }
+.rel .where { font-size: 11px; color: var(--muted); }
+.concept { display: flex; gap: 8px; align-items: flex-start; }
+.concept input { margin-top: 3px; accent-color: var(--ok); }
+.plan li { margin: 3px 0; cursor: pointer; }
+.plan li.done { color: var(--muted); text-decoration: line-through; }
+.plan li.next { font-weight: 650; color: var(--accent); }
+.plan ol { padding-left: 22px; margin: 4px 0; }
+.plan .grp { font-size: 11px; color: var(--muted); margin-top: 8px; font-weight: 600; }
+.close { position: absolute; top: 10px; right: 12px; border: 0; background: transparent; font-size: 20px; cursor: pointer; color: var(--muted); }
+#tip { position: fixed; pointer-events: none; z-index: 20; background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 7px 10px; font-size: 12.5px; box-shadow: var(--shadow); max-width: 380px; display: none; }
+#banner { position: fixed; left: 50%; transform: translateX(-50%); top: 14px; z-index: 6; background: var(--panel); border: 1px solid var(--accent); border-radius: 99px; padding: 6px 8px 6px 14px; font-size: 13px; box-shadow: var(--shadow); display: none; max-width: calc(100vw - 840px); min-width: 280px; }
+#toggleSide { position: fixed; left: 12px; bottom: 12px; z-index: 7; display: none; }
+kbd { font: 11px ui-monospace, monospace; padding: 1px 5px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel-2); }
+.legend div { display: flex; align-items: center; gap: 7px; font-size: 12px; margin: 3px 0; }
+.ring { width: 12px; height: 12px; border-radius: 50%; border: 2.5px solid; flex: none; }
+@media (max-width: 760px) {
+  #side { width: auto; right: 12px; bottom: auto; max-height: 46vh; }
+  #detail { left: 12px; width: auto; top: auto; max-height: 52vh; }
+  #side.hidden { display: none; }
+  #toggleSide { display: block; }
+  #banner { max-width: calc(100vw - 24px); }
+}
+</style>
+</head>
+<body>
+<div id="graph"></div>
+<div id="tip"></div>
+<div id="banner"><span id="bannerText"></span> <button class="btn" id="bannerClear">Selesai</button></div>
+<button class="btn" id="toggleSide">Panel</button>
+
+<aside id="side" class="panel">
+  <h1>Knowledge Map</h1>
+  <div class="sub" id="stats"></div>
+  <div class="searchbox">
+    <input id="search" class="search" placeholder="Cari kuliah, topik, atau konsep…  ( / )" autocomplete="off">
+    <div id="results"></div>
+  </div>
+
+  <div class="section">
+    <div class="t">Peta</div>
+    <div class="seg" id="level"><button data-v="course" class="on">Peta Kuliah</button><button data-v="topic">Peta Topik</button></div>
+    <div class="row" style="margin-top:10px" title="Panah A → C disembunyikan jika sudah ada jalur A → … → C"><span>Hanya prasyarat langsung</span><input autocomplete="off" type="checkbox" id="direct" checked></div>
+    <div class="row"><span>Tata letak</span>
+      <select id="layout" style="width:160px">
+        <option value="td">Berlapis ↓ (prasyarat di atas)</option><option value="lr">Berlapis → (prasyarat di kiri)</option>
+        <option value="force">Force (gaya Obsidian)</option><option value="3d">3D</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="t">Filter</div>
+    <div class="chips" id="semesters"></div>
+    <div class="chips" id="phases" style="margin-top:6px"></div>
+    <div class="chips" id="domains" style="margin-top:6px"></div>
+    <select id="course" style="margin-top:8px"></select>
+    <div class="row" style="margin-top:8px"><span>Sertakan prasyarat dari luar filter</span><input autocomplete="off" type="checkbox" id="ghosts" checked></div>
+    <div class="row"><span>Hanya yang punya Material Horus</span><input autocomplete="off" type="checkbox" id="onlyMaterial"></div>
+  </div>
+
+  <div class="section">
+    <div class="t">Penguasaan konsep</div>
+    <div class="progress"><div id="progBar"></div></div>
+    <div class="sub" id="progText"></div>
+    <div class="row" style="margin-top:6px"><span>Sorot yang siap dipelajari</span><input autocomplete="off" type="checkbox" id="frontier"></div>
+    <div class="btns"><button class="btn" id="exportProg">Ekspor</button><button class="btn" id="importProg">Impor</button><button class="btn" id="resetProg">Reset</button></div>
+    <input type="file" id="importFile" accept="application/json" hidden>
+  </div>
+
+  <div class="section">
+    <div class="t">Tampilan</div>
+    <div class="row"><span>Label mulai tampil</span><input type="range" id="labelPx" min="0" max="12" step="0.5" value="5"></div>
+    <div class="row"><span>Partikel arah</span><input autocomplete="off" type="checkbox" id="particles" checked></div>
+    <div class="row"><span>Jarak antarnode</span><input type="range" id="spacing" min="0.6" max="2.4" step="0.1" value="1"></div>
+    <div class="row"><span>Tolakan</span><input type="range" id="charge" min="10" max="400" value="120"></div>
+    <div class="btns" style="margin-top:6px"><button class="btn" id="fit">Pas layar</button><button class="btn" id="theme">Ganti tema</button><button class="btn" id="png">Simpan PNG</button></div>
+  </div>
+
+  <div class="section legend" id="legend"><div class="t">Legenda</div></div>
+  <div class="section sub">Panah A → B: A menjadi premis B. Klik node untuk detail; arahkan kursor ke panah untuk alasannya. <kbd>/</kbd> cari, <kbd>Esc</kbd> lepas pilihan.</div>
+</aside>
+
+<aside id="detail" class="panel"><button class="close" id="closeDetail" aria-label="Tutup">×</button><div id="detailBody"></div></aside>
+
+<script src="data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/force-graph@1.52.0/dist/force-graph.min.js"></script>
+<script>
+"use strict";
+const KM = window.KNOWLEDGE_MAP;
+const PALETTE = { matematika: "#8b7cf6", pemrograman: "#4f8ef7", sistem: "#14b8a6", "data-ai": "#f2a33a",
+  rekayasa: "#ec5f9e", web: "#3fbf6f", humaniora: "#a8a29e", ekstra: "#f97316" };
+const PHASE_LABEL = { UTS: "UTS", UAS: "UAS", null: "Tanpa ujian" };
+const SRC_LABEL = { official: "cakupan resmi", notes: "dari catatan", inferred: "fase disimpulkan", unknown: "fase tidak diketahui" };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("km:" + k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("km:" + k, JSON.stringify(v)); } catch {} }
+};
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+
+/* ---------- model ---------- */
+const domains = Object.fromEntries(KM.domains.map(d => [d.id, d]));
+const courses = {}, topics = {}, concepts = {};
+for (const c of KM.courses) {
+  const isCode = /^[A-Z]{2}\d{4}\b/.test(c.label);
+  courses[c.id] = { kind: "course", id: c.id, label: c.label, code: isCode ? c.label.split(" ")[0] : "",
+    name: isCode ? c.label.split(" ").slice(1).join(" ") : c.label, semester: c.semester, domain: c.domain, path: c.path, topics: [] };
+  for (const t of c.topics) {
+    const tid = `${c.id}/${t.id}`;
+    topics[tid] = { kind: "topic", id: tid, label: t.label, course: c.id, phase: t.phase, phase_source: t.phase_source,
+      material: t.material, sources: t.sources, concepts: [], domain: c.domain, semester: c.semester };
+    courses[c.id].topics.push(tid);
+    for (const k of t.concepts) {
+      const kid = `${tid}.${k.id}`;
+      concepts[kid] = { kind: "concept", id: kid, label: k.label, topic: tid, course: c.id, phase: t.phase, domain: c.domain, semester: c.semester };
+      topics[tid].concepts.push(kid);
+    }
+  }
+}
+const shortCourse = c => c.code || c.name;
+const rels = KM.relations;
+const inRel = {}, outRel = {};
+for (const r of rels) { (inRel[r.to] ||= []).push(r); (outRel[r.from] ||= []).push(r); }
+const topicOf = k => k.split(".")[0];
+const courseOf = k => k.split("/")[0];
+function aggregate(keyFn) {
+  const m = new Map();
+  for (const r of rels) {
+    const a = keyFn(r.from), b = keyFn(r.to);
+    if (a === b) continue;
+    const key = a + "\u0000" + b;
+    if (!m.has(key)) m.set(key, { from: a, to: b, reasons: [] });
+    m.get(key).reasons.push(r);
+  }
+  return [...m.values()];
+}
+const topicEdges = aggregate(topicOf);
+const courseEdgesAll = aggregate(courseOf);
+// Two courses of one semester can depend on each other through different topics. The course map draws
+// only the direction that follows semester and file order, so the layered layout stays acyclic.
+const rank = Object.fromEntries(Object.values(courses).sort((a, b) => (a.semester || 99) - (b.semester || 99) || a.id.localeCompare(b.id)).map((c, i) => [c.id, i]));
+const pairKey = new Set(courseEdgesAll.map(e => e.from + "\u0000" + e.to));
+const courseEdges = courseEdgesAll.filter(e => !pairKey.has(e.to + "\u0000" + e.from) || rank[e.from] < rank[e.to]);
+const mutual = courseEdgesAll.filter(e => !courseEdges.includes(e));
+const any = id => concepts[id] || topics[id] || courses[id];
+const levelOf = id => concepts[id] ? "concept" : topics[id] ? "topic" : "course";
+
+function closure(start, dir) {
+  const seen = new Set(), stack = [...start];
+  while (stack.length) {
+    const k = stack.pop();
+    for (const r of (dir === "in" ? inRel[k] : outRel[k]) || []) {
+      const n = dir === "in" ? r.from : r.to;
+      if (!seen.has(n)) { seen.add(n); stack.push(n); }
+    }
+  }
+  return seen;
+}
+const conceptsUnder = n => n.kind === "concept" ? [n.id] : n.kind === "topic" ? n.concepts : n.topics.flatMap(t => topics[t].concepts);
+const ORDER = Object.fromEntries(Object.keys(concepts).map((k, i) => [k, i]));
+function topoOrder(set) {
+  const indeg = {}; for (const k of set) indeg[k] = 0;
+  for (const k of set) for (const r of inRel[k] || []) if (set.has(r.from)) indeg[k]++;
+  const by = (a, b) => (concepts[a].semester || 99) - (concepts[b].semester || 99) || ORDER[a] - ORDER[b];
+  const ready = [...set].filter(k => !indeg[k]).sort(by), out = [];
+  while (ready.length) {
+    const k = ready.shift(); out.push(k);
+    for (const r of outRel[k] || []) if (set.has(r.to) && !--indeg[r.to]) { ready.push(r.to); ready.sort(by); }
+  }
+  return out;
+}
+
+/* ---------- state ---------- */
+const S = {
+  level: "course", layout: "td", layoutBy: { course: "td", topic: "force" }, semesters: new Set(), phases: new Set(), domains: new Set(), course: "",
+  ghosts: true, onlyMaterial: false, labelPx: 5, particles: true, frontier: false, spacing: 1, direct: true, dropped: 0,
+  selected: null, hover: null, focus: null, local: null, mastered: new Set(store.get("mastered", [])),
+};
+const isMastered = id => S.mastered.has(id);
+const isReadyConcept = id => !isMastered(id) && (inRel[id] || []).every(r => isMastered(r.from));
+function share(node) { const all = conceptsUnder(node); return all.length ? all.filter(isMastered).length / all.length : 0; }
+function nodeReady(node) { // not finished, and every premise from outside the node is mastered
+  const all = conceptsUnder(node), set = new Set(all);
+  if (all.every(isMastered)) return false;
+  return all.every(k => (inRel[k] || []).every(r => set.has(r.from) || isMastered(r.from)));
+}
+function saveMastered() { store.set("mastered", [...S.mastered]); renderProgress(); if (S.selected) showDetail(S.selected); }
+
+/* ---------- filters → graph data ---------- */
+function passes(n) {
+  const c = courses[n.kind === "course" ? n.id : n.course];
+  if (S.semesters.size && !S.semesters.has(c.semester)) return false;
+  if (S.domains.size && !S.domains.has(c.domain)) return false;
+  if (S.course && c.id !== S.course) return false;
+  if (n.kind === "topic" && S.phases.size && !S.phases.has(String(n.phase))) return false;
+  if (n.kind === "topic" && S.onlyMaterial && !n.material) return false;
+  if (n.kind === "course" && (S.phases.size || S.onlyMaterial)) return n.topics.some(t => passes(topics[t]));
+  return true;
+}
+function buildData() {
+  const pick = S.level === "topic" ? topics : courses, edges = S.level === "topic" ? topicEdges : courseEdges;
+  let visible = new Set(Object.values(pick).filter(passes).map(n => n.id));
+  const ghosts = new Set();
+  const filtered = S.semesters.size || S.domains.size || S.course || S.phases.size || S.onlyMaterial;
+  if (S.ghosts && filtered) {
+    const base = [...visible].flatMap(id => conceptsUnder(pick[id]));
+    for (const k of closure(base, "in")) { const id = S.level === "topic" ? topicOf(k) : courseOf(k); if (!visible.has(id)) ghosts.add(id); }
+  }
+  if (S.local) { visible = new Set([...S.local].filter(id => pick[id])); ghosts.clear(); }
+  const all = new Set([...visible, ...ghosts]);
+  const nodes = [...all].map(id => ({ id, ghost: ghosts.has(id), ref: pick[id] }));
+  let links = edges.filter(e => all.has(e.from) && all.has(e.to)).map(e => ({ source: e.from, target: e.to, reasons: e.reasons }));
+  if (S.direct) links = reduceLinks(links);
+  const deg = {};
+  for (const l of links) { deg[l.source] = (deg[l.source] || 0) + 1; deg[l.target] = (deg[l.target] || 0) + 1; }
+  for (const n of nodes) { n.deg = deg[n.id] || 0; n.lines = labelLines(n.ref); }
+  return { nodes, links };
+}
+
+function reduceLinks(links) { // transitive reduction: drop A → C when A → … → C exists through visible nodes
+  const adj = new Map();
+  for (const l of links) (adj.get(l.source) || adj.set(l.source, []).get(l.source)).push(l.target);
+  const reach = (from, to) => {
+    const seen = new Set(), stack = (adj.get(from) || []).filter(x => x !== to);
+    while (stack.length) { const k = stack.pop(); if (k === to) return true; if (seen.has(k)) continue; seen.add(k); stack.push(...(adj.get(k) || [])); }
+    return false;
+  };
+  const kept = links.filter(l => !reach(l.source, l.target));
+  const dropped = links.length - kept.length;
+  S.dropped = dropped;
+  return kept;
+}
+
+/* ---------- geometry: labels, radius, collision ---------- */
+function wrap(text, max) {
+  const out = []; let line = "";
+  for (const w of text.split(" ")) { if (line && (line + " " + w).length > max) { out.push(line); line = w; } else line = line ? line + " " + w : w; }
+  if (line) out.push(line);
+  return out.length > 2 ? [out[0], out.slice(1).join(" ")] : out;
+}
+function labelLines(ref) { return ref.kind === "course" ? (ref.code ? [ref.code, ...wrap(ref.name, 20)] : wrap(ref.name, 18)) : wrap(ref.label, 18); }
+const FS = () => S.level === "course" ? 6 : 3.8;      // label size in graph units, so labels scale with zoom
+function radius(n) { return (S.level === "course" ? 7 : 3.4) + Math.sqrt(n.deg) * (S.level === "course" ? 1.4 : .8); }
+function labelBox(n) { // half width and height of the label block below the node, in graph units
+  const fs = FS(), w = Math.max(...n.lines.map(l => l.length)) * fs * .56;
+  return { hw: w / 2, h: n.lines.length * fs * 1.2 };
+}
+function collideForce() { // keeps node + label blocks apart so arrows have room; O(n²) is fine for a few hundred nodes
+  let nodes = [];
+  function force(alpha) {
+    const pad = 6 * S.spacing;
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i], ba = a.__box;
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j], bb = b.__box;
+        const ax = a.x, ay = a.y + ba.h / 2, bx = b.x, by = b.y + bb.h / 2;
+        const dx = bx - ax, dy = by - ay;
+        const ox = ba.hw + bb.hw + pad - Math.abs(dx), oy = (ba.h + bb.h) / 2 + a.__r + b.__r + pad - Math.abs(dy);
+        if (ox > 0 && oy > 0) {
+          const k = Math.min(1, alpha * 2.5) * .6;
+          if (ox < oy) { const s = (dx >= 0 ? 1 : -1) * ox * k; a.vx -= s; b.vx += s; }
+          else { const s = (dy >= 0 ? 1 : -1) * oy * k; a.vy -= s; b.vy += s; }
+        }
+      }
+    }
+  }
+  force.initialize = ns => { nodes = ns; for (const n of nodes) { n.__box = labelBox(n); n.__r = radius(n); n.__box.hw = Math.max(n.__box.hw, n.__r); } };
+  return force;
+}
+
+/* ---------- rendering ---------- */
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+let C = {};
+function readColors() { C = { edge: css("--edge"), hi: css("--edge-hi"), label: css("--label"), ok: css("--ok"), ready: css("--ready"), bg: css("--bg"), muted: css("--muted"), panel: css("--panel") }; }
+readColors();
+const el = document.getElementById("graph");
+let G = null, is3D = false, neighbors = new Map(), data = { nodes: [], links: [] };
+const nodeColor = n => PALETTE[n.ref.domain] || "#888";
+function emphasis(n) {
+  if (S.focus) return S.focus.has(n.id);
+  const h = S.hover || (neighbors.has(S.selectedNode) || data.nodes.some(x => x.id === S.selectedNode) ? S.selectedNode : null);
+  if (h) return n.id === h || (neighbors.get(h) || new Set()).has(n.id);
+  if (S.frontier) return nodeReady(n.ref) || share(n.ref) === 1;
+  return true;
+}
+function linkOn(l) {
+  const s = l.source.id ?? l.source, t = l.target.id ?? l.target;
+  if (S.focus) return S.focus.has(s) && S.focus.has(t);
+  const h = S.hover || S.selectedNode;
+  return h ? s === h || t === h : false; // a selection that is not drawn matches no link
+}
+function drawNode(n, ctx, scale) {
+  const r = radius(n), on = emphasis(n), col = nodeColor(n), fs = FS();
+  ctx.globalAlpha = n.ghost ? (on ? .5 : .07) : (on ? 1 : .12);
+  ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 2 * Math.PI); ctx.fillStyle = col; ctx.fill();
+  const p = share(n.ref);
+  if (p > 0) { // mastery arc
+    ctx.lineWidth = Math.max(1.2, r * .28); ctx.strokeStyle = C.ok;
+    ctx.beginPath(); ctx.arc(n.x, n.y, r + ctx.lineWidth, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * p); ctx.stroke();
+  } else if (S.frontier && nodeReady(n.ref)) {
+    ctx.lineWidth = Math.max(1, r * .22); ctx.strokeStyle = C.ready; ctx.setLineDash([r * .5, r * .35]);
+    ctx.beginPath(); ctx.arc(n.x, n.y, r + ctx.lineWidth, 0, 2 * Math.PI); ctx.stroke(); ctx.setLineDash([]);
+  }
+  if (n.id === S.selectedNode) { ctx.lineWidth = .9; ctx.strokeStyle = C.hi; ctx.beginPath(); ctx.arc(n.x, n.y, r + 3.4, 0, 2 * Math.PI); ctx.stroke(); }
+  const px = fs * scale, force = n.id === S.hover || n.id === S.selectedNode || (on && (S.hover || S.selectedNode || S.focus));
+  if (S.level === "course" || data.nodes.length <= 60 || px >= S.labelPx || (force && px >= 3)) {
+    ctx.textAlign = "center"; ctx.textBaseline = "top";
+    let y = n.y + r + fs * .35;
+    n.lines.forEach((line, i) => {
+      const bold = S.level === "course" && i === 0 && n.ref.code;
+      ctx.font = `${bold || n.id === S.selectedNode ? 650 : 400} ${bold ? fs * 1.08 : fs}px Inter, system-ui, sans-serif`;
+      ctx.lineWidth = fs * .35; ctx.strokeStyle = C.bg; ctx.strokeText(line, n.x, y); // halo keeps text readable over edges
+      ctx.fillStyle = C.label; ctx.fillText(line, n.x, y);
+      y += fs * 1.2;
+    });
+  }
+  ctx.globalAlpha = 1;
+}
+function computeNeighbors() {
+  neighbors = new Map();
+  for (const l of data.links) {
+    const s = l.source.id ?? l.source, t = l.target.id ?? l.target;
+    (neighbors.get(s) || neighbors.set(s, new Set()).get(s)).add(t);
+    (neighbors.get(t) || neighbors.set(t, new Set()).get(t)).add(s);
+  }
+}
+const tip = document.getElementById("tip");
+document.addEventListener("mousemove", e => { tip.style.left = Math.min(e.clientX + 14, innerWidth - 400) + "px"; tip.style.top = e.clientY + 14 + "px"; });
+const showTip = html => { if (html) { tip.innerHTML = html; tip.style.display = "block"; } else tip.style.display = "none"; };
+function linkTip(l) {
+  const s = any(l.source.id ?? l.source), t = any(l.target.id ?? l.target);
+  const items = l.reasons.slice(0, 6).map(r => `${esc(concepts[r.from].label)} → ${esc(concepts[r.to].label)}: <span style="color:var(--muted)">${esc(r.text)}</span>`);
+  return `<b>${esc(s.label)}</b> → <b>${esc(t.label)}</b><br>${items.join("<br>")}${l.reasons.length > 6 ? `<br>… +${l.reasons.length - 6} relasi lagi` : ""}`;
+}
+const nodeTip = n => `<b>${esc(n.ref.label)}</b><br><span style="color:var(--muted)">${esc(crumbText(n.ref))}</span>`;
+
+function configure(g) {
+  g.nodeId("id").graphData(data).nodeLabel(() => "")
+    .nodeRelSize(1).nodeVal(n => radius(n) ** 2)          // arrow tips stop at the circle edge
+    .linkColor(l => linkOn(l) ? C.hi : C.edge)
+    .linkWidth(l => linkOn(l) ? (S.level === "course" ? 1.8 : 1.3) : (S.level === "course" ? 1 : .6))
+    .linkDirectionalArrowLength(S.level === "course" ? 6 : 3.6).linkDirectionalArrowRelPos(1)
+    .linkDirectionalArrowColor(l => linkOn(l) ? C.hi : C.edge)
+    .linkCurvature(l => curvature(l))
+    .linkDirectionalParticles(l => S.particles && linkOn(l) ? 3 : 0)
+    .linkDirectionalParticleWidth(S.level === "course" ? 3 : 2).linkDirectionalParticleSpeed(.005)
+    .linkDirectionalParticleColor(() => C.hi)
+    .onNodeHover(n => { S.hover = n ? n.id : null; el.style.cursor = n ? "pointer" : null; showTip(n ? nodeTip(n) : ""); refresh(); })
+    .onLinkHover(l => { if (!S.hover) showTip(l ? linkTip(l) : ""); })
+    .onNodeClick(n => select(n.id, true))
+    .onBackgroundClick(() => { if (!S.focus) select(null); })
+    .cooldownTicks(400).warmupTicks(60)
+    .onDagError(() => {});
+  if (!is3D) {
+    g.nodeCanvasObject(drawNode).nodeCanvasObjectMode(() => "replace")
+      .nodePointerAreaPaint((n, color, ctx) => { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(n.x, n.y, radius(n) + 2, 0, 2 * Math.PI); ctx.fill(); })
+      .autoPauseRedraw(false).minZoom(.1).maxZoom(16);
+  } else {
+    g.nodeColor(n => emphasis(n) ? nodeColor(n) : "rgba(130,130,140,.18)").nodeOpacity(.95)
+      .nodeLabel(n => `<div style="font:12px Inter,sans-serif;padding:3px 6px;background:${C.panel};color:${C.label};border-radius:6px">${esc(n.ref.label)}</div>`)
+      .linkOpacity(.55).backgroundColor(C.bg);
+  }
+  applyForces(g); applyLayout(g);
+}
+function curvature(l) { // parallel or crossing-prone edges get a gentle bend; the reverse pair bends the other way
+  if (S.layout !== "force" && S.layout !== "3d") return 0.06;
+  return 0.14;
+}
+function applyForces(g = G) {
+  const charge = +document.getElementById("charge").value, k = S.spacing;
+  g.d3Force("charge").strength(-charge * (S.level === "course" ? 3 : 1) * k).distanceMax(600 * k);
+  g.d3Force("link").distance(() => (S.level === "course" ? 70 : 34) * k).strength(.25);
+  if (!is3D) g.d3Force("collide", collideForce()); else g.d3Force("collide", null);
+  g.d3ReheatSimulation && g.d3ReheatSimulation();
+}
+function layered(nodes, links, dir) {
+  // Longest-path layers, then barycenter sweeps to reduce crossings; every slot is as wide as its label,
+  // so neither nodes nor arrowheads can overlap. Positions are fixed (fx/fy); the simulation only renders.
+  const ids = nodes.map(n => n.id), byId = new Map(nodes.map(n => [n.id, n]));
+  const succ = new Map(ids.map(i => [i, []])), pred = new Map(ids.map(i => [i, []]));
+  for (const l of links) { const s = l.source.id ?? l.source, t = l.target.id ?? l.target; succ.get(s).push(t); pred.get(t).push(s); }
+  const level = new Map(), visiting = new Set();
+  const depth = id => { if (level.has(id)) return level.get(id); if (visiting.has(id)) return 0; visiting.add(id);
+    const d = pred.get(id).length ? 1 + Math.max(...pred.get(id).map(depth)) : 0; visiting.delete(id); level.set(id, d); return d; };
+  ids.forEach(depth);
+  const baseOrder = id => { const r = byId.get(id).ref; return r.kind === "course" ? rank[r.id] : rank[r.course] * 1000 + courses[r.course].topics.indexOf(r.id); };
+  const layers = [];
+  for (const id of ids) (layers[level.get(id)] ||= []).push(id);
+  for (let i = 0; i < layers.length; i++) layers[i] ||= [];
+  layers.forEach(L => L.sort((a, b) => baseOrder(a) - baseOrder(b)));
+  const pos = new Map();
+  layers.forEach(L => L.forEach((id, i) => pos.set(id, i / Math.max(1, L.length - 1))));
+  for (let sweep = 0; sweep < 8; sweep++) {
+    const down = sweep % 2 === 0, order = down ? layers.slice(1) : layers.slice(0, -1).reverse();
+    for (const L of order) {
+      const bc = id => { const nb = (down ? pred : succ).get(id); return nb.length ? nb.reduce((s, x) => s + pos.get(x), 0) / nb.length : pos.get(id); };
+      const key = new Map(L.map(id => [id, bc(id)]));
+      L.sort((a, b) => key.get(a) - key.get(b) || baseOrder(a) - baseOrder(b));
+      L.forEach((id, i) => pos.set(id, i / Math.max(1, L.length - 1)));
+    }
+  }
+  const k = S.spacing, gapX = 18 * k, gapY = 38 * k;
+  const box = id => { const n = byId.get(id), b = labelBox(n), r = radius(n); return { w: Math.max(2 * b.hw, 2 * r) + gapX, h: 2 * r + b.h + gapY, lh: b.h }; };
+  if (dir === "td") {
+    const rowH = Math.max(...ids.map(id => box(id).h));
+    layers.forEach((L, li) => {
+      const total = L.reduce((s, id) => s + box(id).w, 0); let x = -total / 2;
+      for (const id of L) { const w = box(id).w, n = byId.get(id); n.fx = n.x = x + w / 2; n.fy = n.y = li * rowH; x += w; }
+    });
+  } else {
+    const colW = Math.max(...ids.map(id => box(id).w)) + 50 * k;
+    layers.forEach((L, li) => {
+      const total = L.reduce((s, id) => s + box(id).h, 0); let y = -total / 2;
+      for (const id of L) { const b = box(id), n = byId.get(id); n.fx = n.x = li * colW; n.fy = n.y = y + (b.h - b.lh) / 2; y += b.h; }
+    });
+  }
+}
+function applyLayout(g = G) {
+  g.dagMode(null);
+  if (!is3D && (S.layout === "td" || S.layout === "lr")) layered(data.nodes, data.links, S.layout);
+  else for (const n of data.nodes) { delete n.fx; delete n.fy; }
+  g.d3ReheatSimulation && g.d3ReheatSimulation();
+}
+function refresh() {
+  if (!G) return;
+  if (is3D) G.nodeColor(G.nodeColor()).linkColor(G.linkColor()).linkWidth(G.linkWidth()).linkDirectionalParticles(G.linkDirectionalParticles());
+  else G.linkDirectionalParticles(G.linkDirectionalParticles());
+}
+const size = () => G && G.width(innerWidth).height(innerHeight);
+addEventListener("resize", size);
+
+let loading3D = null;
+const load3D = () => window.ForceGraph3D ? Promise.resolve() : loading3D ||= new Promise((ok, fail) => {
+  const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/3d-force-graph@1.80.2/dist/3d-force-graph.min.js";
+  s.onload = ok; s.onerror = fail; document.head.appendChild(s);
+});
+async function rebuild(fit = true) {
+  data = buildData(); computeNeighbors();
+  const want3D = S.layout === "3d";
+  if (want3D) await load3D();
+  if (!G || want3D !== is3D) {
+    if (G && G._destructor) G._destructor();
+    el.innerHTML = ""; is3D = want3D;
+    G = is3D ? new ForceGraph3D(el) : new ForceGraph(el);
+    configure(G); size();
+  } else configure(G);
+  renderStats();
+  if (fit) setTimeout(fitView, 1400);
+}
+function fitView(ms = 700) { // fit node + label boxes into the screen area that the panels leave free
+  if (is3D) return G.zoomToFit(ms, 60);
+  if (!data.nodes.length) return;
+  const side = document.getElementById("side").getBoundingClientRect(), det = document.getElementById("detail");
+  const wide = innerWidth > 760;
+  const left = wide ? side.right + 16 : 16, right = wide && det.classList.contains("open") ? innerWidth - det.getBoundingClientRect().left + 16 : 16;
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for (const n of data.nodes) {
+    const b = labelBox(n), r = radius(n), hw = Math.max(b.hw, r);
+    x0 = Math.min(x0, n.x - hw); x1 = Math.max(x1, n.x + hw); y0 = Math.min(y0, n.y - r); y1 = Math.max(y1, n.y + r + b.h);
+  }
+  const fw = innerWidth - left - right, fh = innerHeight - 70;
+  const z = Math.min(4, fw / Math.max(1, x1 - x0), fh / Math.max(1, y1 - y0)) * .92;
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  G.zoom(z, ms); G.centerAt(cx - (left - right) / 2 / z, cy, ms);
+}
+
+/* ---------- selection & detail ---------- */
+function crumbText(n) {
+  if (n.kind === "course") return `${domains[n.domain].label} · ${n.semester ? "Semester " + n.semester : "Extracurricular"}`;
+  if (n.kind === "topic") return `${courses[n.course].label} · ${PHASE_LABEL[n.phase]}`;
+  return `${shortCourse(courses[n.course])} · ${topics[n.topic].label} · ${PHASE_LABEL[n.phase]}`;
+}
+async function select(id, fromGraph) {
+  S.selected = id; showTip("");
+  if (!id) { S.selectedNode = null; document.getElementById("detail").classList.remove("open"); history.replaceState(null, "", location.pathname); refresh(); return; }
+  const lvl = levelOf(id), graphLevel = lvl === "concept" ? "topic" : lvl, nodeId = lvl === "concept" ? topicOf(id) : id;
+  if (graphLevel !== S.level) { S.level = graphLevel; syncLevel(); S.layout = S.layoutBy[S.level]; document.getElementById("layout").value = S.layout; S.local = null; await rebuild(false); }
+  if (!data.nodes.some(n => n.id === nodeId)) { clearFilters(); await rebuild(false); }
+  S.selectedNode = nodeId;
+  history.replaceState(null, "", "#" + encodeURIComponent(id));
+  showDetail(id);
+  const node = data.nodes.find(n => n.id === nodeId);
+  if (node && !fromGraph) setTimeout(() => {
+    if (is3D) G.cameraPosition({ x: node.x * 1.3, y: node.y * 1.3, z: (node.z || 0) + 160 }, node, 900);
+    else { G.centerAt(node.x, node.y, 700); G.zoom(Math.max(G.zoom(), S.level === "course" ? 2.2 : 3.2), 700); }
+  }, 300);
+  refresh();
+}
+function relItem(r, dir, from) {
+  const other = concepts[dir === "in" ? r.from : r.to], here = concepts[from];
+  const where = other.topic === here.topic ? "" : `<div class="where">${esc(shortCourse(courses[other.course]))} · ${esc(topics[other.topic].label)}</div>`;
+  return `<div class="rel" data-go="${esc(other.id)}"><b>${esc(other.label)}</b>${isMastered(other.id) ? " ✓" : ""}<div class="why">${esc(r.text)}</div>${where}</div>`;
+}
+function edgeItem(e, dir) {
+  const other = any(dir === "in" ? e.from : e.to);
+  const why = e.reasons.slice(0, 3).map(r => `${esc(concepts[r.from].label)} → ${esc(concepts[r.to].label)}: ${esc(r.text)}`).join("<br>");
+  return `<div class="rel" data-go="${esc(other.id)}"><b>${esc(other.label)}</b><div class="where">${esc(crumbText(other))}</div><div class="why">${why}${e.reasons.length > 3 ? `<br>… +${e.reasons.length - 3} relasi lagi` : ""}</div></div>`;
+}
+function conceptRow(k) {
+  return `<div class="rel concept"><input autocomplete="off" type="checkbox" data-master="${esc(k)}" ${isMastered(k) ? "checked" : ""} title="Sudah dikuasai">
+    <div data-go="${esc(k)}" style="flex:1"><b>${esc(concepts[k].label)}</b>${isReadyConcept(k) && S.frontier ? ' <span class="where" style="color:var(--ready)">siap</span>' : ""}
+    <div class="where">${(inRel[k] || []).length} premis · menjadi premis ${(outRel[k] || []).length} konsep</div></div></div>`;
+}
+function showDetail(id) {
+  const n = any(id), body = document.getElementById("detailBody");
+  let h = "";
+  if (n.kind === "concept") {
+    const t = topics[n.topic], c = courses[n.course];
+    h += `<div class="crumb">${esc(domains[c.domain].label)} › <a data-go="${c.id}">${esc(c.label)}</a> › <a data-go="${t.id}">${esc(t.label)}</a></div>`;
+    h += `<div class="title">${esc(n.label)}</div><div class="badges"><span class="badge">Konsep</span><span class="badge">${PHASE_LABEL[n.phase]}</span><span class="badge">${SRC_LABEL[t.phase_source]}</span></div>`;
+    h += `<div class="row"><span>Sudah dikuasai</span><input autocomplete="off" type="checkbox" data-master="${esc(id)}" ${isMastered(id) ? "checked" : ""}></div>`;
+    if (isReadyConcept(id)) h += `<div class="sub" style="color:var(--ready)">Semua premis sudah dikuasai: siap dipelajari.</div>`;
+    h += `<div class="btns" style="margin-top:8px"><button class="btn primary" data-act="path">Jalur belajar ke sini</button><button class="btn" data-act="unlock">Yang dibuka</button></div>`;
+    h += `<div class="section"><div class="t">Premis (${(inRel[id] || []).length})</div>${(inRel[id] || []).map(r => relItem(r, "in", id)).join("") || '<div class="sub">Tidak ada; konsep ini titik awal.</div>'}</div>`;
+    h += `<div class="section"><div class="t">Menjadi premis bagi (${(outRel[id] || []).length})</div>${(outRel[id] || []).map(r => relItem(r, "out", id)).join("") || '<div class="sub">Belum ada konsep lanjutan.</div>'}</div>`;
+  } else if (n.kind === "topic") {
+    const c = courses[n.course], done = n.concepts.filter(isMastered).length;
+    h += `<div class="crumb">${esc(domains[c.domain].label)} › <a data-go="${c.id}">${esc(c.label)}</a></div>`;
+    h += `<div class="title">${esc(n.label)}</div><div class="badges"><span class="badge">${PHASE_LABEL[n.phase]}</span><span class="badge">${SRC_LABEL[n.phase_source]}</span>${n.material ? '<span class="badge">Material Horus</span>' : ""}<span class="badge">${done}/${n.concepts.length} konsep dikuasai</span></div>`;
+    h += `<div class="btns"><button class="btn primary" data-act="path">Jalur belajar ke topik ini</button><button class="btn" data-act="unlock">Yang dibuka</button><button class="btn" data-act="local">Graf lokal</button></div>`;
+    h += `<div class="section"><div class="t">Konsep (${n.concepts.length})</div>${n.concepts.map(conceptRow).join("")}</div>`;
+    const inner = rels.filter(r => topicOf(r.from) === id && topicOf(r.to) === id);
+    if (inner.length) h += `<div class="section"><div class="t">Hubungan di dalam topik</div>${inner.map(r => `<div class="rel" data-go="${esc(r.to)}"><b>${esc(concepts[r.from].label)} → ${esc(concepts[r.to].label)}</b><div class="why">${esc(r.text)}</div></div>`).join("")}</div>`;
+    const ins = topicEdges.filter(e => e.to === id), outs = topicEdges.filter(e => e.from === id);
+    h += `<div class="section"><div class="t">Topik prasyarat (${ins.length})</div>${ins.map(e => edgeItem(e, "in")).join("") || '<div class="sub">Tidak ada.</div>'}</div>`;
+    h += `<div class="section"><div class="t">Topik lanjutan (${outs.length})</div>${outs.map(e => edgeItem(e, "out")).join("") || '<div class="sub">Tidak ada.</div>'}</div>`;
+    const info = [n.material ? `Material: <code>${esc(c.path)}/${esc(n.material)}.md</code>` : "", n.sources.length ? `Sumber: ${n.sources.map(esc).join(", ")}` : ""].filter(Boolean).join("<br>");
+    if (info) h += `<div class="section sub">${info}</div>`;
+  } else {
+    const all = conceptsUnder(n), done = all.filter(isMastered).length;
+    h += `<div class="crumb">${esc(domains[n.domain].label)} · ${n.semester ? "Semester " + n.semester : "Extracurricular"}</div><div class="title">${esc(n.label)}</div>`;
+    h += `<div class="badges"><span class="badge">${n.topics.length} topik</span><span class="badge">${all.length} konsep</span><span class="badge">${done} dikuasai</span></div>`;
+    h += `<div class="btns"><button class="btn primary" data-act="path">Jalur belajar kuliah ini</button><button class="btn" data-act="topics">Buka peta topiknya</button></div>`;
+    for (const ph of ["UTS", "UAS", null]) {
+      const ts = n.topics.filter(t => topics[t].phase === ph);
+      if (ts.length) h += `<div class="section"><div class="t">${PHASE_LABEL[ph]}</div>${ts.map(t => `<div class="rel" data-go="${esc(t)}"><b>${esc(topics[t].label)}</b> <span class="where">${topics[t].concepts.filter(isMastered).length}/${topics[t].concepts.length} konsep</span></div>`).join("")}</div>`;
+    }
+    const ins = courseEdgesAll.filter(e => e.to === id), outs = courseEdgesAll.filter(e => e.from === id);
+    h += `<div class="section"><div class="t">Kuliah prasyarat (${ins.length})</div>${ins.map(e => edgeItem(e, "in")).join("") || '<div class="sub">Tidak ada.</div>'}</div>`;
+    h += `<div class="section"><div class="t">Kuliah lanjutan (${outs.length})</div>${outs.map(e => edgeItem(e, "out")).join("") || '<div class="sub">Tidak ada.</div>'}</div>`;
+  }
+  h += `<div id="planBox"></div>`;
+  body.innerHTML = h;
+  document.getElementById("detail").classList.add("open");
+}
+const detailBody = document.getElementById("detailBody");
+detailBody.addEventListener("change", e => {
+  const k = e.target.dataset.master; if (!k) return;
+  e.target.checked ? S.mastered.add(k) : S.mastered.delete(k); saveMastered();
+});
+detailBody.addEventListener("click", e => {
+  if (e.target.matches("input")) return;
+  const go = e.target.closest("[data-go]"); if (go) return select(go.dataset.go);
+  const act = e.target.closest("[data-act]"); if (!act) return;
+  const n = any(S.selected), set = conceptsUnder(n);
+  const toLevel = k => S.level === "topic" ? topicOf(k) : courseOf(k);
+  if (act.dataset.act === "path") showPlan(n, set);
+  if (act.dataset.act === "unlock") { const d = closure(set, "out"); setFocus(new Set([...set, ...d].map(toLevel)), `Yang dibuka oleh ${n.label}: ${d.size} konsep lanjutan`); }
+  if (act.dataset.act === "local") localGraph(n.id);
+  if (act.dataset.act === "topics") { clearFilters(); S.course = n.id; syncFilters(); S.level = "topic"; syncLevel(); S.layout = S.layoutBy.topic = "td"; document.getElementById("layout").value = "td"; rebuild(); }
+});
+function showPlan(n, targets) {
+  const need = closure(targets, "in"); for (const t of targets) need.add(t);
+  const order = topoOrder(need), next = order.find(k => isReadyConcept(k));
+  const toLevel = k => S.level === "topic" ? topicOf(k) : courseOf(k);
+  setFocus(new Set(order.map(toLevel)), `Jalur belajar ke ${n.label}: ${order.length} konsep, ${order.filter(isMastered).length} sudah dikuasai`);
+  let h = `<div class="section plan"><div class="t">Urutan belajar (${order.length} konsep)</div>`;
+  h += next ? `<div class="sub">Berikutnya: <b>${esc(concepts[next].label)}</b> (${esc(topics[concepts[next].topic].label)})</div>` : `<div class="sub">Semua konsep di jalur ini sudah dikuasai.</div>`;
+  let last = "", i = 0, open = false;
+  for (const k of order) {
+    const c = concepts[k], grp = `${shortCourse(courses[c.course])} · ${topics[c.topic].label}`;
+    if (grp !== last) { if (open) h += "</ol>"; h += `<div class="grp">${esc(grp)}</div><ol start="${i + 1}">`; last = grp; open = true; }
+    h += `<li class="${isMastered(k) ? "done" : k === next ? "next" : ""}" data-go="${esc(k)}">${esc(c.label)}</li>`; i++;
+  }
+  if (open) h += "</ol>";
+  document.getElementById("planBox").innerHTML = h + "</div>";
+  document.getElementById("planBox").scrollIntoView({ behavior: "smooth" });
+}
+function setFocus(set, label) {
+  S.focus = set;
+  document.getElementById("bannerText").textContent = label;
+  document.getElementById("banner").style.display = "block";
+  refresh();
+}
+function localGraph(id, depth = 2) {
+  const edges = (levelOf(id) === "topic" ? topicEdges : courseEdges).map(e => [e.from, e.to]), adj = new Map();
+  for (const [a, b] of edges) { (adj.get(a) || adj.set(a, []).get(a)).push(b); (adj.get(b) || adj.set(b, []).get(b)).push(a); }
+  let frontier = [id]; const seen = new Set([id]);
+  for (let d = 0; d < depth; d++) { const nxt = []; for (const k of frontier) for (const m of adj.get(k) || []) if (!seen.has(m)) { seen.add(m); nxt.push(m); } frontier = nxt; }
+  S.local = seen;
+  document.getElementById("bannerText").textContent = `Graf lokal ${any(id).label} (dua langkah)`;
+  document.getElementById("banner").style.display = "block";
+  rebuild();
+}
+document.getElementById("bannerClear").onclick = () => { S.focus = null; const had = S.local; S.local = null; document.getElementById("banner").style.display = "none"; had ? rebuild() : refresh(); };
+document.getElementById("closeDetail").onclick = () => select(null);
+
+/* ---------- side panel ---------- */
+function chip(container, value, label, set, color) {
+  const b = document.createElement("button"); b.className = "chip"; b.dataset.v = value;
+  b.innerHTML = (color ? `<span class="dot" style="background:${color}"></span>` : "") + esc(label);
+  b.onclick = () => { set.has(value) ? set.delete(value) : set.add(value); b.classList.toggle("on"); S.local = null; rebuild(); };
+  container.appendChild(b);
+}
+const semesters = [...new Set(KM.courses.map(c => c.semester))].sort((a, b) => (a || 99) - (b || 99));
+for (const s of semesters) chip(document.getElementById("semesters"), s, s ? `Semester ${s}` : "Ekstra", S.semesters);
+for (const p of ["UTS", "UAS", "null"]) chip(document.getElementById("phases"), p, PHASE_LABEL[p], S.phases);
+for (const d of KM.domains) chip(document.getElementById("domains"), d.id, d.label.split(/[ ,]/)[0], S.domains, PALETTE[d.id]);
+const courseSel = document.getElementById("course");
+courseSel.innerHTML = `<option value="">Semua kuliah</option>` + Object.values(courses).sort((a, b) => rank[a.id] - rank[b.id])
+  .map(c => `<option value="${c.id}">${esc(c.label)}</option>`).join("");
+courseSel.onchange = () => { S.course = courseSel.value; S.local = null; rebuild(); };
+function clearFilters() { S.semesters.clear(); S.domains.clear(); S.phases.clear(); S.course = ""; S.onlyMaterial = false; S.local = null; syncFilters(); }
+function syncFilters() {
+  courseSel.value = S.course;
+  for (const [id, set] of [["semesters", S.semesters], ["phases", S.phases], ["domains", S.domains]])
+    for (const b of document.getElementById(id).children) b.classList.toggle("on", set.has(id === "semesters" ? +b.dataset.v : b.dataset.v));
+  document.getElementById("onlyMaterial").checked = S.onlyMaterial;
+}
+function syncLevel() { for (const b of document.querySelectorAll("#level button")) b.classList.toggle("on", b.dataset.v === S.level); }
+document.querySelectorAll("#level button").forEach(b => b.onclick = () => {
+  S.level = b.dataset.v; syncLevel(); S.layout = S.layoutBy[S.level]; document.getElementById("layout").value = S.layout; S.local = null; S.focus = null; S.selectedNode = null;
+  document.getElementById("banner").style.display = "none"; rebuild();
+});
+const bind = (id, fn, ev = "change") => document.getElementById(id).addEventListener(ev, fn);
+bind("layout", e => { S.layout = S.layoutBy[S.level] = e.target.value; rebuild(); });
+bind("ghosts", e => { S.ghosts = e.target.checked; rebuild(false); });
+bind("direct", e => { S.direct = e.target.checked; S.dropped = 0; rebuild(false); });
+bind("onlyMaterial", e => { S.onlyMaterial = e.target.checked; rebuild(); });
+bind("frontier", e => { S.frontier = e.target.checked; refresh(); if (S.selected) showDetail(S.selected); });
+bind("particles", e => { S.particles = e.target.checked; refresh(); });
+bind("labelPx", e => { S.labelPx = +e.target.value; }, "input");
+bind("spacing", e => { S.spacing = +e.target.value; applyForces(); applyLayout(); fitView(300); }, "input");
+bind("charge", () => applyForces(), "input");
+bind("fit", () => fitView(), "click");
+bind("png", () => {
+  const canvas = el.querySelector("canvas"); if (!canvas) return;
+  const a = document.createElement("a"); a.href = canvas.toDataURL("image/png"); a.download = `knowledge-map-${S.level}.png`; a.click();
+}, "click");
+bind("theme", () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.dataset.theme = cur === "dark" ? "light" : "dark"; store.set("theme", document.documentElement.dataset.theme);
+  readColors(); if (is3D) G.backgroundColor(C.bg); refresh();
+}, "click");
+document.getElementById("toggleSide").onclick = () => document.getElementById("side").classList.toggle("hidden");
+document.getElementById("legend").insertAdjacentHTML("beforeend",
+  KM.domains.map(d => `<div><span class="dot" style="background:${PALETTE[d.id]}"></span>${esc(d.label)}</div>`).join("")
+  + `<div><span class="ring" style="border-color:var(--ok)"></span>Busur hijau: bagian konsep yang dikuasai</div>`
+  + `<div><span class="ring" style="border-color:var(--ready);border-style:dashed"></span>Siap dipelajari</div>`
+  + `<div><span class="ring" style="border-color:var(--muted);opacity:.45"></span>Pudar: prasyarat dari luar filter</div>`
+  + (mutual.length ? `<div class="sub" style="display:block">Saling bergantung di semester yang sama (hanya satu arah digambar): ${mutual.map(e => `${esc(shortCourse(courses[e.from]))} → ${esc(shortCourse(courses[e.to]))}`).join(", ")}.</div>` : ""));
+
+function renderStats() {
+  const nC = data.nodes.filter(n => !n.ghost).length, nG = data.nodes.length - nC;
+  const unit = S.level === "course" ? "kuliah" : "topik";
+  document.getElementById("stats").textContent = `${nC} ${unit}${nG ? ` + ${nG} prasyarat luar` : ""}, ${data.links.length} panah${S.direct && S.dropped ? ` (${S.dropped} panah tak langsung disembunyikan)` : ""} · total ${Object.keys(courses).length} kuliah, ${Object.keys(topics).length} topik, ${Object.keys(concepts).length} konsep`;
+}
+function renderProgress() {
+  const total = Object.keys(concepts).length, done = [...S.mastered].filter(k => concepts[k]).length;
+  const ready = Object.keys(concepts).filter(isReadyConcept).length;
+  document.getElementById("progBar").style.width = (100 * done / total).toFixed(1) + "%";
+  document.getElementById("progText").textContent = `${done} dari ${total} konsep dikuasai · ${ready} siap dipelajari`;
+}
+bind("exportProg", () => {
+  const blob = new Blob([JSON.stringify({ mastered: [...S.mastered] }, null, 1)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "knowledge-map-progress.json"; a.click();
+}, "click");
+bind("importProg", () => document.getElementById("importFile").click(), "click");
+bind("importFile", async e => { try { const j = JSON.parse(await e.target.files[0].text()); S.mastered = new Set(j.mastered || []); saveMastered(); } catch { alert("Berkas tidak valid"); } });
+bind("resetProg", () => { if (confirm("Hapus semua tanda dikuasai?")) { S.mastered.clear(); saveMastered(); } }, "click");
+
+/* ---------- search ---------- */
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const index = [...Object.values(courses), ...Object.values(topics), ...Object.values(concepts)].map(n => ({ n, key: norm(n.label) }));
+const search = document.getElementById("search"), results = document.getElementById("results");
+let hits = [], act = 0;
+function renderHits() {
+  results.style.display = hits.length ? "block" : "none";
+  results.innerHTML = hits.map((h, i) => `<div class="${i === act ? "act" : ""}" data-i="${i}">${esc(h.n.label)}<small>${{ concept: "Konsep", topic: "Topik", course: "Kuliah" }[h.n.kind]} · ${esc(crumbText(h.n))}</small></div>`).join("");
+}
+search.addEventListener("input", () => {
+  const q = norm(search.value.trim()); act = 0;
+  hits = q ? index.filter(x => x.key.includes(q)).sort((a, b) => a.key.indexOf(q) - b.key.indexOf(q) || a.key.length - b.key.length).slice(0, 30) : [];
+  renderHits();
+});
+search.addEventListener("keydown", e => {
+  if (e.key === "ArrowDown") { act = Math.min(act + 1, hits.length - 1); renderHits(); e.preventDefault(); }
+  if (e.key === "ArrowUp") { act = Math.max(act - 1, 0); renderHits(); e.preventDefault(); }
+  if (e.key === "Enter" && hits[act]) { select(hits[act].n.id); results.style.display = "none"; search.blur(); }
+});
+results.addEventListener("mousedown", e => { const d = e.target.closest("[data-i]"); if (d) { select(hits[+d.dataset.i].n.id); results.style.display = "none"; } });
+search.addEventListener("blur", () => setTimeout(() => results.style.display = "none", 150));
+addEventListener("keydown", e => {
+  if (e.key === "/" && document.activeElement !== search) { search.focus(); e.preventDefault(); }
+  if (e.key === "Escape") { if (S.focus || S.local) document.getElementById("bannerClear").click(); else select(null); }
+});
+
+/* ---------- start ---------- */
+const savedTheme = store.get("theme", null); if (savedTheme) { document.documentElement.dataset.theme = savedTheme; readColors(); }
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readColors(); refresh(); });
+// Browsers restore form controls on reload; make every control show the state the viewer starts with.
+for (const [id, v] of [["direct", S.direct], ["ghosts", S.ghosts], ["onlyMaterial", S.onlyMaterial], ["frontier", S.frontier], ["particles", S.particles]]) document.getElementById(id).checked = v;
+for (const [id, v] of [["layout", S.layout], ["labelPx", S.labelPx], ["spacing", S.spacing], ["charge", 120], ["course", ""]]) document.getElementById(id).value = v;
+renderProgress();
+rebuild().then(() => { const h = decodeURIComponent(location.hash.slice(1)); if (h && any(h)) select(h); });
+</script>
+</body>
+</html>

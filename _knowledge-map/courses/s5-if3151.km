@@ -1,0 +1,112 @@
+course if3151 | IF3151 Interaksi Manusia Komputer | Semester-5/IF3151_Interaksi-Manusia-Komputer | 5 | rekayasa
+note Belum ada catatan dan cakupan ujian belum diketahui. Fase disimpulkan dengan membagi sepuluh dek di tengah: dek 01–05 UTS, dek 06–10 UAS.
+
+topic desain-interaksi | Desain Interaksi | UTS/inferred | -
+  src 01-Desain-Interaksi-dan-Faktor-Manusia.pdf
+  concept definisi-desain-interaksi | Definisi Desain Interaksi
+  concept usability-ux | Usability dan UX
+  concept affordance | Affordance dan Signifier
+  concept mapping-feedback | Mapping, Feedback, Constraint
+  concept conceptual-model | Conceptual Model
+  rel definisi-desain-interaksi -> usability-ux : tujuan desain interaksi adalah usability dan UX
+  rel affordance -> mapping-feedback : prinsip dasar interaksi Norman
+  rel mapping-feedback -> conceptual-model : prinsip yang konsisten membentuk model konseptual pengguna
+
+topic heuristik-nielsen | Usability Heuristic Nielsen | UTS/inferred | -
+  src 02-Usability-Heuristic-Nielsen.pdf
+  concept guideline-vs-heuristic | Design Guideline vs Heuristic
+  concept sepuluh-heuristik | Sepuluh Heuristik Nielsen
+  concept recognition-recall | Recognition Rather Than Recall
+  concept error-prevention | Error Prevention dan Recovery
+  rel guideline-vs-heuristic -> sepuluh-heuristik : heuristik adalah aturan umum, bukan resep
+  rel sepuluh-heuristik -> recognition-recall : heuristik keenam
+  rel sepuluh-heuristik -> error-prevention : heuristik kelima dan kesembilan
+
+topic konseptualisasi-desain | Konseptualisasi Desain | UTS/inferred | -
+  src 03-Konseptualisasi-Desain-Interaksi.pdf
+  concept mental-model | Mental Model
+  concept model-sistem-imk | Model dan Interpretasi Sistem
+  concept goal-task-action | Goal, Task, Action
+  concept interaksi-proses | Interaksi sebagai Proses
+  rel mental-model -> model-sistem-imk : masalah muncul saat mental model berbeda dari model sistem
+  rel goal-task-action -> interaksi-proses : interaksi adalah rangkaian aksi menuju goal
+
+topic requirements-konteks | Requirements dan Context of Use | UTS/inferred | -
+  src 04-Requirements-Goals-dan-Context-of-Use.pdf
+  concept goal-pengguna | Goal Pengguna
+  concept requirement-imk | Requirement
+  concept requirement-vs-feature | Requirement vs Feature
+  concept context-of-use | Context of Use
+  rel goal-pengguna -> requirement-imk : requirement berakar pada goal
+  rel requirement-imk -> requirement-vs-feature : satu requirement dapat dipenuhi banyak feature
+  rel context-of-use -> requirement-imk : konteks memberi dimensi kualitas requirement
+
+topic skenario-use-case | Skenario dan Use Case | UTS/inferred | -
+  src 05-Skenaro-dan-Use-Case.pdf
+  concept persona | Persona
+  concept scenario | Scenario
+  concept use-case-imk | Use Case
+  rel persona -> scenario : scenario dinarasikan dari sudut pandang persona
+  rel scenario -> use-case-imk : use case menstrukturkan langkah interaksi skenario
+
+topic aspek-kognitif | Aspek Kognitif | UAS/inferred | -
+  src 06-Aspek-Kognitif.pdf
+  concept atensi | Atensi
+  concept persepsi | Persepsi
+  concept memori | Memori dan Batas 7 ± 2
+  rel atensi -> persepsi : informasi yang diperhatikan lalu dipersepsi
+  rel persepsi -> memori : yang dipersepsi lalu disimpan dan diingat
+
+topic interaksi-emosional | Interaksi Emosional | UAS/inferred | -
+  src 07-Interaksi-Emosional.pdf
+  concept emosi-ux | Emosi dan UX
+  concept model-desain-emosional | Model Desain Emosional
+  concept expressive-interface | Expressive Interface
+  concept frustrating-interface | Frustrating Interface
+  rel emosi-ux -> model-desain-emosional : model menjelaskan level respons emosional
+  rel model-desain-emosional -> expressive-interface : antarmuka memancing emosi positif
+  rel model-desain-emosional -> frustrating-interface : desain buruk memicu emosi negatif
+
+topic prototyping | Prototyping | UAS/inferred | -
+  src 08-Prototyping.pdf
+  concept prototype | Prototype dan Perannya
+  concept fidelity | Fidelity
+  concept lo-fi | Low-Fidelity Prototype
+  concept mid-hi-fi | Mid dan High-Fidelity Prototype
+  concept premature-commitment | Premature Commitment
+  rel prototype -> fidelity : prototype dibedakan menurut kemiripan dengan produk
+  rel fidelity -> lo-fi : lo-fi murah untuk eksplorasi awal
+  rel fidelity -> mid-hi-fi : hi-fi untuk menguji detail visual dan interaksi
+  rel mid-hi-fi -> premature-commitment : fidelity tinggi terlalu dini mengunci desain
+
+topic ui-guideline | UI Design Guideline | UAS/inferred | -
+  src 09-User-Interface-Design-Guideline.pdf
+  concept know-users | Mengenal Pengguna dan Budaya
+  concept prinsip-ui | Prinsip Dasar Desain UI
+  concept discoverability | Discoverability
+  concept logical-grouping | Pengelompokan Logis
+  rel know-users -> prinsip-ui : prinsip disesuaikan dengan karakter pengguna
+  rel prinsip-ui -> discoverability : elemen penting harus mudah ditemukan
+  rel prinsip-ui -> logical-grouping : elemen terkait dikelompokkan
+
+topic mobile-guideline | Mobile App Design Guideline | UAS/inferred | -
+  src 10-Mobile-App-Design-Guideline.pdf
+  concept cognitive-load | Minimisasi Beban Kognitif
+  concept minimize-input | Minimisasi Input Pengguna
+  concept anticipate-needs | Antisipasi Kebutuhan
+  concept decluttering | Decluttering dan Minimalisme
+  rel cognitive-load -> minimize-input : input sedikit mengurangi beban
+  rel cognitive-load -> decluttering : layar ringkas mengurangi beban
+  rel minimize-input -> anticipate-needs : nilai bawaan diisi dari kebutuhan yang diantisipasi
+
+rel desain-interaksi.usability-ux -> heuristik-nielsen.sepuluh-heuristik : heuristik dipakai untuk menilai usability
+rel desain-interaksi.conceptual-model -> konseptualisasi-desain.mental-model : model konseptual desainer vs mental model pengguna
+rel konseptualisasi-desain.goal-task-action -> requirements-konteks.goal-pengguna : requirement diturunkan dari goal
+rel requirements-konteks.requirement-imk -> skenario-use-case.scenario : scenario menghidupkan requirement
+rel heuristik-nielsen.recognition-recall -> aspek-kognitif.memori : recognition lebih mudah daripada recall
+rel desain-interaksi.usability-ux -> interaksi-emosional.emosi-ux : UX mencakup aspek emosional
+rel skenario-use-case.scenario -> prototyping.prototype : prototype mewujudkan skenario untuk diuji
+rel heuristik-nielsen.sepuluh-heuristik -> ui-guideline.prinsip-ui : prinsip UI menerapkan heuristik
+rel aspek-kognitif.atensi -> ui-guideline.discoverability : elemen harus menarik atensi
+rel aspek-kognitif.memori -> mobile-guideline.cognitive-load : kapasitas memori kerja terbatas
+rel ui-guideline.prinsip-ui -> mobile-guideline.decluttering : prinsip UI diterapkan pada layar kecil

@@ -1,0 +1,209 @@
+course if3170 | IF3170 Inteligensi Artifisial | Semester-5/IF3170_Inteligensi-Artifisial | 5 | data-ai
+note Catatan UTS mencakup dek 01–04; dek 05–09 berada sebelum dek pertama catatan UAS (10a), sehingga fasenya disimpulkan UTS. Cakupan UAS 2026/2027 resmi tercantum di guide UAS.
+
+topic pengantar-ai | Pengantar Inteligensi Artifisial | UTS/notes | UTS/materials/pengantar-ai
+  src 01-Introduction-to-AI.pdf
+  concept empat-pendekatan | Empat Pendekatan Definisi AI
+  concept acting-rationally | Acting Rationally
+  rel empat-pendekatan -> acting-rationally : kuliah memakai pendekatan agen rasional
+
+topic intelligent-agent | Intelligent Agent | UTS/notes | UTS/materials/intelligent-agent
+  src 02-Intelligent-Agent.pdf
+  concept agent-environment | Agent dan Environment
+  concept rational-agent | Rational Agent
+  concept peas | PEAS
+  concept task-environment | Properti Task Environment
+  concept jenis-agent | Jenis Agent Program
+  rel agent-environment -> rational-agent : agen rasional memaksimalkan ukuran kinerja
+  rel rational-agent -> peas : PEAS mendeskripsikan task environment
+  rel peas -> task-environment : lingkungan dicirikan observable, deterministic, episodic, dan lainnya
+  rel task-environment -> jenis-agent : jenis agen dipilih menurut sifat lingkungan
+
+topic beyond-classical-search | Beyond Classical Search | UTS/notes | UTS/materials/beyond-classical-search
+  src 03a-Beyond-Classical-Search.pdf
+  concept classical-vs-local | Classical vs Local Search
+  concept state-landscape | State-Space Landscape
+  concept hill-climbing | Hill Climbing
+  concept simulated-annealing | Simulated Annealing
+  concept genetic-algorithm | Genetic Algorithm
+  rel classical-vs-local -> state-landscape : local search hanya peduli state, bukan jalur
+  rel state-landscape -> hill-climbing : bergerak ke tetangga dengan nilai terbaik
+  rel hill-climbing -> simulated-annealing : langkah buruk diterima dengan peluang menurun
+  rel state-landscape -> genetic-algorithm : populasi state dikombinasikan dan dimutasi
+
+topic adversarial-search | Adversarial Search | UTS/notes | UTS/materials/adversarial-search
+  src 03b-Adversarial-Search.pdf
+  concept game-tree | Game Tree
+  concept minimax | Minimax
+  concept alpha-beta | Alpha-Beta Pruning
+  rel game-tree -> minimax : nilai simpul dihitung bergantian MAX dan MIN
+  rel minimax -> alpha-beta : cabang yang tidak memengaruhi keputusan dipangkas
+
+topic constraint-satisfaction-problem | Constraint Satisfaction Problem | UTS/notes | UTS/materials/constraint-satisfaction-problem
+  src 04-Constraint-Satisfaction-Problem.pdf
+  concept formulasi-csp | Variabel, Domain, Constraint
+  concept constraint-graph | Constraint Graph
+  concept consistency | Node, Arc, dan Path Consistency
+  concept backtracking-csp | Backtracking Search CSP
+  rel formulasi-csp -> constraint-graph : constraint biner digambar sebagai sisi
+  rel constraint-graph -> consistency : propagasi menghapus nilai yang tidak konsisten
+  rel consistency -> backtracking-csp : inferensi menyusutkan domain saat pencarian
+
+topic knowledge-based-system | Knowledge-Based System | UTS/inferred | -
+  src 05-Knowledge-Based-System.pdf
+  concept kbs | Knowledge-Based System
+  concept knowledge-based-agent | Knowledge-Based Agent
+  concept wumpus | Wumpus World dan Inferensi
+  rel kbs -> knowledge-based-agent : agen bertindak dari knowledge base dan inferensi
+  rel knowledge-based-agent -> wumpus : contoh agen yang menyimpulkan lokasi bahaya
+
+topic rule-based-system | Rule-Based System | UTS/inferred | -
+  src 06-Rule-Based-System.pdf
+  concept rule-implikasi | Rule sebagai Implikasi Logika
+  concept arsitektur-rbs | Arsitektur RBS
+  concept pattern-matching | Pattern Matching Fakta
+  concept clips | CLIPS
+  rel rule-implikasi -> arsitektur-rbs : rule base, working memory, inference engine
+  rel arsitektur-rbs -> pattern-matching : engine mencocokkan fakta dengan kondisi rule
+  rel pattern-matching -> clips : CLIPS menjalankan siklus match-select-act
+
+topic supervised-learning | Supervised Learning | UTS/inferred | -
+  src 07-Introduction-to-Learning-and-Supervised-Learning.pdf
+  concept knowledge-bottleneck | Knowledge Acquisition Bottleneck
+  concept learning-agent | Learning Agent
+  concept tipe-learning | Tipe Learning Berdasarkan Feedback
+  concept supervised | Supervised Learning
+  rel knowledge-bottleneck -> learning-agent : agen belajar sendiri daripada diisi manual
+  rel learning-agent -> tipe-learning : learning dibedakan menurut jenis feedback
+  rel tipe-learning -> supervised : supervised belajar dari pasangan input dan label
+
+topic crisp-dm | CRISP-DM dan Data Understanding | UTS/inferred | -
+  src 08-CRISP-DM-dan-Data-Understanding.pdf
+  concept data-science | Data Science dan Metodologinya
+  concept tahapan-crisp | Tahapan CRISP-DM
+  concept business-understanding | Business Understanding
+  concept data-understanding | Data Understanding
+  rel data-science -> tahapan-crisp : CRISP-DM adalah metodologi data science
+  rel tahapan-crisp -> business-understanding : tahap pertama menentukan masalah bisnis
+  rel business-understanding -> data-understanding : data dieksplorasi sesuai tujuan bisnis
+
+topic data-preparation | Data Preparation | UTS/inferred | -
+  src 09-Data-Preparing.pdf
+  concept seleksi-sampling | Seleksi Data dan Sampling
+  concept data-cleaning | Data Cleaning dan Missing Value
+  concept transformasi | Transformasi dan Normalisasi
+  rel seleksi-sampling -> data-cleaning : data terpilih dibersihkan
+  rel data-cleaning -> transformasi : data bersih diubah ke bentuk yang sesuai model
+
+topic decision-tree-knn | Decision Tree | UAS/notes | UAS/materials/decision-tree-knn
+  src 10a-Decision-Tree.pdf
+  concept tipe-atribut | Tipe Atribut
+  concept representasi-dt | Representasi Decision Tree
+  concept entropy-gain | Entropy dan Information Gain
+  concept id3 | Algoritma ID3
+  rel tipe-atribut -> representasi-dt : simpul menguji atribut, cabang adalah nilainya
+  rel entropy-gain -> id3 : ID3 memilih atribut dengan information gain terbesar
+  rel representasi-dt -> id3 : ID3 membangun pohon secara top-down
+
+topic knn | k-Nearest Neighbor | UAS/notes | UAS/materials/knn
+  src 10b-k-Nearest-Neighbor.pdf
+  concept similarity | Ukuran Kemiripan
+  concept euclidean | Euclidean Distance
+  concept knn | k-Nearest Neighbor
+  concept hyperparameter-k | Hyperparameter k
+  rel similarity -> euclidean : jarak Euclidean untuk atribut numerik
+  rel euclidean -> knn : kelas diambil dari mayoritas k tetangga terdekat
+  rel knn -> hyperparameter-k : k kecil sensitif noise, k besar terlalu halus
+
+topic decision-tree-learning | Decision Tree Learning | UAS/official | UAS/materials/decision-tree-learning
+  src 10c-Issues-in-Decision-Tree.pdf
+  concept overfitting | Overfitting
+  concept reduced-error-pruning | Reduced Error Pruning
+  concept rule-post-pruning | Rule Post-Pruning
+  concept atribut-kontinu | Atribut Bernilai Kontinu
+  concept missing-value-dt | Missing Value dan Gain Ratio
+  rel overfitting -> reduced-error-pruning : simpul dipangkas jika akurasi validasi tidak turun
+  rel overfitting -> rule-post-pruning : pohon diubah ke rule lalu prekondisi dipangkas
+
+topic linear-logistic-regression | Linear dan Logistic Regression | UAS/official | UAS/materials/linear-logistic-regression
+  src 11-Linear-Regression-and-Logistics-Regression.pdf
+  concept regresi-linear | Linear Regression
+  concept least-square | Least Square Estimator
+  concept multivariate | Multivariate Linear Regression
+  concept logistic | Logistic Regression dan Sigmoid
+  concept gradient | Gradient Descent dan Ascent
+  rel regresi-linear -> least-square : bobot dipilih untuk meminimalkan SSE
+  rel regresi-linear -> multivariate : banyak regressor dalam bentuk matriks
+  rel regresi-linear -> logistic : output linear dilewatkan sigmoid menjadi peluang
+  rel logistic -> gradient : bobot logistic dicari secara iteratif
+
+topic support-vector-machine | Support Vector Machine | UAS/official | UAS/materials/support-vector-machine
+  src 12-Support-Vector-Machine.pdf
+  concept linear-separability | Linear Separability
+  concept hyperplane | Hyperplane Classifier
+  concept margin | Margin Maksimum
+  concept support-vector | Support Vector
+  concept kernel | Soft Margin dan Kernel
+  rel linear-separability -> hyperplane : kelas dipisah oleh w·x + b = 0
+  rel hyperplane -> margin : SVM memilih hyperplane dengan margin terbesar
+  rel margin -> support-vector : margin ditentukan titik terdekat
+  rel margin -> kernel : data tak terpisah ditangani slack atau pemetaan kernel
+
+topic pengukuran-kinerja-model | Pengukuran Kinerja Model | UAS/official | UAS/materials/pengukuran-kinerja-model
+  src 13-Pengukuran-Kinerja-Model.pdf
+  concept skema-validasi | Hold-Out dan Cross-Validation
+  concept confusion-matrix | Confusion Matrix
+  concept metrik-klasifikasi | Akurasi, Presisi, Recall, F1
+  concept roc-auc | ROC dan AUC
+  concept metrik-regresi | MAE, MSE, RMSE
+  rel confusion-matrix -> metrik-klasifikasi : metrik dihitung dari TP, FP, TN, FN
+  rel metrik-klasifikasi -> roc-auc : ROC memplot TPR terhadap FPR di berbagai threshold
+  rel skema-validasi -> metrik-klasifikasi : metrik dihitung pada data uji yang terpisah
+
+topic bayesnet-naive-bayes | Bayesian Network dan Naive Bayes | UAS/official | UAS/materials/bayesnet-naive-bayes
+  src 14-BayesNet.pdf
+  concept joint-distribution | Joint Probability Distribution
+  concept independensi-kondisional | Independensi Kondisional
+  concept struktur-bn | Struktur Bayesian Network
+  concept inferensi-bn | Inferensi Bayesian Network
+  concept naive-bayes | Naive Bayes
+  rel joint-distribution -> struktur-bn : BN memfaktorkan joint distribution
+  rel independensi-kondisional -> struktur-bn : sisi yang hilang menyatakan independensi
+  rel struktur-bn -> inferensi-bn : peluang posterior dihitung dari CPT
+  rel independensi-kondisional -> naive-bayes : fitur diasumsikan bebas bersyarat kelas
+
+topic clustering | Clustering | UAS/official | UAS/materials/clustering
+  src 15-Clustering.pdf
+  concept tahapan-clustering | Tahapan Clustering
+  concept k-means | K-Means
+  concept squared-error | Squared Error
+  concept dbscan | DBSCAN
+  concept evaluasi-cluster | Evaluasi Cluster
+  rel tahapan-clustering -> k-means : partisi berbasis centroid
+  rel k-means -> squared-error : K-Means meminimalkan jumlah kuadrat jarak ke centroid
+  rel tahapan-clustering -> dbscan : cluster berbasis kepadatan
+  rel squared-error -> evaluasi-cluster : kualitas cluster dinilai kohesi dan separasi
+
+rel pengantar-ai.acting-rationally -> intelligent-agent.rational-agent : AI didefinisikan sebagai perancangan agen rasional
+rel intelligent-agent.jenis-agent -> beyond-classical-search.classical-vs-local : goal-based agent memakai search
+rel intelligent-agent.task-environment -> adversarial-search.game-tree : lingkungan multiagen kompetitif
+rel beyond-classical-search.state-landscape -> constraint-satisfaction-problem.formulasi-csp : state CSP adalah assignment variabel
+rel intelligent-agent.jenis-agent -> knowledge-based-system.knowledge-based-agent : agen berbasis pengetahuan
+rel knowledge-based-system.kbs -> rule-based-system.rule-implikasi : pengetahuan direpresentasikan sebagai rule
+rel knowledge-based-system.knowledge-based-agent -> supervised-learning.knowledge-bottleneck : pengisian KB manual menjadi bottleneck
+rel supervised-learning.supervised -> crisp-dm.data-science : model supervised dibangun dalam proyek data science
+rel crisp-dm.data-understanding -> data-preparation.seleksi-sampling : persiapan mengikuti temuan data understanding
+rel supervised-learning.supervised -> decision-tree-knn.representasi-dt : decision tree adalah model supervised
+rel supervised-learning.supervised -> knn.knn : kNN adalah model supervised lazy
+rel data-preparation.transformasi -> knn.euclidean : atribut dinormalisasi agar jarak adil
+rel decision-tree-knn.id3 -> decision-tree-learning.overfitting : ID3 tumbuh sampai data latih cocok sempurna
+rel decision-tree-knn.entropy-gain -> decision-tree-learning.missing-value-dt : gain ratio menormalisasi information gain
+rel decision-tree-knn.tipe-atribut -> decision-tree-learning.atribut-kontinu : atribut kontinu didiskretkan dengan threshold
+rel data-preparation.data-cleaning -> decision-tree-learning.missing-value-dt : missing value ditangani sebelum atau saat pelatihan
+rel supervised-learning.supervised -> linear-logistic-regression.regresi-linear : regresi adalah supervised dengan label numerik
+rel linear-logistic-regression.logistic -> support-vector-machine.hyperplane : keduanya memakai batas keputusan linear
+rel supervised-learning.supervised -> pengukuran-kinerja-model.skema-validasi : model supervised dievaluasi pada data uji
+rel linear-logistic-regression.least-square -> pengukuran-kinerja-model.metrik-regresi : MSE adalah SSE dibagi n
+rel crisp-dm.tahapan-crisp -> pengukuran-kinerja-model.skema-validasi : evaluasi adalah tahap CRISP-DM
+rel supervised-learning.supervised -> bayesnet-naive-bayes.naive-bayes : Naive Bayes adalah classifier supervised
+rel knn.similarity -> clustering.tahapan-clustering : clustering mengelompokkan berdasarkan kemiripan

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 808" width="760" height="808" role="img" aria-labelledby="kg-title kg-desc">
+<title id="kg-title">Knowledge map IF2150 Rekayasa Perangkat Lunak</title>
+<desc id="kg-desc">Materi: Pengantar RPL; Model Proses; Kebutuhan Perangkat Lunak; Rekayasa Kebutuhan; Scenario-Based Modeling; Class Modeling; Penulisan SKPL; Desain Arsitektur; Konsep Desain; Desain Level Komponen; Desain Antarmuka; Evaluasi Hasil Perancangan; Software Quality; Software Testing; SCM dan Version Control; Agile; Domain-Specific Software; Software Product Line; Domain-Specific Language. Prasyarat: Class Modeling mendahului Desain Level Komponen; Desain Arsitektur mendahului Desain Level Komponen; Desain Arsitektur mendahului Domain-Specific Software; Desain Level Komponen mendahului Software Testing; Domain-Specific Software mendahului Domain-Specific Language; Domain-Specific Software mendahului Software Product Line; Kebutuhan Perangkat Lunak mendahului Rekayasa Kebutuhan; Konsep Desain mendahului Desain Level Komponen; Konsep Desain mendahului Evaluasi Hasil Perancangan; Konsep Desain mendahului Software Quality; Model Proses mendahului Agile; Model Proses mendahului SCM dan Version Control; Pengantar RPL mendahului Kebutuhan Perangkat Lunak; Pengantar RPL mendahului Model Proses; Rekayasa Kebutuhan mendahului Scenario-Based Modeling; Rekayasa Kebutuhan mendahului Penulisan SKPL; Scenario-Based Modeling mendahului Class Modeling; Scenario-Based Modeling mendahului Desain Antarmuka; Scenario-Based Modeling mendahului Konsep Desain; Penulisan SKPL mendahului Desain Arsitektur; Penulisan SKPL mendahului Evaluasi Hasil Perancangan; Software Quality mendahului Software Testing.</desc>
+<rect x="0" y="0" width="760" height="808" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+<defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+<text x="24" y="36" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#59687d">Knowledge map IF2150 Rekayasa Perangkat Lunak</text>
+<line x1="140.0" y1="496.0" x2="537.5" y2="540.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="608.5" y1="496.0" x2="537.5" y2="540.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="608.5" y1="496.0" x2="380.0" y2="636.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="537.5" y1="592.0" x2="165.5" y2="732.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="380.0" y1="688.0" x2="564.0" y2="732.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="380.0" y1="688.0" x2="349.5" y2="732.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="448.0" y1="208.0" x2="557.0" y2="252.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="286.0" y1="496.0" x2="537.5" y2="540.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="286.0" y1="496.0" x2="196.0" y2="540.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="286.0" y1="496.0" x2="353.5" y2="540.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="286.0" y1="208.0" x2="399.0" y2="252.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="286.0" y1="208.0" x2="222.0" y2="252.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="380.0" y1="112.0" x2="448.0" y2="156.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="380.0" y1="112.0" x2="286.0" y2="156.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="557.0" y1="304.0" x2="305.0" y2="348.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="557.0" y1="304.0" x2="489.0" y2="348.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="305.0" y1="400.0" x2="140.0" y2="444.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="305.0" y1="400.0" x2="439.5" y2="444.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="305.0" y1="400.0" x2="286.0" y2="444.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="489.0" y1="400.0" x2="608.5" y2="444.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="489.0" y1="400.0" x2="196.0" y2="540.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="353.5" y1="592.0" x2="165.5" y2="732.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<rect x="317.0" y="60.0" width="126" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="380.0" y="91.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Pengantar RPL</text>
+<rect x="226.0" y="156.0" width="120" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="286.0" y="187.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Model Proses</text>
+<rect x="362.0" y="156.0" width="172" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="448.0" y="178.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Kebutuhan Perangkat</text>
+<text x="448.0" y="195.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Lunak</text>
+<rect x="475.0" y="252.0" width="164" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="557.0" y="283.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Rekayasa Kebutuhan</text>
+<rect x="204.0" y="348.0" width="202" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="305.0" y="379.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Scenario-Based Modeling</text>
+<rect x="73.0" y="444.0" width="134" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="140.0" y="475.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Class Modeling</text>
+<rect x="422.0" y="348.0" width="134" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="489.0" y="379.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Penulisan SKPL</text>
+<rect x="530.0" y="444.0" width="157" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="608.5" y="475.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Desain Arsitektur</text>
+<rect x="223.0" y="444.0" width="126" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="286.0" y="475.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Konsep Desain</text>
+<rect x="444.0" y="540.0" width="187" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="537.5" y="571.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Desain Level Komponen</text>
+<rect x="365.0" y="444.0" width="149" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="439.5" y="475.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Desain Antarmuka</text>
+<rect x="129.0" y="540.0" width="134" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="196.0" y="562.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Evaluasi Hasil</text>
+<text x="196.0" y="579.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Perancangan</text>
+<rect x="279.0" y="540.0" width="149" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="353.5" y="571.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Software Quality</text>
+<rect x="91.0" y="732.0" width="149" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="165.5" y="763.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Software Testing</text>
+<rect x="121.0" y="252.0" width="202" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="222.0" y="283.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">SCM dan Version Control</text>
+<rect x="339.0" y="252.0" width="120" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="399.0" y="283.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Agile</text>
+<rect x="275.0" y="636.0" width="210" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="380.0" y="667.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Domain-Specific Software</text>
+<rect x="256.0" y="732.0" width="187" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="349.5" y="763.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Software Product Line</text>
+<rect x="459.0" y="732.0" width="210" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="564.0" y="763.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Domain-Specific Language</text>
+</svg>

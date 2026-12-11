@@ -1,0 +1,251 @@
+course if2010 | IF2010 Pemrograman Berorientasi Objek | Semester-4/IF2010_Pemrograman-Berorientasi-Objek | 4 | pemrograman
+note Belum ada catatan Horus. Prompt UAS menyebut SOLID dan Java sebagai materi UAS, sehingga UTS disimpulkan sampai dek 09 (C++) dan UAS mulai dek 10.
+
+topic paradigma-objek | Paradigma Berorientasi Objek | UTS/inferred | -
+  src 01-Pengenalan Paradigma Objek.pdf
+  concept prosedural-vs-oo | Pendekatan Prosedural vs OO
+  concept metodologi-oo | Metodologi Pengembangan OO
+  rel prosedural-vs-oo -> metodologi-oo : metodologi OO memodelkan sistem sebagai objek sejak analisis
+
+topic konsep-oop | Konsep OOP | UTS/inferred | -
+  src 02-Konsep OOP-1.pdf
+  concept objek | Objek: Identitas, State, Behavior
+  concept kelas | Kelas
+  concept message-protocol | Message dan Protocol
+  concept objek-vs-adt | Objek vs ADT
+  rel objek -> kelas : kelas adalah cetakan objek sejenis
+  rel objek -> message-protocol : objek berinteraksi dengan mengirim message
+  rel kelas -> objek-vs-adt : kelas memperluas ADT dengan identitas dan pewarisan
+
+topic kelas-objek-cpp | Kelas dan Objek C++ | UTS/inferred | -
+  src 03-CPP-Konsep-Kelas-dan-Objek.pdf
+  concept class-cpp | Deklarasi Kelas C++
+  concept reference-variable | Reference Variable
+  concept access-control | public, private, protected
+  concept member-function | Member Function dan const
+  rel class-cpp -> access-control : kelas mengatur akses anggota
+  rel class-cpp -> member-function : perilaku kelas ditulis sebagai member function
+
+topic siklus-hidup | Siklus Hidup Objek | UTS/inferred | -
+  src 04a-CPP-Siklus-Hidup-Objek.pdf
+  src 04b-CPP-ContohProgramKecil.pdf
+  concept constructor | Constructor dan Invariant
+  concept destructor | Destructor
+  concept copy-constructor | Copy Constructor
+  concept copy-assignment | Copy Assignment operator=
+  concept rule-of-three | Rule of 3/5/0
+  concept raii | RAII dan Ownership
+  rel constructor -> copy-constructor : copy constructor membuat objek baru dari objek lain
+  rel copy-constructor -> copy-assignment : operator= menyalin ke objek yang sudah ada
+  rel destructor -> rule-of-three : jika butuh destructor, biasanya butuh cctor dan operator=
+  rel copy-assignment -> rule-of-three : jika butuh destructor, biasanya butuh cctor dan operator=
+  rel constructor -> raii : sumber daya diambil di constructor, dilepas di destructor
+  rel destructor -> raii : sumber daya diambil di constructor, dilepas di destructor
+
+topic inheritance | Inheritance | UTS/inferred | -
+  src 05a-Konsep-Inheritance.pdf
+  src 05b-CPP-Inheritance.pdf
+  concept pewarisan | Konsep Pewarisan
+  concept jenis-inheritance | Single dan Multiple Inheritance
+  concept inheritance-vs-composition | Inheritance vs Composition
+  concept turunan-cpp | Penurunan Kelas C++
+  concept lifecycle-hierarki | Lifecycle Objek dalam Hierarki
+  rel pewarisan -> jenis-inheritance : pewarisan bisa dari satu atau banyak kelas dasar
+  rel pewarisan -> inheritance-vs-composition : is-a dipilih bila substitusi sah, has-a bila tidak
+  rel pewarisan -> turunan-cpp : C++ merealisasikan pewarisan dengan class D : public B
+  rel turunan-cpp -> lifecycle-hierarki : ctor kelas dasar jalan lebih dulu, dtor sebaliknya
+
+topic virtual | Virtual dan Polymorphism | UTS/inferred | -
+  src 06-CPP-Virtual.pdf
+  concept virtual-method | Virtual Method
+  concept dynamic-binding | Static vs Dynamic Binding
+  concept polymorphism | Polymorphism
+  concept kelas-abstrak-cpp | Pure Virtual dan Kelas Abstrak
+  rel virtual-method -> dynamic-binding : virtual memindahkan pemilihan method ke runtime
+  rel dynamic-binding -> polymorphism : pointer kelas dasar memanggil method kelas turunan
+  rel virtual-method -> kelas-abstrak-cpp : pure virtual membuat kelas tidak dapat diinstansiasi
+
+topic template | Template C++ | UTS/inferred | -
+  src 07a-CPP-Template.pdf
+  src 07b-CPP-Latihan-Template-Function.pdf
+  concept function-template | Function Template
+  concept class-template | Class Template
+  concept generic-vs-inheritance | Generic vs Inheritance
+  rel function-template -> class-template : parameter tipe diperluas ke kelas
+  rel class-template -> generic-vs-inheritance : generik mengabstraksi tipe, inheritance mengabstraksi perilaku
+
+topic exception-cpp | Exception Handling C++ | UTS/inferred | -
+  src 08-CPP-ExceptionHandling.pdf
+  concept exception | Exception
+  concept throw-catch | Throw dan Catch
+  concept stack-unwinding | Stack Unwinding
+  rel exception -> throw-catch : exception dilempar lalu ditangani handler yang cocok
+  rel throw-catch -> stack-unwinding : stack dibongkar sampai handler ditemukan
+
+topic collection-stl | Collection dan STL | UTS/inferred | -
+  src 09a-KonsepCollection.pdf
+  src 09b-CPP-STL.pdf
+  concept collection | Konsep Collection
+  concept container | Container STL
+  concept iterator | Iterator
+  concept algoritma-generik | Algoritma Generik STL
+  rel collection -> container : container adalah collection sebagai objek
+  rel container -> iterator : iterator mengabstraksi akses elemen container
+  rel iterator -> algoritma-generik : algoritma bekerja lewat iterator, bukan container langsung
+
+topic solid | Prinsip SOLID | UAS/inferred | -
+  src 10-Solid-OOP-Principles.pdf
+  concept srp | Single Responsibility
+  concept ocp | Open-Closed
+  concept lsp | Liskov Substitution
+  concept isp | Interface Segregation
+  concept dip | Dependency Inversion
+  rel ocp -> dip : bergantung pada abstraksi agar modul terbuka untuk perluasan
+  rel srp -> isp : antarmuka kecil memecah tanggung jawab per klien
+
+topic oop-java | OOP di Java | UAS/inferred | -
+  src 11-Pengenalan-Java.pdf
+  src 11b-OOP-di-Java.pdf
+  src 11c-Ilustrasi-Object-Passing-Java.pdf
+  src 12-Padanan-C++-Java.pdf
+  concept jvm | JVM dan Bytecode
+  concept kelas-java | Kelas dan Konstruktor Java
+  concept enkapsulasi-java | Access Modifier Java
+  concept static-member | Static dan Alokasi Memori
+  concept object-passing | Passing Referensi Objek
+  rel jvm -> kelas-java : kelas dikompilasi ke bytecode yang dijalankan JVM
+  rel kelas-java -> enkapsulasi-java : modifier mengatur visibilitas anggota kelas
+  rel kelas-java -> static-member : static milik kelas, bukan objek
+  rel kelas-java -> object-passing : variabel objek menyimpan referensi yang di-pass by value
+
+topic string-array-java | String dan Array Java | UAS/inferred | -
+  src 13-Java-String-Array.pdf
+  concept string-immutable | String Immutable
+  concept stringbuilder | StringBuilder
+  concept array-java | Array Java
+  rel string-immutable -> stringbuilder : StringBuilder menghindari objek baru per konkatenasi
+
+topic inheritance-java | Inheritance Java | UAS/inferred | -
+  src 14-Java-Inheritance.pdf
+  concept extends | Pewarisan dengan extends
+  concept super | Keyword super
+  concept final | Method dan Kelas final
+  concept abstract-java | Kelas dan Method Abstrak
+  concept polymorphism-java | Polymorphism Java
+  rel extends -> super : super memanggil konstruktor dan method parent
+  rel extends -> final : final melarang override atau pewarisan
+  rel extends -> abstract-java : kelas abstrak wajib diturunkan
+  rel extends -> polymorphism-java : semua method non-final Java bersifat virtual
+
+topic interface-java | Interface Java | UAS/inferred | -
+  src 15-Java-Interface.pdf
+  src 14b-Latihan-Interface.pdf
+  concept interface | Interface
+  concept multiple-inheritance-interface | Multiple Inheritance via Interface
+  rel interface -> multiple-inheritance-interface : kelas boleh mengimplementasikan banyak interface
+
+topic generics | Generics Java | UAS/inferred | -
+  src 16-Java-Generics.pdf
+  concept generic-class | Kelas Generik
+  concept generic-method | Method dan Konstruktor Generik
+  concept type-inference | Type Inference
+  concept bounded-type | Bounded Type Parameter
+  rel generic-class -> generic-method : parameter tipe juga dapat dideklarasikan per method
+  rel generic-method -> type-inference : compiler menyimpulkan argumen tipe dari pemanggilan
+  rel generic-class -> bounded-type : T extends X membatasi tipe yang boleh
+
+topic generics-wildcard | Generics Wildcard | UAS/inferred | -
+  src 17-Java-Generics-Wildcard.pdf
+  concept unbounded-wildcard | Unbounded Wildcard
+  concept upper-bounded | Upper Bounded Wildcard
+  concept lower-bounded | Lower Bounded Wildcard
+  rel unbounded-wildcard -> upper-bounded : ? extends T untuk membaca sebagai T
+  rel unbounded-wildcard -> lower-bounded : ? super T untuk menulis T
+
+topic collection-stream | Collection dan Stream API | UAS/inferred | -
+  src 18-Java-Collection-Stream-API.pdf
+  concept core-interfaces | Collection, List, Set, Queue
+  concept map | Map
+  concept stream-api | Stream API
+  rel core-interfaces -> stream-api : stream dibuat dari collection untuk operasi deklaratif
+
+topic exception-java | Exception Java | UAS/inferred | -
+  src 19-Java-Exception.pdf
+  concept try-catch-finally | Try, Catch, Finally
+  concept try-with-resources | Try-with-Resources
+  concept checked-unchecked | Checked dan Unchecked Exception
+  concept chained-exception | Chained Exception
+  rel try-catch-finally -> try-with-resources : resource ditutup otomatis tanpa finally manual
+  rel checked-unchecked -> try-catch-finally : checked exception wajib ditangkap atau dideklarasikan
+  rel try-catch-finally -> chained-exception : exception baru membungkus penyebab aslinya
+
+topic assertion | Assertion | UAS/inferred | -
+  src 20-Java-Assertion.pdf
+  concept assert-statement | Pernyataan assert
+  concept invariant | Internal dan Control-Flow Invariant
+  concept prekondisi | Precondition dan Postcondition
+  rel assert-statement -> invariant : assert memeriksa invariant saat runtime
+  rel assert-statement -> prekondisi : postcondition boleh di-assert, precondition publik tidak
+
+topic multithreading | Multithreading Java | UAS/inferred | -
+  src 21-Java-Multithreading.pdf
+  concept proses-thread | Proses dan Thread
+  concept thread-runnable | Thread vs Runnable
+  concept sinkronisasi-java | Sinkronisasi synchronized
+  rel proses-thread -> thread-runnable : thread dibuat dengan mewarisi Thread atau mengimplementasi Runnable
+  rel thread-runnable -> sinkronisasi-java : thread yang berbagi data perlu sinkronisasi
+
+topic reflection | Reflection | UAS/inferred | -
+  src 22-Java-Reflection.pdf
+  concept class-loader | Class Loader
+  concept objek-class | Objek Class
+  concept field-method | Field dan Method Reflection
+  concept plugin | Plugin dengan Reflection
+  rel class-loader -> objek-class : class loader memuat bytecode menjadi objek Class
+  rel objek-class -> field-method : anggota kelas diperiksa lewat objek Class
+  rel field-method -> plugin : kelas plugin diinstansiasi dari nama saat runtime
+
+topic design-pattern | Design Pattern | UAS/inferred | -
+  src 23-Design-Pattern.pdf
+  concept pattern | Konsep Design Pattern
+  concept gof | Katalog GoF
+  concept adapter | Adapter
+  concept observer | Observer
+  rel pattern -> gof : GoF mengkatalogkan 23 pattern
+  rel gof -> adapter : adapter adalah structural pattern
+  rel gof -> observer : observer adalah behavioral pattern
+
+rel paradigma-objek.prosedural-vs-oo -> konsep-oop.objek : objek menggabungkan data dan prosedur
+rel konsep-oop.kelas -> kelas-objek-cpp.class-cpp : konsep kelas diwujudkan dengan class C++
+rel kelas-objek-cpp.class-cpp -> siklus-hidup.constructor : constructor menginisialisasi objek kelas
+rel kelas-objek-cpp.access-control -> inheritance.turunan-cpp : mode pewarisan mengubah akses anggota
+rel siklus-hidup.copy-assignment -> inheritance.lifecycle-hierarki : cctor dan operator= kelas dasar harus dipanggil turunan
+rel inheritance.turunan-cpp -> virtual.virtual-method : virtual hanya bermakna dalam hierarki pewarisan
+rel konsep-oop.kelas -> template.class-template : class template adalah kelas berparameter tipe
+rel siklus-hidup.raii -> exception-cpp.stack-unwinding : destructor dipanggil saat unwinding sehingga sumber daya aman
+rel template.class-template -> collection-stl.container : container STL adalah class template
+rel virtual.polymorphism -> solid.lsp : substitusi turunan harus menjaga kontrak polimorfik
+rel inheritance.inheritance-vs-composition -> solid.lsp : LSP menguji apakah is-a sah
+rel kelas-objek-cpp.class-cpp -> oop-java.kelas-java : padanan konsep kelas C++ di Java
+rel inheritance.pewarisan -> inheritance-java.extends : konsep pewarisan diwujudkan dengan extends
+rel virtual.dynamic-binding -> inheritance-java.polymorphism-java : Java selalu memakai dynamic binding
+rel virtual.kelas-abstrak-cpp -> inheritance-java.abstract-java : padanan kelas abstrak C++ di Java
+rel inheritance.jenis-inheritance -> interface-java.multiple-inheritance-interface : Java mengganti multiple inheritance kelas dengan interface
+rel inheritance-java.abstract-java -> interface-java.interface : interface adalah abstraksi tanpa state
+rel solid.isp -> interface-java.interface : interface kecil sesuai kebutuhan klien
+rel template.class-template -> generics.generic-class : padanan template C++ di Java
+rel inheritance-java.extends -> generics.bounded-type : bound memakai hierarki tipe
+rel generics.bounded-type -> generics-wildcard.upper-bounded : wildcard memakai bound yang sama
+rel collection-stl.collection -> collection-stream.core-interfaces : Java Collection Framework mewujudkan konsep collection
+rel generics.generic-class -> collection-stream.core-interfaces : semua koleksi Java bersifat generik
+rel exception-cpp.throw-catch -> exception-java.try-catch-finally : padanan throw-catch C++ di Java
+rel oop-java.object-passing -> multithreading.sinkronisasi-java : thread berbagi objek lewat referensi
+rel oop-java.jvm -> reflection.class-loader : JVM memuat kelas lewat class loader
+rel solid.ocp -> design-pattern.pattern : pattern memberi struktur yang terbuka untuk perluasan
+rel interface-java.interface -> design-pattern.adapter : adapter mengimplementasikan interface target
+rel interface-java.interface -> design-pattern.observer : observer didefinisikan sebagai interface
+rel kelas-objek-cpp.reference-variable -> siklus-hidup.copy-constructor : copy constructor menerima parameter const reference
+rel string-array-java.array-java -> collection-stream.core-interfaces : List menggantikan array berukuran tetap
+rel generics.generic-class -> collection-stream.map : Map<K, V> berparameter dua tipe
+rel exception-java.checked-unchecked -> assertion.assert-statement : assert yang gagal melempar AssertionError (unchecked)
+rel oop-java.kelas-java -> string-array-java.string-immutable : String adalah kelas Java dengan objek immutable

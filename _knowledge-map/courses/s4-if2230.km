@@ -1,0 +1,181 @@
+course if2230 | IF2230 Jaringan Komputer | Semester-4/IF2230_Jaringan-Komputer | 4 | sistem
+note Catatan UTS mencakup pendahuluan sampai network layer (dek 01–06); traceability UAS mencakup transport sampai keamanan (dek 07–11).
+
+topic pengantar-jaringan | Pengantar Jaringan Komputer | UTS/notes | -
+  src 01a-Introduction-Computer-Network.pdf
+  src Catatan/UTS/Pendahuluan Jaringan Komputer.md
+  concept node-link | Node dan Link
+  concept jenis-jaringan | LAN, MAN, WAN
+  concept packet-switching | Circuit vs Packet Switching
+  concept metrik-jaringan | Bandwidth, Latency, RTT
+  rel node-link -> jenis-jaringan : jaringan diklasifikasikan menurut cakupan link
+  rel node-link -> packet-switching : data dikirim lewat link bersama sebagai paket
+  rel packet-switching -> metrik-jaringan : antrean paket menambah delay
+
+topic layering | Layer dan Protokol | UTS/notes | -
+  src 01b-Layers-and-Protocol.pdf
+  concept layering | Layering
+  concept protokol | Protokol
+  concept osi | Model OSI 7 Lapis
+  concept tcp-ip | Internet Protocol Suite
+  concept enkapsulasi | Enkapsulasi dan Demultiplexing
+  rel layering -> protokol : tiap lapis menyediakan layanan lewat protokol
+  rel layering -> osi : OSI membagi fungsi jaringan menjadi tujuh lapis
+  rel osi -> tcp-ip : Internet memakai suite empat lapis yang lebih sederhana
+  rel protokol -> enkapsulasi : header tiap lapis membungkus data lapis atas
+
+topic physical-layer | Physical Layer | UTS/notes | -
+  src 02-Physical-Layer.pdf
+  src Catatan/UTS/Physical-Layer.md
+  concept data-sinyal | Data dan Sinyal
+  concept analog-digital | Sinyal Analog dan Digital
+  concept kapasitas-kanal | Bandwidth dan Kapasitas Kanal
+  concept encoding | Line Coding
+  concept media-transmisi | Media Transmisi
+  rel data-sinyal -> analog-digital : data dikirim sebagai sinyal analog atau digital
+  rel analog-digital -> kapasitas-kanal : Nyquist dan Shannon membatasi laju bit
+  rel analog-digital -> encoding : bit dipetakan ke level sinyal
+  rel data-sinyal -> media-transmisi : sinyal merambat lewat media kabel atau nirkabel
+
+topic data-link | Data Link Layer | UTS/notes | -
+  src 03-Data-Link-Layer.pdf
+  src Catatan/UTS/Data-Link-Layer.md
+  concept framing | Framing
+  concept deteksi-error | Deteksi Error dan CRC
+  concept reliable-transmission | Stop-and-Wait dan Sliding Window
+  concept akses-media | Akses Media dan Ethernet
+  rel framing -> deteksi-error : checksum/CRC dihitung per frame
+  rel deteksi-error -> reliable-transmission : frame rusak dikirim ulang lewat ACK dan timeout
+  rel framing -> akses-media : Ethernet mengatur pengiriman frame di media bersama
+
+topic internetworking | Bridging dan Switching | UTS/notes | -
+  src 04-Internetworking-Bridging-and-Switching.pdf
+  concept hub-bridge | Hub dan Bridge
+  concept self-learning | Self-Learning Bridge
+  concept spanning-tree | Spanning Tree Algorithm
+  concept vlan | Virtual LAN
+  concept switch | Ethernet Switch
+  rel hub-bridge -> self-learning : bridge mempelajari port dari alamat sumber
+  rel self-learning -> spanning-tree : loop antarbridge dicegah dengan spanning tree
+  rel hub-bridge -> switch : switch = bridge multiport berkecepatan tinggi
+  rel switch -> vlan : VLAN membagi switch menjadi beberapa broadcast domain
+
+topic network-ip | Network Layer IP | UTS/notes | -
+  src 05-Network-Layer-IP.pdf
+  src Catatan/UTS/Network-Layer.md
+  concept model-layanan-ip | Model Layanan IP Best-Effort
+  concept alamat-ip | Alamat IP Network dan Host
+  concept classful | Classful Addressing
+  concept cidr | CIDR dan Subnetting
+  concept dhcp-arp | DHCP dan ARP
+  rel model-layanan-ip -> alamat-ip : datagram diantar berdasarkan alamat IP tujuan
+  rel alamat-ip -> classful : bagian network ditentukan oleh kelas alamat
+  rel classful -> cidr : CIDR mengganti kelas dengan prefiks sembarang
+  rel alamat-ip -> dhcp-arp : host memperoleh IP lewat DHCP dan memetakan IP ke MAC lewat ARP
+
+topic routing | Routing | UTS/notes | -
+  src 06-Routing.pdf
+  concept persoalan-routing | Persoalan Routing
+  concept distance-vector | Distance Vector
+  concept count-to-infinity | Count-to-Infinity
+  concept link-state | Link State
+  concept shortest-path | Shortest Path Routing Dijkstra
+  rel persoalan-routing -> distance-vector : router bertukar tabel jarak dengan tetangga
+  rel distance-vector -> count-to-infinity : kabar buruk merambat lambat
+  rel persoalan-routing -> link-state : topologi lengkap disebarkan ke semua router
+  rel link-state -> shortest-path : tiap router menjalankan Dijkstra
+
+topic transport | Transport Layer | UAS/notes | -
+  src 07-Transport-Layer.pdf
+  src Catatan/UAS/Traceability Materi-UAS.md
+  concept port-socket | Port, Socket, Demultiplexing
+  concept udp | UDP
+  concept tcp | TCP Reliable Byte Stream
+  concept handshake | Three-Way Handshake dan Teardown
+  concept seq-ack | Sequence dan Cumulative ACK
+  concept flow-control | Sliding Window Flow Control
+  concept rtt-estimasi | Estimasi RTT Adaptif
+  concept rtp | RTP untuk Multimedia
+  rel port-socket -> udp : UDP hanya menambah port dan checksum
+  rel port-socket -> tcp : koneksi TCP diidentifikasi empat tuple
+  rel tcp -> handshake : koneksi dibuka dengan SYN, SYN-ACK, ACK
+  rel tcp -> seq-ack : byte diberi nomor urut dan dikonfirmasi kumulatif
+  rel seq-ack -> flow-control : advertised window membatasi byte yang belum di-ACK
+  rel seq-ack -> rtt-estimasi : timeout dihitung dari RTT sampel ACK
+  rel udp -> rtp : RTP berjalan di atas UDP
+
+topic congestion | Congestion Control | UAS/notes | -
+  src 08-Congestion-Control.pdf
+  concept alokasi-sumber-daya | Alokasi Sumber Daya
+  concept queuing | FIFO dan Fair Queuing
+  concept aimd | AIMD
+  concept slow-start | Slow Start
+  concept fast-retransmit | Fast Retransmit dan Recovery
+  concept qos | QoS IntServ dan DiffServ
+  rel alokasi-sumber-daya -> queuing : disiplin antrean menentukan paket yang dilayani
+  rel alokasi-sumber-daya -> aimd : pengirim menyesuaikan congestion window
+  rel aimd -> slow-start : cwnd tumbuh eksponensial sebelum fase AIMD
+  rel aimd -> fast-retransmit : tiga duplicate ACK memicu pengiriman ulang tanpa timeout
+  rel queuing -> qos : QoS memberi perlakuan antrean berbeda per kelas trafik
+
+topic application | Application Layer | UAS/notes | -
+  src 09a-Application-Layer.pdf
+  src 09b-The Application Layer — Lecture Deck.pdf
+  concept socket-api | Proses dan Socket API
+  concept dns | DNS
+  concept http-jarkom | HTTP Persistent dan Non-Persistent
+  concept web-cache | Web Cache
+  concept email | SMTP, POP3, IMAP
+  concept cdn-p2p | CDN dan P2P
+  rel socket-api -> dns : aplikasi meminta resolusi nama sebelum membuka koneksi
+  rel socket-api -> http-jarkom : HTTP berjalan di atas socket
+  rel http-jarkom -> web-cache : cache menyimpan respons HTTP dekat klien
+  rel socket-api -> email : protokol email adalah protokol aplikasi di atas TCP
+  rel dns -> cdn-p2p : CDN mengarahkan klien ke server terdekat lewat DNS
+
+topic wireless | Wireless Network | UAS/notes | -
+  src 10-Wireless-Network.pdf
+  concept karakteristik-wireless | Karakteristik Link Nirkabel
+  concept wifi | IEEE 802.11
+  concept csma-ca | CSMA/CA dan RTS/CTS
+  concept hidden-terminal | Hidden Terminal
+  rel karakteristik-wireless -> wifi : 802.11 dirancang untuk link nirkabel yang lossy
+  rel wifi -> csma-ca : 802.11 menghindari tabrakan karena tidak dapat mendeteksinya
+  rel hidden-terminal -> csma-ca : RTS/CTS mengatasi hidden terminal
+
+topic network-security | Network Security | UAS/notes | -
+  src 11-Network-Security.pdf
+  concept cia | Confidentiality, Integrity, Availability
+  concept kriptografi | Enkripsi Simetris dan Asimetris
+  concept sertifikat-tls | Sertifikat, CA, dan TLS
+  concept serangan-ip | Serangan IP dan ICMP
+  concept serangan-tcp | SYN Flood dan Session Hijack
+  concept ddos | Denial of Service dan DDoS
+  concept firewall | Firewall dan NAT
+  rel cia -> kriptografi : enkripsi menjaga kerahasiaan dan integritas
+  rel kriptografi -> sertifikat-tls : CA mengikat kunci publik ke identitas
+  rel cia -> ddos : DoS menyerang availability
+  rel serangan-ip -> firewall : filtering menahan paket berbahaya
+  rel serangan-tcp -> ddos : SYN flood adalah bentuk DoS
+
+rel pengantar-jaringan.packet-switching -> layering.layering : layering membagi fungsi pengiriman paket
+rel layering.osi -> physical-layer.data-sinyal : physical layer adalah lapis pertama
+rel physical-layer.encoding -> data-link.framing : batas frame ditandai di aliran bit
+rel layering.enkapsulasi -> data-link.framing : frame membungkus paket lapis network
+rel data-link.akses-media -> internetworking.hub-bridge : bridge menghubungkan segmen LAN
+rel layering.tcp-ip -> network-ip.model-layanan-ip : IP adalah lapis network Internet
+rel internetworking.spanning-tree -> routing.persoalan-routing : routing memilih jalur antarjaringan, bukan antarsegmen
+rel network-ip.cidr -> routing.persoalan-routing : tabel routing berisi prefiks CIDR
+rel network-ip.model-layanan-ip -> transport.port-socket : transport menambah layanan end-to-end di atas IP
+rel data-link.reliable-transmission -> transport.flow-control : sliding window diterapkan end-to-end
+rel pengantar-jaringan.metrik-jaringan -> transport.rtt-estimasi : RTT menentukan timeout retransmisi
+rel transport.flow-control -> congestion.aimd : cwnd membatasi window bersama advertised window
+rel transport.seq-ack -> congestion.fast-retransmit : duplicate ACK berasal dari ACK kumulatif
+rel transport.port-socket -> application.socket-api : aplikasi memakai socket untuk mengakses transport
+rel transport.tcp -> application.http-jarkom : HTTP memakai koneksi TCP
+rel transport.udp -> application.dns : DNS memakai UDP port 53
+rel data-link.akses-media -> wireless.csma-ca : CSMA/CA adalah varian CSMA untuk nirkabel
+rel congestion.aimd -> wireless.karakteristik-wireless : loss nirkabel disalahartikan TCP sebagai kongesti
+rel network-ip.model-layanan-ip -> network-security.serangan-ip : IP tidak mengautentikasi alamat sumber
+rel transport.handshake -> network-security.serangan-tcp : SYN flood mengeksploitasi handshake
+rel network-ip.cidr -> network-security.firewall : NAT menerjemahkan alamat privat ke publik

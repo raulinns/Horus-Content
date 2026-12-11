@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1000" width="760" height="1000" role="img" aria-labelledby="kg-title kg-desc">
+<title id="kg-title">Knowledge map IF3130 Sistem Paralel dan Terdistribusi</title>
+<desc id="kg-desc">Materi: IF2123: Matriks dan Matriks Eselon; IF2130: Pendahuluan Sistem Operasi; IF2130: Proses dan IPC; IF2130: Thread; IF2150: Desain Arsitektur; IF2230: Application Layer; IF2230: Transport Layer; Konsep Komputasi Paralel; Parallel Hardware dan Software; Distributed Memory (MPI); Shared Memory dengan OpenMP; Hybrid MPI dan OpenMP; Pthreads dan Sinkronisasi; Vectorization; Arsitektur GPU; Pemrograman CUDA; Pengantar Sistem Terdistribusi; Model Sistem Terdistribusi; Arsitektur Sistem Terdistribusi; Komunikasi dan RPC; Naming; Sinkronisasi Clock; Distributed File System; Fault Tolerance dan Replikasi; Paxos; Raft. Prasyarat: IF2123: Matriks dan Matriks Eselon mendahului Pemrograman CUDA; IF2130: Pendahuluan Sistem Operasi mendahului Parallel Hardware dan Software; IF2130: Proses dan IPC mendahului Distributed Memory (MPI); IF2130: Thread mendahului Shared Memory dengan OpenMP; IF2130: Thread mendahului Pthreads dan Sinkronisasi; IF2150: Desain Arsitektur mendahului Arsitektur Sistem Terdistribusi; IF2230: Application Layer mendahului Naming; IF2230: Transport Layer mendahului Komunikasi dan RPC; Arsitektur Sistem Terdistribusi mendahului Komunikasi dan RPC; Distributed Memory (MPI) mendahului Hybrid MPI dan OpenMP; Distributed Memory (MPI) mendahului Komunikasi dan RPC; Fault Tolerance dan Replikasi mendahului Paxos; Arsitektur GPU mendahului Pemrograman CUDA; Komunikasi dan RPC mendahului Distributed File System; Komunikasi dan RPC mendahului Naming; Konsep Komputasi Paralel mendahului Parallel Hardware dan Software; Konsep Komputasi Paralel mendahului Pengantar Sistem Terdistribusi; Model Sistem Terdistribusi mendahului Fault Tolerance dan Replikasi; Model Sistem Terdistribusi mendahului Sinkronisasi Clock; Shared Memory dengan OpenMP mendahului Pemrograman CUDA; Shared Memory dengan OpenMP mendahului Hybrid MPI dan OpenMP; Parallel Hardware dan Software mendahului Distributed Memory (MPI); Parallel Hardware dan Software mendahului Arsitektur GPU; Parallel Hardware dan Software mendahului Shared Memory dengan OpenMP; Parallel Hardware dan Software mendahului Pthreads dan Sinkronisasi; Parallel Hardware dan Software mendahului Vectorization; Paxos mendahului Raft; Pengantar Sistem Terdistribusi mendahului Arsitektur Sistem Terdistribusi; Pengantar Sistem Terdistribusi mendahului Model Sistem Terdistribusi; Vectorization mendahului Pemrograman CUDA.</desc>
+<rect x="0" y="0" width="760" height="1000" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+<defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+<text x="24" y="36" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#59687d">Knowledge map IF3130 Sistem Paralel dan Terdistribusi</text>
+<line x1="180.5" y1="112.0" x2="188.5" y2="636.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="368.5" y1="112.0" x2="297.5" y2="348.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="568.0" y1="112.0" x2="455.0" y2="444.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="102.0" y1="208.0" x2="225.5" y2="540.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="102.0" y1="208.0" x2="391.5" y2="540.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="252.0" y1="208.0" x2="546.0" y2="540.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="421.0" y1="208.0" x2="557.0" y2="828.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="624.0" y1="208.0" x2="474.0" y2="732.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="546.0" y1="592.0" x2="474.0" y2="732.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="455.0" y1="496.0" x2="372.5" y2="636.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="455.0" y1="496.0" x2="474.0" y2="732.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="290.0" y1="784.0" x2="203.0" y2="828.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="267.0" y1="496.0" x2="188.5" y2="636.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="474.0" y1="784.0" x2="380.0" y2="828.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="474.0" y1="784.0" x2="557.0" y2="828.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="380.0" y1="304.0" x2="297.5" y2="348.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="380.0" y1="304.0" x2="481.5" y2="348.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="639.0" y1="496.0" x2="290.0" y2="732.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="639.0" y1="496.0" x2="564.0" y2="636.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="225.5" y1="592.0" x2="188.5" y2="636.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="225.5" y1="592.0" x2="372.5" y2="636.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="297.5" y1="400.0" x2="455.0" y2="444.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="297.5" y1="400.0" x2="267.0" y2="444.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="297.5" y1="400.0" x2="225.5" y2="540.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="297.5" y1="400.0" x2="391.5" y2="540.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="297.5" y1="400.0" x2="121.0" y2="444.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="203.0" y1="880.0" x2="380.0" y2="924.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="481.5" y1="400.0" x2="546.0" y2="540.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="481.5" y1="400.0" x2="639.0" y2="444.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="121.0" y1="496.0" x2="188.5" y2="636.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<rect x="94.5" y="60.0" width="172" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="180.5" y="82.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">IF2123: Matriks dan</text>
+<text x="180.5" y="99.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Matriks Eselon</text>
+<rect x="282.5" y="60.0" width="172" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="368.5" y="82.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">IF2130: Pendahuluan</text>
+<text x="368.5" y="99.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Sistem Operasi</text>
+<rect x="470.5" y="60.0" width="195" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="568.0" y="91.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">IF2130: Proses dan IPC</text>
+<rect x="35.0" y="156.0" width="134" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="102.0" y="187.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">IF2130: Thread</text>
+<rect x="185.0" y="156.0" width="134" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="252.0" y="178.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">IF2150: Desain</text>
+<text x="252.0" y="195.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Arsitektur</text>
+<rect x="335.0" y="156.0" width="172" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="421.0" y="178.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">IF2230: Application</text>
+<text x="421.0" y="195.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Layer</text>
+<rect x="523.0" y="156.0" width="202" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="624.0" y="187.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">IF2230: Transport Layer</text>
+<rect x="275.0" y="252.0" width="210" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="380.0" y="283.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Konsep Komputasi Paralel</text>
+<rect x="204.0" y="348.0" width="187" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="297.5" y="370.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Parallel Hardware dan</text>
+<text x="297.5" y="387.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Software</text>
+<rect x="350.0" y="444.0" width="210" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="455.0" y="475.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Distributed Memory (MPI)</text>
+<rect x="135.5" y="540.0" width="180" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="225.5" y="562.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Shared Memory dengan</text>
+<text x="225.5" y="579.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">OpenMP</text>
+<rect x="279.0" y="636.0" width="187" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="372.5" y="667.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Hybrid MPI dan OpenMP</text>
+<rect x="331.5" y="540.0" width="120" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="391.5" y="562.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Pthreads dan</text>
+<text x="391.5" y="579.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Sinkronisasi</text>
+<rect x="58.0" y="444.0" width="126" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="121.0" y="475.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Vectorization</text>
+<rect x="200.0" y="444.0" width="134" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="267.0" y="475.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Arsitektur GPU</text>
+<rect x="114.0" y="636.0" width="149" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="188.5" y="667.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Pemrograman CUDA</text>
+<rect x="407.0" y="348.0" width="149" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="481.5" y="370.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Pengantar Sistem</text>
+<text x="481.5" y="387.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Terdistribusi</text>
+<rect x="576.0" y="444.0" width="126" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="639.0" y="466.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Model Sistem</text>
+<text x="639.0" y="483.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Terdistribusi</text>
+<rect x="467.5" y="540.0" width="157" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="546.0" y="562.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Arsitektur Sistem</text>
+<text x="546.0" y="579.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Terdistribusi</text>
+<rect x="392.0" y="732.0" width="164" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="474.0" y="763.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Komunikasi dan RPC</text>
+<rect x="497.0" y="828.0" width="120" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="557.0" y="859.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Naming</text>
+<rect x="482.0" y="636.0" width="164" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="564.0" y="667.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Sinkronisasi Clock</text>
+<rect x="279.0" y="828.0" width="202" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="380.0" y="859.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Distributed File System</text>
+<rect x="204.0" y="732.0" width="172" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="290.0" y="754.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Fault Tolerance dan</text>
+<text x="290.0" y="771.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Replikasi</text>
+<rect x="143.0" y="828.0" width="120" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="203.0" y="859.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Paxos</text>
+<rect x="320.0" y="924.0" width="120" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="380.0" y="955.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Raft</text>
+</svg>

@@ -1,0 +1,251 @@
+course if3140 | IF3140 Sistem Basis Data | Semester-5/IF3140_Sistem-Basis-Data | 5 | data-ai
+note Database Security ada di catatan UAS tetapi di luar cakupan UAS 2026/2027. Dek 10b (implementasi locking, graph-based, granularity) belum dipetakan ke Material; fasenya disimpulkan UAS.
+
+topic pengantar | Pengantar Sistem Basis Data | UTS/notes | UTS/materials/pengantar
+  src 01-Introduction-to-Database-System.pdf
+  concept dbms | DBMS dan Database Engine
+  concept storage-manager | Storage Manager
+  concept query-processor | Query Processor
+  concept transaction-manager | Transaction Manager
+  rel dbms -> storage-manager : engine terdiri atas storage manager
+  rel dbms -> query-processor : engine terdiri atas query processor
+  rel dbms -> transaction-manager : engine terdiri atas transaction manager
+
+topic performance-tuning | Performance Tuning | UTS/notes | UTS/materials/performance-tuning
+  src 02-Performance-Tuning.pdf
+  concept level-tuning | Level Tuning
+  concept workload | Analisis Workload
+  concept keputusan-tuning | Keputusan Tuning Indeks dan Skema
+  rel level-tuning -> keputusan-tuning : tuning dilakukan di level hardware, DBMS, skema, query
+  rel workload -> keputusan-tuning : keputusan didasarkan pada query dan update yang dominan
+
+topic storage | Storage dan File Structure | UTS/notes | UTS/materials/storage-indeks
+  src 03-Storage-and-File-Structure.pdf
+  concept media-penyimpanan | Media Penyimpanan Fisik
+  concept disk-ssd | Disk, SSD, dan Ukuran Kinerja
+  concept akses-blok | Akses Blok Disk
+  concept organisasi-record | Record dan Organisasi File
+  concept buffer-manager | Buffer Manager
+  rel media-penyimpanan -> disk-ssd : disk dan SSD adalah media nonvolatile utama
+  rel disk-ssd -> akses-blok : data dibaca per blok, biaya didominasi seek dan transfer
+  rel akses-blok -> organisasi-record : record disusun dalam blok
+  rel akses-blok -> buffer-manager : blok disalin ke buffer memori utama
+
+topic indexing | Indexing | UTS/notes | UTS/materials/storage-indeks
+  src 04-Indexing.pdf
+  concept ordered-index | Ordered Index Primary dan Secondary
+  concept dense-sparse | Dense dan Sparse Index
+  concept multilevel-index | Multilevel Index
+  concept b-plus-tree | B+ Tree
+  concept hash-index | Hash Index
+  rel ordered-index -> dense-sparse : entri indeks untuk setiap atau sebagian key
+  rel dense-sparse -> multilevel-index : indeks atas indeks saat indeks terlalu besar
+  rel multilevel-index -> b-plus-tree : B+ tree adalah multilevel index yang seimbang dinamis
+  rel ordered-index -> hash-index : hash menukar urutan dengan akses langsung
+
+topic schema-index-tuning | Schema dan Index Tuning | UTS/notes | UTS/materials/performance-tuning
+  src 05-Schema-and-Index-Tuning.pdf
+  concept splitting | Horizontal dan Vertical Splitting
+  concept denormalisasi | Denormalisasi
+  concept pemilihan-indeks | Pemilihan Indeks
+  rel splitting -> denormalisasi : keduanya mengubah skema demi workload
+
+topic query-processing | Query Processing | UTS/notes | UTS/materials/query-sql
+  src 06-Query-Processing.pdf
+  concept langkah-qp | Parsing, Optimasi, Evaluasi
+  concept biaya-query | Ukuran Biaya Query
+  concept algoritma-seleksi | Algoritma Seleksi
+  concept external-sort | External Sort-Merge
+  concept algoritma-join | Nested-Loop, Merge, Hash Join
+  concept materialisasi-pipeline | Materialisasi dan Pipelining
+  rel langkah-qp -> biaya-query : rencana evaluasi dipilih berdasarkan biaya
+  rel biaya-query -> algoritma-seleksi : biaya dihitung dari transfer blok dan seek
+  rel biaya-query -> algoritma-join : biaya dihitung dari transfer blok dan seek
+  rel external-sort -> algoritma-join : merge join butuh input terurut
+  rel algoritma-join -> materialisasi-pipeline : hasil operator ditulis ke disk atau dialirkan
+
+topic query-optimization | Query Optimization | UTS/notes | UTS/materials/query-sql
+  src 07-Query-Optimization.pdf
+  concept aturan-ekivalensi | Aturan Ekivalensi
+  concept rencana-evaluasi | Rencana Evaluasi Alternatif
+  concept estimasi-statistik | Estimasi Ukuran dengan Statistik
+  concept urutan-join | Urutan Join
+  rel aturan-ekivalensi -> rencana-evaluasi : ekspresi setara membangkitkan rencana alternatif
+  rel estimasi-statistik -> urutan-join : ukuran hasil antara menentukan urutan join termurah
+
+topic sql-tuning | SQL Performance Tuning | UTS/notes | UTS/materials/query-sql
+  src 08-SQL-Performance-Tuning.pdf
+  concept kondisi-efisien | Ekspresi Kondisional Efisien
+  concept formulasi-query | Formulasi Query
+  rel kondisi-efisien -> formulasi-query : kondisi WHERE ditulis agar indeks dapat dipakai
+
+topic transaksi | Transaction | UTS/notes | UTS/materials/transaksi
+  src 09-Transactions.pdf
+  link Praktikum/Catatan/materials/siklus-transaksi-acid
+  link Praktikum/Catatan/materials/cheat-sheet-sql
+  concept konsep-transaksi | Konsep Transaksi
+  concept acid | ACID
+  concept state-transaksi | State Transaksi
+  concept schedule | Schedule
+  concept conflict-serializable | Conflict Serializability
+  concept view-serializable | View Serializability
+  concept recoverable | Recoverable dan Cascadeless
+  rel konsep-transaksi -> acid : transaksi harus atomik, konsisten, terisolasi, tahan lama
+  rel konsep-transaksi -> state-transaksi : active, partially committed, committed, failed, aborted
+  rel acid -> schedule : isolasi dinilai dari urutan operasi transaksi konkuren
+  rel schedule -> conflict-serializable : precedence graph tanpa siklus
+  rel conflict-serializable -> view-serializable : view serializable lebih longgar
+  rel schedule -> recoverable : commit tidak boleh mendahului transaksi yang dibacanya
+
+topic lock-based-protocol | Lock-Based Protocol | UTS/notes | UTS/materials/concurrency
+  src 10a-Concurrency-Control.pdf
+  link Praktikum/Catatan/materials/lock-based-protocol
+  link Praktikum/Catatan/materials/cheat-sheet-sql
+  concept shared-exclusive | Shared dan Exclusive Lock
+  concept two-phase-locking | Two-Phase Locking
+  concept strict-rigorous | Strict dan Rigorous 2PL
+  concept deadlock | Deadlock dan Penanganannya
+  rel shared-exclusive -> two-phase-locking : lock diambil di growing, dilepas di shrinking
+  rel two-phase-locking -> strict-rigorous : lock eksklusif ditahan sampai commit
+  rel two-phase-locking -> deadlock : 2PL tidak mencegah deadlock
+
+topic graph-granularity | Tree Protocol dan Granularity | UAS/inferred | -
+  src 10b-Concurrency-Control.pdf
+  concept lock-table | Lock Table
+  concept tree-protocol | Graph-Based dan Tree Protocol
+  concept multiple-granularity | Multiple Granularity
+  concept intention-lock | Intention Lock IS, IX, SIX
+  rel tree-protocol -> multiple-granularity : hierarki data dikunci dari akar ke daun
+  rel multiple-granularity -> intention-lock : intention lock menandai lock di level bawah
+
+topic timestamp-validation | Timestamp dan Validation | UAS/notes | UAS/materials/timestamp-validation
+  src 10c-Concurrency-Control.pdf
+  concept timestamp-ordering | Timestamp-Ordering Protocol
+  concept thomas-write | Thomas' Write Rule
+  concept validation | Validation-Based Protocol
+  rel timestamp-ordering -> thomas-write : write usang diabaikan, bukan di-rollback
+  rel timestamp-ordering -> validation : validasi memakai timestamp fase validasi
+
+topic multiversion-snapshot | Multiversion dan Snapshot | UAS/notes | UAS/materials/multiversion-snapshot
+  src 10d-Concurrency-Control.pdf
+  link Praktikum/Catatan/materials/isolation-level-anomali
+  concept mvto | Multiversion Timestamp Ordering
+  concept mv2pl | Multiversion 2PL
+  concept snapshot-isolation | Snapshot Isolation
+  concept first-committer | First Committer Wins
+  concept anomali-si | Anomali SI dan Phantom
+  concept ssi | Serializable Snapshot Isolation
+  rel mvto -> snapshot-isolation : pembaca membaca versi sesuai snapshot
+  rel snapshot-isolation -> first-committer : write-write konflik diselesaikan commit pertama
+  rel snapshot-isolation -> anomali-si : write skew lolos dari SI
+  rel anomali-si -> ssi : SSI mendeteksi pola yang menimbulkan anomali
+
+topic recovery-system | Recovery System | UAS/notes | UAS/materials/recovery-system
+  src 11-Recovery-System.pdf
+  link Tugas-Besar/Catatan/materials/skenario-demonstrasi
+  link Tugas-Besar/Catatan/materials/peta-kode
+  link Tugas-Besar/Catatan/materials/failure-recovery-manager
+  link Tugas-Besar/Catatan/materials/arsitektur-mdbms
+  concept klasifikasi-kegagalan | Klasifikasi Kegagalan
+  concept stable-storage | Stable Storage
+  concept log-recovery | Log-Based Recovery
+  concept immediate-deferred | Immediate vs Deferred Modification
+  concept redo-undo | Redo dan Undo
+  concept checkpoint | Checkpoint
+  concept wal-buffer | WAL dan Buffer Management
+  concept aries | ARIES
+  rel klasifikasi-kegagalan -> stable-storage : log harus bertahan dari kegagalan sistem
+  rel stable-storage -> log-recovery : log disimpan di stable storage
+  rel log-recovery -> immediate-deferred : log mencatat nilai lama dan baru
+  rel immediate-deferred -> redo-undo : transaksi committed di-redo, yang tidak di-undo
+  rel redo-undo -> checkpoint : checkpoint membatasi bagian log yang diperiksa
+  rel log-recovery -> wal-buffer : log ditulis sebelum blok data
+  rel checkpoint -> aries : ARIES memakai LSN dan fuzzy checkpoint
+  rel wal-buffer -> aries : ARIES memakai LSN dan fuzzy checkpoint
+
+topic database-security | Database Security | UAS/notes | UAS/materials/database-security
+  src 12-Database-Security.pdf
+  link Praktikum/Catatan/materials/cheat-sheet-sql
+  link Praktikum/Catatan/materials/otorisasi-sql-postgresql
+  link Praktikum/Catatan/materials/kontrol-akses-dac-mac-rbac
+  link Praktikum/Catatan/materials/keamanan-statistik-enkripsi-aplikasi
+  link Praktikum/Catatan/materials/function-procedure-trigger-akses
+  link Praktikum/Catatan/materials/access-control-matrix
+  concept access-control | Kontrol Akses dan Akun
+  concept dac | DAC Grant dan Revoke
+  concept mac | Mandatory Access Control
+  concept rbac | Role-Based Access Control
+  concept enkripsi | Enkripsi dan Keamanan Aplikasi
+  rel access-control -> dac : pemilik memberikan hak akses
+  rel access-control -> mac : akses ditentukan label keamanan
+  rel dac -> rbac : hak diberikan ke role, bukan ke pengguna
+  rel access-control -> enkripsi : enkripsi melindungi data saat kontrol akses tertembus
+
+topic database-architecture | Database System Architecture | UAS/notes | UAS/materials/database-architecture
+  src 13-Database-Architecture.pdf
+  concept centralized-client-server | Centralized dan Client-Server
+  concept server-architecture | Arsitektur Proses Server
+  concept parallel-db | Sistem Paralel Speedup dan Scaleup
+  concept distributed-db | Basis Data Terdistribusi
+  rel centralized-client-server -> server-architecture : server menjalankan proses-proses DBMS
+  rel server-architecture -> parallel-db : banyak prosesor bekerja untuk satu basis data
+  rel parallel-db -> distributed-db : data tersebar di lokasi yang berbeda
+
+topic data-integration | Data Integration | UAS/notes | UAS/materials/data-integration
+  src 14-Data-Integration-and-Interoperability.pdf
+  src 15-Data-Integration-dan-Interoperability.pdf
+  link Praktikum/Catatan/materials/pipeline-elt-sling-duckdb
+  link Praktikum/Catatan/materials/latency-batch-cdc
+  link Praktikum/Catatan/materials/integrasi-data-etl-elt
+  link Praktikum/Catatan/materials/arsitektur-integrasi-data
+  concept etl | Extract, Transform, Load
+  concept elt | ELT
+  concept latency-cdc | Latency, Batch, dan CDC
+  concept data-mapping | Data Mapping
+  concept interoperabilitas | Interaction Model dan Interoperabilitas
+  rel etl -> elt : transformasi dipindah ke sistem tujuan
+  rel etl -> latency-cdc : data dipindah per batch atau per perubahan
+  rel etl -> data-mapping : transformasi mengikuti pemetaan sumber ke tujuan
+  rel data-mapping -> interoperabilitas : sistem bertukar data dengan format yang disepakati
+
+topic data-governance | Data Management dan Governance | UAS/notes | UAS/materials/data-governance
+  src 15a-Data-Management.pdf
+  src 15b-Data-Governance.pdf
+  src 15c-Data-Management-and-Data-Governance.pdf
+  concept data-aset | Data sebagai Aset Organisasi
+  concept data-lifecycle | Data Lifecycle Management
+  concept data-governance | Data Governance
+  concept operating-model | Operating Model Governance
+  concept data-steward | Data Stewardship
+  rel data-aset -> data-lifecycle : aset dikelola sepanjang siklus hidupnya
+  rel data-lifecycle -> data-governance : governance mengawasi bagaimana data dikelola
+  rel data-governance -> operating-model : struktur pengambilan keputusan governance
+  rel operating-model -> data-steward : steward menjalankan governance sehari-hari
+
+rel pengantar.storage-manager -> storage.media-penyimpanan : storage manager mengelola penyimpanan fisik
+rel pengantar.dbms -> performance-tuning.level-tuning : tuning dilakukan pada lapisan DBMS
+rel storage.organisasi-record -> indexing.ordered-index : indeks menunjuk lokasi record dalam file
+rel indexing.b-plus-tree -> schema-index-tuning.pemilihan-indeks : jenis indeks dipilih menurut query
+rel performance-tuning.keputusan-tuning -> schema-index-tuning.splitting : tuning skema adalah salah satu keputusan
+rel pengantar.query-processor -> query-processing.langkah-qp : query processor menjalankan tiga langkah
+rel indexing.b-plus-tree -> query-processing.algoritma-seleksi : seleksi memakai indeks bila tersedia
+rel storage.akses-blok -> query-processing.biaya-query : biaya dihitung dalam akses blok
+rel query-processing.biaya-query -> query-optimization.rencana-evaluasi : optimizer memilih rencana dengan biaya terkecil
+rel query-optimization.rencana-evaluasi -> sql-tuning.formulasi-query : formulasi query memengaruhi rencana yang dihasilkan
+rel indexing.ordered-index -> sql-tuning.kondisi-efisien : kondisi pada kolom berindeks lebih cepat
+rel pengantar.transaction-manager -> transaksi.konsep-transaksi : transaction manager menjamin sifat transaksi
+rel transaksi.conflict-serializable -> lock-based-protocol.two-phase-locking : 2PL menjamin conflict serializability
+rel transaksi.recoverable -> lock-based-protocol.strict-rigorous : strict 2PL menjamin cascadeless
+rel lock-based-protocol.shared-exclusive -> graph-granularity.lock-table : lock manager mencatat lock di lock table
+rel lock-based-protocol.deadlock -> graph-granularity.tree-protocol : tree protocol bebas deadlock
+rel transaksi.conflict-serializable -> timestamp-validation.timestamp-ordering : TSO menjamin serializability tanpa lock
+rel timestamp-validation.timestamp-ordering -> multiversion-snapshot.mvto : MVTO memperluas TSO dengan banyak versi
+rel lock-based-protocol.two-phase-locking -> multiversion-snapshot.mv2pl : MV2PL memperluas 2PL dengan versi baca
+rel transaksi.acid -> recovery-system.klasifikasi-kegagalan : recovery menjamin atomicity dan durability
+rel lock-based-protocol.strict-rigorous -> recovery-system.redo-undo : strict 2PL membuat undo aman
+rel storage.buffer-manager -> recovery-system.wal-buffer : buffer harus mematuhi aturan WAL
+rel pengantar.dbms -> database-security.access-control : DBMS menyediakan subsistem otorisasi
+rel pengantar.dbms -> database-architecture.centralized-client-server : arsitektur menentukan letak komponen DBMS
+rel recovery-system.log-recovery -> database-architecture.distributed-db : commit terdistribusi bergantung pada log tiap situs
+rel database-architecture.distributed-db -> data-integration.interoperabilitas : integrasi menyatukan data dari sistem berbeda
+rel data-integration.etl -> data-governance.data-lifecycle : pergerakan data adalah bagian siklus hidup data

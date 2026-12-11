@@ -1,0 +1,78 @@
+course aei | Agama dan Etika Islam | Semester-3/WIXXXX_Agama-Islam | 3 | humaniora
+note Belum ada catatan dan cakupan ujian tidak diketahui, sehingga fase dibiarkan kosong (aturan P3).
+
+topic konsep-manusia | Konsep Manusia dalam Islam | -/unknown | -
+  src Materi Pembelajaran AEI K-06 2025/1. Konsep Manusia dalam Islam.pptx
+  concept perspektif-barat | Manusia Perspektif Barat
+  concept perspektif-quran | Manusia Perspektif Al-Qur'an
+  concept hakikat-manusia | Hakikat Manusia dalam Islam
+  concept peran-kosmik | Peran dan Tanggung Jawab Kosmik
+  rel perspektif-quran -> hakikat-manusia : hakikat manusia dirumuskan dari Al-Qur'an
+  rel perspektif-barat -> hakikat-manusia : pandangan Barat menjadi pembanding
+  rel hakikat-manusia -> peran-kosmik : hakikat menentukan peran dan tanggung jawab
+
+topic tauhid | Hakikat Tauhid | -/unknown | -
+  src Materi Pembelajaran AEI K-06 2025/2. Hakikat Tawhid.pdf
+  concept makna-tauhid | Makna Tauhid
+  concept ruh-ketakwaan | Tauhid sebagai Ruh Ketakwaan
+  concept kesalehan-sosial | Tauhid dan Kesalehan Sosial
+  rel makna-tauhid -> ruh-ketakwaan : pengesaan Allah menjadi dasar takwa
+  rel ruh-ketakwaan -> kesalehan-sosial : takwa terwujud dalam perilaku sosial
+
+topic wasathiyyah | Islam Wasathiyyah | -/unknown | -
+  src Materi Pembelajaran AEI K-06 2025/3. Islam Wasathiyyah.pptx
+  concept makna-wasathiyyah | Makna Bahasa dan Istilah Wasathiyyah
+  concept posisi-tengah | Posisi Tengah dan Seimbang
+  rel makna-wasathiyyah -> posisi-tengah : wasth berarti titik tengah antara dua sisi
+
+topic tasamuh | Tasamuh | -/unknown | -
+  src Materi Pembelajaran AEI K-06 2025/4. Tasamuh.pptx
+  concept makna-toleransi | Makna Toleransi
+  concept toleransi-beragama | Etika Toleransi Sosial Beragama
+  rel makna-toleransi -> toleransi-beragama : toleransi diterapkan pada perbedaan agama
+
+topic al-quran | Al-Qur'an sebagai Sumber Ajaran | -/unknown | -
+  src Materi Pembelajaran AEI K-06 2025/5. Al-Quran sebagai Sumber Ajaran Islam.pptx
+  concept kedudukan-quran | Kedudukan Al-Qur'an sebagai Sumber Pokok
+  concept fungsi-quran | Peran dan Otoritas Al-Qur'an
+  rel kedudukan-quran -> fungsi-quran : sumber pokok menjadi otoritas tertinggi ajaran
+
+topic sunah | Sunah sebagai Sumber Ajaran | -/unknown | -
+  src Materi Pembelajaran AEI K-06 2025/6. Al-Sunnah sebagai Sumber Ajaran Islam.pptx
+  concept makna-sunah | Makna Sunah
+  concept macam-sunah | Sunah Qauliyyah, Fi'liyyah, Taqririyyah
+  concept fungsi-sunah | Fungsi Sunah terhadap Al-Qur'an
+  rel makna-sunah -> macam-sunah : sunah dibagi menurut perkataan, perbuatan, persetujuan Nabi
+  rel makna-sunah -> fungsi-sunah : sunah menjelaskan dan merinci Al-Qur'an
+
+topic ijtihad | Ijtihad | -/unknown | -
+  src Materi Pembelajaran AEI K-06 2025/7. Ijtihad sebagai Metode Pengembangan Ajaran Islam.pptx
+  concept hakikat-ijtihad | Hakikat Ijtihad
+  concept metode-ijtihad | Metode Penetapan Hukum
+  rel hakikat-ijtihad -> metode-ijtihad : ijtihad menyimpulkan hukum dari sumber-sumber hukum
+
+topic islam-politik | Islam, Politik, dan Demokrasi | -/unknown | -
+  src Materi Pembelajaran AEI K-06 2025/8. Islam Politik dan Demokrasi.pptx
+  concept siyasah | Politik dan Siyasah
+  concept demokrasi | Islam dan Demokrasi
+  rel siyasah -> demokrasi : demokrasi dinilai dengan prinsip siyasah
+
+topic islam-sainteks | Islam dan Sains-Teknologi | -/unknown | -
+  src Materi Pembelajaran AEI K-06 2025/9. Islam dan Sainteks.pptx
+  concept sains-teknologi-seni | Sains, Teknologi, dan Seni
+  concept sikap-islam-sainteks | Pandangan Islam terhadap Sainteks
+  rel sains-teknologi-seni -> sikap-islam-sainteks : definisi sainteks menjadi dasar penilaiannya
+
+topic ekonomi-islam | Ekonomi Islam | -/unknown | -
+  src Materi Pembelajaran AEI K-06 2025/10. Ekonomi Islam.pdf
+  concept wawasan-ekonomi | Wawasan Ekonomi Islam
+  concept etika-berekonomi | Etika Berekonomi
+  rel wawasan-ekonomi -> etika-berekonomi : nilai dan norma Islam menjadi etika transaksi
+
+rel tauhid.makna-tauhid -> konsep-manusia.peran-kosmik : peran manusia sebagai hamba bertumpu pada tauhid
+rel wasathiyyah.posisi-tengah -> tasamuh.toleransi-beragama : sikap tengah melahirkan toleransi
+rel al-quran.kedudukan-quran -> sunah.fungsi-sunah : sunah berfungsi sebagai penjelas Al-Qur'an
+rel sunah.fungsi-sunah -> ijtihad.hakikat-ijtihad : ijtihad bersumber pada Al-Qur'an dan sunah
+rel ijtihad.metode-ijtihad -> islam-politik.siyasah : persoalan politik diputuskan dengan ijtihad
+rel ijtihad.metode-ijtihad -> islam-sainteks.sikap-islam-sainteks : sikap terhadap teknologi baru ditetapkan lewat ijtihad
+rel ijtihad.metode-ijtihad -> ekonomi-islam.wawasan-ekonomi : institusi ekonomi baru ditetapkan lewat ijtihad

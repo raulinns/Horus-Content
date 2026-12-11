@@ -1,0 +1,289 @@
+course if3110 | IF3110 Pengembangan Aplikasi Web | Semester-5/IF3110_Pengembangan-Aplikasi-Web | 5 | web
+note Catatan UTS (LaTeX, belum Horus) mencakup dek 01–06. Dek 07–10b berada sebelum dek pertama catatan UAS (dek 11), sehingga fasenya disimpulkan UTS.
+
+topic pengantar-web | Pengantar Aplikasi Web | UTS/notes | -
+  src 01a-Introduction.pdf
+  src 01b-Web-based-Application.pdf
+  concept client-server | Client-Server dan Variannya
+  concept internet-vs-web | Aplikasi Internet vs Web
+  concept browser-server | Web Browser dan Web Server
+  rel client-server -> internet-vs-web : aplikasi web adalah client-server di atas protokol Internet
+  rel internet-vs-web -> browser-server : klien aplikasi web adalah browser
+
+topic http | Protokol HTTP | UTS/notes | -
+  src 02-HTTP-Protocol.pdf
+  concept request-response | Struktur Request dan Response
+  concept method-http | Method GET, POST, dan Lainnya
+  concept status-code | Status Code
+  concept header | HTTP Header
+  rel request-response -> method-http : baris request memuat method
+  rel request-response -> status-code : baris response memuat status code
+  rel request-response -> header : metadata pesan dibawa header
+
+topic html-css | HTML dan CSS | UTS/notes | -
+  src 03-HTML-CSS.pdf
+  concept struktur-html | Struktur Dokumen HTML
+  concept elemen-html | Elemen Block dan Inline
+  concept form-html | Elemen Form
+  concept css-selector | Selector dan Cascade CSS
+  concept box-model | Box Model dan Layout
+  rel struktur-html -> elemen-html : dokumen adalah pohon elemen bersarang
+  rel elemen-html -> form-html : form adalah elemen untuk input pengguna
+  rel elemen-html -> css-selector : selector memilih elemen yang diberi gaya
+  rel elemen-html -> box-model : setiap elemen dirender sebagai kotak
+
+topic javascript | JavaScript | UTS/notes | -
+  src 04-JavaScript.pdf
+  concept engine-event-loop | JavaScript Engine dan Event Loop
+  concept dom | Document Object Model
+  concept variabel-hoisting | Variabel, Scope, Hoisting
+  concept tipe-dinamis | Tipe Dinamis dan Type Coercion
+  concept event-handling | Event Handling
+  rel variabel-hoisting -> tipe-dinamis : variabel tidak terikat tipe tetap
+  rel dom -> event-handling : handler dipasang pada node DOM
+  rel engine-event-loop -> event-handling : callback event dieksekusi oleh event loop
+
+topic ajax | AJAX | UTS/notes | -
+  src 05-AJAX.pdf
+  concept xhr | XMLHttpRequest
+  concept request-asinkron | Request Asinkron dan Callback
+  concept same-origin-cors | Same-Origin dan Akses Lintas Domain
+  rel xhr -> request-asinkron : onreadystatechange dipanggil saat respons tiba
+  rel xhr -> same-origin-cors : browser membatasi XHR ke origin lain
+
+topic server-side | Server-Side Scripting | UTS/notes | -
+  src 06a-Server-Side-Scripting.pdf
+  src 06b-Go-for-Web-Development.pdf
+  concept web-stack | Web Stack
+  concept routing-server | Routing
+  concept template-engine | Template Engine
+  concept form-processing | Form Processing
+  concept go-execution | Model Eksekusi Go dan Goroutine
+  rel web-stack -> routing-server : server memetakan path ke handler
+  rel routing-server -> template-engine : handler merender template menjadi HTML
+  rel routing-server -> form-processing : handler membaca dan memvalidasi data form
+  rel web-stack -> go-execution : server Go melayani tiap request dalam goroutine
+
+topic state-autentikasi | State dan Autentikasi | UTS/inferred | -
+  src 07-State-Handling-and-Authentication.pdf
+  concept http-stateless | HTTP Stateless
+  concept url-form-state | State lewat URL, Form, Hidden Field
+  concept cookie-session | Cookie dan Session
+  concept browser-store | Browser Memory dan Store
+  concept autentikasi | Autentikasi Pengguna
+  rel http-stateless -> url-form-state : state dibawa ulang di setiap request
+  rel http-stateless -> cookie-session : cookie mengikat request ke session di server
+  rel http-stateless -> browser-store : state klien disimpan di memori browser
+  rel cookie-session -> autentikasi : session menyimpan identitas setelah login
+
+topic rest-api | REST API | UTS/inferred | -
+  src 08-REST-API.pdf
+  link Tugas-Besar/Catatan/materials/api-arsitektur-backend
+  concept capability | Capabilities Sebelum Path
+  concept resource-http | Resource dan Semantik HTTP
+  concept koleksi-filter | Koleksi Terbatas dan Filter
+  concept error-response | Error Response yang Actionable
+  concept scope-izin | Scope dan Izin Pengguna
+  concept bola | Broken Object-Level Authorization
+  rel capability -> resource-http : kemampuan dipetakan ke resource dan method
+  rel resource-http -> koleksi-filter : koleksi dibatasi dengan pagination dan filter
+  rel resource-http -> error-response : status code dan body error yang dapat ditindaklanjuti
+  rel scope-izin -> bola : BOLA terjadi jika izin tidak diperiksa per objek
+
+topic graphql | GraphQL | UTS/inferred | -
+  src 09-GraphQL.pdf
+  concept schema-kontrak | Schema sebagai Kontrak
+  concept type-system | Scalar, Object, Enum, Input
+  concept query-mutation | Query dan Mutation
+  concept subscription | Subscription
+  concept resolver-n1 | Resolver dan Masalah N+1
+  rel type-system -> schema-kontrak : schema disusun dari tipe
+  rel schema-kontrak -> query-mutation : operasi divalidasi terhadap schema
+  rel query-mutation -> subscription : subscription mengalirkan perubahan ke klien
+  rel query-mutation -> resolver-n1 : resolver per field dapat memicu query berulang
+
+topic modern-frontend | Modern Web Frontend | UTS/inferred | -
+  src 10a-Modern-Web-Frontend.pdf
+  link Tugas-Besar/Catatan/materials/frontend
+  concept rwd | Responsive Web Design
+  concept viewport | Viewport dan Mobile First
+  concept spa | Single Page Application
+  rel viewport -> rwd : layout menyesuaikan lebar viewport
+
+topic aksesibilitas | Web Accessibility | UTS/inferred | -
+  src 10b-Web-Accessibility.pdf
+  concept pour | Prinsip POUR
+  concept struktur-semantik | Struktur dan Semantik
+  concept navigasi-keyboard | Navigasi Keyboard
+  rel pour -> struktur-semantik : robust dan perceivable menuntut markup semantik
+  rel pour -> navigasi-keyboard : operable menuntut semua fungsi dapat diakses keyboard
+
+topic pwa-komunikasi | PWA dan Teknik Komunikasi | UAS/notes | UAS/materials/pwa-komunikasi
+  src 11-Progressive-Web-App-and-Communication-Technique.pdf
+  concept karakteristik-pwa | Karakteristik PWA
+  concept manifest | Web App Manifest
+  concept service-worker | Service Worker dan Lifecycle
+  concept cache-offline | Strategi Cache Offline
+  concept polling | Polling dan Long Polling
+  concept sse | Server-Sent Events
+  concept websocket | WebSocket
+  rel karakteristik-pwa -> manifest : installable diwujudkan dengan manifest
+  rel karakteristik-pwa -> service-worker : connectivity independent diwujudkan service worker
+  rel service-worker -> cache-offline : service worker mencegat fetch dan melayani dari cache
+  rel polling -> sse : SSE menghapus request berulang untuk aliran server ke klien
+  rel polling -> websocket : WebSocket membuka kanal dua arah persisten
+
+topic webrtc | WebRTC | UAS/notes | UAS/materials/webrtc
+  src 11b-Web-RTC.pdf
+  concept media-capture | Akses Kamera dan Mikrofon
+  concept signaling | Signaling
+  concept offer-answer-ice | Offer, Answer, dan ICE
+  concept stun-turn | STUN dan TURN
+  rel signaling -> offer-answer-ice : SDP offer/answer dan kandidat ICE dipertukarkan lewat signaling
+  rel offer-answer-ice -> stun-turn : kandidat ICE ditemukan lewat STUN, relay lewat TURN
+  rel media-capture -> offer-answer-ice : track media dilampirkan ke koneksi peer
+
+topic asinkron | Asynchronous Processing | UAS/notes | UAS/materials/asinkron
+  src 12a-Asynchronous-Processing.pdf
+  src 12b-Asynchronous-Processing-Demo.pdf
+  link Tugas-Besar/Catatan/materials/asinkron-konkurensi
+  concept foreground-background | Foreground dan Background Work
+  concept http-202 | HTTP 202 Accepted
+  concept job-status | Siklus Status Job
+  concept event-driven | Event-Driven Architecture
+  concept producer-broker | Producer, Broker, Consumer
+  concept event-schema | Skema dan Versi Event
+  concept command-event | Command vs Event
+  rel foreground-background -> http-202 : request diterima sekarang, dikerjakan nanti
+  rel http-202 -> job-status : klien memantau status job lewat endpoint terpisah
+  rel event-driven -> producer-broker : event mengalir dari producer lewat broker ke consumer
+  rel producer-broker -> event-schema : consumer bergantung pada skema event yang stabil
+  rel event-driven -> command-event : command meminta aksi, event mencatat fakta
+
+topic microservices | Microservices | UAS/notes | UAS/materials/microservices
+  src 13-Introduction-to-Microservices.pdf
+  concept monolith | Monolith dan Batasnya
+  concept conway | Conway's Law
+  concept scale-cube | Scale Cube
+  concept fault-isolation | Fault Isolation
+  rel monolith -> conway : struktur sistem mengikuti struktur tim
+  rel monolith -> scale-cube : dekomposisi fungsional adalah sumbu Y scale cube
+  rel scale-cube -> fault-isolation : layanan terpisah membatasi dampak kegagalan
+
+topic performa | Performance Engineering | UAS/notes | UAS/materials/performa
+  src 14-Performance-Engineering.pdf
+  concept metrik-performa | Latency dan Throughput
+  concept persentil | Persentil vs Rata-Rata
+  concept hukum-performa | Little's Law dan Utilization
+  concept bottleneck | Bottleneck dan Desain Ulang
+  rel metrik-performa -> persentil : latency ekor diukur dengan p95/p99
+  rel metrik-performa -> hukum-performa : L = λW mengaitkan throughput dan latency
+  rel hukum-performa -> bottleneck : utilisasi tertinggi menentukan bottleneck
+
+topic observability | Observability | UAS/notes | UAS/materials/observability
+  src 15-Observability.pdf
+  link Tugas-Besar/Catatan/materials/observability
+  concept tiga-pilar | Logs, Metrics, Traces
+  concept structured-logging | Structured Logging
+  concept correlation-id | Correlation ID
+  concept prometheus | Metrics dengan Prometheus
+  concept tracing | Distributed Tracing
+  rel tiga-pilar -> structured-logging : log terstruktur dapat dicari per field
+  rel structured-logging -> correlation-id : ID yang sama menautkan log satu request
+  rel tiga-pilar -> prometheus : metrik numerik dikumpulkan dari endpoint /metrics
+  rel correlation-id -> tracing : trace ID mengikuti request antarlayanan
+
+topic keamanan-privasi | Keamanan dan Privasi Web | UAS/notes | UAS/materials/keamanan-privasi
+  src 16-Web-Application-Security-Privacy.pdf
+  concept konsep-keamanan | Vulnerability, Threat, Attack, Control
+  concept owasp | OWASP Top 10
+  concept same-origin-policy | Same-Origin Policy
+  concept cookie-security | Keamanan Cookie dan Session
+  concept injection | Injection Attack
+  concept xss-csrf | XSS dan CSRF
+  concept privasi | Privasi Data
+  rel konsep-keamanan -> owasp : OWASP mengurutkan kerentanan aplikasi web
+  rel owasp -> injection : injection adalah kategori OWASP
+  rel same-origin-policy -> xss-csrf : XSS dan CSRF memanfaatkan celah batas origin
+  rel cookie-security -> xss-csrf : cookie yang dikirim otomatis dimanfaatkan CSRF
+  rel konsep-keamanan -> privasi : privasi melindungi data pribadi dari penyalahgunaan
+
+topic produksi | From Classroom to Production | UAS/notes | UAS/materials/produksi
+  src 17-From-Classroom-to-Production.pdf
+  concept public-api | Public API dan Kunci di Server
+  concept webgl-threejs | WebGL dan Three.js
+  concept blockchain | Blockchain dan Ethereum
+  rel public-api -> blockchain : node Ethereum diakses lewat API dengan kunci di server
+
+rel pengantar-web.client-server -> http.request-response : HTTP adalah protokol aplikasi client-server web
+rel pengantar-web.browser-server -> html-css.struktur-html : browser merender dokumen HTML
+rel html-css.struktur-html -> javascript.dom : DOM adalah representasi pohon dokumen HTML
+rel http.request-response -> ajax.xhr : XHR mengirim request HTTP dari skrip
+rel javascript.engine-event-loop -> ajax.request-asinkron : respons diproses sebagai callback event loop
+rel http.method-http -> server-side.routing-server : router mencocokkan method dan path
+rel html-css.form-html -> server-side.form-processing : server menerima data form
+rel http.header -> state-autentikasi.cookie-session : cookie dikirim lewat header Set-Cookie/Cookie
+rel http.request-response -> state-autentikasi.http-stateless : tiap request berdiri sendiri
+rel http.method-http -> rest-api.resource-http : REST memakai semantik method HTTP
+rel http.status-code -> rest-api.error-response : error dikomunikasikan lewat status code
+rel state-autentikasi.autentikasi -> rest-api.scope-izin : izin diperiksa untuk pengguna terautentikasi
+rel rest-api.resource-http -> graphql.schema-kontrak : GraphQL mengganti banyak endpoint dengan satu schema
+rel html-css.box-model -> modern-frontend.rwd : layout responsif mengatur kotak per lebar layar
+rel ajax.request-asinkron -> modern-frontend.spa : SPA memuat data tanpa reload halaman
+rel html-css.elemen-html -> aksesibilitas.struktur-semantik : elemen semantik dibaca teknologi asistif
+rel javascript.event-handling -> aksesibilitas.navigasi-keyboard : kontrol kustom harus menangani event keyboard
+rel modern-frontend.spa -> pwa-komunikasi.karakteristik-pwa : PWA adalah aplikasi web yang berperilaku seperti native
+rel ajax.request-asinkron -> pwa-komunikasi.polling : polling adalah AJAX berkala
+rel pwa-komunikasi.websocket -> webrtc.signaling : signaling umumnya memakai WebSocket
+rel http.status-code -> asinkron.http-202 : 202 menyatakan request diterima tetapi belum selesai
+rel server-side.go-execution -> asinkron.foreground-background : pekerjaan lambat dipindah dari handler request
+rel asinkron.producer-broker -> microservices.fault-isolation : komunikasi asinkron memisahkan kegagalan layanan
+rel rest-api.capability -> microservices.monolith : batas layanan mengikuti kapabilitas bisnis
+rel asinkron.job-status -> performa.metrik-performa : latency request dipisah dari waktu proses job
+rel microservices.scale-cube -> observability.tracing : request melintasi banyak layanan sehingga perlu tracing
+rel state-autentikasi.cookie-session -> keamanan-privasi.cookie-security : atribut HttpOnly, Secure, SameSite
+rel ajax.same-origin-cors -> keamanan-privasi.same-origin-policy : CORS melonggarkan same-origin secara terkendali
+rel server-side.form-processing -> keamanan-privasi.injection : input form yang tidak divalidasi memicu injection
+rel performa.bottleneck -> produksi.public-api : panggilan API pihak ketiga perlu cache dan batas laju
+rel keamanan-privasi.konsep-keamanan -> produksi.public-api : kunci API tidak boleh dikirim ke klien
+rel javascript.dom -> produksi.webgl-threejs : Three.js menggambar ke elemen canvas di DOM
+
+# Topik dari catatan Tugas Besar (rule N1: catatan tanpa topik kuliah yang cocok mendapat topik baru)
+topic approval | Four-Eyes Approval | -/unknown | -
+  link Tugas-Besar/Catatan/materials/approval
+  concept separation-of-duties | Separation of Duties
+  concept four-eyes | Four-Eyes Approval
+  rel separation-of-duties -> four-eyes : pengusul dan penyetuju harus orang berbeda
+
+topic database-integritas-data | Database dan Integritas Data | -/unknown | -
+  link Tugas-Besar/Catatan/materials/database-integritas-data
+  concept transaksi-acid | Transaksi dan ACID
+  concept invariant-db | Invariant di Level Database
+  concept migration-domain | Migration sebagai Fitur Domain
+  concept connection-pool | Connection Pool
+  concept sql-injection-validasi | SQL Injection dan Validasi SQL
+  concept least-privilege | Hak Akses Minimum
+  rel transaksi-acid -> migration-domain : migration dijalankan atomik dalam satu transaksi
+  rel invariant-db -> migration-domain : riwayat migration dikunci dengan constraint database
+  rel connection-pool -> transaksi-acid : transaksi berjalan pada satu koneksi pinjaman pool
+  rel sql-injection-validasi -> least-privilege : hak minimum membatasi dampak SQL yang lolos
+
+topic pengujian-pengiriman | Pengujian dan Pengiriman | -/unknown | -
+  link Tugas-Besar/Catatan/materials/pengujian-pengiriman
+  concept unit-integration | Unit Test vs Integration Test
+  concept test-double | Test Double dan Injeksi Dependensi
+  concept end-to-end | Pengujian End-to-End
+  concept load-test | Load dan Stress Testing k6
+  concept kontainerisasi | Kontainerisasi
+  concept ci | Integrasi Berkelanjutan
+  concept sast | SAST dengan CodeQL
+  rel unit-integration -> test-double : unit test mengganti dependensi dengan test double
+  rel unit-integration -> end-to-end : e2e menguji seluruh alur di atas unit dan integrasi
+  rel kontainerisasi -> ci : pipeline CI membangun dan menguji image kontainer
+  rel ci -> sast : SAST dijalankan otomatis di setiap pipeline
+
+rel state-autentikasi.autentikasi -> approval.four-eyes : persetujuan sah butuh identitas pengguna yang terautentikasi
+rel approval.four-eyes -> database-integritas-data.migration-domain : migration baru masuk antrean setelah disetujui
+rel keamanan-privasi.injection -> database-integritas-data.sql-injection-validasi : SQL pengguna divalidasi agar tidak menjadi injection
+rel performa.metrik-performa -> pengujian-pengiriman.load-test : load test mengukur latency dan throughput di bawah beban
+rel keamanan-privasi.owasp -> pengujian-pengiriman.sast : SAST mencari kerentanan kategori OWASP di kode

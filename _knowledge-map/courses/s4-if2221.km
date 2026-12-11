@@ -1,0 +1,208 @@
+course if2221 | IF2221 Strategi Algoritma | Semester-4/IF2221_Strategi-Algoritma | 4 | pemrograman
+note Kode di slide IF2211. Catatan UTS mencakup brute force sampai BFS/DFS (dek 01–14); UAS mulai backtracking (dek 15).
+
+topic pengantar-stima | Pengantar Strategi Algoritma | UTS/notes | -
+  src 01-Pengantar-Strategi-Algoritma-(2026).pdf
+  concept persoalan | Persoalan dan Instansiasi
+  concept optimasi | Persoalan Optimasi
+  concept knapsack | Integer Knapsack
+  concept tsp | Travelling Salesperson Problem
+  concept assignment | Persoalan Penugasan
+  rel persoalan -> optimasi : persoalan optimasi mencari solusi terbaik menurut fungsi objektif
+  rel optimasi -> knapsack : knapsack memaksimalkan profit dengan batas bobot
+  rel optimasi -> tsp : TSP meminimalkan bobot sirkuit Hamilton
+  rel optimasi -> assignment : penugasan meminimalkan total biaya
+
+topic brute-force | Brute Force | UTS/notes | -
+  src 02-Algoritma-Brute-Force-(2026)-Bag1.pdf
+  src 03-Algoritma-Brute-Force-(2026)-Bag2.pdf
+  src Catatan/UTS/01-Catatan-UTS-Brute-Force.pdf
+  concept brute-force | Definisi Brute Force
+  concept exhaustive-search | Exhaustive Search
+  concept heuristik | Teknik Heuristik
+  rel brute-force -> exhaustive-search : exhaustive search mencoba semua kandidat solusi kombinatorik
+  rel exhaustive-search -> heuristik : heuristik memangkas ruang pencarian tanpa jaminan optimal
+
+topic greedy | Algoritma Greedy | UTS/notes | -
+  src 04-Algoritma-Greedy-(2026)-Bag1.pdf
+  src 05-Algoritma-Greedy-(2026)-Bag2.pdf
+  src 06-Algoritma-Greedy-(2026)-Bag3.pdf
+  src Catatan/UTS/02-Catatan-UTS-Greedy.pdf
+  concept elemen-greedy | Elemen Algoritma Greedy
+  concept optimum-lokal | Optimum Lokal dan Bukti Optimalitas
+  concept penukaran-uang | Penukaran Uang
+  concept mst | Prim dan Kruskal
+  concept dijkstra | Lintasan Terpendek Dijkstra
+  concept huffman | Kode Huffman
+  rel elemen-greedy -> optimum-lokal : tiap langkah mengambil pilihan terbaik saat itu
+  rel optimum-lokal -> penukaran-uang : greedy optimal hanya untuk sistem koin tertentu
+  rel elemen-greedy -> mst : sisi berbobot minimum dipilih tanpa membentuk sirkuit
+  rel elemen-greedy -> dijkstra : simpul dengan jarak sementara terkecil dipilih
+  rel elemen-greedy -> huffman : dua pohon berfrekuensi terkecil digabung
+
+topic divide-conquer | Divide and Conquer | UTS/notes | -
+  src 07-Algoritma-Divide-and-Conquer-(2026)-Bagian1.pdf
+  src 08-Algoritma-Divide-and-Conquer-(2026)-Bagian2.pdf
+  src 09-Algoritma-Divide-and-Conquer-(2026)-Bagian3.pdf
+  src 10-Algoritma-Divide-and-Conquer-(2026)-Bagian4.pdf
+  src Catatan/UTS/03-Catatan-UTS-Divide-and-Conquer.pdf
+  concept skema-dnc | Skema Divide, Conquer, Combine
+  concept rekurens-dnc | Relasi Rekurens dan Teorema Master
+  concept minmaks | Persoalan MinMaks
+  concept merge-sort | Merge Sort
+  concept quick-sort | Quick Sort
+  concept strassen | Perkalian Matriks Strassen
+  concept convex-hull | Convex Hull
+  rel skema-dnc -> rekurens-dnc : waktu D&C dinyatakan T(n) = aT(n/b) + f(n)
+  rel skema-dnc -> minmaks : larik dibagi dua lalu min/maks digabung
+  rel skema-dnc -> merge-sort : mudah membagi, sulit menggabung
+  rel skema-dnc -> quick-sort : sulit membagi (partisi), mudah menggabung
+  rel rekurens-dnc -> strassen : 7 perkalian upamatriks menurunkan kompleksitas ke O(n^2.81)
+  rel skema-dnc -> convex-hull : titik dibagi oleh garis p1pn lalu hull digabung
+
+topic decrease-conquer | Decrease and Conquer | UTS/notes | -
+  src 11-Algoritma-Decrease-and-Conquer-2026-Bagian1.pdf
+  src 12-Algoritma-Decrease-and-Conquer-2026-Bagian2.pdf
+  src Catatan/UTS/04-Catatan-UTS-Decrease-and-Conquer.pdf
+  concept decrease-constant | Decrease by a Constant
+  concept decrease-factor | Decrease by a Constant Factor
+  concept decrease-variable | Decrease by a Variable Size
+  concept insertion-sort | Insertion Sort
+  concept binary-search | Binary Search
+  concept interpolation-search | Interpolation Search
+  concept selection | Median dan Selection Problem
+  rel decrease-constant -> insertion-sort : larik n diurutkan dari larik n−1
+  rel decrease-factor -> binary-search : ruang pencarian dibagi dua tiap langkah
+  rel decrease-variable -> interpolation-search : posisi tebakan bergantung nilai kunci
+  rel decrease-variable -> selection : partisi mengurangi ukuran secara bervariasi
+  rel binary-search -> interpolation-search : interpolation mengganti titik tengah dengan taksiran posisi
+
+topic bfs-dfs | BFS dan DFS | UTS/notes | -
+  src 13-BFS-DFS-(2026)-Bagian1.pdf
+  src 14-BFS-DFS-(2026)-Bagian2.pdf
+  src Catatan/UTS/05-Catatan-UTS-BFS-DFS.pdf
+  concept traversal-graf | Traversal Graf
+  concept bfs | Breadth-First Search
+  concept dfs | Depth-First Search
+  concept graf-dinamis | Graf Dinamis dan Pohon Ruang Status
+  rel traversal-graf -> bfs : BFS mengunjungi per aras memakai antrean
+  rel traversal-graf -> dfs : DFS menelusuri sedalam mungkin memakai stack/rekursi
+  rel bfs -> graf-dinamis : simpul dibangkitkan saat pencarian berjalan
+  rel dfs -> graf-dinamis : simpul dibangkitkan saat pencarian berjalan
+
+topic backtracking | Backtracking | UAS/inferred | -
+  src 15-Algoritma-backtracking-(2026)-Bagian1.pdf
+  src 16-Algoritma-backtracking-(2026)-Bagian2.pdf
+  concept ruang-solusi | Pohon Ruang Solusi
+  concept fungsi-pembatas | Fungsi Pembatas
+  concept n-ratu | Persoalan N-Ratu
+  concept sum-of-subsets | Sum of Subsets
+  rel ruang-solusi -> fungsi-pembatas : simpul yang tidak mengarah ke solusi dimatikan
+  rel fungsi-pembatas -> n-ratu : ratu yang saling menyerang memicu runut-balik
+  rel fungsi-pembatas -> sum-of-subsets : jumlah bobot melebihi m memicu runut-balik
+
+topic branch-bound | Branch and Bound | UAS/inferred | -
+  src 17-Algoritma-Branch-and-Bound-(2026)-Bagian1.pdf
+  src 18-Algoritma-Branch-and-Bound-(2026)-Bagian2.pdf
+  src 19-Algoritma-Branch-and-Bound-(2026)-Bagian3.pdf
+  src 20-Algoritma-Branch-and-Bound-(2026)-Bagian4.pdf
+  concept cost-simpul | Cost Simpul Hidup
+  concept bnb-vs-backtracking | B&B vs Backtracking
+  concept puzzle-15 | Permainan 15-Puzzle
+  concept tsp-reduced | TSP dengan Reduced Cost Matrix
+  concept tsp-bobot-tur | TSP dengan Bobot Tur Lengkap
+  concept assignment-bnb | Assignment dan Knapsack dengan B&B
+  rel cost-simpul -> bnb-vs-backtracking : simpul-E dipilih menurut cost terkecil, bukan urutan
+  rel cost-simpul -> puzzle-15 : cost = panjang lintasan + taksiran ubin salah tempat
+  rel cost-simpul -> tsp-reduced : cost = biaya induk + reduksi matriks
+  rel cost-simpul -> tsp-bobot-tur : cost = setengah jumlah dua sisi terkecil tiap simpul
+  rel cost-simpul -> assignment-bnb : batas bawah dihitung dari penugasan relaksasi
+
+topic route-planning | Route Planning | UAS/inferred | -
+  src 21-Route-Planning-(2026)-Bagian1.pdf
+  src 22-Route-Planning-(2026)-Bagian2.pdf
+  concept blind-search | Blind Search dan IDS
+  concept heuristic-function | Fungsi Heuristik
+  concept gbfs | Greedy Best-First Search
+  concept a-star | A* Search
+  concept admissible | Heuristik Admissible
+  rel heuristic-function -> gbfs : f(n) = h(n)
+  rel heuristic-function -> a-star : f(n) = g(n) + h(n)
+  rel a-star -> admissible : A* optimal jika h tidak pernah melebihi biaya sebenarnya
+
+topic pencocokan-string | Pencocokan String | UAS/inferred | -
+  src 23-Pencocokan-string-(2026).pdf
+  concept pattern-matching | Pattern Matching
+  concept brute-force-string | Brute Force String Matching
+  concept kmp | Knuth-Morris-Pratt
+  concept boyer-moore | Boyer-Moore
+  rel pattern-matching -> brute-force-string : pola digeser satu per satu karakter
+  rel brute-force-string -> kmp : fungsi pinggiran menghindari perbandingan ulang
+  rel brute-force-string -> boyer-moore : looking-glass dan character-jump dari kanan
+
+topic regex | Regular Expression | UAS/inferred | -
+  src 24-String-Matching-dengan-Regex-(2026).pdf
+  src 24b-Modul-Praktikum-NLP-Regex.pdf
+  concept notasi-regex | Notasi Regex
+  concept metakarakter | Metakarakter dan Kuantifier
+  concept character-class | Character Class dan Boundary
+  concept regex-bahasa | Regex di Java dan Python
+  rel notasi-regex -> metakarakter : metakarakter memberi makna khusus pada pola
+  rel notasi-regex -> character-class : kelas karakter mencocokkan himpunan karakter
+  rel metakarakter -> regex-bahasa : pustaka bahasa mengeksekusi pola regex
+
+topic program-dinamis | Program Dinamis | UAS/inferred | -
+  src 25-Program-Dinamis-(2026)-Bagian1.pdf
+  src 26-Program-Dinamis-(2026)-Bagian2.pdf
+  src 26b-Tambahan-Program-Dinamis.pdf
+  concept prinsip-optimalitas | Prinsip Optimalitas
+  concept graf-multitahap | Graf Multitahap
+  concept maju-mundur | Program Dinamis Maju dan Mundur
+  concept memoisasi | Memoisasi
+  concept knapsack-pd | Knapsack dengan Program Dinamis
+  concept capital-budgeting | Penganggaran Modal
+  concept tsp-pd | TSP dengan Program Dinamis
+  rel prinsip-optimalitas -> graf-multitahap : solusi optimal tahap k+1 dibangun dari tahap k
+  rel graf-multitahap -> maju-mundur : relasi rekurens dihitung dari depan atau belakang
+  rel prinsip-optimalitas -> memoisasi : submasalah tumpang tindih disimpan agar tidak dihitung ulang
+  rel maju-mundur -> knapsack-pd : tahap = barang, status = kapasitas tersisa
+  rel maju-mundur -> capital-budgeting : tahap = pabrik, status = modal terpakai
+  rel maju-mundur -> tsp-pd : f(i, S) = biaya minimum melewati himpunan S
+
+topic p-np | Teori P, NP, dan NPC | UAS/inferred | -
+  src 27-Teori-P-NP-dan-NPC-(2026)-Bagian1.pdf
+  src 28-Teori-P-NP-dan-NPC-(2026)-Bagian2.pdf
+  concept polinomial | Algoritma Polinomial vs Eksponensial
+  concept tractable | Tractable dan Intractable
+  concept decidable | Decidable dan Halting Problem
+  concept non-deterministik | Algoritma Non-Deterministik
+  concept kelas-p-np | Kelas P dan NP
+  concept npc | NP-Complete dan Reduksi
+  rel polinomial -> tractable : tractable = punya algoritma polinomial
+  rel non-deterministik -> kelas-p-np : NP = diselesaikan algoritma non-deterministik dalam waktu polinomial
+  rel tractable -> kelas-p-np : P = persoalan keputusan yang tractable
+  rel decidable -> kelas-p-np : P dan NP hanya memuat persoalan yang decidable
+  rel kelas-p-np -> npc : NPC = persoalan NP yang menjadi tujuan reduksi semua NP
+
+rel pengantar-stima.persoalan -> brute-force.brute-force : brute force memecahkan persoalan secara lempang
+rel pengantar-stima.optimasi -> greedy.elemen-greedy : greedy dipakai untuk persoalan optimasi
+rel brute-force.exhaustive-search -> greedy.optimum-lokal : greedy lebih cepat tetapi tidak selalu optimal
+rel brute-force.brute-force -> divide-conquer.minmaks : D&C dibandingkan dengan solusi brute force
+rel divide-conquer.skema-dnc -> decrease-conquer.decrease-factor : decrease and conquer hanya menyelesaikan satu upapersoalan
+rel brute-force.exhaustive-search -> bfs-dfs.graf-dinamis : pencarian solusi menelusuri ruang status
+rel bfs-dfs.dfs -> backtracking.ruang-solusi : backtracking adalah DFS dengan pemangkasan
+rel pengantar-stima.knapsack -> backtracking.sum-of-subsets : sum of subsets sekerabat dengan knapsack 0/1
+rel backtracking.fungsi-pembatas -> branch-bound.cost-simpul : B&B memakai fungsi pembatas berbasis cost
+rel bfs-dfs.bfs -> branch-bound.bnb-vs-backtracking : B&B adalah BFS yang diarahkan cost
+rel pengantar-stima.tsp -> branch-bound.tsp-reduced : TSP diselesaikan dengan B&B
+rel bfs-dfs.bfs -> route-planning.blind-search : BFS, DFS, IDS adalah blind search
+rel greedy.dijkstra -> route-planning.a-star : A* = UCS/Dijkstra ditambah heuristik
+rel branch-bound.cost-simpul -> route-planning.a-star : f(n) = g(n) + h(n) serupa cost simpul B&B
+rel brute-force.brute-force -> pencocokan-string.brute-force-string : pencocokan naif adalah brute force
+rel pencocokan-string.pattern-matching -> regex.notasi-regex : regex memperluas exact matching ke pola
+rel divide-conquer.rekurens-dnc -> program-dinamis.memoisasi : PD dipakai saat upapersoalan D&C tumpang tindih
+rel greedy.optimum-lokal -> program-dinamis.prinsip-optimalitas : PD menjamin optimum global lewat semua tahap
+rel pengantar-stima.knapsack -> program-dinamis.knapsack-pd : knapsack diselesaikan dengan PD
+rel pengantar-stima.tsp -> program-dinamis.tsp-pd : TSP diselesaikan dengan PD
+rel brute-force.exhaustive-search -> p-np.polinomial : exhaustive search umumnya eksponensial
+rel pengantar-stima.tsp -> p-np.npc : TSP keputusan adalah NP-complete

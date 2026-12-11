@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 712" width="760" height="712" role="img" aria-labelledby="kg-title kg-desc">
+<title id="kg-title">Knowledge map IF2123 Aljabar Linear dan Geometri</title>
+<desc id="kg-desc">Materi: Matriks dan Matriks Eselon; Sistem Persamaan Linear; Aplikasi SPL; Determinan; Vektor di Ruang Euclidean; Aplikasi Dot Product; Ruang Vektor Umum; Nilai dan Vektor Eigen; Singular Value Decomposition; Dekomposisi LU; Dekomposisi QR; Aljabar Kompleks; Aljabar Quaternion; Aljabar Geometri; Perkalian Geometri. Prasyarat: Aljabar Geometri mendahului Perkalian Geometri; Aljabar Kompleks mendahului Aljabar Quaternion; Determinan mendahului Vektor di Ruang Euclidean; Matriks dan Matriks Eselon mendahului Sistem Persamaan Linear; Nilai dan Vektor Eigen mendahului Singular Value Decomposition; Ruang Vektor Umum mendahului Dekomposisi QR; Ruang Vektor Umum mendahului Nilai dan Vektor Eigen; Sistem Persamaan Linear mendahului Aplikasi SPL; Sistem Persamaan Linear mendahului Dekomposisi LU; Sistem Persamaan Linear mendahului Determinan; Vektor di Ruang Euclidean mendahului Aljabar Geometri; Vektor di Ruang Euclidean mendahului Aljabar Quaternion; Vektor di Ruang Euclidean mendahului Aplikasi Dot Product; Vektor di Ruang Euclidean mendahului Ruang Vektor Umum.</desc>
+<rect x="0" y="0" width="760" height="712" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+<defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+<text x="24" y="36" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#59687d">Knowledge map IF2123 Aljabar Linear dan Geometri</text>
+<line x1="474.5" y1="496.0" x2="560.5" y2="540.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="474.0" y1="112.0" x2="647.0" y2="444.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="373.0" y1="304.0" x2="380.0" y2="348.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="297.5" y1="112.0" x2="380.0" y2="156.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="215.0" y1="592.0" x2="380.0" y2="636.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="305.5" y1="496.0" x2="395.5" y2="540.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="305.5" y1="496.0" x2="215.0" y2="540.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="380.0" y1="208.0" x2="237.0" y2="252.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="380.0" y1="208.0" x2="516.0" y2="252.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="380.0" y1="208.0" x2="373.0" y2="252.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="380.0" y1="400.0" x2="474.5" y2="444.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="380.0" y1="400.0" x2="647.0" y2="444.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="380.0" y1="400.0" x2="121.0" y2="444.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="380.0" y1="400.0" x2="305.5" y2="444.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<rect x="211.5" y="60.0" width="172" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="297.5" y="82.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Matriks dan Matriks</text>
+<text x="297.5" y="99.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Eselon</text>
+<rect x="279.0" y="156.0" width="202" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="380.0" y="187.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Sistem Persamaan Linear</text>
+<rect x="177.0" y="252.0" width="120" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="237.0" y="283.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Aplikasi SPL</text>
+<rect x="313.0" y="252.0" width="120" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="373.0" y="283.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Determinan</text>
+<rect x="309.0" y="348.0" width="142" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="380.0" y="370.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Vektor di Ruang</text>
+<text x="380.0" y="387.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Euclidean</text>
+<rect x="31.0" y="444.0" width="180" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="121.0" y="475.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Aplikasi Dot Product</text>
+<rect x="227.0" y="444.0" width="157" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="305.5" y="475.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Ruang Vektor Umum</text>
+<rect x="117.5" y="540.0" width="195" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="215.0" y="571.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Nilai dan Vektor Eigen</text>
+<rect x="313.0" y="636.0" width="134" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="380.0" y="658.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Singular Value</text>
+<text x="380.0" y="675.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Decomposition</text>
+<rect x="449.0" y="252.0" width="134" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="516.0" y="283.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Dekomposisi LU</text>
+<rect x="328.5" y="540.0" width="134" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="395.5" y="571.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Dekomposisi QR</text>
+<rect x="399.5" y="60.0" width="149" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="474.0" y="91.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Aljabar Kompleks</text>
+<rect x="565.0" y="444.0" width="164" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="647.0" y="475.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Aljabar Quaternion</text>
+<rect x="400.0" y="444.0" width="149" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="474.5" y="475.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Aljabar Geometri</text>
+<rect x="478.5" y="540.0" width="164" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="560.5" y="571.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Perkalian Geometri</text>
+</svg>

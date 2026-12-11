@@ -1,0 +1,184 @@
+course if2224 | IF2224 Teori Bahasa Formal dan Otomata | Semester-4/IF2224_Teori-Bahasa-Formal-dan-Otomata | 4 | pemrograman
+note Catatan UTS mencakup dek 01–07 (sampai ambiguitas); UAS mulai PDA (dek 08). Dek kompilasi tambahan di Materi/ dimasukkan ke UAS dengan fase disimpulkan.
+
+topic pengantar-fa | Pengantar Finite Automata | UTS/notes | -
+  src 01-Introduction-to-Finite-Automata.pdf
+  src Catatan/UTS/Finite-Automata-dan-Regular-Language.md
+  concept alfabet-string | Alfabet dan String
+  concept bahasa | Bahasa Formal
+  concept fa-informal | Finite Automata Informal
+  rel alfabet-string -> bahasa : bahasa = himpunan string atas alfabet Σ
+  rel bahasa -> fa-informal : FA memutuskan keanggotaan string dalam bahasa
+
+topic dfa-nfa | DFA dan NFA | UTS/notes | -
+  src 02-Deterministic-Finite-Automata.pdf
+  concept dfa | Deterministic Finite Automata
+  concept transisi-diperluas | Fungsi Transisi Diperluas
+  concept nfa | Nondeterministic Finite Automata
+  concept subset-construction | Subset Construction NFA ke DFA
+  rel dfa -> transisi-diperluas : δ̂ memproses string, bukan satu simbol
+  rel dfa -> nfa : NFA mengizinkan banyak state tujuan per simbol
+  rel nfa -> subset-construction : state DFA = himpunan state NFA
+
+topic epsilon-nfa | Epsilon-NFA | UTS/notes | -
+  src 03-Finite-Automata-with-E-Transitions.pdf
+  concept epsilon-transisi | Transisi Epsilon
+  concept eclose | Epsilon-Closure (ECLOSE)
+  concept eliminasi-epsilon | Konversi Epsilon-NFA ke DFA
+  rel epsilon-transisi -> eclose : ECLOSE mengumpulkan state yang tercapai tanpa input
+  rel eclose -> eliminasi-epsilon : subset construction dimulai dari ECLOSE
+
+topic regex-fa | Regular Expression | UTS/notes | -
+  src 04-Regex-and-Conversion.pdf
+  src Catatan/UTS/01-Regular-Language.md
+  concept operasi-bahasa | Union, Konkatenasi, Kleene Star
+  concept regex | Regular Expression
+  concept fa-ke-regex | Konversi DFA ke Regex
+  concept regex-ke-fa | Konversi Regex ke Epsilon-NFA
+  rel operasi-bahasa -> regex : regex dibangun dari tiga operasi bahasa
+  rel regex -> fa-ke-regex : R(k)ij dihitung secara induktif atau eliminasi state
+  rel regex -> regex-ke-fa : tiap operator regex punya konstruksi epsilon-NFA
+
+topic properti-reguler | Properti Bahasa Reguler | UTS/notes | -
+  src 04b-Properties-of-Regular Languages.pdf
+  src Catatan/UTS/02-Properties-Regular-Language.md
+  concept pumping-lemma | Pumping Lemma
+  concept sifat-tertutup | Sifat Tertutup Bahasa Reguler
+  rel pumping-lemma -> sifat-tertutup : bukti nonreguler dapat memakai lemma atau sifat tertutup
+
+topic cfg | Context-Free Grammar | UTS/notes | -
+  src 05-Context-Free-Grammars-Language.pdf
+  src Catatan/UTS/03-CFG-and-CFL.md
+  concept cfg | Context-Free Grammar G = (V, T, P, S)
+  concept derivasi | Derivasi Leftmost dan Rightmost
+  concept bahasa-cfg | Bahasa Grammar L(G)
+  rel cfg -> derivasi : produksi diterapkan untuk menurunkan string
+  rel derivasi -> bahasa-cfg : L(G) = string terminal yang dapat diturunkan dari S
+
+topic parse-tree | Parse Tree | UTS/notes | -
+  src 06-Parse-Trees-and-Conversion.pdf
+  src Catatan/UTS/04-Parse-Tree-and-Conversion.md
+  concept parse-tree | Parse Tree dan Yield
+  concept ekivalensi-turunan | Ekivalensi Inferensi, Derivasi, Pohon
+  rel parse-tree -> ekivalensi-turunan : pohon, derivasi, dan inferensi saling dapat dikonversi
+
+topic ambiguitas | Ambiguitas Grammar | UTS/notes | -
+  src 07-Ambiguity-in-Grammars.pdf
+  src Catatan/UTS/05-Ambiguity.md
+  concept grammar-ambigu | Grammar Ambigu
+  concept eliminasi-ambiguitas | Eliminasi Ambiguitas E-T-F
+  concept ambiguitas-inheren | Ambiguitas Inheren
+  rel grammar-ambigu -> eliminasi-ambiguitas : presedensi dan asosiativitas dikodekan sebagai variabel
+  rel grammar-ambigu -> ambiguitas-inheren : sebagian bahasa ambigu di semua grammar
+
+topic pda | Pushdown Automata | UAS/inferred | -
+  src 08-Pushdown Automata.pdf
+  concept pda | Pushdown Automata
+  concept id-pda | Instantaneous Description
+  concept penerimaan-pda | Final State dan Empty Stack
+  rel pda -> id-pda : ID = (state, sisa input, isi stack)
+  rel id-pda -> penerimaan-pda : string diterima jika barisan ID berakhir di kondisi terima
+
+topic ekivalensi-pda-cfg | Ekivalensi PDA dan CFG | UAS/inferred | -
+  src 09-Equivalence PDA and CFG.pdf
+  concept cfg-ke-pda | Konversi CFG ke PDA
+  concept pda-ke-cfg | Konversi PDA ke CFG
+  rel cfg-ke-pda -> pda-ke-cfg : kedua arah membuktikan PDA dan CFG setara
+
+topic properti-cfl | Properti Bahasa Bebas Konteks | UAS/notes | -
+  src 09-Properties-of-Context-Free-Language.pdf
+  src 10-CNF.pdf
+  src Catatan/UAS/06-Properties-CFL.md
+  src Catatan/UAS/08-CNF-and-CYK.md
+  concept useless-symbol | Eliminasi Simbol Tak Berguna
+  concept epsilon-unit | Eliminasi Produksi Epsilon dan Unit
+  concept cnf | Chomsky Normal Form
+  concept cyk | Algoritma CYK
+  concept sifat-tertutup-cfl | Sifat Tertutup CFL
+  rel useless-symbol -> cnf : CNF mensyaratkan grammar sudah dibersihkan
+  rel epsilon-unit -> cnf : CNF mensyaratkan grammar sudah dibersihkan
+  rel cnf -> cyk : CYK mengisi tabel dengan produksi A → BC dan A → a
+
+topic compiler | Compiler dan Recursive Descent | UAS/notes | -
+  src 11-Compiler-and-Recursive-Descent-Parser.pdf
+  src Automatic Machine Translation.pdf
+  src Catatan/UAS/07-Compiler-and-RD-Parser.md
+  concept fase-compiler | Fase Kompilasi
+  concept analisis-leksikal | Analisis Leksikal dan Token
+  concept analisis-sintaks | Analisis Sintaks
+  concept recursive-descent | Recursive Descent Parser
+  rel fase-compiler -> analisis-leksikal : scanner memecah teks menjadi token
+  rel analisis-leksikal -> analisis-sintaks : parser memeriksa urutan token
+  rel analisis-sintaks -> recursive-descent : satu prosedur per variabel grammar
+
+topic top-down-parsing | Top-Down Parsing | UAS/notes | -
+  src 12-Top-Down-Parsing-LL(1)-Parser.pdf
+  src Catatan/UAS/09-LL1-Parser.md
+  concept left-factoring | Left Factoring dan Rekursi Kiri
+  concept first-follow | First dan Follow Set
+  concept tabel-ll1 | Tabel Parsing LL(1)
+  concept parsing-ll1 | Algoritma Parsing LL(1)
+  rel left-factoring -> first-follow : grammar LL(1) harus bebas prefiks bersama
+  rel first-follow -> tabel-ll1 : entri tabel ditentukan First dan Follow
+  rel tabel-ll1 -> parsing-ll1 : parser memilih produksi dari tabel dan stack
+
+topic mesin-turing | Mesin Turing | UAS/inferred | -
+  src 13-Turing Machine.pdf
+  src Mesin Turing.pdf
+  concept tm | Formalisme Mesin Turing
+  concept id-tm | Instantaneous Description TM
+  concept kelas-bahasa | Hierarki Kelas Bahasa
+  rel tm -> id-tm : ID mencatat isi pita, posisi head, dan state
+  rel tm -> kelas-bahasa : TM mengenali bahasa recursively enumerable
+
+topic undecidability | Undecidability | UAS/inferred | -
+  src 14-Undecidability.pdf
+  concept countable | Himpunan Terhitung
+  concept pengkodean | Pengkodean Program sebagai Bilangan
+  concept undecidable | Bahasa Tak Terputuskan
+  rel countable -> pengkodean : program dan TM dapat dienumerasi
+  rel pengkodean -> undecidable : diagonalisasi menunjukkan ada bahasa tanpa TM
+
+topic kode-antara | Kode Antara dan Optimasi | UAS/inferred | -
+  src Intermediete Code.pdf
+  concept postfix | Notasi Postfix
+  concept triples-quadruples | Triples dan Quadruples
+  concept error-handling | Error Handling dan Recovery
+  concept optimasi-kode | Teknik Optimasi Kode
+  rel postfix -> triples-quadruples : representasi kode antara yang makin eksplisit
+  rel triples-quadruples -> optimasi-kode : optimasi dilakukan pada kode antara
+
+topic interpreter-vm | Interpreter dan Virtual Machine | UAS/inferred | -
+  src Interpreter and VM.pdf
+  concept interpreter | Text dan Tree-Based Interpreter
+  concept virtual-machine | Virtual Machine
+  rel interpreter -> virtual-machine : VM menjalankan bytecode, bukan teks atau pohon
+
+rel pengantar-fa.fa-informal -> dfa-nfa.dfa : DFA memformalkan FA sebagai 5-tuple
+rel dfa-nfa.nfa -> epsilon-nfa.epsilon-transisi : epsilon-NFA menambah transisi tanpa input
+rel dfa-nfa.subset-construction -> epsilon-nfa.eliminasi-epsilon : konversi memakai subset construction dengan ECLOSE
+rel pengantar-fa.bahasa -> regex-fa.operasi-bahasa : operasi didefinisikan pada himpunan string
+rel dfa-nfa.dfa -> regex-fa.fa-ke-regex : regex dibangun dari jalur di DFA
+rel epsilon-nfa.epsilon-transisi -> regex-fa.regex-ke-fa : konstruksi regex memakai transisi epsilon
+rel dfa-nfa.dfa -> properti-reguler.pumping-lemma : lemma memakai banyak state DFA sebagai n
+rel dfa-nfa.subset-construction -> properti-reguler.sifat-tertutup : tertutup dibuktikan dengan konstruksi automata
+rel pengantar-fa.bahasa -> cfg.bahasa-cfg : CFL adalah kelas bahasa yang lebih luas dari reguler
+rel cfg.derivasi -> parse-tree.parse-tree : parse tree menggambarkan derivasi
+rel parse-tree.parse-tree -> ambiguitas.grammar-ambigu : ambigu = ada dua parse tree untuk satu string
+rel cfg.cfg -> pda.pda : PDA adalah mesin untuk bahasa CFG
+rel dfa-nfa.nfa -> pda.pda : PDA = epsilon-NFA ditambah stack
+rel cfg.derivasi -> ekivalensi-pda-cfg.cfg-ke-pda : PDA mensimulasikan derivasi leftmost
+rel pda.penerimaan-pda -> ekivalensi-pda-cfg.cfg-ke-pda : PDA hasil konversi menerima dengan empty stack
+rel parse-tree.parse-tree -> properti-cfl.cyk : CYK membangun parse tree dari bawah
+rel cfg.cfg -> properti-cfl.useless-symbol : pembersihan grammar mempertahankan L(G)
+rel properti-reguler.sifat-tertutup -> properti-cfl.sifat-tertutup-cfl : sifat tertutup CFL dibandingkan dengan reguler
+rel regex-fa.regex -> compiler.analisis-leksikal : pola token ditulis sebagai regex
+rel cfg.cfg -> compiler.analisis-sintaks : sintaks bahasa pemrograman didefinisikan dengan CFG
+rel ambiguitas.eliminasi-ambiguitas -> top-down-parsing.left-factoring : parser prediktif butuh grammar tak ambigu
+rel compiler.recursive-descent -> top-down-parsing.parsing-ll1 : LL(1) adalah recursive descent tanpa backtracking
+rel pda.pda -> top-down-parsing.parsing-ll1 : parser LL(1) bekerja seperti PDA dengan tabel
+rel pda.pda -> mesin-turing.tm : TM mengganti stack dengan pita tak terbatas
+rel mesin-turing.tm -> undecidability.undecidable : bahasa tak terputuskan didefinisikan terhadap TM
+rel compiler.fase-compiler -> kode-antara.postfix : kode antara adalah fase setelah analisis
+rel compiler.fase-compiler -> interpreter-vm.interpreter : interpreter berbagi front end dengan compiler
+rel compiler.fase-compiler -> kode-antara.error-handling : kesalahan dideteksi dan dipulihkan di tiap fase

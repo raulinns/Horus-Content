@@ -1,0 +1,160 @@
+course if2120 | IF2120 Probabilitas dan Statistika | Semester-3/IF2120_Probabilitas-dan-Statistika | 3 | matematika
+note Juga tampil di Semester-5 (alsoIn). Distribusi diskrit dan kontinu tidak dicakup catatan UTS maupun UAS; fasenya disimpulkan dari urutan slide.
+
+topic pendahuluan-statistika | Pendahuluan Statistika | UTS/notes | UTS/materials/pendahuluan-statistika
+  src 01-Introduction-to-Statistics.pdf
+  concept populasi-sampel | Populasi dan Sampel
+  concept jenis-variabel | Jenis Variabel
+  concept skala-pengukuran | Skala Pengukuran
+  concept statistika-deskriptif | Statistika Deskriptif dan Inferensial
+  rel jenis-variabel -> skala-pengukuran : skala menentukan operasi yang sah pada variabel
+  rel populasi-sampel -> statistika-deskriptif : inferensi menarik kesimpulan populasi dari sampel
+
+topic probabilitas | Probabilitas | UTS/notes | UTS/materials/probabilitas
+  src 02-Probabilitas.pdf
+  concept ruang-sampel | Ruang Sampel dan Kejadian
+  concept pencacahan | Permutasi dan Kombinasi
+  concept aturan-peluang | Aksioma dan Aturan Peluang
+  concept peluang-bersyarat | Peluang Bersyarat
+  concept saling-bebas | Kejadian Saling Bebas
+  concept teorema-bayes | Teorema Bayes
+  rel ruang-sampel -> aturan-peluang : peluang didefinisikan atas kejadian di ruang sampel
+  rel pencacahan -> aturan-peluang : peluang kejadian = banyak titik sampel dibagi total
+  rel aturan-peluang -> peluang-bersyarat : P(B|A) = P(A∩B)/P(A)
+  rel peluang-bersyarat -> saling-bebas : bebas berarti P(B|A) = P(B)
+  rel peluang-bersyarat -> teorema-bayes : Bayes membalik arah peluang bersyarat lewat peluang total
+
+topic variabel-random | Variabel Random | UTS/notes | UTS/materials/variabel-random
+  src 03-Variabel-Random.pdf
+  concept vr-diskrit | Variabel Random Diskrit
+  concept pmf | Fungsi Massa Peluang
+  concept vr-kontinu | Variabel Random Kontinu
+  concept pdf | Fungsi Densitas Peluang
+  concept cdf | Fungsi Distribusi Kumulatif
+  concept distribusi-gabungan | Distribusi Peluang Gabungan
+  rel vr-diskrit -> pmf : pmf memberi peluang tiap nilai diskrit
+  rel vr-kontinu -> pdf : peluang kontinu = luas di bawah pdf
+  rel pmf -> cdf : CDF menjumlahkan pmf sampai x
+  rel pdf -> cdf : CDF mengintegralkan pdf sampai x
+  rel pmf -> distribusi-gabungan : distribusi gabungan memperluas pmf/pdf ke dua variabel
+  rel pdf -> distribusi-gabungan : distribusi gabungan memperluas pmf/pdf ke dua variabel
+
+topic nilai-ekspektasi | Nilai Ekspektasi | UTS/notes | UTS/materials/nilai-ekspektasi
+  src 04-Nilai-Ekspektasi.pdf
+  concept rataan | Rataan (Nilai Harapan)
+  concept variansi | Variansi dan Simpangan Baku
+  concept kovariansi | Kovariansi dan Korelasi
+  concept sifat-linear | Sifat Linear Ekspektasi
+  concept chebyshev | Teorema Chebyshev
+  rel rataan -> variansi : variansi = E[(X − μ)²]
+  rel rataan -> sifat-linear : E[aX + b] = aE[X] + b
+  rel variansi -> chebyshev : Chebyshev membatasi peluang dengan σ
+  rel variansi -> kovariansi : kovariansi memperluas variansi ke dua variabel
+
+topic distribusi-diskrit | Distribusi Peluang Diskrit | UTS/inferred | -
+  src 05-Distribusi-Peluang-Diskrit.pdf
+  concept uniform-diskrit | Distribusi Uniform Diskrit
+  concept binomial | Distribusi Binomial
+  concept multinomial | Distribusi Multinomial
+  concept hipergeometrik | Distribusi Hipergeometrik
+  concept geometrik | Binomial Negatif dan Geometrik
+  concept poisson | Distribusi Poisson
+  rel binomial -> multinomial : multinomial memperluas binomial ke k hasil
+  rel binomial -> hipergeometrik : hipergeometrik = sampling tanpa pengembalian
+  rel binomial -> geometrik : menghitung percobaan sampai sukses ke-k
+  rel binomial -> poisson : Poisson = limit binomial untuk n besar, p kecil
+
+topic distribusi-kontinu | Distribusi Peluang Kontinu | UTS/inferred | -
+  src 06-Distribusi-Kontinu.pdf
+  concept uniform-kontinu | Distribusi Uniform Kontinu
+  concept normal | Distribusi Normal
+  concept normal-baku | Normal Baku dan Skor Z
+  concept aproksimasi-normal | Aproksimasi Normal untuk Binomial
+  concept gamma-eksponensial | Distribusi Gamma dan Eksponensial
+  rel normal -> normal-baku : Z = (X − μ)/σ memakai tabel normal baku
+  rel normal-baku -> aproksimasi-normal : binomial dihitung lewat Z dengan koreksi kontinuitas
+
+topic distribusi-sampel | Distribusi Sampel | UAS/notes | UAS/materials/distribusi-sampel
+  src 07a-Distribusi-Sampel.pdf
+  src 07b-Distribusi-Sampel.pdf
+  link UAS/materials/cheat-sheet-rumus
+  concept statistik-sampel | Statistik Sampel
+  concept distribusi-rataan | Distribusi Sampel Rataan
+  concept tlp | Teorema Limit Pusat
+  concept distribusi-t | Distribusi t
+  concept chi-kuadrat | Distribusi Chi-Kuadrat
+  concept distribusi-f | Distribusi F
+  rel statistik-sampel -> distribusi-rataan : rataan sampel adalah statistik dengan distribusinya sendiri
+  rel distribusi-rataan -> tlp : rataan sampel mendekati normal untuk n besar
+  rel distribusi-rataan -> distribusi-t : σ tidak diketahui sehingga diganti s
+  rel statistik-sampel -> chi-kuadrat : (n−1)s²/σ² berdistribusi chi-kuadrat
+  rel chi-kuadrat -> distribusi-f : F = rasio dua chi-kuadrat terbagi derajat bebas
+
+topic estimasi-parameter-populasi | Estimasi Parameter Populasi | UAS/notes | UAS/materials/estimasi-parameter-populasi
+  src 08-Estimasi-Parameter-Populasi.pdf
+  link UAS/materials/cheat-sheet-rumus
+  concept penaksir-titik | Penaksir Titik
+  concept tak-bias | Penaksir Tak Bias dan Efisien
+  concept interval-kepercayaan | Interval Kepercayaan
+  concept interval-rataan | Interval Rataan
+  concept interval-selisih | Interval Selisih Rataan
+  concept interval-proporsi | Interval Proporsi
+  rel penaksir-titik -> tak-bias : kualitas penaksir diukur dari bias dan variansi
+  rel penaksir-titik -> interval-kepercayaan : interval = penaksir ± galat maksimum
+  rel interval-kepercayaan -> interval-rataan : interval kepercayaan untuk μ
+  rel interval-rataan -> interval-selisih : interval untuk μ1 − μ2
+  rel interval-kepercayaan -> interval-proporsi : interval kepercayaan untuk p
+
+topic pengujian-hipotesis | Pengujian Hipotesis | UAS/notes | UAS/materials/pengujian-hipotesis
+  src 09-Uji-Hipotesis.pdf
+  src 1647098692524_IF2220-2021-Slide_Bab-10-Tes-Hipotesa.pdf
+  link UAS/materials/cheat-sheet-rumus
+  concept h0-h1 | Hipotesis Nol dan Alternatif
+  concept galat-tipe | Galat Tipe I dan Tipe II
+  concept daerah-kritis | Daerah Kritis dan Taraf Nyata
+  concept p-value | Nilai p
+  concept uji-rataan | Uji Rataan
+  concept uji-proporsi | Uji Proporsi
+  rel h0-h1 -> galat-tipe : galat tipe I menolak H0 yang benar
+  rel galat-tipe -> daerah-kritis : α menentukan batas daerah kritis
+  rel daerah-kritis -> p-value : H0 ditolak jika p < α
+  rel daerah-kritis -> uji-rataan : statistik uji rataan dibandingkan dengan nilai kritis
+  rel daerah-kritis -> uji-proporsi : statistik uji proporsi dibandingkan dengan nilai kritis
+
+topic simple-linear-regression | Regresi Linear dan Korelasi | UAS/notes | UAS/materials/simple-linear-regression
+  src 10-Simple-Linear-Regression-and-Correlation.pdf
+  concept model-regresi | Model Regresi Linear Sederhana
+  concept lse | Metode Kuadrat Terkecil
+  concept residual | Residual
+  concept koefisien-determinasi | Koefisien Determinasi R²
+  concept koefisien-korelasi | Koefisien Korelasi r
+  concept inferensi-koefisien | Inferensi Koefisien Regresi
+  rel model-regresi -> lse : β0 dan β1 ditaksir dengan meminimalkan jumlah kuadrat residual
+  rel lse -> residual : residual = y − ŷ dari garis hasil LSE
+  rel residual -> koefisien-determinasi : R² = 1 − SSE/SST
+  rel koefisien-determinasi -> koefisien-korelasi : r² = R² pada regresi sederhana
+  rel lse -> inferensi-koefisien : uji dan interval untuk β1 memakai galat baku LSE
+
+rel probabilitas.aturan-peluang -> variabel-random.vr-diskrit : variabel random memetakan outcome bernilai peluang ke bilangan
+rel probabilitas.aturan-peluang -> variabel-random.vr-kontinu : variabel random memetakan outcome bernilai peluang ke bilangan
+rel pendahuluan-statistika.populasi-sampel -> distribusi-sampel.statistik-sampel : statistik dihitung dari sampel acak populasi
+rel variabel-random.distribusi-gabungan -> nilai-ekspektasi.kovariansi : kovariansi dihitung dari distribusi gabungan
+rel variabel-random.pmf -> nilai-ekspektasi.rataan : E[X] = Σ x·f(x)
+rel variabel-random.pdf -> nilai-ekspektasi.rataan : E[X] = ∫ x·f(x) dx
+rel variabel-random.pmf -> distribusi-diskrit.uniform-diskrit : setiap distribusi diskrit adalah pmf khusus
+rel probabilitas.pencacahan -> distribusi-diskrit.binomial : C(n, x) menghitung susunan x sukses
+rel nilai-ekspektasi.variansi -> distribusi-diskrit.binomial : mean np dan variansi npq diturunkan dari definisi
+rel variabel-random.pdf -> distribusi-kontinu.uniform-kontinu : setiap distribusi kontinu adalah pdf khusus
+rel variabel-random.pdf -> distribusi-kontinu.normal : distribusi normal adalah pdf berbentuk lonceng
+rel distribusi-diskrit.binomial -> distribusi-kontinu.aproksimasi-normal : binomial didekati normal dengan μ = np
+rel distribusi-diskrit.poisson -> distribusi-kontinu.gamma-eksponensial : waktu antarkejadian Poisson berdistribusi eksponensial
+rel distribusi-kontinu.normal-baku -> distribusi-sampel.tlp : peluang rataan sampel dihitung lewat Z
+rel distribusi-kontinu.gamma-eksponensial -> distribusi-sampel.chi-kuadrat : chi-kuadrat adalah kasus khusus gamma
+rel nilai-ekspektasi.variansi -> distribusi-sampel.distribusi-rataan : variansi rataan sampel = σ²/n
+rel distribusi-sampel.distribusi-rataan -> estimasi-parameter-populasi.penaksir-titik : rataan sampel menaksir μ
+rel distribusi-sampel.tlp -> estimasi-parameter-populasi.interval-rataan : interval z memakai normalitas rataan sampel
+rel distribusi-sampel.distribusi-t -> estimasi-parameter-populasi.interval-rataan : interval t dipakai saat σ tidak diketahui
+rel estimasi-parameter-populasi.interval-kepercayaan -> pengujian-hipotesis.daerah-kritis : uji dua arah setara dengan interval kepercayaan
+rel distribusi-sampel.distribusi-t -> simple-linear-regression.inferensi-koefisien : statistik uji koefisien berdistribusi t
+rel pengujian-hipotesis.uji-rataan -> simple-linear-regression.inferensi-koefisien : uji β1 = 0 mengikuti pola uji hipotesis
+rel nilai-ekspektasi.kovariansi -> simple-linear-regression.koefisien-korelasi : r adalah kovariansi yang dinormalisasi

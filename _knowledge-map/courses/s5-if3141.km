@@ -1,0 +1,189 @@
+course if3141 | IF3141 Sistem Informasi | Semester-5/IF3141_Sistem-Informasi | 5 | rekayasa
+note Catatan UTS dan UAS berbentuk HTML (belum Horus). Fase diambil dari kedua catatan itu.
+
+topic organisasi-manajemen | Organisasi dan Manajemen | UTS/notes | -
+  src 01a-Organisasi-dan-Manajemen.pdf
+  concept tipe-organisasi | Tipe Organisasi
+  concept dimensi-desain | Dimensi Desain Organisasi
+  concept bagian-dasar | Bagian Dasar Organisasi
+  concept struktur-organisasi | Struktur Fungsi, Output, Tempat
+  rel dimensi-desain -> struktur-organisasi : posisi dikelompokkan menurut fungsi, output, atau tempat
+  rel bagian-dasar -> tipe-organisasi : dominasi satu bagian menentukan tipe organisasi
+
+topic data-informasi-pengetahuan | Data, Informasi, Pengetahuan | UTS/notes | -
+  src 01b-Data-Informasi-dan-Pengetahuan.pdf
+  concept data | Data
+  concept informasi | Informasi
+  concept pengetahuan | Pengetahuan
+  concept kualitas-informasi | Atribut Kualitas Informasi
+  rel data -> informasi : informasi = data yang diolah dan bermakna
+  rel informasi -> pengetahuan : pengetahuan = informasi yang dipahami dan dapat diterapkan
+  rel informasi -> kualitas-informasi : informasi dinilai dari akurasi, ketepatan waktu, relevansi
+
+topic konsep-si | Konsep Sistem Informasi | UTS/notes | -
+  src 01c-Konsep-Sistem-Informasi.pdf
+  concept komponen-si | Komponen SI
+  concept si-vs-ti | SI dan Teknologi Informasi
+  concept sistem-kerja | SI dan Sistem Kerja
+  concept peran-si | Peran Dasar SI
+  rel si-vs-ti -> komponen-si : TI hanya salah satu komponen SI
+  rel komponen-si -> sistem-kerja : SI melayani sistem kerja organisasi
+  rel sistem-kerja -> peran-si : SI mendukung operasi, keputusan, dan strategi
+
+topic si-strategi | SI untuk Strategi Perusahaan | UTS/notes | -
+  src 02-Sistem-Informasi-untuk-Strategi-Perusahaan.pdf
+  concept value-chain | Value Chain
+  concept aktivitas-primer-pendukung | Aktivitas Primer dan Pendukung
+  concept keunggulan-bersaing | SI untuk Keunggulan Bersaing
+  rel value-chain -> aktivitas-primer-pendukung : rantai nilai terdiri atas aktivitas primer dan pendukung
+  rel aktivitas-primer-pendukung -> keunggulan-bersaing : SI menambah nilai pada aktivitas tertentu
+
+topic proses-bisnis | Proses Bisnis dan BPMN | UTS/notes | -
+  src 03-Proses-Bisnis-dan-BPMN.pdf
+  concept proses-bisnis | Proses Bisnis dan Elemen Kunci
+  concept bpm | Business Process Modeling
+  concept notasi-pemodelan | IDEF0, ASME, Flowchart
+  concept bpmn | Notasi BPMN
+  rel proses-bisnis -> bpm : proses dimodelkan agar dapat dianalisis
+  rel bpm -> notasi-pemodelan : ada beberapa standar pemodelan proses
+  rel notasi-pemodelan -> bpmn : BPMN adalah standar yang paling umum
+
+topic sdlc | System Development Life Cycle | UTS/notes | -
+  src 04-System-Development-Life-Cycle.pdf
+  concept tahapan-sdlc | Tahapan SDLC
+  concept feasibility | Studi Kelayakan
+  concept elemen-sdlc | Elemen SDLC
+  rel tahapan-sdlc -> feasibility : kelayakan dinilai sebelum pengembangan
+  rel tahapan-sdlc -> elemen-sdlc : SDLC dijelaskan lewat konteks, siklus, proses, deliverable
+
+topic requirement-engineering | Requirement Engineering | UTS/notes | -
+  src 05-Requirement-Engineering.pdf
+  concept level-kebutuhan | Level Kebutuhan
+  concept elisitasi-si | Teknik Elisitasi
+  concept tipe-kebutuhan | Fungsional dan Non-Fungsional
+  concept pieces | Kerangka PIECES
+  rel level-kebutuhan -> tipe-kebutuhan : kebutuhan bisnis dirinci menjadi kebutuhan sistem
+  rel elisitasi-si -> tipe-kebutuhan : hasil elisitasi diklasifikasikan
+  rel pieces -> elisitasi-si : PIECES menuntun analisis masalah saat elisitasi
+
+topic system-design | System Design | UAS/notes | -
+  src 06-System-Design.pdf
+  concept is-vs-app | Desain SI vs Desain Aplikasi
+  concept ea-layer | Lapisan Enterprise Architecture
+  concept user-centered | Desain Berpusat Pengguna
+  concept batasan-desain | Batasan dan Faktor Sosio-Teknis
+  rel is-vs-app -> ea-layer : desain SI mencakup lapisan bisnis sampai teknologi
+  rel is-vs-app -> user-centered : desain melibatkan stakeholder dan pengguna
+  rel is-vs-app -> batasan-desain : desain dibatasi faktor organisasi dan teknis
+
+topic modelling-technique | System Modelling Technique | UAS/notes | -
+  src 07-System-Modelling-Technique.pdf
+  concept abstraksi-levelling | Abstraksi dan Levelling
+  concept three-view | Model Tiga Pandangan
+  concept elh | Entity Life History
+  concept uml | UML
+  rel abstraksi-levelling -> three-view : sistem dilihat dari data, proses, dan perilaku
+  rel three-view -> elh : ELH memodelkan pandangan perilaku entitas
+  rel three-view -> uml : UML menyediakan diagram untuk tiap pandangan
+
+topic development-approach | Development Approaches | UAS/notes | -
+  src 08-Programming-and-Development-Approaches.pdf
+  concept build-or-buy | Build or Buy
+  concept component-based | Component-Based Development
+  concept metodologi | Metodologi Pengembangan
+  rel build-or-buy -> component-based : komponen jadi dirakit menjadi sistem
+  rel build-or-buy -> metodologi : membangun sendiri memerlukan metodologi
+
+topic solution-architecture | Solution-Related Architecture | UAS/notes | -
+  src 09-Solution-Related-Architecture.pdf
+  concept definisi-arsitektur | Definisi Arsitektur
+  concept pola-arsitektur | Pola Arsitektur dan Interoperasi
+  concept jenis-arsitektur | Enterprise, Solution, Software
+  concept manajemen-arsitektur | Manajemen Arsitektur
+  rel definisi-arsitektur -> pola-arsitektur : pola adalah solusi arsitektur yang berulang
+  rel definisi-arsitektur -> jenis-arsitektur : arsitektur dibedakan menurut cakupan
+  rel jenis-arsitektur -> manajemen-arsitektur : arsitektur dikelola oleh peran tertentu
+
+topic quality-testing | Quality dan Testing | UAS/notes | -
+  src 10-Quality-and-Testing.pdf
+  concept quality-triangle | Segitiga Kualitas
+  concept prinsip-testing | Prinsip Pengujian
+  concept static-dynamic | Static vs Dynamic Testing
+  concept v-model | V-Model
+  concept teknik-review | Teknik Review
+  rel quality-triangle -> prinsip-testing : pengujian adalah cara mengukur kualitas
+  rel prinsip-testing -> static-dynamic : pengujian dilakukan dengan atau tanpa menjalankan kode
+  rel static-dynamic -> v-model : V-Model memasangkan tahap desain dengan tahap uji
+  rel static-dynamic -> teknik-review : review adalah static testing
+
+topic system-testing | System Testing | UAS/notes | -
+  src 11-System-Testing.pdf
+  concept jenis-system-testing | Jenis System Testing
+  concept performance-testing | Performance Testing
+  concept load-volume | Load, Volume, Endurance Testing
+  concept baseline-benchmark | Baseline, Benchmark, Staging
+  rel jenis-system-testing -> performance-testing : performance testing adalah salah satu jenis
+  rel performance-testing -> load-volume : kinerja diuji pada beban, volume, dan durasi
+  rel performance-testing -> baseline-benchmark : hasil dibandingkan dengan baseline di staging
+
+topic implementation-changeover | Implementation dan Changeover | UAS/notes | -
+  src 12-Implementation-and-Changeover.pdf
+  concept konversi-data | Konversi dan Migrasi Data
+  concept pelatihan-dokumentasi | Pelatihan dan Dokumentasi
+  concept direct-changeover | Direct Changeover
+  concept parallel-running | Parallel Running
+  concept pilot-phased | Pilot dan Phased Implementation
+  rel konversi-data -> direct-changeover : sistem baru butuh data yang sudah dimigrasi
+  rel direct-changeover -> parallel-running : parallel running menekan risiko big bang
+  rel direct-changeover -> pilot-phased : pilot dan bertahap membatasi cakupan risiko
+  rel pelatihan-dokumentasi -> direct-changeover : pengguna dilatih sebelum sistem baru dipakai
+
+topic risiko-si | Risiko SI | UAS/notes | -
+  src 13-Risiko-SI.pdf
+  concept jenis-risiko | Jenis Risiko
+  concept risiko-sdlc | Risiko pada Tahapan SDLC
+  concept identifikasi-risiko | Identifikasi Risiko
+  concept analisis-risiko | Analisis Risiko
+  concept mitigasi-risiko | Mitigasi Risiko
+  rel jenis-risiko -> identifikasi-risiko : identifikasi memakai kategori risiko
+  rel identifikasi-risiko -> analisis-risiko : risiko dinilai dari peluang dan dampak
+  rel analisis-risiko -> mitigasi-risiko : risiko prioritas diberi tindakan mitigasi
+
+topic dampak-sosial-si | Dampak Sosial SI | UAS/notes | -
+  src 14-Social-Impacts-of-Information-System.pdf
+  concept dimensi-moral | Lima Dimensi Moral
+  concept prinsip-etika | Prinsip Etika
+  concept kode-etik | Kode Etik Profesional
+  concept privasi-si | Hak Informasi dan Privasi
+  rel dimensi-moral -> privasi-si : hak informasi adalah salah satu dimensi moral
+  rel prinsip-etika -> kode-etik : kode etik menurunkan prinsip etika untuk profesi
+
+topic enterprise-system | Enterprise-Wide IS | UAS/notes | -
+  src 15-Enterprise-Wide-Information-System.pdf
+  concept level-manajemen | Level Manajemen
+  concept tps-mis | TPS dan MIS
+  concept dss-ess | DSS dan ESS
+  concept integrasi-enterprise | Integrasi Enterprise dan ERP
+  rel level-manajemen -> tps-mis : TPS untuk operasional, MIS untuk manajer menengah
+  rel level-manajemen -> dss-ess : DSS dan ESS untuk keputusan taktis dan strategis
+  rel tps-mis -> integrasi-enterprise : sistem terpisah diintegrasikan dalam enterprise system
+
+rel organisasi-manajemen.struktur-organisasi -> konsep-si.sistem-kerja : SI mengikuti struktur kerja organisasi
+rel data-informasi-pengetahuan.informasi -> konsep-si.komponen-si : data dan informasi adalah komponen SI
+rel konsep-si.peran-si -> si-strategi.keunggulan-bersaing : peran strategis SI
+rel konsep-si.sistem-kerja -> proses-bisnis.proses-bisnis : sistem kerja tersusun atas proses bisnis
+rel konsep-si.komponen-si -> sdlc.tahapan-sdlc : SDLC membangun komponen SI
+rel sdlc.tahapan-sdlc -> requirement-engineering.level-kebutuhan : RE adalah tahap SDLC setelah kelayakan
+rel proses-bisnis.bpmn -> requirement-engineering.elisitasi-si : model proses dipakai untuk menggali kebutuhan
+rel requirement-engineering.tipe-kebutuhan -> system-design.is-vs-app : desain menjawab kebutuhan
+rel proses-bisnis.bpm -> system-design.ea-layer : lapisan bisnis EA memuat model proses
+rel requirement-engineering.tipe-kebutuhan -> modelling-technique.three-view : kebutuhan dimodelkan dari tiga pandangan
+rel sdlc.elemen-sdlc -> development-approach.metodologi : metodologi mengatur pelaksanaan SDLC
+rel system-design.ea-layer -> solution-architecture.jenis-arsitektur : EA, solution, software architecture berbeda cakupan
+rel requirement-engineering.tipe-kebutuhan -> quality-testing.quality-triangle : kualitas diukur terhadap kebutuhan
+rel quality-testing.v-model -> system-testing.jenis-system-testing : system testing adalah tahap kanan V-Model
+rel system-testing.baseline-benchmark -> implementation-changeover.direct-changeover : sistem lolos uji sebelum changeover
+rel sdlc.tahapan-sdlc -> risiko-si.risiko-sdlc : tiap tahap SDLC punya risiko sendiri
+rel konsep-si.peran-si -> dampak-sosial-si.dimensi-moral : penggunaan SI menimbulkan isu etika
+rel organisasi-manajemen.struktur-organisasi -> enterprise-system.level-manajemen : SI dibedakan menurut level manajemen
+rel proses-bisnis.proses-bisnis -> enterprise-system.integrasi-enterprise : ERP mengintegrasikan proses lintas fungsi

@@ -1,0 +1,53 @@
+course if1220 | IF1220 Matematika Diskrit | Semester-2/IF1220_Matematika-Diskrit | 2 | matematika
+note Sumber hanya tiga catatan LaTeX di Materi/Catatan/; fase ujian tidak diketahui.
+
+topic induksi | Induksi Matematika | -/unknown | -
+  src Catatan/Prinsip Induksi.pdf
+  concept basis-langkah | Basis dan Langkah Induksi
+  concept induksi-sederhana | Induksi Sederhana
+  concept induksi-dirampatkan | Induksi yang Dirampatkan
+  concept induksi-kuat | Induksi Kuat
+  rel basis-langkah -> induksi-sederhana : bukti terdiri atas basis dan langkah induksi
+  rel induksi-sederhana -> induksi-dirampatkan : basis digeser ke n0 sembarang
+  rel induksi-sederhana -> induksi-kuat : hipotesis memakai semua nilai sebelum n+1
+
+topic rekursi | Deretan dan Relasi Rekurens | -/unknown | -
+  src Catatan/Deretan, Rekursi, dan Relasi Rekurens.pdf
+  concept deretan | Barisan dan Deretan
+  concept definisi-rekursif | Definisi Rekursif
+  concept relasi-rekurens | Relasi Rekurens
+  concept solusi-rekurens | Solusi Relasi Rekurens
+  rel deretan -> definisi-rekursif : suku barisan didefinisikan dari suku sebelumnya
+  rel definisi-rekursif -> relasi-rekurens : relasi rekurens menuliskan definisi rekursif sebagai persamaan
+  rel relasi-rekurens -> solusi-rekurens : solusi bentuk tertutup memenuhi relasi dan kondisi awal
+
+topic aljabar-boolean | Aljabar Boolean | -/unknown | -
+  src Catatan/Aljabar Boolean.pdf
+  concept boolean-dua-nilai | Aljabar Boolean Dua Nilai
+  concept hukum-boolean | Hukum Aljabar Boolean
+  concept fungsi-boolean | Fungsi Boolean
+  concept bentuk-kanonik | Bentuk Kanonik SOP dan POS
+  concept rangkaian-logika | Rangkaian Logika
+  concept peta-karnaugh | Peta Karnaugh
+  rel boolean-dua-nilai -> hukum-boolean : hukum diturunkan dari aksioma aljabar Boolean
+  rel boolean-dua-nilai -> fungsi-boolean : fungsi memetakan peubah Boolean ke {0, 1}
+  rel fungsi-boolean -> bentuk-kanonik : fungsi dinyatakan sebagai jumlah minterm atau hasil kali maxterm
+  rel fungsi-boolean -> rangkaian-logika : fungsi diwujudkan dengan gerbang logika
+  rel bentuk-kanonik -> peta-karnaugh : minterm dipetakan ke sel peta untuk disederhanakan
+  rel hukum-boolean -> peta-karnaugh : penyederhanaan Karnaugh setara dengan penerapan hukum Boolean
+
+rel induksi.induksi-kuat -> rekursi.solusi-rekurens : solusi relasi rekurens dibuktikan dengan induksi kuat
+
+course if1221 | IF1221 Logika Komputasional | Semester-2/IF1221_Logika-Komputasional | 2 | pemrograman
+note Sumber hanya bahan pra-praktikum Prolog; materi kuliah logika tidak ada di folder.
+
+topic prolog | Pemrograman Logika Prolog | -/unknown | -
+  src Praktikum/prapraktikum/Instruksi-Praktikum.pdf
+  src Praktikum/prapraktikum/Prapraktikum.pl
+  concept fakta | Fakta
+  concept rule | Rule
+  concept query | Query
+  concept rekursi-prolog | Rekursi di Prolog
+  rel fakta -> rule : rule menyimpulkan predikat baru dari fakta
+  rel rule -> query : query dijawab dengan menelusuri fakta dan rule
+  rel rule -> rekursi-prolog : rule rekursif memanggil predikatnya sendiri
