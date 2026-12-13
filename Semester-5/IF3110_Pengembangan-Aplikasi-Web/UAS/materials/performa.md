@@ -36,30 +36,6 @@ Response time tidak dilaporkan sebagai rata-rata, karena rata-rata menyembunyika
 
 Diagram di atas menunjukkan alasan visualnya: garis rata-rata jatuh di celah antara dua kelompok, sedangkan penanda p95 dan p99 jatuh tepat pada kelompok lambat. Karena itu, target performa ditulis dalam persentil, misalnya "p95 di bawah 500 ms", dan pengguna yang lambat itulah yang menentukan apakah target terpenuhi.
 
-> [!example] Contoh
-> Dari slide. Rata-rata dari 100 request tersebut dihitung sebagai berikut.
->
-> $$
-> \bar{x} = \frac{90 \times 50 + 10 \times 500}{100} = \frac{9500}{100} = 95 \text{ ms}
-> $$
->
-> Dengan metode nearest rank, p95 adalah nilai pada urutan ke-$\lceil 0{,}95 \times 100 \rceil = 95$, yaitu 500 ms, karena urutan 91 sampai 100 bernilai 500 ms. Nilai p50 adalah urutan ke-50, yaitu 50 ms.
-
-> [!warning] Miskonsepsi umum
-> Rata-rata yang kecil tidak berarti semua pengguna puas. Rata-rata 95 ms pada contoh di atas tampak baik, tetapi satu dari sepuluh pengguna menunggu 500 ms. Laporan performa selalu memuat persentil atas (p95, p99).
-
-### Langkah pengerjaan
-
-Soal tipe ini memberi daftar atau distribusi response time, lalu meminta rata-rata, persentil, dan interpretasinya.
-
-1. Urutkan semua nilai dari terkecil ke terbesar, lalu catat jumlah data $n$.
-2. Hitung rata-rata $\bar{x} = \frac{1}{n}\sum x_i$; untuk data berkelompok, kalikan nilai dengan frekuensinya.
-3. Untuk setiap persentil $p$, hitung peringkat $r = \lceil \frac{p}{100} \times n \rceil$ (metode nearest rank), lalu ambil nilai pada urutan ke-$r$. Sebutkan metode ini di jawaban, karena alat lain dapat memakai interpolasi.
-4. Bandingkan rata-rata dengan p50 dan p95. Jika rata-rata jauh di atas p50, sebagian kecil request yang sangat lambat sedang menarik rata-rata.
-5. Bandingkan persentil dengan target, misalnya threshold k6 `p(95)<500`.
-
-Jawaban akhir berbentuk tabel kecil (rata-rata, p50, p95, p99) disertai satu kalimat interpretasi tentang kelompok pengguna yang lambat.
-
 ## Hukum Dasar Performa dan Studi Kasus
 
 Dua hukum sederhana memungkinkan kita menalar kapasitas sebelum menjalankan uji beban. Utilization Law menghubungkan utilization $U$ dengan throughput $T$ (request per detik) dan rata-rata service time $S$ (detik per request, waktu kerja murni tanpa menunggu):
@@ -68,7 +44,7 @@ $$
 U = T \times S, \qquad U < 1
 $$
 
-Jika $U$ mendekati 1, perangkat menjadi jenuh (saturated): setiap request baru harus mengantre, sehingga response time melonjak tajam. Untuk sumber daya yang memiliki $c$ unit paralel, misalnya 4 core CPU atau 20 koneksi database, beban $T \times S$ dibagi dengan $c$ untuk memperoleh utilization tiap unit, dan throughput maksimum adalah $T_{\max} = c / S$.
+Jika $U$ mendekati 1, perangkat menjadi jenuh (saturated): setiap request baru harus mengantre, sehingga response time melonjak tajam. Sebagai generalisasi dari hukum pada slide, untuk sumber daya dengan $c$ unit paralel, beban $T \times S$ dibagi dengan $c$ dan throughput maksimum teoretis adalah $T_{\max} = c / S$.
 
 Little's Law menghubungkan rata-rata jumlah request di dalam sistem $q$ dengan throughput $T$ dan rata-rata response time $R$:
 
@@ -77,9 +53,6 @@ q = T \times R
 $$
 
 Slide memberi contoh $T = 100$ req/s dan $R = 0{,}5$ s, sehingga rata-rata terdapat $q = 50$ request yang sedang diproses (in-flight). Hukum ini berlaku untuk sistem apa pun yang stabil, termasuk satu connection pool atau seluruh aplikasi, sehingga dapat dibalik untuk mencari $R = q / T$ atau $T = q / R$.
-
-> [!example] Contoh
-> Dibuat penulis. Slide hanya menyatakan bahwa response time "meledak" ketika $U$ mendekati 1. Model antrean sederhana M/M/1, yang berada di luar slide, memberi gambaran besarnya: $R = S / (1 - U)$. Dengan $S = 10$ ms, response time menjadi 20 ms pada $U = 0{,}5$, sekitar 33 ms pada $U = 0{,}7$, 100 ms pada $U = 0{,}9$, dan 1000 ms pada $U = 0{,}99$. Karena itulah desain yang baik menyisakan headroom dan tidak merencanakan $U$ mendekati 1.
 
 ### Studi kasus sistem pemantauan transaksi
 
@@ -99,37 +72,12 @@ Desain yang direvisi bersikap konservatif: hanya 50% CPU yang boleh dipakai, kar
 
 Ketiga langkah transaksi berjumlah 18 ms dengan pembagian 1/5, 2/5, dan 2/5, karena update stats dan find exceptions lebih berat daripada validasi. Display refresh berlangsung sebagai semburan tiap 10 detik, sedangkan DB flush dikerjakan tersebar sepanjang periode 10 menit lalu diakhiri lock-out (penguncian) database selama 10 detik.
 
-> [!example] Contoh
-> Dibuat penulis, sebagai pemeriksaan anggaran slide. Jalur transaksi memakai $16{,}7 \times 18 = 300$ ms CPU per detik, display refresh 100 ms per detik, dan flush $55 / 600 \approx 0{,}092$, yaitu sekitar 92 ms per detik bila 55 detik kerja CPU dibagi rata ke 600 detik. Totalnya
->
-> $$
-> U = \frac{300 + 100 + 91{,}7}{1000} \approx 0{,}49
-> $$
->
-> sehingga rancangan revisi tepat berada di bawah batas 50%.
-
 Lock-out database menciptakan irama 10 menit. Selama hampir sepuluh menit, transaksi diproses normal dan statistik di-flush sedikit demi sedikit. Ketika lock-out 10 detik terjadi, transaksi tidak dapat menulis ke database, sehingga transaksi ditampung (buffered) dan setelah kunci dilepas antrean itu dikuras (queue draining). Headroom CPU yang disisakan desain konservatif itulah yang memungkinkan antrean terkuras.
-
-> [!example] Contoh
-> Dibuat penulis, dengan asumsi seluruh CPU sisa dipakai untuk menguras antrean. Selama 10 detik lock-out tertampung $16{,}7 \times 10 \approx 167$ transaksi. CPU sisa adalah $1 - 0{,}49 = 0{,}51$, sehingga kapasitas tambahan $0{,}51 / 0{,}018 \approx 28{,}2$ tx/s di atas laju kedatangan. Antrean terkuras dalam $167 / 28{,}2 \approx 5{,}9$ detik.
 
 Slide menutup bagian ini dengan soal "spot the bottleneck". Sebuah API e-commerce menangani 500 req/s; API memakai 4 ms compute per request di luar waktu database, setiap request menjalankan satu query SQL, connection pool PostgreSQL berisi 20 koneksi, dan service time murni tiap query adalah 15 ms. Beban database adalah $500 \times 0{,}015 = 7{,}5$ detik-koneksi per detik, yang menurut Little's Law juga berarti rata-rata 7,5 koneksi sibuk dari 20. Utilization pool adalah $7{,}5 / 20 = 0{,}375$, sehingga database belum menjadi bottleneck. Throughput maksimum teoretis pool adalah $20 / 0{,}015 \approx 1333$ req/s, tetapi batas aman perlu menyisakan headroom, misalnya sekitar 933 req/s pada $U = 0{,}7$ atau 667 req/s pada $U = 0{,}5$. Sisi API memerlukan $500 \times 0{,}004 = 2$ detik CPU per detik, artinya paling sedikit dua core penuh; jumlah core tidak diberikan soal, sehingga kesimpulan tentang API harus menyebut asumsi jumlah core.
 
 > [!warning] Miskonsepsi umum
 > Throughput maksimum $c / S$ bukan throughput yang aman. Pada $U = 1$ antrean tumbuh tanpa batas, sehingga kapasitas yang direncanakan selalu memakai batas utilization di bawah 1, seperti 50% pada studi kasus slide.
-
-### Langkah pengerjaan
-
-Soal tipe ini memberi laju kedatangan, waktu layanan atau response time, dan jumlah unit paralel, lalu menanyakan utilization, jumlah request in-flight, bottleneck, kapasitas aman, atau pembagian anggaran CPU.
-
-1. Samakan satuan: ubah transaksi per jam menjadi per detik ($\div 3600$) dan milidetik menjadi detik ($\div 1000$).
-2. Untuk setiap sumber daya (CPU API, connection pool, disk), hitung beban $T \times S$, lalu bagi dengan jumlah unit $c$ untuk memperoleh $U$.
-3. Sumber daya dengan $U$ terbesar adalah bottleneck; jika $U \ge 1$, sistem pasti tertinggal.
-4. Hitung throughput maksimum $T_{\max} = c / S$ dan throughput aman $U_{\text{target}} \times c / S$, dengan $U_{\text{target}}$ yang dinyatakan, misalnya 0,5 atau 0,7.
-5. Gunakan Little's Law $q = T \times R$ bila soal menanyakan jumlah request in-flight, koneksi yang sibuk, atau jumlah virtual user.
-6. Untuk anggaran CPU: kalikan batas utilization dengan 1000 ms untuk memperoleh ms CPU per detik, kurangi beban berkala (ms per detik, flush dibagi panjang periodenya), lalu bagi sisanya dengan laju transaksi dan pecah menurut rasio langkah.
-
-Jawaban akhir menyebut angka $U$ setiap sumber daya, sumber daya yang menjadi bottleneck, kapasitas maksimum dan aman, serta satu tindakan perbaikan (menambah unit, mengurangi $S$, atau memasang cache).
 
 ## HTTP Caching dan CDN
 
@@ -148,20 +96,6 @@ Perilaku cache HTTP diatur oleh header `Cache-Control` yang dikirim server bersa
 Contoh kombinasi pada slide adalah `Cache-Control: max-age=300, public` untuk respons publik yang boleh disimpan lima menit, `no-store` untuk data sensitif, `no-cache` untuk data yang harus selalu dicek, dan `private, max-age=0, must-revalidate` untuk data pribadi yang harus divalidasi setiap kali.
 
 Revalidasi dilakukan dengan ETag, yaitu penanda versi sebuah respons. Server mengirim `ETag: "abc123"` bersama respons. Ketika browser perlu memakai respons itu lagi, browser mengirim conditional GET dengan header `If-None-Match: "abc123"`. Jika data belum berubah, server membalas `304 Not Modified` tanpa body, sehingga yang melintasi jaringan hanya header; jika data berubah, server membalas `200` dengan body dan ETag baru.
-
-```http
-# Respons server
-HTTP/1.1 200 OK
-ETag: "abc123"
-Cache-Control: no-cache
-
-# Permintaan ulang browser (conditional GET)
-GET /api/products
-If-None-Match: "abc123"
-
-# Respons server bila data tidak berubah
-HTTP/1.1 304 Not Modified
-```
 
 CDN (Content Delivery Network) adalah jaringan server cache yang tersebar di banyak lokasi yang disebut PoP (point of presence). Pada contoh slide, pengguna di Jakarta mengirim request ke CDN edge di PoP Singapura. Jika edge sudah menyimpan salinan (cache hit), edge langsung menjawab; jika belum (cache miss), edge meneruskan request ke origin di Bandung, menerima respons beserta `Cache-Control`, menyimpannya, lalu meneruskannya ke pengguna.
 
@@ -182,17 +116,6 @@ Pola tabel ini sederhana: respons yang sama untuk semua orang boleh dibagi, seda
 
 > [!warning] Miskonsepsi umum
 > `no-cache` tidak berarti "jangan disimpan". Arti `no-cache` adalah "simpan, tetapi validasi dulu sebelum dipakai". Direktif yang benar-benar melarang penyimpanan adalah `no-store`.
-
-### Langkah pengerjaan
-
-Soal tipe ini memberi jenis respons (static asset, API publik, data personal, data sensitif) dan meminta header cache yang tepat atau penjelasan alur cache.
-
-1. Tentukan apakah respons sama untuk semua pengguna. Jika ya, gunakan `public`; jika bergantung pada pengguna, gunakan `private`; jika sensitif, gunakan `no-store`.
-2. Tentukan seberapa cepat data berubah. Asset dengan nama ber-hash dapat memakai `max-age` sangat panjang, katalog dapat memakai beberapa menit, dan data yang harus selalu segar memakai `no-cache` dengan ETag.
-3. Jelaskan jalur request: browser cache, lalu CDN edge, lalu origin; sebutkan kapan terjadi hit, miss, dan revalidasi 304.
-4. Sebutkan respons yang tidak boleh masuk CDN (autentikasi, personal, mutasi).
-
-Jawaban akhir berupa pasangan jenis respons dan header `Cache-Control`, disertai alasan satu kalimat untuk setiap pasangan.
 
 ## Redis Caching
 
@@ -217,21 +140,7 @@ Bagian tersulit dari caching adalah invalidasi, yaitu memastikan cache tidak men
 2. **Write-through**: cache diperbarui bersamaan dengan database; konsisten, tetapi lebih rumit.
 3. **Event-driven invalidation**: event penulisan database memicu penghapusan key; akurat, tetapi memerlukan sistem messaging seperti yang dibahas pada Materi Asynchronous Processing.
 
-Potongan Go berikut memperlihatkan ketiga operasi dasar: menyimpan dengan TTL, membaca dan mendeteksi miss, serta menghapus key saat data ditulis.
-
-```go
-// Simpan nilai dengan TTL
-err := rdb.Set(ctx, "product:42:detail", jsonBytes, 5*time.Minute).Err()
-
-// Baca nilai
-val, err := rdb.Get(ctx, "product:42:detail").Bytes()
-if errors.Is(err, redis.Nil) {
-    // Cache miss: ambil dari database
-}
-
-// Hapus saat data ditulis (invalidasi)
-rdb.Del(ctx, "product:42:detail")
-```
+Pada potongan Go di slide, operasi dasar cache adalah `Set` dengan TTL, `Get` yang membedakan hit dan miss, serta `Del` ketika data sumber berubah.
 
 Keberhasilan cache diukur dengan hit rate:
 
@@ -240,23 +149,6 @@ $$
 $$
 
 Nilai hits dan misses dibaca dari `redis-cli INFO stats` (field `keyspace_hits` dan `keyspace_misses`). Target hit rate setelah cache hangat dibahas lebih lanjut pada bagian Full-Stack Performance Testing.
-
-> [!example] Contoh
-> Dibuat penulis. Selama satu uji k6, Redis mencatat 45.120 hits dan 2.880 misses. Hit rate adalah $45120 / 48000 = 0{,}94$, sehingga dari 48.000 pencarian hanya 2.880 yang diteruskan ke database. Jika hit memerlukan 1 ms dan miss memerlukan 1 ms ditambah 25 ms query, rata-rata waktu akses menjadi $0{,}94 \times 1 + 0{,}06 \times 26 = 2{,}5$ ms, jauh di bawah 25 ms tanpa cache.
-
-> [!warning] Miskonsepsi umum
-> Memasang TTL tidak otomatis menyelesaikan konsistensi. Selama TTL belum habis, pengguna dapat melihat harga lama setelah admin mengubahnya. Data yang tidak boleh usang memerlukan penghapusan key saat penulisan (write-through atau event-driven).
-
-### Langkah pengerjaan
-
-Soal tipe ini memberi skenario data (katalog, sesi, hasil pencarian) atau angka hits dan misses, lalu meminta desain cache, strategi invalidasi, atau hit rate.
-
-1. Tuliskan alur cache-aside lima langkah: `GET`, hit atau miss, query DB, hasil, `SET` dengan TTL.
-2. Rancang key dengan pola `entitas:id:atribut` dan pilih TTL sesuai jenis data.
-3. Pilih strategi invalidasi: TTL bila keusangan singkat dapat diterima, write-through bila harus konsisten, event-driven bila banyak layanan menulis data yang sama.
-4. Bila diberi angka, hitung hit rate $= \text{hits} / (\text{hits} + \text{misses})$ lalu bandingkan dengan target jenis datanya.
-
-Jawaban akhir memuat alur, contoh key dan TTL, strategi invalidasi beserta alasannya, dan hit rate bila diminta.
 
 ## Load Testing dengan k6
 
@@ -270,32 +162,6 @@ Hukum performa memberi perkiraan, sedangkan load test membuktikan perkiraan itu 
 | Soak test | Apakah performa menurun setelah berjam-jam, misalnya karena memory leak atau connection pool habis? |
 
 k6 adalah alat load testing untuk developer: skrip ujinya ditulis dalam JavaScript, programnya berupa satu binary dengan image Docker resmi, dan hasilnya dapat dikirim ke stdout, Grafana, Datadog, atau Prometheus. Metrik utamanya adalah `http_req_duration` (durasi request), `http_req_failed` (proporsi request gagal), dan `iterations` (jumlah iterasi skrip). Konfigurasi `stages` mengatur jumlah VU (virtual user, pengguna simulasi yang menjalankan skrip berulang), sedangkan `thresholds` mengubah target performa menjadi syarat lulus.
-
-```javascript
-import http from 'k6/http';
-import { check, sleep } from 'k6';
-
-export const options = {
-  stages: [
-    { duration: '30s', target: 50 },  // naik ke 50 VU
-    { duration: '1m', target: 50 },   // tahan
-    { duration: '10s', target: 0 },   // turun
-  ],
-  thresholds: {
-    http_req_duration: ['p(95)<500'], // persentil ke-95 harus < 500 ms
-    http_req_failed: ['rate<0.01'],   // error < 1%
-  },
-};
-
-export default function () {
-  const res = http.get('http://localhost:8080/api/products');
-  check(res, {
-    'status is 200': (r) => r.status === 200,
-    'response time < 300ms': (r) => r.timings.duration < 300,
-  });
-  sleep(1);
-}
-```
 
 Perintah `k6 run --vus 100 --duration 60s script.js` menjalankan skrip dengan 100 VU selama 60 detik. Fungsi `check` hanya mencatat keberhasilan tiap request, sedangkan `thresholds` menentukan apakah seluruh uji lulus, sehingga threshold dapat dipakai sebagai gerbang CI.
 
@@ -312,23 +178,6 @@ iterations.............: 5842
 Nilai avg menyesatkan dan diabaikan bila p95 sangat berbeda; p(90) dan p(95) menggambarkan pengalaman pengguna yang lebih lambat; max adalah lonjakan sekali yang tidak perlu ditindaklanjuti kecuali terjadi konsisten; dan iterations adalah total iterasi selama jendela uji. Pada contoh ini threshold `p(95)<500` lulus dengan margin tipis, karena 480 ms hanya 20 ms di bawah batas.
 
 Uji yang realistis mencakup seluruh alur pengguna, bukan satu endpoint. Slide menyusun skenario login, melihat daftar produk, lalu checkout, dengan tag `name` pada setiap request agar threshold dapat dibuat per endpoint: login `p(95)<300`, list `p(95)<500`, dan checkout `p(95)<800`, ditambah `http_req_failed` di bawah 1%. Token dari respons login dipakai pada request berikutnya melalui header `Authorization: Bearer`, dan checkout diharapkan berstatus 201.
-
-> [!example] Contoh
-> Dibuat penulis. Little's Law juga berlaku untuk VU k6, karena setiap VU selalu berada di dalam satu iterasi. Bila 50 VU menjalankan iterasi berisi satu request rata-rata 250 ms ditambah `sleep(1)`, waktu satu iterasi adalah 1,25 s, sehingga throughput adalah $T = q / R = 50 / 1{,}25 = 40$ req/s dan fase tahan 60 detik menghasilkan sekitar 2400 iterasi.
-
-> [!warning] Miskonsepsi umum
-> Menaikkan jumlah VU tidak selalu menaikkan beban secara sebanding. Bila response time ikut naik karena sistem jenuh, throughput $T = q / R$ tertahan, sehingga yang bertambah hanyalah antrean.
-
-### Langkah pengerjaan
-
-Soal tipe ini meminta pemilihan jenis uji, penulisan threshold, atau interpretasi keluaran k6.
-
-1. Pilih jenis uji dari pertanyaan bisnisnya: beban normal (load), mencari batas (stress), lonjakan mendadak (spike), atau ketahanan berjam-jam (soak).
-2. Tulis `stages` sesuai pola beban dan `thresholds` dari target persentil serta error rate, per endpoint bila alurnya berisi beberapa langkah.
-3. Saat membaca keluaran, abaikan avg dan max sebagai dasar keputusan, bandingkan p(95) dengan threshold, lalu periksa `http_req_failed`.
-4. Bila diminta memperkirakan throughput, gunakan Little's Law dengan jumlah VU sebagai $q$ dan durasi satu iterasi sebagai $R$.
-
-Jawaban akhir menyebut jenis uji, konfigurasi atau threshold, dan keputusan lulus atau gagal beserta alasannya.
 
 ## Core Web Vitals
 
@@ -353,24 +202,10 @@ CLS mengukur pergeseran tak terduga dari konten yang terlihat selama halaman dim
 | Web font menyebabkan FOUT (flash of unstyled text) | Gunakan `font-display: swap` dan preload |
 | Iklan dimuat setelah konten | Sediakan dimensi slot iklan |
 
-> [!example] Contoh
-> Dibuat penulis, memakai definisi web.dev bahwa proporsi terdampak adalah gabungan area sebelum dan sesudah bergeser. Sebuah blok setinggi 50% viewport terdorong turun 25% tinggi viewport oleh banner yang terlambat dimuat. Area terdampak adalah $0{,}50 + 0{,}25 = 0{,}75$, jarak perpindahan $0{,}25$, sehingga skornya $0{,}75 \times 0{,}25 = 0{,}1875$, di atas batas baik 0,1. Menyediakan ruang banner sejak awal menghilangkan pergeseran ini.
-
 Pengukuran dilakukan dengan Lighthouse, baik dari tab Lighthouse di Chrome DevTools untuk pemeriksaan cepat maupun dari CLI untuk hasil CI yang dapat diulang, misalnya `npx lighthouse http://localhost:3000 --output html --output-path ./lighthouse-report.html --only-categories=performance`. Praktikum membandingkan kondisi sebelum (tanpa cache dan CDN) dengan sesudah (Redis dan header CDN). Agar regresi tertangkap otomatis, Playwright dan pustaka web-vitals dipakai sebagai gerbang CI: tes mengumpulkan LCP, INP, dan CLS halaman, lalu gagal bila LCP tidak di bawah 2500 ms, INP tidak di bawah 200 ms, atau CLS tidak di bawah 0,1.
 
 > [!warning] Miskonsepsi umum
 > Skor Lighthouse yang tinggi di laptop developer tidak menjamin Core Web Vitals yang baik bagi pengguna. Core Web Vitals adalah data lapangan dari perangkat dan jaringan nyata, sedangkan Lighthouse adalah simulasi laboratorium; keduanya dipakai bersama.
-
-### Langkah pengerjaan
-
-Soal tipe ini memberi gejala halaman (lambat tampil, tidak responsif saat diklik, tata letak melompat) atau nilai metrik, lalu meminta diagnosis dan perbaikan.
-
-1. Petakan gejala ke metrik: lambat tampil ke LCP, lambat bereaksi ke INP, tata letak melompat ke CLS.
-2. Bandingkan nilai dengan batas baik (2,5 s, 200 ms, 0,1).
-3. Pilih penyebab dari daftar slide untuk metrik itu, lalu pasangkan perbaikannya.
-4. Sebutkan alat ukur: Lighthouse untuk laboratorium, Playwright dan web-vitals sebagai gerbang CI.
-
-Jawaban akhir berupa tabel metrik, nilai, penyebab, perbaikan, dan alat ukur.
 
 ## Frontend Performance
 
@@ -383,23 +218,6 @@ Diagram tersebut menautkan setiap tahap dengan metrik yang dipengaruhinya dan te
 Ukuran bundle JavaScript adalah masalah terbesar pada SPA (single page application), karena setiap byte JavaScript harus diunduh, di-parse, dan dikompilasi sebelum halaman dapat dirender. Bundle 1 MB pada jaringan 4G seluler memerlukan sekitar 3 detik untuk diunduh ditambah 1 sampai 2 detik untuk parse dan compile. Gejalanya adalah TTI (time to interactive) tinggi dan LCP buruk pada SPA. Isi bundle dapat diperiksa dengan `npx vite-bundle-visualizer`, yang menampilkan treemap modul terbesar.
 
 Code splitting mengatasi masalah itu dengan memuat hanya kode yang dibutuhkan. Setiap route dijadikan chunk terpisah yang dimuat saat dibutuhkan melalui `lazy` dan dynamic `import()`, lalu dibungkus `Suspense` yang menampilkan fallback selama chunk diunduh.
-
-```jsx
-// Sebelum: semua halaman masuk satu bundle
-import ProductDetailPage from './pages/ProductDetail';
-import AdminDashboard from './pages/AdminDashboard';
-
-// Sesudah: setiap route menjadi chunk terpisah yang dimuat saat dibutuhkan
-const ProductDetailPage = lazy(() => import('./pages/ProductDetail'));
-const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
-
-<Suspense fallback={<Spinner />}>
-  <Routes>
-    <Route path="/products/:id" element={<ProductDetailPage />} />
-    <Route path="/admin" element={<AdminDashboard />} />
-  </Routes>
-</Suspense>
-```
 
 Gambar biasanya mengisi 50 sampai 80% total byte sebuah halaman, sehingga optimasi gambar memberi hasil besar dengan usaha kecil:
 
@@ -431,20 +249,6 @@ Resource hint memberi tahu browser apa yang perlu disiapkan lebih awal. `preload
 ```
 
 Web font perlu ditangani agar teks tidak hilang dan tata letak tidak bergeser. `font-display: swap` langsung menampilkan font cadangan lalu menggantinya ketika web font selesai dimuat, sehingga teks tidak pernah tak terlihat. Pergantian font itu sendiri dapat menggeser tata letak, sehingga font cadangan diselaraskan ukurannya dengan `size-adjust` dan `ascent-override`.
-
-```css
-@font-face {
-  font-family: 'Inter';
-  src: url('/fonts/inter.woff2') format('woff2');
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Inter-fallback';
-  src: local('Arial');
-  size-adjust: 107%;
-  ascent-override: 90%;
-}
-```
 
 Daftar panjang juga membebani render. Virtualisasi, misalnya dengan `FixedSizeList` dari react-window, hanya merender item yang terlihat di layar, sehingga daftar ribuan produk tetap ringan.
 
@@ -478,38 +282,10 @@ Soal UAS 2022/2023 menanyakan komponen yang terlibat di browser. Arsitektur refe
 
 First load SPA lambat karena beberapa sebab yang saling menguatkan. Browser harus membangun koneksi baru (DNS, TCP, CONNECT, TLS) tanpa bantuan cache; bundle JavaScript berukuran besar harus diunduh, di-parse, dan dikompilasi sebelum apa pun tampil; konten baru dirender setelah JavaScript berjalan dan API menjawab, sehingga terjadi rantai request berurutan; dan cache browser maupun CDN masih kosong. Kunjungan berikutnya lebih cepat karena asset ber-hash dilayani dari cache browser atau CDN, data dapat divalidasi dengan ETag, dan koneksi dapat dipakai ulang. Mitigasinya mengikuti tabel teknik di atas: code splitting dan lazy route, tree-shaking, kompresi dan format gambar modern, `Cache-Control` panjang untuk asset ber-hash, CDN, `preconnect` dan `preload`, serta SSR atau SSG agar HTML pertama sudah berisi konten.
 
-> [!example] Contoh
-> Dibuat penulis, dengan asumsi waktu unduh dan parse sebanding dengan ukuran bundle seperti angka slide (sekitar 3 s unduh dan 1 sampai 2 s parse per 1 MB pada 4G). Bundle 2,4 MB memerlukan sekitar 7,2 s unduh dan 2,4 sampai 4,8 s parse, total 9,6 sampai 12 s sebelum halaman interaktif. Setelah code splitting membuat bundle awal 0,6 MB, waktunya turun menjadi 1,8 s unduh dan 0,6 sampai 1,2 s parse, total 2,4 sampai 3 s.
-
 Slide pertemuan ini tidak membahas HTTP/2, tetapi soal pilihan ganda UAS pernah menanyakannya dan topik ini berkaitan langsung dengan banyaknya request saat first load, sehingga ringkasan berikut disusun penulis sebagai konteks. HTTP/1.1 mengirim pesan berbentuk teks dan sudah memakai persistent connection (keep-alive), sehingga satu koneksi TCP dapat dipakai ulang untuk beberapa request secara berurutan; namun pada satu koneksi hanya satu respons yang dapat ditunggu pada satu waktu, sehingga browser membuka beberapa koneksi paralel. HTTP/2 mengubah pesan menjadi binary protocol yang dipecah menjadi frame, melakukan multiplexing sehingga banyak request dan respons berjalan bersamaan di satu koneksi TCP, dan mengompresi header dengan HPACK. Body tidak dikompresi oleh HTTP/2 itu sendiri; kompresi body tetap dilakukan melalui `Content-Encoding` seperti gzip atau br, sama seperti pada HTTP/1.1.
 
 > [!warning] Miskonsepsi umum
 > Proxy pada URL HTTPS tidak dapat meng-cache halaman Edunex. Setelah `CONNECT`, proxy hanya meneruskan byte terenkripsi, sehingga caching untuk HTTPS terjadi di browser dan di CDN milik situs, bukan di proxy sekolah atau kantor.
-
-### Langkah pengerjaan
-
-#### Langkah browser membuka SPA
-
-Soal tipe ini memberi URL, jenis aplikasi (SPA), kadang alamat proxy dan jenis isi request (HTML, CSS, JS, PNG, JSON), lalu meminta sejumlah langkah atau komponen.
-
-1. Periksa skema URL (HTTP atau HTTPS), ada atau tidaknya proxy, dan jumlah langkah yang diminta.
-2. Tulis langkah koneksi: DNS (nama proxy bila memakai proxy), TCP ke proxy atau server, `CONNECT host:443` dan `200 Connection Established` bila HTTPS melalui proxy, lalu TLS handshake.
-3. Tulis langkah konten berurutan: `GET /` menghasilkan HTML kerangka, parse HTML menemukan CSS dan JS, unduh dan jalankan bundle, `fetch` API menghasilkan JSON, unduh PNG.
-4. Tutup dengan render: bangun DOM, layout, paint, composite, pasang event handler sehingga interaktif.
-5. Sesuaikan jumlah langkah: untuk 5 langkah gabungkan DNS dan TCP serta CONNECT dan TLS; untuk 8 langkah pisahkan seperti diagram di atas.
-6. Bila ditanya komponen, petakan langkah ke komponen browser (networking, rendering engine, JavaScript interpreter, data persistence, UI) dan ke komponen jaringan (DNS, proxy, server, API, CDN).
-
-Jawaban akhir berupa daftar bernomor, satu langkah per nomor, dan setiap langkah menyebut pihak yang berkomunikasi serta isi request atau respons.
-
-#### Mengapa first load lambat
-
-1. Sebutkan biaya koneksi baru: DNS, TCP, `CONNECT`, TLS, tanpa koneksi yang dapat dipakai ulang.
-2. Sebutkan bundle JS besar yang harus diunduh, di-parse, dan dikompilasi, dengan angka slide 1 MB sekitar 3 s unduh dan 1 sampai 2 s parse di 4G.
-3. Sebutkan rantai berurutan HTML, lalu JS, lalu API, lalu render, karena konten SPA dirender di klien.
-4. Sebutkan cache yang masih kosong di browser dan CDN, berbeda dengan kunjungan berikutnya.
-5. Tutup dengan mitigasi yang memasangkan setiap penyebab dengan perbaikannya.
-
-Jawaban akhir berupa daftar penyebab dan pasangan mitigasinya.
 
 ## Optimasi Database
 
@@ -522,21 +298,6 @@ Banyak masalah performa API berakar di database, sehingga slide mendaftar lima j
 - Lock contention, yaitu transaksi panjang yang menahan lock sehingga transaksi lain menunggu.
 
 Jebakan tersebut ditemukan dengan `EXPLAIN ANALYZE`, yang menjalankan query dan menampilkan rencana eksekusi beserta waktu sebenarnya. Contoh slide berikut mencari 20 pesanan terbaru milik satu pengguna.
-
-```sql
-EXPLAIN ANALYZE
-SELECT * FROM orders
-WHERE user_id = 1001
-ORDER BY created_at DESC
-LIMIT 20;
-
-Seq Scan on orders (cost=0.00..8432.00 rows=20)
-  (actual time=0.042..231.4 rows=20 loops=1)
-  Filter: (user_id = 1001)
-  Rows Removed by Filter: 95432
-Planning Time: 0.3 ms
-Execution Time: 231.6 ms
-```
 
 Rencana itu dibaca dari kata kunci dan angkanya. `Seq Scan` berarti PostgreSQL membaca seluruh tabel baris demi baris, `Rows Removed by Filter: 95432` berarti hampir seratus ribu baris dibaca hanya untuk dibuang, dan waktu eksekusi 231,6 ms sangat besar untuk 20 baris hasil. Seq Scan pada tabel besar menandakan index yang hilang, sehingga perbaikannya adalah index pada `user_id`, idealnya index gabungan `(user_id, created_at)` agar pengurutan juga terbantu. Laporan praktikum slide mencatat query terlambat turun dari 231 ms menjadi 0,8 ms setelah perbaikan semacam ini.
 
@@ -552,36 +313,13 @@ LIMIT 10;
 > [!warning] Miskonsepsi umum
 > `cost` pada `EXPLAIN` bukan milidetik. Nilai `cost` adalah satuan perkiraan internal planner; waktu nyata dibaca dari `actual time` dan `Execution Time`, yang hanya muncul bila memakai `EXPLAIN ANALYZE`.
 
-### Langkah pengerjaan
-
-Soal tipe ini memberi query atau keluaran `EXPLAIN ANALYZE` dan meminta diagnosis serta perbaikan.
-
-1. Cari jenis scan: `Seq Scan` pada tabel besar menandakan index yang hilang, sedangkan `Index Scan` menandakan index terpakai.
-2. Bandingkan baris yang dibaca dengan baris yang dihasilkan melalui `Rows Removed by Filter`.
-3. Baca `Execution Time` sebagai waktu nyata.
-4. Periksa jebakan lain pada query: `SELECT *`, tanpa `LIMIT`, pola N+1, transaksi panjang.
-5. Usulkan perbaikan: index pada kolom filter dan urutan, pilih kolom yang dibutuhkan saja, `LIMIT`, join atau batch untuk N+1.
-
-Jawaban akhir menyebut masalah, bukti dari rencana eksekusi, perintah perbaikan, dan cara memverifikasinya dengan `EXPLAIN ANALYZE` ulang.
-
 ## Full-Stack Performance Testing
+
+Slide referensi menutup materi dengan bacaan lanjutan tentang caching, k6, Core Web Vitals, Redis, PostgreSQL, dan profiling Go; bagian-bagian sebelumnya merangkum konsep yang dipakai dari sumber tersebut.
 
 Masalah performa dapat bersembunyi di lapisan mana pun, sehingga pengujian full-stack berarti melakukan satu pengukuran di setiap lapisan. Slide menyusun lima lapisan dari atas ke bawah beserta alatnya: browser atau frontend (Lighthouse, Playwright, web-vitals), API (k6, full user journey, SLO per endpoint), cache (hit rate dan eviction rate Redis), database (`EXPLAIN ANALYZE`, slow query log), dan unit atau fungsi (Go benchmark, pprof).
 
 Lapisan terbawah diukur dengan benchmark Go. Fungsi `BenchmarkProductList` memanggil `repo.List` sebanyak `b.N` kali setelah `b.ResetTimer()`, lalu `go test -bench=BenchmarkProductList -benchmem ./...` melaporkan, misalnya, 1203 iterasi dengan 985.234 ns/op, 4128 B/op, dan 62 allocs/op. Untuk mengetahui fungsi mana yang menghabiskan CPU saat beban nyata, endpoint pprof dipasang dengan `import _ "net/http/pprof"` pada port 6060, profil CPU 30 detik direkam dengan `go tool pprof` selama k6 berjalan, lalu divisualisasikan sebagai flamegraph dengan perintah `web`.
-
-```go
-func BenchmarkProductList(b *testing.B) {
-    repo := NewProductRepo(testDB)
-    b.ResetTimer()
-    for i := 0; i < b.N; i++ {
-        _, err := repo.List(context.Background(), 20)
-        if err != nil {
-            b.Fatal(err)
-        }
-    }
-}
-```
 
 Lapisan cache diukur dengan hit rate dari `redis-cli INFO stats` selama k6 berjalan. Target hit rate setelah cache hangat berbeda menurut jenis data, karena data dengan kardinalitas tinggi (banyak kombinasi kunci yang berbeda) sulit berulang:
 
@@ -612,17 +350,3 @@ Inti pertemuan ini dapat dirangkum dalam beberapa prinsip. Performa adalah disip
 
 > [!warning] Miskonsepsi umum
 > Lulus satu lapisan tidak berarti sistem cepat. Benchmark fungsi yang cepat dapat tetap menghasilkan p95 API yang lambat bila hit rate cache rendah atau query tanpa index, sehingga laporan harus mencakup semua lapisan.
-
-### Langkah pengerjaan
-
-Soal tipe ini memberi deskripsi aplikasi, misalnya aplikasi simulasi laboratorium 3D dengan interaksi realtime, lalu menanyakan komponen performa yang perlu dicek dan metrik yang dipakai.
-
-1. Uraikan aplikasi menjadi lapisan slide: frontend, API, cache, database, unit; tambahkan kanal realtime bila aplikasi memakai WebSocket atau WebRTC.
-2. Untuk setiap lapisan, pilih metrik: frontend memakai LCP, INP, CLS (dan frame rate atau waktu render frame untuk grafis 3D); API memakai p95 dan p99 latency, throughput, error rate; cache memakai hit rate dan eviction rate; database memakai waktu query terlambat dan `EXPLAIN ANALYZE`; server memakai utilization CPU dan memori; kanal realtime memakai latensi pesan ujung ke ujung dan jumlah koneksi serentak.
-3. Pasangkan setiap metrik dengan alat ukurnya: Lighthouse dan Playwright web-vitals, k6, redis-cli, pg_stat_statements, Go benchmark dan pprof.
-4. Tetapkan target yang terukur, misalnya LCP di bawah 2,5 s, INP di bawah 200 ms, p95 API di bawah 500 ms, error rate di bawah 1%.
-5. Sebutkan jenis uji yang relevan: load untuk beban normal, spike untuk lonjakan pengguna, soak untuk kebocoran memori pada sesi panjang.
-
-Jawaban akhir berupa tabel lapisan, metrik, target, dan alat, diikuti satu atau dua kalimat tentang lapisan yang paling kritis bagi aplikasi tersebut.
-
-Soal terkait ada pada Peta Soal, bagian Latihan Performance Engineering.

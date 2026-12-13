@@ -84,9 +84,6 @@ Scale cube (Abbott dan Fisher) membedakan tiga cara memperbesar kapasitas sistem
 
 Microservices adalah scaling sumbu Y, dan sumbu ini digabungkan dengan sumbu X dan Z, bukan menggantikannya. Ticket service, misalnya, tetap dapat dijalankan dalam beberapa salinan (sumbu X) dan datanya tetap dapat di-shard per acara (sumbu Z).
 
-> [!example] Contoh
-> Dibuat penulis. Misalkan satu salinan monolith Campus Ticketing memakai 2 GB memori, dan modul Ticket di dalamnya cukup dengan 0,5 GB. Flash sale membutuhkan empat salinan tambahan untuk menangani checkout. Dengan scaling sumbu X pada monolith, tambahan memorinya $4 \times 2 = 8$ GB karena Catalog, Payment, dan Notification yang menganggur ikut tersalin. Dengan Ticket sebagai service terpisah, tambahan memorinya $4 \times 0{,}5 = 2$ GB, sehingga hemat 6 GB. Inilah arti targeted scaling.
-
 ### Fault isolation
 
 Pada monolith, flash sale yang membebani Ticket menjatuhkan seluruh aplikasi, termasuk penelusuran acara. Pada microservices, beban yang sama hanya menjatuhkan Ticket service, sedangkan Catalog, Payment, dan Notify tetap berjalan sehingga penelusuran acara masih bekerja. Isolasi ini hanya berlaku bila Catalog tidak menunggu Ticket secara sinkron. Dengan kata lain, isolasi adalah sifat desain, bukan hadiah gratis dari pemecahan service.
@@ -103,20 +100,6 @@ James Lewis merangkum posisi ini dengan kalimat "Microservices buy you options."
 
 > [!warning] Miskonsepsi umum
 > Fault isolation sering dianggap otomatis begitu sistem dipecah. Jika Catalog memanggil Ticket secara sinkron dan menunggu jawabannya, kegagalan Ticket tetap merambat ke Catalog. Isolasi baru nyata bila ketergantungan sinkron dihindari atau diberi batas, misalnya dengan komunikasi asinkron.
-
-### Langkah pengerjaan
-
-Langkah ini dipakai untuk soal "sebutkan keuntungan microservices", baik berdiri sendiri maupun dalam studi kasus.
-
-Input soal: jumlah keuntungan yang diminta dan, bila ada, deskripsi sistem atau organisasi.
-
-1. Ambil keuntungan dari lima manfaat utama: team autonomy, independent deployment, targeted scaling, fault isolation, dan technology choice. Pilih yang paling relevan dengan kasus; tanpa kasus, independent deployment dan targeted scaling adalah pasangan yang paling mudah dijelaskan.
-2. Untuk setiap keuntungan, tulis rasa sakit yang dijawabnya pada monolith, misalnya release train atau keharusan menyalin seluruh aplikasi.
-3. Tulis mekanismenya dalam satu kalimat, misalnya "Ticket service di-scale sendiri karena di-deploy sebagai proses terpisah".
-4. Tambahkan syarat agar keuntungan itu benar-benar muncul, misalnya fault isolation hanya terjadi bila tidak ada panggilan sinkron yang menunggu service yang gagal, dan independent deployment hanya terjadi bila tidak ada shared database.
-5. Bila ada kasus, kaitkan setiap keuntungan dengan bagian kasus, misalnya checkout tiket saat flash sale.
-
-Bentuk jawaban akhir: daftar bernomor; setiap butir berisi nama keuntungan, masalah monolith yang diatasinya, mekanisme, dan syaratnya.
 
 ## Karakteristik Microservices
 
@@ -170,9 +153,6 @@ Pola tabel itu menunjukkan arah yang diinginkan: batas yang baik menjaga couplin
 
 Domain-Driven Design (Eric Evans, 2003) menyediakan tiga konsep untuk mencari batas. Ubiquitous language adalah pemakaian kata yang dipakai ahli domain, baik dalam percakapan maupun dalam kode, misalnya "reserve a seat", bukan "insert row". Aggregate adalah sekelompok objek yang diperlakukan sebagai satu unit dengan siklus hidup dan aturan konsistensinya sendiri, misalnya sebuah Order beserta line item-nya. Bounded context adalah batas yang di dalamnya sebuah model dan istilahnya konsisten, sementara detailnya tersembunyi dari luar; pada Campus Ticketing contohnya Sales, Check-in, dan Payment. Titik awal yang disarankan adalah satu bounded context kira-kira sama dengan satu service, atau beberapa service.
 
-> [!example] Contoh
-> Dari slide. Kata "Ticket" memiliki dua model. Di Sales context, Ticket berisi `ticketId: 8472`, `price: 75.000 IDR`, `buyer: 13522001`, `paymentStatus: PAID`, dan `category: Festival`. Di Check-in context, Ticket berisi `ticketId: 8472`, `qrCode`, `gate: Sabuga B`, `scannedAt: 18:42`, dan `valid: true`. Kedua konteks hanya berbagi ID. Contoh ini menunjukkan bahwa satu kelas Ticket raksasa untuk semua pihak tidak perlu dipaksakan; setiap konteks menyimpan atribut yang ia butuhkan.
-
 ### Strategi dekomposisi
 
 Slide memberi empat lensa dekomposisi yang dipakai bersama-sama:
@@ -183,21 +163,6 @@ Slide memberi empat lensa dekomposisi yang dipakai bersama-sama:
 4. **Menurut tim**: setiap tim memiliki beberapa service dari ujung ke ujung, yaitu Conway's Law dalam praktik.
 
 Aturan praktisnya, data yang harus konsisten kuat secara bersama-sama biasanya berada dalam satu service. Tidak ada satu aturan pun yang langsung menghasilkan batas yang benar, sehingga beberapa lensa perlu dipakai bersamaan.
-
-### Langkah pengerjaan
-
-Langkah ini dipakai ketika soal studi kasus meminta arsitektur atau komponen, karena daftar service harus ditentukan sebelum komponen penghubungnya.
-
-Input soal: deskripsi aplikasi beserta fitur, pengguna, dan bila ada, kebutuhan khusus seperti realtime atau beban puncak.
-
-1. Tulis daftar kata kerja bisnis dari fitur, misalnya "melihat katalog", "memesan", "membayar", "memberi notifikasi".
-2. Kelompokkan kata kerja itu menjadi kapabilitas bisnis atau bounded context; satu kelompok menjadi kandidat satu service.
-3. Gabungkan kandidat yang datanya harus konsisten kuat bersama, misalnya stok kursi dan penerbitan tiket.
-4. Tandai subdomain generic, misalnya email atau pembayaran, yang dapat memakai layanan pihak ketiga.
-5. Pisahkan bagian yang berbeda kebutuhan scaling atau sering berubah, misalnya checkout saat flash sale.
-6. Tetapkan satu pemilik untuk setiap data penting, misalnya `tickets` dimiliki Ticket service.
-
-Bentuk jawaban akhir: tabel atau daftar service, masing-masing dengan tanggung jawab dan data yang dimilikinya, ditambah satu kalimat alasan pemisahan.
 
 ## Komunikasi Antarlayanan
 
@@ -284,25 +249,6 @@ Tidak ada yang dilarang. Pilihan dibuat per alur kerja, dan trade-off-nya perlu 
 > [!warning] Miskonsepsi umum
 > Komunikasi asinkron sering dianggap membuat seluruh pekerjaan selesai dalam 15 ms. Angka 15 ms pada slide hanya waktu publish-and-ack yang dirasakan client; Ticket, Payment, Fraud check, dan Bank adapter tetap bekerja dengan latency masing-masing di latar belakang, sehingga client perlu cara lain, misalnya notifikasi, untuk mengetahui hasil akhirnya.
 
-### Langkah pengerjaan
-
-Langkah ini dipakai untuk soal "jelaskan arsitektur dan komponen yang digunakan" pada studi kasus, serta untuk soal hitungan availability dan latency rantai panggilan.
-
-Input soal: deskripsi aplikasi dan fiturnya; untuk soal hitungan, daftar hop beserta availability dan latency masing-masing.
-
-1. Tentukan dahulu apakah microservices pantas dengan kriteria "Monolith first?" pada bagian berikutnya; jika tidak, jawab modular monolith dan beri alasannya.
-2. Tentukan daftar service dengan langkah pada bagian Menentukan Batas Layanan.
-3. Pasang komponen tepi: API gateway untuk routing, authentication, rate limiting, dan TLS.
-4. Pasang komponen penghubung internal: service registry dan load balancer untuk service yang punya banyak instance, serta message broker (queue, pub/sub, atau log seperti Kafka) untuk event.
-5. Untuk setiap panggilan antar-service, pilih sinkron hanya bila pemanggil benar-benar butuh jawaban saat itu; selain itu, pilih event asinkron. Pilih teknologinya sesudahnya: REST, gRPC, atau GraphQL.
-6. Tetapkan satu database per service dan sebutkan pemilik setiap data.
-7. Untuk alur multi-langkah, pilih orkestrasi atau koreografi dan sebutkan alasannya.
-8. Untuk soal hitungan, kalikan availability semua hop sinkron, jumlahkan latency-nya, lalu ubah $1 - A$ menjadi downtime dengan jumlah jam per bulan yang disepakati (di sini 730 jam). Hop yang menjadi consumer asinkron dikeluarkan dari rantai yang ditunggu client.
-
-Bentuk jawaban akhir: diagram kotak atau daftar komponen berlapis (client, gateway, service dengan database, broker, registry), satu kalimat alasan per komponen; untuk soal hitungan, rumus, substitusi, dan hasil dalam persen, jam, dan milidetik.
-
-Soal terkait ada di Question Map, bagian Latihan Microservices.
-
 ## Biaya, Saga, dan Migrasi
 
 Setelah mekanismenya jelas, biaya microservices perlu ditimbang secara jujur. Setiap manfaat dari bagian alasan memakai microservices datang bersama tagihannya, dan slide merinci delapan biaya.
@@ -370,17 +316,3 @@ Sebagian besar anti-pattern adalah batas di tempat yang salah atau tidak ada bat
 Pada akhir kuliah, exit ticket meminta tiga hal untuk desain Campus Ticketing yang berisi Gateway, Catalog, Notify, Ticket, Check-in, Payment, Reports, dan Broker: satu panggilan sinkron yang akan dibuat asinkron beserta alasannya, satu langkah saga beserta compensating action-nya, dan satu data beserta satu service pemiliknya. Ketiganya merangkum tiga prinsip: pisahkan menurut bisnis, miliki datamu sendiri, dan rancang untuk kegagalan.
 
 Ringkasan slide terdiri atas lima butir. Microservices terutama menyelesaikan masalah organisasi, yaitu banyak tim dalam satu sistem. Pemisahan dilakukan menurut kapabilitas bisnis dan setiap service memiliki datanya. Komunikasi asinkron lebih disukai antar-service karena setiap hop sinkron mengurangi availability. Saga dan outbox dipakai sebagai pengganti transaksi terdistribusi. Sistem dimulai sebagai modular monolith dan dimigrasikan dengan strangler fig, dan semua itu hanya dilakukan bila rasa sakitnya nyata.
-
-### Langkah pengerjaan
-
-Langkah ini dipakai untuk soal "sebutkan keuntungan dan kerugian microservices", soal "pilih monolith atau microservices untuk kasus ini", dan soal merancang saga.
-
-Input soal: jumlah keuntungan dan kerugian yang diminta, atau deskripsi kasus (ukuran tim, umur produk, kejelasan domain, kebutuhan scaling, kemampuan otomasi), atau alur transaksi multi-langkah.
-
-1. Untuk keuntungan, ikuti langkah pada bagian Alasan Memakai Microservices.
-2. Untuk kerugian, ambil dari delapan biaya; pasangan yang paling kuat adalah data consistency (tidak ada transaksi lintas service) dan latency serta availability rantai sinkron, disusul monitoring dan infrastructure cost.
-3. Untuk setiap kerugian, tulis akibat konkretnya dan cara meredamnya, misalnya data consistency diredam dengan saga dan outbox, latency diredam dengan event asinkron.
-4. Untuk soal pilihan arsitektur, cocokkan kasus dengan tabel "Monolith first": hitung kondisi yang mengarah ke monolith dan yang mengarah ke microservices, lalu putuskan. Bila ragu, pilih modular monolith dengan jalur ekstraksi strangler fig.
-5. Untuk soal saga, tulis langkah berurutan, transaksi lokal dan event setiap langkah, lalu untuk setiap langkah yang dapat gagal tulis compensating transaction bagi langkah-langkah sebelumnya, dengan urutan kompensasi terbalik.
-
-Bentuk jawaban akhir: dua daftar bernomor (keuntungan dan kerugian), masing-masing dengan alasan; untuk soal pilihan, keputusan dalam satu kalimat diikuti kondisi kasus yang mendukungnya; untuk soal saga, tabel langkah, event, dan kompensasi.

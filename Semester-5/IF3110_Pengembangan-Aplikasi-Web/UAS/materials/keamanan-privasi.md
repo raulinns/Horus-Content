@@ -3,15 +3,9 @@ title: Keamanan dan Privasi Aplikasi Web
 mode: pola-ujian
 ---
 
-## Gambaran besar
-
-Aplikasi web menyimpan dan mengolah data milik banyak orang, sehingga setiap baris kode yang menerima input dari luar dapat menjadi pintu masuk bagi penyerang. Materi ini menjawab dua pertanyaan yang saling berkaitan. Pertanyaan pertama adalah bagaimana penyerang mencuri atau merusak data melalui aplikasi web, dan bagaimana setiap serangan itu diperbaiki. Pertanyaan kedua adalah bagaimana pengembang memperlakukan data pribadi pengguna secara layak, bahkan ketika tidak ada penyerang sama sekali.
-
-Prinsip yang dipegang sepanjang materi adalah "untuk setiap serangan, ada perbaikannya". Pembahasan dimulai dari konsep dasar keamanan informasi, kemudian memakai OWASP Top 10:2025 sebagai peta risiko. Setelah itu, materi membahas serangan di sisi browser (Same-Origin Policy, XSS, CSP, CORS), serangan terhadap server dan sesi (SQL injection, session hijacking, CSRF, brute force, DoS), lapisan kontrol keamanan, lalu privasi dan UU PDP. Bagian terakhir merangkum semuanya menjadi templat untuk menjawab soal studi kasus.
-
-Soal terkait: bagian Latihan Keamanan dan Privasi Aplikasi Web pada Peta Soal.
-
 ## Konsep Keamanan Informasi
+
+Agenda kuliah bergerak dari konsep keamanan informasi menuju serangan web, security control, privacy, dan daftar hardening. Slide referensi menunjuk sumber OWASP, standar web, dan regulasi yang menjadi dasar istilah pada bagian-bagian tersebut.
 
 Layanan digital kini menopang dan menjadi perantara hampir semua kegiatan di dunia nyata, mulai dari perbankan sampai administrasi akademik. Akibatnya, gangguan pada layanan digital langsung menjadi gangguan pada kehidupan nyata. Information security (keamanan informasi, disebut juga cyber security) adalah upaya melindungi tiga sifat layanan tersebut, yang disingkat CIA:
 
@@ -43,12 +37,6 @@ Slide menggambarkan hubungan ini dengan metafora bendungan: air yang menekan din
 
 Diagram tersebut memperlihatkan bahwa threat baru menimbulkan kerugian ketika diwujudkan oleh attack, dan attack hanya berhasil bila menemukan vulnerability. Karena itu, control bekerja di dua titik: menutup vulnerability sebelum diserang (prevent, deter), atau mendeteksi dan memulihkan kerusakan pada aset setelah serangan terjadi (detect, recover).
 
-> [!example] Contoh
-> Diadaptasi dari slide. Pada sebuah LMS, vulnerability-nya adalah halaman forum yang menampilkan isi komentar apa adanya. Threat-nya adalah mahasiswa iseng yang ingin masuk ke akun dosen. Attack-nya adalah mengirim komentar berisi `<script>` yang mengirim `document.cookie` ke server penyerang. Dampaknya mengenai confidentiality, karena cookie sesi dosen bocor. Control-nya adalah output encoding, CSP, dan cookie `HttpOnly`.
-
-> [!warning] Miskonsepsi umum
-> Vulnerability dan threat sering dianggap sama. Vulnerability adalah kelemahan di dalam sistem dan tetap ada walaupun belum ada yang menyerang, sedangkan threat adalah keadaan di luar sistem yang berpotensi merugikan. Sistem tanpa vulnerability tetap memiliki threat, tetapi threat itu tidak dapat diwujudkan menjadi attack yang berhasil.
-
 ### Empat kategori threat
 
 Slide mengelompokkan threat terhadap informasi menjadi empat kategori. Setiap kategori menyerang satu sifat CIA tertentu, sehingga pengelompokan ini membantu menentukan dampak sebuah serangan.
@@ -59,20 +47,6 @@ Slide mengelompokkan threat terhadap informasi menjadi empat kategori. Setiap ka
 | Interruption | Aliran bola menabrak dinding dan berhenti | Layanan terhenti atau tidak dapat dipakai, misalnya DoS | Availability |
 | Modification | Bentuk kotak berubah menjadi lingkaran | Data diubah oleh pihak tak berhak, misalnya SQL injection `UPDATE` | Integrity |
 | Fabrication | Palu memukul paku baru ke papan | Data atau transaksi palsu dibuat seolah-olah sah, misalnya CSRF | Integrity dan authenticity |
-
-### Langkah pengerjaan
-
-Resep ini dipakai setiap kali soal meminta menjelaskan sebuah kerentanan beserta eksploitasi dan solusinya, misalnya bagian (b), (c), dan (d) soal studi kasus atau bagian (c) soal OWASP.
-
-Input soal: nama kerentanan atau fitur aplikasi yang rawan.
-
-1. Tuliskan **vulnerability** dalam satu kalimat yang menyebut letaknya di aplikasi, misalnya "parameter `id` pada `/nilai/{id}` tidak dicek kepemilikannya".
-2. Tuliskan **attack** (eksploitasi) sebagai langkah konkret penyerang, termasuk input yang ia kirim.
-3. Tuliskan **dampak** dengan menyebut sifat CIA yang rusak dan data apa yang bocor atau berubah.
-4. Tuliskan **control** utama (prevent) dan satu control pendukung (detect atau limit damage), masing-masing dengan cara kerjanya.
-5. Bila soal menyebut OWASP, tambahkan kode risikonya, misalnya A01 Broken Access Control.
-
-Bentuk jawaban akhir: satu paragraf atau satu baris tabel per kerentanan dengan urutan vulnerability, eksploitasi, dampak, solusi.
 
 ## Software Security dan OWASP Top 10
 
@@ -109,28 +83,6 @@ Kuliah membahas A02 dan A05 paling dalam. Untuk soal ujian, daftar ini paling se
 ![Peta OWASP Top 10:2025 ke contoh serangan yang mencuri data pengguna](diagrams/keamanan-privasi-owasp.svg)
 
 Peta tersebut menunjukkan bahwa empat risiko paling langsung terkait pencurian data adalah A01 (penyerang membaca data milik orang lain), A04 (data terbaca karena tidak dienkripsi atau hash-nya lemah), A05 (penyerang menyuntikkan kode yang membaca data), dan A07 (penyerang mengambil alih akun atau sesi). Risiko lain tetap dapat dipakai sebagai jawaban, tetapi jalur pencuriannya tidak langsung, misalnya A02 baru membocorkan data bila konfigurasi CORS terlalu longgar.
-
-### Langkah pengerjaan
-
-#### Kerentanan OWASP Top 10 untuk mencuri data pengguna
-
-Input soal: jumlah kerentanan yang diminta (biasanya empat).
-
-1. Pilih empat risiko inti: A01 Broken Access Control, A04 Cryptographic Failures, A05 Injection, dan A07 Authentication Failures. Bila diminta lebih dari empat, tambahkan A02 Security Misconfiguration dan A06 Insecure Design.
-2. Untuk setiap risiko, tulis nama resminya, satu kalimat arti, lalu satu contoh serangan konkret yang mencuri data (IDOR, sniffing atau hash lemah, XSS atau SQL injection, session hijacking atau brute force).
-3. Tutup setiap butir dengan satu perbaikan singkat, karena penguji menghargai jawaban yang menunjukkan pemahaman sebab dan solusi.
-
-Bentuk jawaban akhir: daftar bernomor "kode dan nama risiko: arti, contoh pencurian data, perbaikan".
-
-#### Pilihan ganda tindakan web application security
-
-Input soal: daftar tindakan, sebagian di lapisan jaringan dan sebagian di lapisan aplikasi.
-
-1. Tandai tindakan lapisan jaringan sebagai salah: firewall, NIDS, inspeksi routing table, penempatan server di DMZ.
-2. Tandai tindakan yang mengubah perilaku kode aplikasi sebagai benar: CSRF token, prepared statement, output encoding, pemeriksaan otorisasi di server, cookie `HttpOnly`.
-3. Bila soal berbunyi "tindakan pada web application security" secara umum, tetap gunakan batas lapisan tersebut, karena slide menyatakan bahwa perlindungan jaringan tidak menghentikan serangan aplikasi.
-
-Bentuk jawaban akhir: setiap opsi dinyatakan benar atau salah dengan alasan lapisannya.
 
 ## Same-Origin Policy, Cookie, dan Session
 
@@ -228,30 +180,6 @@ Satu titik yang terlewat sudah cukup bagi penyerang. Oleh karena itu, slide mena
 Prinsip injection berlaku untuk setiap interpreter, bukan hanya browser dan database. **OS command injection** terjadi ketika input digabungkan ke perintah shell, misalnya `exec('mkdir /tmp/' . $uid)`. Bila penyerang mengirim `uid` berisi `x; rm -rf /var/www`, shell menjalankan dua perintah karena tanda `;` memisahkan perintah. **File inclusion** terjadi ketika input menentukan file yang dimuat oleh interpreter, misalnya `include($_REQUEST['file'] . '.php')`. Penyerang dapat mengirim path seperti `../../config` untuk memuat file lain di server (local file inclusion), atau URL ke server miliknya bila konfigurasi PHP mengizinkan include jarak jauh (remote file inclusion), sehingga kode penyerang ikut dieksekusi.
 
 Perbaikan keduanya mengikuti pola yang sama dengan SQL injection: jangan biarkan input menjadi bagian dari perintah. Untuk file inclusion, pilih file dari allowlist tetap. Untuk perintah sistem, pakai fungsi bawaan bahasa (misalnya `mkdir()` di PHP) alih-alih shell, validasi input dengan pola ketat, dan bila shell tetap diperlukan, escape argumennya dengan `escapeshellarg()`.
-
-### Langkah pengerjaan
-
-#### Tinjauan kode: masalah keamanan, letak, dan perbaikan
-
-Input soal: potongan kode bernomor baris, biasanya PHP.
-
-1. Tandai setiap **sumber input tak tepercaya**: `$_GET`, `$_POST`, `$_REQUEST`, `$_COOKIE`, header, dan isi file unggahan.
-2. Ikuti setiap input sampai ke **sink**, yaitu fungsi yang menafsirkan teks sebagai kode atau perintah: `include`/`require` (file inclusion), `exec`/`system`/`shell_exec` (command injection), query SQL (SQL injection), `echo` ke HTML (XSS).
-3. Untuk setiap pasangan sumber dan sink, periksa apakah ada perlindungan yang sesuai konteks: allowlist, validasi pola, prepared statement, `escapeshellarg`, atau `htmlspecialchars`/`htmlentities`.
-4. Periksa juga **kesalahan logika** di sekitar perlindungan, misalnya `isset()` dipanggil pada variabel hasil fungsi sehingga selalu bernilai benar.
-5. Tulis setiap temuan dengan format nomor baris, nama kerentanan, contoh input penyerang, dampak, dan kode perbaikan.
-
-Bentuk jawaban akhir: tabel atau daftar per baris rentan, diikuti kode perbaikan lengkap.
-
-#### Pilihan ganda ancaman pencuri data di browser pengguna
-
-Input soal: daftar nama serangan.
-
-1. Tanyakan untuk setiap opsi: apakah serangan ini membuat data korban terbaca oleh penyerang?
-2. XSS membaca cookie dan DOM korban, sehingga benar. IDOR (Insecure Direct Object Reference) membuat penyerang membaca data milik pengguna lain dengan mengganti ID, sehingga benar. Client-state manipulation (mengubah data yang disimpan di sisi klien, seperti hidden field atau cookie berisi harga atau peran) dapat membuka data atau hak yang bukan milik penyerang, sehingga benar.
-3. CSRF membuat korban melakukan aksi tanpa sadar, tetapi penyerang tidak dapat membaca respons karena SOP, sehingga CSRF lebih tepat disebut ancaman integritas. Nyatakan alasan ini bila memilihnya sebagai salah.
-
-Bentuk jawaban akhir: setiap opsi dinyatakan benar atau salah dengan satu kalimat alasan.
 
 ## Content Security Policy
 
@@ -396,17 +324,6 @@ Selain CSP dan CORS, beberapa header respons lain menutup serangan tertentu deng
 
 Nilai `max-age=31536000` pada HSTS sama dengan 365 hari, sehingga browser mengingat selama setahun bahwa situs hanya boleh diakses melalui HTTPS. Header situs sendiri dapat diperiksa dengan MDN HTTP Observatory atau securityheaders.com.
 
-### Langkah pengerjaan
-
-Input soal: pernyataan pilihan ganda tentang CORS.
-
-1. Periksa **siapa yang menegakkan**: jawaban yang benar adalah browser; server hanya mengirim header izin.
-2. Periksa **apa yang dilindungi**: CORS melonggarkan SOP secara terkendali untuk pembacaan respons; ia tidak mencegah request terkirim dan tidak melindungi server.
-3. Periksa **kaitan dengan serangan**: CORS tidak mencegah CSRF; salah konfigurasi CORS (Origin dipantulkan bersama credentials) justru membocorkan data dan termasuk A02.
-4. Periksa **preflight**: terjadi untuk `PUT`/`PATCH`/`DELETE`, JSON, atau header khusus, dengan method `OPTIONS`.
-
-Bentuk jawaban akhir: setiap pernyataan dinyatakan benar atau salah dengan satu kalimat alasan dari keempat pemeriksaan di atas.
-
 ## SQL Injection
 
 Setelah serangan di sisi browser, pembahasan beralih ke server. SQL injection menyasar perangkat lunak yang memakai database SQL, dan berhasil ketika input pengguna ditempelkan ke perintah SQL sebagai teks. Penyerang mengetik potongan SQL ke kolom form, misalnya `' OR 1=1--`, lalu database menjalankan query yang sudah termodifikasi dan mengembalikan data yang seharusnya tidak pernah dilihat penyerang. SQL injection adalah kerabat XSS di sisi server dan termasuk A05 Injection.
@@ -446,17 +363,6 @@ Query dan data berjalan terpisah, sehingga input tidak pernah dapat menjadi SQL.
 
 > [!warning] Miskonsepsi umum
 > Mengganti tanda petik secara manual atau "tidak memakai SQL" sering dianggap solusi injection. Escaping manual mudah terlewat dan berbeda untuk tiap konteks, sedangkan berpindah ke database NoSQL tidak menghapus injection karena query NoSQL juga dapat disuntik. Solusi yang benar adalah memisahkan kode dari data dengan prepared statement atau bind variable.
-
-### Langkah pengerjaan
-
-Input soal: daftar opsi "cara mencegah injection".
-
-1. Nyatakan benar setiap opsi yang **memisahkan data dari kode**: menghindari string concatenation, memakai bind variable, memakai prepared statement.
-2. Nyatakan benar opsi **encoding atau escaping input sebelum masuk interpreter**, dengan catatan bahwa cara ini adalah pertahanan pelengkap yang harus sesuai konteks interpreter.
-3. Nyatakan salah opsi yang **menghindari teknologi** tanpa menutup akar masalah, misalnya "tidak memakai SQL", karena interpreter lain tetap dapat disuntik.
-4. Bila ada opsi least privilege atau allowlist identifier, nyatakan benar sebagai pembatas dampak.
-
-Bentuk jawaban akhir: setiap opsi benar atau salah dengan alasan "memisahkan data dari kode" atau "tidak menyentuh akar masalah".
 
 ## Session Hijacking dan CSRF
 
@@ -538,9 +444,6 @@ Serangan berikutnya tidak memanfaatkan bug pada kode, melainkan memanfaatkan vol
 
 Progressive delay menyelesaikan trade-off lockout: setiap kegagalan menambah waktu tunggu, sehingga brute force menjadi sangat lambat, tetapi pengguna asli tidak terkunci permanen.
 
-> [!example] Contoh
-> Dibuat penulis untuk menunjukkan pengaruh rate limit, dengan asumsi PIN 6 digit dan penyerang mampu mencoba 1000 kali per detik bila tidak dibatasi. Ruang tebakannya $10^6 = 1\,000\,000$ kombinasi. Tanpa rate limit, semua kombinasi habis dalam $10^6 / 1000 = 1000$ detik, atau sekitar 16,7 menit. Dengan rate limit 5 percobaan per menit per akun, waktunya menjadi $10^6 / 5 = 200\,000$ menit, atau sekitar 138,9 hari. Bila rate limit hanya dipasang per IP dan penyerang memakai botnet 1000 IP, laju tebakan naik menjadi $1000 \cdot 5 = 5000$ per menit, sehingga semua kombinasi habis dalam 200 menit (sekitar 3,3 jam). Tafsirnya, rate limit per akun wajib ada di samping rate limit per IP.
-
 ## Security Control
 
 Bagian sebelumnya membahas serangan satu per satu; bagian ini menyusun perlindungannya menjadi lapisan, sesuai prinsip defense in depth. Slide menyebut lima cara sebuah control menghadapi serangan:
@@ -559,19 +462,7 @@ Authentication adalah pembuktian bahwa pengguna memang orang yang ia akui, dan d
 
 Authentication menjawab "siapa Anda", sedangkan authorization menjawab "apa yang boleh Anda lakukan". Access control policy menetapkan siapa yang boleh mengakses data apa dan dengan cara apa. Pemeriksaan izin harus dilakukan di server, pada setiap request, dengan prinsip deny by default. Bila pemeriksaan ini rusak, terjadi **IDOR** (Insecure Direct Object Reference): mengganti `/invoice/123` menjadi `/invoice/124` menampilkan invoice milik pengguna lain. Itulah sebabnya A01 Broken Access Control menjadi risiko nomor satu dalam OWASP Top 10:2025.
 
-Dalam framework web, pemeriksaan autentikasi dan otorisasi biasanya dipasang sebagai **middleware**, yaitu fungsi yang berjalan sebelum handler route dan dapat menghentikan request. Pola umumnya di Express adalah sebagai berikut.
-
-```js
-function requireLogin(req, res, next) {
-  if (!req.session.userId) {
-    return res.status(401).json({ error: 'login required' });
-  }
-  next();
-}
-
-router.get('/posts/:id', postController.show);                  // publik
-router.delete('/posts/:id', requireLogin, postController.remove); // perlu login
-```
+Dalam framework web, pemeriksaan autentikasi dan otorisasi biasanya dipasang sebagai **middleware**, yaitu fungsi yang berjalan sebelum handler route dan dapat menghentikan request. Pada pola Express di slide, middleware `requireLogin` dijalankan sebelum handler `remove`.
 
 Middleware `requireLogin` hanya menjawab pertanyaan autentikasi. Handler `remove` tetap harus memeriksa otorisasi, yaitu apakah post tersebut milik pengguna yang login; tanpa pemeriksaan itu, aplikasi tetap rentan IDOR.
 
@@ -617,30 +508,6 @@ Soal pilihan ganda lama menanyakan prinsip desain software security. Prinsip ini
 - **Defense in depth**: beberapa lapis perlindungan, sehingga satu lapis yang gagal ditangkap lapis berikutnya, seperti output encoding ditambah CSP.
 - **Fail-safe** (fail-safe defaults): ketika terjadi kesalahan atau tidak ada aturan yang cocok, sistem menolak akses, seperti deny by default.
 - **Secure by default**: konfigurasi bawaan sudah aman tanpa perlu diatur pengguna, seperti framework yang melakukan escaping secara default.
-
-### Langkah pengerjaan
-
-#### Risiko route yang tidak dibatasi autentikasi
-
-Input soal: daftar fitur aplikasi beserta route-nya, dan route mana yang tidak dilindungi.
-
-1. Kelompokkan route menjadi route baca publik (misalnya cek ketersediaan) dan route pengubah state (misalnya memesan, membatalkan, mengedit, menghapus).
-2. Untuk route pengubah state tanpa autentikasi, uraikan risikonya: siapa pun dapat memanggil route itu langsung dengan `curl`; tidak ada identitas pelaku sehingga accountability hilang; penyerang dapat membatalkan atau mengubah data milik orang lain (IDOR, A01); bot dapat memborong slot sehingga pengguna sah tidak kebagian (DoS logis, availability); data pribadi pemesan dapat terbaca bila respons memuatnya (confidentiality).
-3. Tambahkan risiko turunan: tanpa sesi, CSRF token tidak dapat diikat ke pengguna, dan audit log tidak dapat menunjuk pelaku.
-4. Tutup dengan solusi: middleware autentikasi pada route pengubah state, pemeriksaan kepemilikan pada handler, rate limit, dan logging.
-5. Bila soal meminta konfigurasi route, tulis route publik tanpa middleware dan route pengubah state dengan middleware autentikasi.
-
-Bentuk jawaban akhir: daftar risiko yang masing-masing menyebut sifat CIA atau risiko OWASP-nya, diikuti potongan konfigurasi route dengan middleware.
-
-#### Pilihan ganda prinsip software security design
-
-Input soal: daftar nama prinsip, sering dengan ejaan yang menjebak.
-
-1. Cocokkan setiap opsi dengan empat prinsip: least privilege, defense in depth, fail-safe, secure by default.
-2. Perhatikan salah ketik pada soal: "File-safe" dimaksudkan sebagai fail-safe, dan "Less privilege" dimaksudkan sebagai least privilege. Nyatakan asumsi ini dalam jawaban.
-3. Opsi yang merupakan alat jaringan (firewall, DMZ) bukan prinsip desain software.
-
-Bentuk jawaban akhir: setiap opsi benar atau salah beserta prinsip yang dimaksud.
 
 ## Privasi dan Perlindungan Data
 
@@ -712,29 +579,7 @@ Slide menutup kuliah dengan daftar pengamanan yang masing-masing dipetakan ke ri
 | Cookie `HttpOnly`, `Secure`, `SameSite` | A07 | Logging dan alert | A09 |
 | CSRF token pada perubahan state | A06 | Kumpulkan hanya data yang diperlukan | UU PDP |
 
-### Langkah pengerjaan
-
-#### Aspek pembeda privacy dan security
-
-Input soal: permintaan menjelaskan perbedaan paling mendasar.
-
-1. Tulis definisi satu kalimat untuk masing-masing: security melindungi data dan sistem dari pihak tak berhak (CIA); privacy mengatur pengumpulan, penggunaan, dan pembagian data pribadi secara layak oleh pihak yang memegangnya.
-2. Sebut aspek pembeda utama: **siapa ancamannya** (penyerang untuk security; pemegang data yang sah pun dapat melanggar privacy).
-3. Tambahkan dua aspek pendukung dari tabel: objek yang dilindungi dan alat atau acuannya.
-4. Tutup dengan hubungan: security adalah syarat perlu, tetapi tidak cukup untuk privacy, beserta satu contoh sistem aman yang melanggar privasi.
-
-Bentuk jawaban akhir: dua definisi, satu aspek pembeda utama, dua aspek pendukung, satu contoh.
-
-#### Praktik pengancam privasi, solusi, dan kerentanan OWASP
-
-Input soal: jumlah praktik (minimal dua), jumlah solusi, dan jumlah kerentanan OWASP (minimal empat).
-
-1. Bagian (a): pilih dua praktik dari tabel praktik pengancam privasi, utamakan third-party tracking cookie dan pengumpulan atau pembagian data tanpa persetujuan. Untuk setiap praktik, jelaskan **cara kerjanya** secara teknis, karena soal selalu bertanya "bagaimana hal tersebut berfungsi".
-2. Bagian (b): untuk setiap praktik, tulis satu solusi yang sesuai prinsip perlindungan data (consent, purpose, minimisation, data lifetime) dan jelaskan cara kerjanya. Sebutkan UU PDP sebagai dasar kewajiban.
-3. Bagian (c): pakai resep OWASP pada bagian Software Security dan OWASP Top 10, yaitu A01, A04, A05, A07, masing-masing dengan contoh pencurian data dan perbaikannya.
-4. Pastikan bagian (a) dan (b) membahas privasi (perilaku aplikasi itu sendiri), sedangkan bagian (c) membahas security (serangan pihak luar), karena penguji menilai pemisahan ini.
-
-Bentuk jawaban akhir: tiga blok berlabel (a), (b), (c), masing-masing berupa daftar bernomor.
+Slide penutup membuka sesi tanya jawab setelah daftar hardening; tidak ada konsep baru setelah checklist tersebut.
 
 ## Analisis Keamanan dan Privasi pada Studi Kasus
 
@@ -762,21 +607,3 @@ Perbedaan istilah dalam soal juga perlu dijaga. **Issue** adalah masalah atau ri
 | Privacy | Nilai mahasiswa terlihat oleh mahasiswa lain | Halaman rekap menampilkan nama dan nilai seluruh kelas | Mahasiswa melihat nilai teman tanpa izin | Tampilkan hanya nilai milik sendiri, data agregat untuk kelas |
 
 Tabel tersebut sengaja menyandingkan setiap issue dengan satu vulnerability, satu eksploitasi, dan satu solusi, sehingga jawaban tetap konsisten bila soal memecah keempatnya ke bagian yang berbeda.
-
-### Langkah pengerjaan
-
-Templat ini menjawab soal "2 issue security dan 2 issue privacy, 2 vulnerability security dan 2 vulnerability privacy, eksploitasi, solusi" untuk aplikasi studi kasus apa pun.
-
-Input soal: deskripsi aplikasi, jumlah pengguna, dan pembagian subsoal.
-
-1. **Identifikasi konteks** dalam dua kalimat: aset bernilai, aktor, dan titik masuk. Sebut jumlah pengguna bila relevan, misalnya 1000 pengguna membuat dampak kebocoran besar dan menjadikan availability penting saat jam sibuk.
-2. **Issue security (dua butir)**: pilih dua dari pengambilalihan akun, pengubahan nilai atau data, pencurian sesi, kebocoran database, dan gangguan ketersediaan. Tulis sebagai dampak bisnis dan sebut sifat CIA-nya.
-3. **Issue privacy (dua butir)**: pilih dua dari data pribadi terbuka ke pengguna lain, pelacakan tanpa persetujuan, retensi berlebih, dan data pribadi di log. Sebut prinsip perlindungan data yang dilanggar.
-4. **Vulnerability (dua per jenis)**: untuk setiap issue, tulis kelemahan teknis penyebabnya dan kode OWASP-nya bila ada (A01 IDOR, A05 XSS atau SQL injection, A07 login lemah, A02 CORS longgar). Untuk privacy, tulis kelemahan desain data (field berlebih, tanpa consent, tanpa retensi, logging berlebih).
-5. **Eksploitasi**: untuk setiap vulnerability, tulis langkah penyerang secara konkret, termasuk input atau request yang dikirim, dan hasil yang didapat.
-6. **Solusi**: untuk setiap vulnerability, tulis control utama dan satu control pendukung, lalu sebut cara kerjanya. Ambil dari daftar hardening agar setiap solusi terpetakan ke risiko OWASP atau UU PDP.
-7. **Periksa kelengkapan**: jumlah butir per jenis sesuai permintaan, setiap vulnerability punya eksploitasi dan solusi, dan butir privacy tidak berisi serangan pihak luar saja.
-
-Bentuk jawaban akhir: satu blok per subsoal; untuk subsoal gabungan, satu tabel dengan kolom issue, vulnerability, eksploitasi, solusi, dan baris terpisah untuk security dan privacy.
-
-Bila aplikasi studi kasus juga menuntut pembahasan performa atau penerapan di produksi, gunakan materi [Performance Engineering](performa.md) dan [From Classroom to Production](produksi.md) sebagai pelengkap.

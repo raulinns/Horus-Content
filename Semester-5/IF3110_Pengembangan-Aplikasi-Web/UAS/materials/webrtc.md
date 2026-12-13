@@ -15,7 +15,7 @@ Pada model tradisional, komunikasi dibangun di atas HTTP atau WebSocket sehingga
 - **Latensi tinggi**: latensi video naik menjadi sekitar 500 ms sampai 5 detik karena setiap paket menempuh dua perjalanan dan antre di server.
 - **Risiko privasi**: stream data melewati server dan dapat tersimpan di sana, sehingga pihak server berpotensi melihat isi percakapan.
 
-Model WebRTC membalik keadaan itu dengan menghubungkan Browser A dan Browser B secara peer-to-peer (P2P), yaitu kedua pihak berkomunikasi langsung tanpa perantara. Karena paket audio dan video mengalir langsung antar-browser (direct media stream), latensinya dapat turun di bawah 100 sampai 200 ms. Selain itu, server tidak lagi menanggung beban video sehingga biaya bandwidth server untuk media hilang.
+Model WebRTC membalik keadaan itu dengan menghubungkan Browser A dan Browser B secara peer-to-peer (P2P) bila ICE menemukan jalur langsung. Pada kondisi tersebut, paket audio dan video mengalir langsung antar-browser sehingga latensinya dapat turun di bawah 100 sampai 200 ms dan server tidak menanggung bandwidth media. Bila jalur langsung gagal, ICE dapat memilih relay TURN.
 
 ![Perbandingan model tradisional yang meneruskan media lewat server dengan model WebRTC yang mengirim media langsung antar-browser](diagrams/webrtc-model.svg)
 
@@ -31,26 +31,11 @@ WebRTC menyediakan tiga kapabilitas inti, dan setiap kapabilitas diwakili oleh s
 | Peer connection | `RTCPeerConnection` | Mengelola negosiasi sesi, transport, dan track yang masuk dari peer jauh (remote peer) |
 | Data channel | `RTCDataChannel` | Membawa data aplikasi, misalnya pesan chat, game state, atau file kecil |
 
-Tabel ini menunjukkan bahwa WebRTC tidak terbatas pada video call. Media mengalir melalui track, sedangkan data aplikasi yang bukan media mengalir melalui data channel; keduanya menumpang pada satu `RTCPeerConnection` yang sama. Dengan demikian, sebuah aplikasi kolaborasi dapat mengirim suara lewat track dan posisi objek atau pesan chat lewat data channel tanpa server perantara.
+Tabel ini menunjukkan bahwa WebRTC tidak terbatas pada video call. Media mengalir melalui track, sedangkan data aplikasi yang bukan media mengalir melalui data channel; keduanya menumpang pada satu `RTCPeerConnection` yang sama. Dengan demikian, aplikasi kolaborasi dapat mengirim suara lewat track dan posisi objek lewat data channel secara langsung bila jalur P2P tersedia, atau melalui TURN bila diperlukan.
 
 ### Apakah peer-to-peer selalu lebih baik?
 
 Slide menutup bagian ini dengan pertanyaan apakah komunikasi audio/video P2P selalu baik dalam semua situasi. Jawabannya tidak, karena keunggulan P2P bergantung pada jumlah peserta dan kondisi jaringan. Pertama, pada panggilan dengan banyak peserta, setiap browser harus mengirim stream ke setiap peer lain sehingga bandwidth upload dan beban CPU tiap peserta naik cepat; bagian API Minimum dan Pertimbangan Produksi membahas solusinya, yaitu media server seperti SFU. Kedua, jaringan dengan NAT atau firewall ketat dapat menggagalkan koneksi langsung sehingga media tetap harus di-relay oleh server TURN. Ketiga, bila percakapan perlu direkam, dimoderasi, atau diarsipkan di server, jalur P2P justru menyulitkan karena media tidak pernah melewati server.
-
-> [!warning] Miskonsepsi umum
-> Dibuat penulis. "WebRTC peer-to-peer berarti aplikasi sama sekali tidak memerlukan server." Anggapan ini keliru. WebRTC tetap memerlukan signaling server untuk mempertemukan kedua peer, STUN server untuk menemukan alamat publik, dan TURN server sebagai relay ketika jalur langsung gagal. Yang hilang pada kondisi ideal hanyalah beban media di server, bukan server itu sendiri.
-
-### Langkah pengerjaan
-
-Langkah ini dipakai untuk soal yang meminta pemilihan teknik komunikasi real-time pada sebuah studi kasus, misalnya bagian komunikasi pada soal aplikasi simulasi laboratorium 3D dengan realtime interaction.
-
-1. **Input soal**: daftar fitur aplikasi (misalnya video call, chat, sinkronisasi posisi objek 3D, notifikasi), perkiraan jumlah peserta per sesi, dan kebutuhan penyimpanan atau moderasi.
-2. Pisahkan setiap fitur menurut jenis datanya: media (audio, video, layar) atau data aplikasi (pesan, state objek, event).
-3. Tentukan arah dan sifat komunikasinya: satu arah server ke client, dua arah client dengan server, atau dua arah antar-client dengan latensi rendah.
-4. Pilih jalurnya. Media dua arah antar-user dengan latensi rendah memakai WebRTC `MediaStreamTrack`. Data antar-user yang sering dan butuh latensi rendah memakai `RTCDataChannel`. Data yang harus tersimpan, divalidasi, atau dibagikan ke banyak user sekaligus memakai server (WebSocket atau HTTP), sesuai materi Progressive Web App dan Teknik Komunikasi.
-5. Periksa jumlah peserta. Untuk dua sampai sekitar empat peserta, mesh P2P masih wajar; untuk jumlah lebih besar, pilih SFU agar setiap browser hanya mengirim satu stream.
-6. Sebutkan server pendukung yang tetap dibutuhkan: signaling server, STUN, dan TURN.
-7. **Bentuk jawaban akhir**: tabel atau daftar "fitur, jalur komunikasi, alasan", ditutup satu kalimat tentang komponen server yang tetap diperlukan.
 
 ## Arsitektur dan Akses Media
 
@@ -79,21 +64,6 @@ localVideo.srcObject = stream;
 ```
 
 Pemanggilan `getUserMedia` bersifat asinkron karena browser harus menunggu keputusan pengguna. Bila pengguna menolak, promise gagal dan aplikasi harus menangani penolakan itu. Stream kamera dan mikrofon berisi data sensitif, sehingga browser meminta persetujuan (consent) dan menampilkan indikator, biasanya titik hijau atau merah, selama perangkat dipakai. Indikator ini merupakan bagian dari standar keamanan W3C, bukan pilihan aplikasi.
-
-> [!warning] Miskonsepsi umum
-> Dibuat penulis. "Setelah izin diberikan, aplikasi bebas menyalakan kamera tanpa diketahui pengguna." Anggapan ini keliru karena browser tetap menampilkan indikator selama perangkat aktif. Aplikasi juga wajib menghentikan track (`track.stop()`) ketika tidak dipakai; pada demo kelas, menghentikan track langsung mematikan kamera.
-
-### Langkah pengerjaan
-
-Langkah ini dipakai untuk soal yang meminta arsitektur dan komponen aplikasi dengan interaksi real-time antar-user (bagian a pada soal studi kasus).
-
-1. **Input soal**: fitur real-time aplikasi dan siapa yang berinteraksi dengan siapa.
-2. Gambar atau sebutkan dua browser sebagai peer, masing-masing dengan `RTCPeerConnection`, serta sumber media lokal dari `getUserMedia` bila ada audio atau video.
-3. Tambahkan signaling server dan sebutkan transportnya, biasanya WebSocket, beserta isi pesannya: offer, answer, dan ICE candidate.
-4. Tambahkan ICE server: STUN untuk menemukan alamat publik dan TURN sebagai relay saat koneksi langsung gagal.
-5. Tandai jalur mana yang membawa media dan mana yang tidak: signaling dan STUN tidak membawa media, TURN membawa media hanya sebagai relay.
-6. Tambahkan komponen di luar WebRTC yang dibutuhkan kasus: server aplikasi untuk menyimpan state dan autentikasi, serta SFU bila peserta banyak.
-7. **Bentuk jawaban akhir**: diagram blok atau daftar komponen dengan satu kalimat fungsi untuk setiap komponen.
 
 ## Signaling, ICE, STUN, dan TURN
 
@@ -130,42 +100,16 @@ Tabel ini memperlihatkan bahwa hanya TURN yang membawa media, dan itu pun hanya 
 
 Slide kemudian bertanya mengapa server tetap diperlukan bila WebRTC bersifat peer-to-peer. Jawabannya, kedua peer tidak dapat saling menghubungi sebelum mengetahui deskripsi sesi dan alamat satu sama lain. Signaling server memperkenalkan kedua peer, STUN memberi tahu setiap peer alamat publiknya, dan TURN menyelamatkan koneksi ketika jaringan menghalangi jalur langsung. Jadi, P2P berlaku untuk jalur media, bukan untuk proses penyiapan koneksi.
 
-> [!example] Contoh
-> Dibuat penulis. Mahasiswa A memakai Wi-Fi rumah, sedangkan mahasiswa B memakai jaringan kantor dengan firewall yang hanya mengizinkan lalu lintas keluar tertentu. Kandidat dari STUN berhasil ditemukan untuk keduanya, tetapi semua pasangan candidate langsung gagal diuji. ICE akhirnya memilih candidate relay, sehingga media A dan B mengalir lewat TURN. Bila setiap arah berupa video 1,5 Mbps, TURN menerima 3 Mbps dan mengirim 3 Mbps untuk satu panggilan ini. Interpretasinya, koneksi tetap berhasil, tetapi biaya bandwidth kembali ditanggung server untuk pasangan tersebut.
-
-> [!warning] Miskonsepsi umum
-> Dibuat penulis. "STUN dan TURN sama-sama me-relay media." Anggapan ini keliru. STUN hanya menjawab pertanyaan "alamat publik saya apa?" lalu selesai, sehingga media tidak pernah lewat STUN. TURN benar-benar meneruskan setiap paket media, sehingga TURN mahal dan dipakai hanya bila jalur langsung gagal.
-
-### Langkah pengerjaan
-
-Langkah ini dipakai untuk soal yang menanyakan alur koneksi WebRTC, peran signaling, atau pemilihan STUN dan TURN pada kondisi jaringan tertentu.
-
-1. **Input soal**: kondisi jaringan para peserta (NAT rumah, jaringan kampus, seluler, firewall korporat) atau pertanyaan tentang urutan koneksi.
-2. Tuliskan urutan enam langkah: offer dibuat dan dipasang lokal, offer dikirim, offer dipasang jauh dan answer dibuat, answer dikirim, ICE candidate dipertukarkan, lalu `connectionState` menjadi `connected`.
-3. Untuk setiap peserta, tentukan apakah alamat publiknya dapat diketahui lewat STUN (NAT biasa) atau koneksi langsung kemungkinan gagal (firewall ketat atau NAT yang membatasi).
-4. Bila jalur langsung mungkin, jawab bahwa media mengalir P2P dan server hanya dipakai untuk signaling dan STUN.
-5. Bila jalur langsung gagal, jawab bahwa ICE memilih candidate relay sehingga media lewat TURN, lalu sebutkan konsekuensinya: latensi bertambah dan bandwidth ditanggung server.
-6. **Bentuk jawaban akhir**: urutan langkah bernomor atau tabel "komponen, fungsi, membawa media atau tidak", ditambah kesimpulan jalur media yang terpilih.
-
 ## API Minimum dan Pertimbangan Produksi
 
 Video call minimal hanya membutuhkan beberapa baris kode, dan setiap baris memetakan satu langkah dari alur sebelumnya. Kode berikut menangkap media lokal, menambahkan setiap track ke peer connection, menangani track yang datang dari peer jauh, dan mengirim ICE candidate lewat signaling.
 
 ```javascript
-const stream = await navigator.mediaDevices
-  .getUserMedia({ video: true, audio: true });
-
 const pc = new RTCPeerConnection({ iceServers });
-stream.getTracks().forEach(track =>
-  pc.addTrack(track, stream)
-);
-
-pc.ontrack = event => {
-  remoteVideo.srcObject = event.streams[0];
-};
-
+stream.getTracks().forEach(track => pc.addTrack(track, stream));
+pc.ontrack = event => { remoteVideo.srcObject = event.streams[0]; };
 pc.onicecandidate = event => {
-  signaling.send(event.candidate);
+  if (event.candidate) signaling.send(event.candidate);
 };
 ```
 
@@ -188,9 +132,6 @@ SFU (Selective Forwarding Unit) adalah media server yang menerima satu stream da
 
 ![Topologi mesh peer-to-peer dibanding SFU untuk empat peserta dengan video 1,5 Mbps](diagrams/webrtc-mesh-sfu.svg)
 
-> [!example] Contoh
-> Dibuat penulis. Sebuah panggilan memiliki $n=4$ peserta dengan video $b=1{,}5$ Mbps per stream. Pada mesh, setiap peserta mengunggah $(4-1)\times 1{,}5 = 4{,}5$ Mbps dan jaringan memuat $4\times 3/2 = 6$ peer connection. Pada SFU, setiap peserta hanya mengunggah $1{,}5$ Mbps, sedangkan SFU menerima $4\times 1{,}5 = 6$ Mbps dan mengirim $4\times 3\times 1{,}5 = 18$ Mbps. Interpretasinya, SFU memindahkan beban upload dari browser peserta ke server, sehingga SFU cocok ketika upload peserta terbatas, tetapi server kembali menanggung bandwidth media.
-
 Pengamatan pada contoh ini mengikat seluruh materi. Model WebRTC menghapus beban media dari server pada panggilan dua orang, tetapi ketika peserta bertambah, sebagian beban itu harus dikembalikan ke server dalam bentuk SFU. Jadi, pemilihan arsitektur selalu merupakan kompromi antara beban browser, beban server, latensi, dan biaya.
 
 ### Demo dan pemeriksaan pemahaman
@@ -198,16 +139,3 @@ Pengamatan pada contoh ini mengikat seluruh materi. Model WebRTC menghapus beban
 Demo kelas menghubungkan dua browser. Aplikasi dibuka di dua tab atau dua browser, akses kamera dan mikrofon diizinkan, lalu satu peer membuat room dan peer kedua bergabung sehingga video lokal dan video jauh tampil. Selama demo, mahasiswa diminta mengamati pesan offer dan answer di log, ICE candidate yang tiba bertahap, `connectionState` yang berubah menjadi `connected`, serta kamera yang mati ketika track dihentikan. Bila jaringan bermasalah, demo cukup menampilkan pratinjau kamera lokal lalu dilanjutkan dengan diagram offer dan answer.
 
 Slide penutup merangkum WebRTC dalam satu kalimat: WebRTC mengelola komunikasi real-time, signaling memperkenalkan para peer, ICE menemukan jalur, dan TURN me-relay lalu lintas bila diperlukan. Tiga pertanyaan pemeriksaan pemahaman mengikuti rangkuman itu. Signaling server tidak membawa video pengguna, karena signaling hanya membawa offer, answer, dan ICE candidate. STUN dan TURN berbeda pada media: STUN hanya menemukan alamat publik, sedangkan TURN me-relay media saat jalur langsung gagal. Sebelum media mengalir, para peer bertukar deskripsi sesi SDP (offer dan answer) serta ICE candidate.
-
-### Langkah pengerjaan
-
-Langkah ini dipakai untuk soal yang meminta implementasi setiap komponen beserta alasannya (bagian b) dan komponen performansi beserta metriknya (bagian c) pada aplikasi real-time.
-
-1. **Input soal**: daftar komponen dari jawaban arsitektur dan fitur real-time aplikasi.
-2. Untuk setiap komponen, tuliskan teknologi atau API konkretnya: `getUserMedia` untuk media lokal, `RTCPeerConnection` dengan `addTrack` dan `ontrack` untuk media, `RTCDataChannel` untuk data antar-user, WebSocket untuk signaling, server STUN dan TURN terautentikasi untuk konektivitas, dan SFU bila peserta banyak.
-3. Untuk setiap komponen, tuliskan alasannya dengan mengaitkan ke kebutuhan: latensi rendah, beban server, NAT dan firewall, privasi, atau jumlah peserta.
-4. Bila peserta lebih dari beberapa orang, hitung beban upload mesh $(n-1)b$ dan bandingkan dengan SFU $b$ untuk membenarkan pilihan topologi.
-5. Untuk performansi, sebutkan metrik dari aspek operations: `connectionState` dan ICE state, bitrate, packet loss, serta tingkat kegagalan setup; tambahkan latensi end-to-end dan waktu setup koneksi sebagai metrik turunan.
-6. **Bentuk jawaban akhir**: tabel "komponen, implementasi, alasan" untuk bagian b dan tabel "komponen yang dicek, metrik" untuk bagian c.
-
-Soal terkait: Latihan WebRTC pada Question Map.

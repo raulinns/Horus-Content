@@ -4,6 +4,17 @@ title: Peta Soal
 
 Peta ini merangkum soal UAS lama dari bundel soal HMIF IF3110 2024/2025 (40 halaman). Bundel memuat UAS 2015/2016 (pilihan ganda dan uraian), UAS 2020/2021 (pilihan ganda dan uraian), serta bagian uraian UAS 2019/2020, 2022/2023, dan dua versi UAS 2024/2025. Pilihan ganda UAS bertipe jawaban majemuk, dan bundel mencatat bahwa soal pilihan gandanya cenderung sama dari tahun ke tahun. Jawaban di bundel belum tentu benar, sehingga semua jawaban di halaman ini disusun ulang dari slide kuliah. Frekuensi kemunculan topik adalah bukti historis, bukan prediksi soal berikutnya.
 
+Daftar isi:
+- [UAS](#user-content-uas)
+- [Latihan Progressive Web App dan Teknik Komunikasi](#user-content-latihan-progressive-web-app-dan-teknik-komunikasi)
+- [Latihan WebRTC](#user-content-latihan-webrtc)
+- [Latihan Asynchronous Processing](#user-content-latihan-asynchronous-processing)
+- [Latihan Microservices](#user-content-latihan-microservices)
+- [Latihan Performance Engineering](#user-content-latihan-performance-engineering)
+- [Latihan Observability](#user-content-latihan-observability)
+- [Latihan Keamanan dan Privasi Aplikasi Web](#user-content-latihan-keamanan-dan-privasi-aplikasi-web)
+- [Latihan From Classroom to Production](#user-content-latihan-from-classroom-to-production)
+
 ## UAS
 
 Cakupan UAS IF3110 2026/2027 yang dibahas folder ini adalah slide kuliah 11 sampai 17. Soal lama yang berasal dari materi sebelum UTS tetap dicantumkan agar pola ujian terlihat utuh, dan soal uraian yang paling sering berulang di antaranya dibahas pada bagian Soal berulang dari materi sebelum UTS.
@@ -30,7 +41,7 @@ Cakupan UAS IF3110 2026/2027 yang dibahas folder ini adalah slide kuliah 11 samp
 | 18 | Tech stack untuk sistem pencatatan cuti dan alasan perlu mengetahui banyak cara implementasi | From Classroom to Production | UAS 2022/2023 Bagian B no. 2 |
 | 19 | Minimal lima langkah browser membuka SPA melalui proxy | Performance Engineering | UAS 2024/2025 versi 1 no. 1 |
 | 20 | Issue dan vulnerability security serta privacy pada LMS dengan 1000 mahasiswa, beserta solusinya | Keamanan dan Privasi Aplikasi Web | UAS 2024/2025 versi 1 no. 3 |
-| 21 | Arsitektur, komponen, implementasi, dan metrik performa aplikasi simulasi laboratorium 3D realtime | WebRTC; From Classroom to Production; Performance Engineering | UAS 2024/2025 versi 1 no. 4 |
+| 21 | Arsitektur, komponen, implementasi, dan metrik performa aplikasi simulasi laboratorium 3D realtime | WebRTC; Microservices; From Classroom to Production; Performance Engineering | UAS 2024/2025 versi 1 no. 4 |
 | 22 | Delapan tahapan membuka SPA dan penyebab first load lambat | Performance Engineering | UAS 2024/2025 versi 2 no. 1 |
 | 23 | Risiko route pemesanan dan pembatalan tanpa autentikasi | Keamanan dan Privasi Aplikasi Web | UAS 2024/2025 versi 2 no. 2b |
 | 24 | Permasalahan, kerentanan, eksploitasi, dan pengamanan sistem akademik dengan 1000 pengguna harian | Keamanan dan Privasi Aplikasi Web | UAS 2024/2025 versi 2 no. 3 |
@@ -51,7 +62,8 @@ Tabel pola berikut mengelompokkan soal dalam cakupan folder ini menurut tipe soa
 | Pilihan ganda keamanan | UAS 2015/2016 Bagian A no. 37-40; 2020/2021 Bagian A no. 31, 37, 44 | Layer jaringan vs layer aplikasi, nama prinsip desain, pencegahan vs serangan, pihak yang menegakkan CORS | Keamanan dan Privasi Aplikasi Web |
 | Langkah browser membuka website atau SPA | UAS 2022/2023 no. 1; 2024/2025 versi 1 no. 1; versi 2 no. 1 | Dengan atau tanpa proxy, HTTP atau HTTPS, jumlah langkah, pertanyaan lanjutan tentang first load | Performance Engineering |
 | Komponen dan metrik performa | UAS 2024/2025 versi 1 no. 4c | Metrik backend atau frontend, alat ukur, jenis aplikasi | Performance Engineering |
-| Arsitektur aplikasi realtime | UAS 2015/2016 Bagian A no. 16; 2024/2025 versi 1 no. 4a-b | Arah komunikasi, jenis data (pesan, media, keadaan objek), P2P atau melalui server | Progressive Web App dan Teknik Komunikasi; WebRTC; From Classroom to Production |
+| Arsitektur aplikasi realtime | UAS 2015/2016 Bagian A no. 16; 2024/2025 versi 1 no. 4a-b | Arah komunikasi, jenis data (pesan, media, keadaan objek), P2P atau melalui server | Progressive Web App dan Teknik Komunikasi; WebRTC; Microservices; From Classroom to Production |
+| Fitur HTTP/2 | UAS 2020/2021 Bagian A no. 28 | Binary framing; kompresi header bukan body; multiplexing; persistent connection bukan fitur baru | Performance Engineering |
 | Pilihan ganda PWA dan offline | UAS 2015/2016 Bagian A no. 10; 2020/2021 Bagian A no. 38-39 | Komponen yang ditanyakan (service worker, Web Storage, fitur HTML5), jebakan akses DOM dan sinkronisasi | Progressive Web App dan Teknik Komunikasi |
 | Untung-rugi microservices | UAS 2020/2021 no. 2c | Keuntungan atau kerugian, konteks studi kasus | Microservices |
 | Tech stack dan cloud | UAS 2022/2023 no. 2; 2015/2016 Bagian A no. 36; 2020/2021 Bagian A no. 8, 22, 26 | Jenis sistem, alasan pemilihan, karakteristik atau model layanan cloud | From Classroom to Production |
@@ -125,7 +137,112 @@ Tuliskan program web client sederhana dalam bahasa C yang mengakses dokumen web 
 
 Soal pilihan ganda pada UAS IF3110 berbentuk jawaban jamak: setiap opsi dinilai benar atau salah secara terpisah. Kunci pada bundel soal belum tentu benar, sehingga semua jawaban di bawah disusun ulang dari materi kuliah.
 
-### Soal UAS
+| Tipe soal | Muncul di | Dimensi variasi | Materi |
+| --- | --- | --- | --- |
+| Pernyataan PWA dan offline | UAS 2015/2016 A10; UAS 2020/2021 A38-A39 | Komponen PWA; DOM; waktu hidup service worker; sinkronisasi Web Storage | Progressive Web App dan Teknik Komunikasi |
+| Pemilihan teknik komunikasi | UAS 2015/2016 A16; UAS 2024/2025 v1 B4 | Arah komunikasi; jenis data; latensi; skala; proxy atau firewall | Progressive Web App dan Teknik Komunikasi |
+
+### Resep pengerjaan
+
+#### Konsep Progressive Web App
+
+Soal pada pola ini berbentuk pilihan ganda jawaban jamak, misalnya "fitur yang mendukung offline web application" atau "hal yang dapat dilakukan PWA". Masukan soal adalah empat pernyataan atau empat nama fitur.
+
+1. Tentukan kebutuhan yang ditanyakan: offline, terpasang seperti aplikasi, notifikasi, atau eksekusi di latar.
+2. Petakan setiap opsi ke komponen PWA dengan tabel karakteristik di atas. Offline dipetakan ke service worker, Cache API, IndexedDB, dan Web Storage; terpasang dipetakan ke manifest; notifikasi dipetakan ke Push API dan Notifications API melalui service worker.
+3. Coret opsi yang memang fitur HTML5 tetapi tidak menjawab kebutuhan tersebut. Geolocation memberi lokasi, Canvas menggambar grafik, dan Web Worker biasa memindahkan komputasi berat dari main thread; ketiganya tidak menyimpan data untuk offline.
+4. Periksa jebakan kata mutlak seperti "selalu", "langsung", dan "sinkron dengan server"; bagian Service Worker dan Cache API memberi daftar jebakannya.
+5. Tulis jawaban sebagai daftar opsi, masing-masing benar atau salah dengan satu alasan yang menyebut komponen terkait.
+
+#### Web App Manifest dan Display Mode
+
+Soal pada pola ini menguji pernyataan tentang manifest atau meminta display mode untuk suatu kasus. Masukan soal adalah pernyataan tentang manifest atau deskripsi kebutuhan tampilan.
+
+1. Pastikan pernyataan membicarakan metadata (nama, ikon, URL awal, warna, tampilan). Bila pernyataan menyebut caching, offline, atau notifikasi, pernyataan itu salah untuk manifest karena fungsi tersebut milik service worker.
+2. Untuk pertanyaan display mode, tentukan apakah pengguna membutuhkan address bar, tombol back atau reload, atau seluruh layar.
+3. Pilih mode dari tabel: tanpa kebutuhan navigasi browser memilih `standalone`, butuh back atau reload memilih `minimal-ui`, butuh seluruh layar memilih `fullscreen`, dan situs biasa tetap `browser`.
+4. Tulis jawaban berupa nama field atau nama mode beserta satu kalimat alasan yang menyebut kebutuhan pengguna.
+
+#### Service Worker
+
+Soal pada pola ini berbentuk pilihan ganda jawaban jamak berisi empat pernyataan tentang service worker. Masukan soal adalah keempat pernyataan tersebut.
+
+1. Cari kata kerja yang menyentuh halaman, seperti "mengubah DOM" atau "mengubah tampilan secara langsung". Pernyataan seperti itu salah, karena service worker tidak memiliki akses DOM dan hanya dapat mengirim pesan dengan `postMessage`.
+2. Cari kata mutlak tentang waktu hidup, seperti "selalu berjalan". Pernyataan seperti itu salah, karena service worker dihentikan saat idle dan dinyalakan oleh event.
+3. Cek klaim jenis: service worker adalah bentuk worker (keluarga Web Worker) yang berjalan di thread terpisah, sehingga pernyataan "salah satu bentuk Web Worker" atau "berjalan di thread terpisah dari main thread" benar.
+4. Cek kemampuan: mencegat request dan menjawab dari cache, menerima push, menampilkan notifikasi lewat Notifications API, dan background sync adalah kemampuan service worker, sehingga pernyataan tentang kemampuan tersebut benar.
+5. Cek syarat: service worker memerlukan HTTPS (kecuali `localhost`) dan registrasi dari halaman; pernyataan yang menyebut service worker dapat dipasang pada HTTP biasa di produksi salah.
+6. Tulis jawaban sebagai daftar opsi dengan label benar atau salah dan satu alasan yang menunjuk sifat pada langkah 1 sampai 5.
+
+#### Cache API dan Caching Strategy
+
+Soal pada pola ini meminta strategi caching untuk beberapa sumber daya atau menilai pernyataan tentang Web Storage dan penyimpanan offline. Masukan soal adalah daftar sumber daya atau empat pernyataan.
+
+1. Untuk setiap sumber daya, tentukan dua sifat: seberapa sering sumber daya berubah, dan apa akibatnya bila pengguna melihat versi lama.
+2. Pilih strategi: tidak pernah berubah dalam satu versi aplikasi memilih cache only (dengan pre-cache), jarang berubah memilih cache first, harus mutakhir tetapi lebih baik basi daripada error memilih network first, boleh tertinggal satu kunjungan memilih stale-while-revalidate, dan data transaksi yang tidak boleh basi memilih network only.
+3. Untuk pernyataan penyimpanan, tentukan dahulu penyimpanan yang dimaksud dengan tabel penyimpanan sisi klien, lalu uji tiga jebakan: "selalu sinkron dengan server" salah, "hanya key/value" benar untuk Web Storage, dan "dikirim ke server pada setiap request" hanya benar untuk cookie.
+4. Ingat peringatan cache only: request gagal walaupun online bila sumber daya tidak ada di cache.
+5. Tulis jawaban sebagai tabel atau daftar sumber daya dan strategi, atau daftar opsi benar atau salah, masing-masing dengan satu alasan.
+
+#### Kebutuhan Teknik Komunikasi Web
+
+Soal pada pola ini memberi skenario aplikasi lalu meminta teknik komunikasi yang tepat, atau meminta arsitektur dan komponen aplikasi realtime. Masukan soal adalah deskripsi fitur aplikasi. Diagram keputusan berikut merangkum prosedurnya.
+
+![Diagram keputusan pemilihan teknik komunikasi dari Web Push sampai short polling](diagrams/pwa-komunikasi-pemilihan-teknik.svg)
+
+1. Pecah skenario menjadi aliran data: siapa pengirim, siapa penerima, seberapa sering data berubah, dan apakah pengguna harus menerima data saat aplikasi tertutup.
+2. Untuk setiap aliran, tentukan arah komunikasi. Klien ke server satu kali cukup dengan request HTTP biasa atau AJAX; server ke klien membutuhkan polling, SSE, atau Web Push; dua arah yang sering membutuhkan WebSocket; media langsung antar-pengguna membutuhkan WebRTC.
+3. Tentukan toleransi latensi. Delay satu interval yang dapat diterima memungkinkan short polling; update harus segera tampil menuntut long polling, SSE, atau WebSocket.
+4. Tentukan skala koneksi. Short polling membebani server dengan banyak request, sedangkan long polling, SSE, dan WebSocket menahan satu koneksi terbuka per klien; bila diminta angka, hitung beban dengan langkah pada bagian Short Polling.
+5. Periksa lingkungan jaringan. Bila proxy atau firewall memutus atau membuffer koneksi panjang, pakai long polling dengan waktu tunggu di bawah timeout proxy sebagai fallback, atau atur buffering dan timeout proxy untuk SSE dan WebSocket.
+6. Tulis jawaban per aliran data: nama teknik, arah, dan satu alasan dari langkah 2 sampai 5. Untuk soal esai arsitektur, susun jawaban sebagai daftar komponen (klien, kanal realtime, API, penyimpanan) beserta teknik dan alasannya, seperti pada Langkah pengerjaan bagian WebSocket.
+
+Demo terkait: Simulasi Teknik Komunikasi di Laboratorium membandingkan keempat teknik untuk pola event yang dapat diubah.
+
+#### Short Polling
+
+Soal pada pola ini memberi aplikasi berbasis AJAX atau polling, misalnya aplikasi chat, lalu menanyakan data yang dikirim secara asinkron atau beban polling. Masukan soal adalah daftar data atau fitur, dan bila ada, jumlah klien serta interval.
+
+1. Daftar semua data yang berpindah selama aplikasi dipakai, lalu pisahkan data yang dikirim sekali saat halaman atau sesi dimulai (misalnya nickname saat login melalui form biasa) dari data yang berpindah selama halaman tetap terbuka.
+2. Tandai data yang berpindah selama halaman terbuka sebagai asinkron. Data dari klien ke server (pesan yang diketik) dikirim dengan request AJAX `POST`; data dari server ke klien (pesan pengguna lain, status masuk atau keluar) diambil dengan polling.
+3. Bila soal memberi angka, hitung laju request $N/T$, request per klien per jam $3600/T$, delay rata-rata $T/2$, dan delay terburuk $T$.
+4. Bandingkan dengan alternatif bila diminta: long polling mengurangi request kosong, SSE atau WebSocket menghapus request berulang.
+5. Tulis jawaban sebagai daftar data yang asinkron beserta arahnya, atau sebagai angka beban dengan satuan request per detik dan detik delay.
+
+#### Long Polling
+
+Soal pada pola ini menanyakan alasan memilih long polling, atau menanyakan waktu tunggu server bila ada proxy dan load balancer. Masukan soal adalah kebutuhan update dan, bila ada, timeout perangkat di jalur koneksi.
+
+1. Pastikan kebutuhan adalah server ke klien dengan update yang jarang tetapi harus segera tampil, atau lingkungan yang tidak mendukung streaming.
+2. Kumpulkan timeout setiap perangkat di jalur (proxy, load balancer, reverse proxy) dan ambil nilai terkecil.
+3. Pilih waktu tunggu server yang lebih kecil daripada timeout terkecil tersebut, dengan sedikit margin, misalnya 25 detik untuk batas 30 detik.
+4. Bila diminta beban saat tidak ada event, hitung request per klien per jam sebagai $3600$ dibagi waktu tunggu, dan catat bahwa jumlah koneksi terbuka sama dengan jumlah klien yang menunggu.
+5. Tulis jawaban sebagai nilai waktu tunggu beserta perbandingannya dengan timeout terkecil, atau sebagai alasan pemilihan yang menyebut arah, latensi, dan kompatibilitas.
+
+#### WebSocket
+
+Soal pada pola ini berbentuk esai rancangan aplikasi realtime, misalnya aplikasi simulasi laboratorium 3D interaktif dengan realtime interaction: jelaskan arsitektur, komponen, implementasi tiap komponen, dan alasannya. Masukan soal adalah daftar fitur aplikasi.
+
+1. Turunkan aliran data dari setiap fitur dengan Langkah pengerjaan pada bagian Kebutuhan Teknik Komunikasi Web, lalu kelompokkan aliran yang realtime dan yang tidak.
+2. Tetapkan arsitektur client-server dengan klien SPA dan server terpisah untuk API serta kanal realtime; sebut layanan terpisah (microservices) hanya bila skala atau tim menuntutnya.
+3. Untuk setiap komponen, tulis teknologi dan alasan: renderer klien (misalnya WebGL melalui Three.js) untuk objek 3D; kanal realtime WebSocket untuk manipulasi objek dua arah dengan latensi rendah; server state room yang menjadi sumber kebenaran dan menyiarkan perubahan; REST API untuk login, daftar percobaan, dan penyimpanan hasil; basis data untuk data persisten; CDN dan service worker cache first untuk model 3D yang besar dan jarang berubah.
+4. Tambahkan teknik pelengkap bila fitur memintanya: SSE untuk progres atau feed satu arah, Web Push untuk pengingat saat tab tertutup, WebRTC untuk suara atau video antar-peserta.
+5. Sebut trade-off yang ditangani: reconnect dan heartbeat, replay state saat tersambung ulang, koordinasi antar-server melalui message broker, dan batas ukuran pesan.
+6. Tulis jawaban sebagai daftar atau tabel komponen, teknologi, dan alasan; untuk bagian performa, lanjutkan dengan metrik pada Materi [Performance Engineering](performa.md).
+
+#### Web Push Notification
+
+Soal pada pola ini menanyakan cara menyampaikan informasi ketika aplikasi tidak dibuka, atau menilai pernyataan bahwa service worker dapat menampilkan notifikasi. Masukan soal adalah skenario notifikasi atau pernyataan pilihan ganda.
+
+1. Periksa apakah penerima mungkin tidak sedang membuka aplikasi. Bila ya, hanya Web Push yang menjawab kebutuhan; polling, SSE, dan WebSocket gugur.
+2. Sebut komponen yang wajib ada: izin pengguna, service worker terdaftar, push service seperti FCM, token registrasi yang disimpan backend, Push API, dan Notifications API.
+3. Urutkan alurnya: subscribe, kirim token ke backend, backend mengirim ke push service, push service membangunkan service worker, service worker menampilkan notifikasi.
+4. Untuk pernyataan pilihan ganda, nilai benar pernyataan bahwa service worker dapat menampilkan notifikasi dari server, dan nilai salah pernyataan bahwa server mengirim langsung ke browser tanpa push service atau bahwa notifikasi dijamin tiba seketika.
+5. Tulis jawaban sebagai urutan langkah alur atau daftar opsi benar atau salah dengan alasan yang menyebut komponen pada langkah 2.
+
+Soal terkait ada pada [Peta Soal](question-map.md#user-content-latihan-progressive-web-app-dan-teknik-komunikasi), bagian Latihan Progressive Web App dan Teknik Komunikasi.
+
+### Pilihan ganda
 
 #### UAS 2020/2021 Bagian A no. 39
 
@@ -179,45 +296,6 @@ Pada aplikasi chat berbasis web yang memakai AJAX, data apa saja yang dikirim se
 >
 > Bila login juga dibuat dengan AJAX, opsi (a) dapat diperdebatkan, tetapi maksud soal adalah data selama percakapan.
 
-#### UAS 2024/2025 versi 1 Bagian B no. 4
-
-Sebuah aplikasi web simulasi laboratorium 3D interaktif akan dibuat. Aplikasi memiliki realtime interaction dan pengguna dapat memanipulasi objek 3D. (a) Jelaskan arsitektur yang Anda gunakan dan sebutkan komponen-komponennya. (b) Jelaskan cara Anda mengimplementasikan tiap komponen dan alasan komponen itu digunakan. Bagian (c) tentang komponen performansi dibahas pada Latihan Performance Engineering.
-
-> [!example]- Jawaban
-> **(a)**
->
-> Arsitektur yang dipakai adalah client-server dengan klien SPA dan backend yang memisahkan kanal realtime dari API biasa.
->
-> Pemisahan ini perlu karena manipulasi objek menuntut pesan dua arah berlatensi rendah, sedangkan login dan penyimpanan hasil cukup dengan request HTTP.
->
-> - Klien SPA dengan renderer 3D di browser.
-> - Kanal realtime berbasis WebSocket.
-> - Server state room (simulation server) yang menjadi sumber kebenaran posisi objek.
-> - REST API untuk autentikasi, daftar percobaan, dan penyimpanan hasil.
-> - Basis data untuk pengguna, skenario percobaan, dan hasil praktikum.
-> - CDN dan service worker untuk aset 3D yang besar.
-> - Message broker bila server realtime lebih dari satu.
->
-> **(b)**
->
-> | Komponen | Implementasi | Alasan |
-> | --- | --- | --- |
-> | Renderer klien | WebGL melalui Three.js di SPA | Menggambar dan memanipulasi objek 3D langsung di browser |
-> | Kanal realtime | WebSocket `wss`, pesan JSON bertipe misalnya `move`, `rotate` | Dua arah, persisten, latensi rendah; SSE hanya satu arah |
-> | Server state room | Menerima aksi, memvalidasi, memperbarui state, menyiarkan ke peserta | Satu sumber kebenaran mencegah state peserta berbeda |
-> | REST API | Endpoint login, daftar percobaan, simpan hasil | Operasi jarang dan tidak realtime cukup dengan HTTP biasa |
-> | Basis data | Tabel pengguna, skenario, hasil | Data persisten yang harus bertahan setelah sesi selesai |
-> | CDN dan service worker | Model 3D di CDN, service worker memakai cache first | Model besar dan jarang berubah, sehingga kunjungan ulang cepat |
-> | Message broker | Pub/sub antar-server realtime | Peserta satu room yang tersambung ke server berbeda tetap menerima siaran |
->
-> Kanal WebSocket juga memerlukan heartbeat, reconnect, dan pengiriman ulang state room saat klien tersambung kembali.
->
-> Langkah itu perlu karena pesan yang terlewat tidak dipulihkan otomatis.
->
-> Bila peserta perlu berbicara, WebRTC dapat ditambahkan untuk suara.
-
-### Soal UTS terkait
-
 #### UTS 2021/2022, soal kemampuan PWA
 
 Manakah hal yang dapat dilakukan pada sebuah Progressive Web App? (a) Membuat script yang berjalan di thread terpisah dari main thread. (b) Aplikasi memiliki launcher icon. (c) Service worker yang berjalan di background dapat langsung mengubah tampilan halaman melalui DOM. (d) Klien dapat menerima push notification dari server.
@@ -241,8 +319,6 @@ Manakah teknik yang dapat dipakai untuk mewujudkan Single-Page Application? (a) 
 > - (b) Benar: AJAX mengambil data tanpa memuat ulang halaman, inti dari SPA.
 > - (c) Benar: WebSocket memperbarui halaman dengan pesan dua arah tanpa reload.
 > - (d) Benar: SSE mengalirkan update dari server ke halaman yang sama tanpa reload.
-
-### Variasi soal pilihan PWA
 
 #### Variasi web app manifest
 
@@ -292,6 +368,57 @@ Manakah pernyataan yang benar tentang penyimpanan sisi klien untuk aplikasi offl
 > - (c) Benar: `sessionStorage` berumur satu sesi tab, sedangkan `localStorage` bertahan.
 > - (d) Salah: perubahan di server tidak diambil otomatis; aplikasi harus memperbarui cache secara eksplisit atau memakai strategi seperti stale-while-revalidate.
 
+#### Variasi notifikasi saat tab tertutup
+
+Manakah pernyataan yang benar tentang Web Push? (a) Server aplikasi mengirim pesan langsung ke browser pengguna tanpa perantara. (b) Web Push memakai Push API untuk menerima pesan dan Notifications API untuk menampilkannya. (c) Pengguna harus memberi izin notifikasi sebelum aplikasi dapat menerima push. (d) Waktu tiba push dijamin seketika sehingga cocok untuk sinkronisasi game multiplayer.
+
+> [!example]- Jawaban
+> Jawaban yang benar: opsi b dan c.
+>
+> - (a) Salah: server mengirim ke push service milik vendor browser, misalnya FCM, yang lalu mengantarkannya ke service worker.
+> - (b) Benar: kedua API ini adalah pasangan yang disebut pada slide.
+> - (c) Benar: Web Push bersifat opt-in; tanpa izin, token registrasi tidak diperoleh.
+> - (d) Salah: waktu tiba push dapat bervariasi; game multiplayer memakai WebSocket.
+
+### Esai
+
+#### UAS 2024/2025 versi 1 Bagian B no. 4
+
+Sebuah aplikasi web simulasi laboratorium 3D interaktif akan dibuat. Aplikasi memiliki realtime interaction dan pengguna dapat memanipulasi objek 3D. (a) Jelaskan arsitektur yang Anda gunakan dan sebutkan komponen-komponennya. (b) Jelaskan cara Anda mengimplementasikan tiap komponen dan alasan komponen itu digunakan. Bagian (c) tentang komponen performansi dibahas pada Latihan Performance Engineering.
+
+> [!example]- Jawaban
+> **(a)**
+>
+> Arsitektur yang dipakai adalah client-server dengan klien SPA dan backend yang memisahkan kanal realtime dari API biasa.
+>
+> Pemisahan ini perlu karena manipulasi objek menuntut pesan dua arah berlatensi rendah, sedangkan login dan penyimpanan hasil cukup dengan request HTTP.
+>
+> - Klien SPA dengan renderer 3D di browser.
+> - Kanal realtime berbasis WebSocket.
+> - Server state room (simulation server) yang menjadi sumber kebenaran posisi objek.
+> - REST API untuk autentikasi, daftar percobaan, dan penyimpanan hasil.
+> - Basis data untuk pengguna, skenario percobaan, dan hasil praktikum.
+> - CDN dan service worker untuk aset 3D yang besar.
+> - Message broker bila server realtime lebih dari satu.
+>
+> **(b)**
+>
+> | Komponen | Implementasi | Alasan |
+> | --- | --- | --- |
+> | Renderer klien | WebGL melalui Three.js di SPA | Menggambar dan memanipulasi objek 3D langsung di browser |
+> | Kanal realtime | WebSocket `wss`, pesan JSON bertipe misalnya `move`, `rotate` | Dua arah, persisten, latensi rendah; SSE hanya satu arah |
+> | Server state room | Menerima aksi, memvalidasi, memperbarui state, menyiarkan ke peserta | Satu sumber kebenaran mencegah state peserta berbeda |
+> | REST API | Endpoint login, daftar percobaan, simpan hasil | Operasi jarang dan tidak realtime cukup dengan HTTP biasa |
+> | Basis data | Tabel pengguna, skenario, hasil | Data persisten yang harus bertahan setelah sesi selesai |
+> | CDN dan service worker | Model 3D di CDN, service worker memakai cache first | Model besar dan jarang berubah, sehingga kunjungan ulang cepat |
+> | Message broker | Pub/sub antar-server realtime | Peserta satu room yang tersambung ke server berbeda tetap menerima siaran |
+>
+> Kanal WebSocket juga memerlukan heartbeat, reconnect, dan pengiriman ulang state room saat klien tersambung kembali.
+>
+> Langkah itu perlu karena pesan yang terlewat tidak dipulihkan otomatis.
+>
+> Bila peserta perlu berbicara, WebRTC dapat ditambahkan untuk suara.
+
 #### Variasi pemilihan strategi caching
 
 Sebuah PWA materi kuliah memiliki lima jenis request: halaman `offline.html`, logo dan font aplikasi, daftar nilai mahasiswa yang harus terbaru, foto profil teman sekelas, dan request `POST` pengumpulan tugas. Tentukan strategi caching untuk masing-masing beserta alasannya.
@@ -306,8 +433,6 @@ Sebuah PWA materi kuliah memiliki lima jenis request: halaman `offline.html`, lo
 > | `POST` pengumpulan tugas | Network only, tidak di-cache | Request yang mengubah data tidak boleh dijawab dari cache |
 >
 > Bila pengumpulan tugas gagal karena offline, data disimpan di IndexedDB lalu dikirim ulang dengan Background Sync setelah koneksi pulih.
-
-### Variasi pemilihan teknik komunikasi
 
 #### Variasi arah server ke klien dengan proxy
 
@@ -419,18 +544,6 @@ Endpoint long polling berada di belakang reverse proxy dengan timeout 60 detik d
 >
 > Bila timeout load balancer 30 detik, nilai 25 detik dari contoh slide sudah aman karena lebih kecil daripada 30 detik.
 
-#### Variasi notifikasi saat tab tertutup
-
-Manakah pernyataan yang benar tentang Web Push? (a) Server aplikasi mengirim pesan langsung ke browser pengguna tanpa perantara. (b) Web Push memakai Push API untuk menerima pesan dan Notifications API untuk menampilkannya. (c) Pengguna harus memberi izin notifikasi sebelum aplikasi dapat menerima push. (d) Waktu tiba push dijamin seketika sehingga cocok untuk sinkronisasi game multiplayer.
-
-> [!example]- Jawaban
-> Jawaban yang benar: opsi b dan c.
->
-> - (a) Salah: server mengirim ke push service milik vendor browser, misalnya FCM, yang lalu mengantarkannya ke service worker.
-> - (b) Benar: kedua API ini adalah pasangan yang disebut pada slide.
-> - (c) Benar: Web Push bersifat opt-in; tanpa izin, token registrasi tidak diperoleh.
-> - (d) Salah: waktu tiba push dapat bervariasi; game multiplayer memakai WebSocket.
-
 #### Variasi arah komunikasi per fitur
 
 Sebuah aplikasi pemesanan ruang belajar memiliki tiga fitur: mahasiswa mengirim form pemesanan ruang; status ketersediaan ruang di layar berubah ketika orang lain memesan; dan mahasiswa menerima pengingat 15 menit sebelum jadwal walaupun tab aplikasi sudah ditutup. Untuk setiap fitur, tentukan arah komunikasi dan teknik yang tepat beserta alasannya.
@@ -472,7 +585,76 @@ Sebuah aplikasi kuis kelas langsung dipakai 500 mahasiswa sekaligus. Dosen menam
 
 ## Latihan WebRTC
 
-### Soal UAS
+### Resep pengerjaan
+
+#### Model Tradisional dan Model WebRTC
+
+Langkah ini dipakai untuk soal yang meminta pemilihan teknik komunikasi real-time pada sebuah studi kasus, misalnya bagian komunikasi pada soal aplikasi simulasi laboratorium 3D dengan realtime interaction.
+
+1. **Input soal**: daftar fitur aplikasi (misalnya video call, chat, sinkronisasi posisi objek 3D, notifikasi), perkiraan jumlah peserta per sesi, dan kebutuhan penyimpanan atau moderasi.
+2. Pisahkan setiap fitur menurut jenis datanya: media (audio, video, layar) atau data aplikasi (pesan, state objek, event).
+3. Tentukan arah dan sifat komunikasinya: satu arah server ke client, dua arah client dengan server, atau dua arah antar-client dengan latensi rendah.
+4. Pilih jalurnya. Media dua arah antar-user dengan latensi rendah memakai WebRTC `MediaStreamTrack`. Data antar-user yang sering dan butuh latensi rendah memakai `RTCDataChannel`. Data yang harus tersimpan, divalidasi, atau dibagikan ke banyak user sekaligus memakai server (WebSocket atau HTTP), sesuai materi Progressive Web App dan Teknik Komunikasi.
+5. Periksa jumlah peserta, bitrate $b$, kapasitas upload, dan CPU perangkat. Hitung upload mesh $(n-1)b$, lalu pilih SFU bila hasilnya melampaui batas jaringan atau perangkat yang diberikan soal.
+6. Sebutkan server pendukung yang tetap dibutuhkan: signaling server, STUN, dan TURN.
+7. **Bentuk jawaban akhir**: tabel atau daftar "fitur, jalur komunikasi, alasan", ditutup satu kalimat tentang komponen server yang tetap diperlukan.
+
+#### Arsitektur dan Akses Media
+
+Langkah ini dipakai untuk soal yang meminta arsitektur dan komponen aplikasi dengan interaksi real-time antar-user (bagian a pada soal studi kasus).
+
+1. **Input soal**: fitur real-time aplikasi dan siapa yang berinteraksi dengan siapa.
+2. Gambar atau sebutkan dua browser sebagai peer, masing-masing dengan `RTCPeerConnection`, serta sumber media lokal dari `getUserMedia` bila ada audio atau video.
+3. Tambahkan signaling server dan sebutkan transportnya, biasanya WebSocket, beserta isi pesannya: offer, answer, dan ICE candidate.
+4. Tambahkan ICE server: STUN untuk menemukan alamat publik dan TURN sebagai relay saat koneksi langsung gagal.
+5. Tandai jalur mana yang membawa media dan mana yang tidak: signaling dan STUN tidak membawa media, TURN membawa media hanya sebagai relay.
+6. Tambahkan komponen di luar WebRTC yang dibutuhkan kasus: server aplikasi untuk menyimpan state dan autentikasi, serta SFU bila peserta banyak.
+7. **Bentuk jawaban akhir**: diagram blok atau daftar komponen dengan satu kalimat fungsi untuk setiap komponen.
+
+#### Signaling, ICE, STUN, dan TURN
+
+Langkah ini dipakai untuk soal yang menanyakan alur koneksi WebRTC, peran signaling, atau pemilihan STUN dan TURN pada kondisi jaringan tertentu.
+
+1. **Input soal**: kondisi jaringan para peserta (NAT rumah, jaringan kampus, seluler, firewall korporat) atau pertanyaan tentang urutan koneksi.
+2. Tuliskan urutan enam langkah: offer dibuat dan dipasang lokal, offer dikirim, offer dipasang jauh dan answer dibuat, answer dikirim, ICE candidate dipertukarkan, lalu `connectionState` menjadi `connected`.
+3. Untuk setiap peserta, tentukan apakah alamat publiknya dapat diketahui lewat STUN (NAT biasa) atau koneksi langsung kemungkinan gagal (firewall ketat atau NAT yang membatasi).
+4. Bila jalur langsung mungkin, jawab bahwa media mengalir P2P dan server hanya dipakai untuk signaling dan STUN.
+5. Bila jalur langsung gagal, jawab bahwa ICE memilih candidate relay sehingga media lewat TURN, lalu sebutkan konsekuensinya: latensi bertambah dan bandwidth ditanggung server.
+6. **Bentuk jawaban akhir**: urutan langkah bernomor atau tabel "komponen, fungsi, membawa media atau tidak", ditambah kesimpulan jalur media yang terpilih.
+
+#### API Minimum dan Pertimbangan Produksi
+
+Langkah ini dipakai untuk soal yang meminta implementasi setiap komponen beserta alasannya (bagian b) dan komponen performansi beserta metriknya (bagian c) pada aplikasi real-time.
+
+1. **Input soal**: daftar komponen dari jawaban arsitektur dan fitur real-time aplikasi.
+2. Untuk setiap komponen, tuliskan teknologi atau API konkretnya: `getUserMedia` untuk media lokal, `RTCPeerConnection` dengan `addTrack` dan `ontrack` untuk media, `RTCDataChannel` untuk data antar-user, WebSocket untuk signaling, server STUN dan TURN terautentikasi untuk konektivitas, dan SFU bila peserta banyak.
+3. Untuk setiap komponen, tuliskan alasannya dengan mengaitkan ke kebutuhan: latensi rendah, beban server, NAT dan firewall, privasi, atau jumlah peserta.
+4. Bila peserta lebih dari beberapa orang, hitung beban upload mesh $(n-1)b$ dan bandingkan dengan SFU $b$ untuk membenarkan pilihan topologi.
+5. Untuk performansi, sebutkan metrik dari aspek operations: `connectionState` dan ICE state, bitrate, packet loss, serta tingkat kegagalan setup; tambahkan latensi end-to-end dan waktu setup koneksi sebagai metrik turunan.
+6. **Bentuk jawaban akhir**: tabel "komponen, implementasi, alasan" untuk bagian b dan tabel "komponen yang dicek, metrik" untuk bagian c.
+
+Soal terkait: Latihan WebRTC pada Question Map.
+
+### Pilihan ganda
+
+#### Variasi buatan penulis: Pernyataan tentang WebRTC
+
+Pilih semua pernyataan yang benar. (a) `RTCDataChannel` dapat membawa pesan chat atau game state tanpa melewati server. (b) STUN server me-relay media ketika koneksi P2P gagal. (c) SDP adalah bagian dari standar WebRTC. (d) Browser menampilkan indikator ketika kamera atau mikrofon sedang dipakai. (e) Pada mesh P2P, upload setiap peserta bertambah seiring jumlah peserta.
+
+> [!example]- Jawaban
+> Pernyataan yang benar adalah a, d, dan e.
+>
+> Pernyataan (a) benar karena data channel membawa data aplikasi melalui peer connection.
+>
+> Pernyataan (b) salah karena yang me-relay media adalah TURN; STUN hanya menemukan alamat IP dan port publik.
+>
+> Pernyataan (c) salah karena SDP adalah standar IETF sejak 1998 yang lazim dipakai aplikasi WebRTC.
+>
+> Pernyataan (d) benar karena indikator ini bagian dari standar keamanan W3C.
+>
+> Pernyataan (e) benar karena setiap peserta mengunggah $(n-1)b$.
+
+### Esai
 
 #### Simulasi laboratorium 3D dengan realtime interaction
 
@@ -529,8 +711,6 @@ UAS 2024/2025 versi 1 no. 4. Sebuah aplikasi web simulasi laboratorium 3D intera
 > Metrik `connectionState`, ICE state, bitrate, packet loss, dan kegagalan setup berasal dari aspek operations pada materi.
 >
 > Metrik lainnya adalah turunan untuk kasus ini.
-
-### Soal variasi
 
 #### Whiteboard kolaboratif dengan suara
 
@@ -669,26 +849,125 @@ Sebuah klinik kampus membuat fitur konsultasi video antara dokter dan mahasiswa.
 >
 > Hal ini juga mengurangi risiko privasi karena video konsultasi tidak tersimpan di signaling server.
 
-#### Pernyataan tentang WebRTC
-
-Pilih semua pernyataan yang benar. (a) `RTCDataChannel` dapat membawa pesan chat atau game state tanpa melewati server. (b) STUN server me-relay media ketika koneksi P2P gagal. (c) SDP adalah bagian dari standar WebRTC. (d) Browser menampilkan indikator ketika kamera atau mikrofon sedang dipakai. (e) Pada mesh P2P, upload setiap peserta bertambah seiring jumlah peserta.
-
-> [!example]- Jawaban
-> Pernyataan yang benar adalah a, d, dan e.
->
-> Pernyataan (a) benar karena data channel membawa data aplikasi melalui peer connection.
->
-> Pernyataan (b) salah karena yang me-relay media adalah TURN; STUN hanya menemukan alamat IP dan port publik.
->
-> Pernyataan (c) salah karena SDP adalah standar IETF sejak 1998 yang lazim dipakai aplikasi WebRTC.
->
-> Pernyataan (d) benar karena indikator ini bagian dari standar keamanan W3C.
->
-> Pernyataan (e) benar karena setiap peserta mengunggah $(n-1)b$.
-
 ## Latihan Asynchronous Processing
 
-### Soal konsep
+Mode `sekadar-tahu` membatasi kedalaman Materi. Bank latihan lama dipertahankan tanpa mengubah jawaban sesuai permintaan revisi, sehingga bagian ini tetap memuat variasi analitis sebagai latihan tambahan.
+
+### Resep pengerjaan
+
+Materi ini tidak memiliki resep terpisah; gunakan langkah jawaban pada soal esai.
+
+### Pilihan ganda
+
+#### Soal pilihan
+
+Setiap soal dapat memiliki lebih dari satu jawaban benar. Pilih semua pernyataan yang benar.
+
+#### HTTP 202 Accepted
+
+Manakah pernyataan yang benar tentang status `202 Accepted` pada pemrosesan asinkron?
+
+a. Status ini menyatakan bahwa pekerjaan sudah berhasil diselesaikan oleh server.
+
+b. Response sebaiknya memuat identifier job dan URL untuk melihat status.
+
+c. Client dapat mengetahui hasil akhir melalui polling, webhook, atau live update.
+
+d. Setelah membalas `202`, server tidak perlu mendefinisikan bentuk kegagalan karena pekerjaan sudah diterima.
+
+> [!example]- Jawaban
+> Jawaban benar: b dan c.
+>
+> Pernyataan a salah karena `202` hanya berarti diterima untuk diproses, bukan berhasil.
+>
+> Pernyataan d salah karena job dapat berakhir `FAILED`, sehingga API harus mendefinisikan bentuk error yang dibaca client.
+
+#### Queue dan pub/sub
+
+Manakah pernyataan yang benar tentang queue dengan competing consumers dan pub/sub?
+
+a. Pada queue, setiap message diterima oleh tepat satu worker yang tersedia.
+
+b. Pada pub/sub, setiap subscription menerima salinan event sendiri dan maju secara independen.
+
+c. Menambah worker pada satu queue dapat menaikkan throughput, tetapi urutan penyelesaian menjadi lebih sulit dijaga.
+
+d. Mengirim job pembuatan laporan melalui pub/sub ke tiga worker membagi pekerjaan sehingga laporan dibuat satu kali.
+
+> [!example]- Jawaban
+> Jawaban benar: a, b, dan c.
+>
+> Pernyataan d salah karena pub/sub menyalin event ke setiap subscription, sehingga laporan akan dibuat tiga kali. Pembagian pekerjaan adalah sifat queue.
+
+#### Log-based broker
+
+Manakah pernyataan yang benar tentang log-based broker seperti Kafka dan Redpanda?
+
+a. Message dihapus dari log segera setelah satu consumer mengirim acknowledgement.
+
+b. Setiap consumer group melacak offset-nya sendiri, sehingga dapat melakukan replay.
+
+c. Urutan message dijamin di dalam satu partisi, dan message dengan key yang sama masuk ke partisi yang sama.
+
+d. Dalam satu consumer group, jumlah consumer aktif paling banyak sama dengan jumlah partisi.
+
+> [!example]- Jawaban
+> Jawaban benar: b, c, dan d.
+>
+> Pernyataan a salah karena log menyimpan message sampai masa retensi habis. Penghapusan setelah acknowledgement adalah sifat queue broker seperti RabbitMQ.
+
+#### Pemrosesan message yang andal
+
+Manakah praktik yang membuat pemrosesan message lebih andal?
+
+a. Mengirim ACK sebelum worker mulai memproses message agar broker tidak mengirim ulang.
+
+b. Menerapkan exponential backoff dengan jitter dan batas jumlah attempt.
+
+c. Memindahkan message yang terus gagal ke dead-letter queue untuk diamati, diperbaiki, lalu di-replay.
+
+d. Memakai key yang stabil seperti `eventId` untuk memeriksa apakah message sudah pernah diproses.
+
+> [!example]- Jawaban
+> Jawaban benar: b, c, dan d.
+>
+> Pernyataan a salah karena ACK sebelum pemrosesan membuat message hilang bila worker crash di tengah pekerjaan. ACK dikirim setelah pemrosesan berhasil.
+
+#### Command, event, dan coupling
+
+Manakah pernyataan yang benar tentang command, event, dan loose coupling?
+
+a. Event diberi nama dalam bentuk lampau, misalnya `OrderPaid`, dan dapat memiliki nol, satu, atau banyak consumer.
+
+b. Command menyatakan intent dan biasanya ditujukan kepada satu handler.
+
+c. Dengan event, layanan baru dapat melakukan subscribe tanpa mengubah kode producer.
+
+d. Menambah field opsional pada event adalah breaking change yang selalu memerlukan versi event baru.
+
+> [!example]- Jawaban
+> Jawaban benar: a, b, dan c.
+>
+> Pernyataan d salah karena field opsional termasuk perubahan compatible: consumer lama cukup mengabaikan field yang tidak dikenal.
+
+#### Transactional outbox dan workflow
+
+Manakah pernyataan yang benar?
+
+a. Transactional outbox menulis fakta bisnis dan event dalam satu transaksi database.
+
+b. Dengan outbox, relay dijamin menerbitkan setiap event tepat satu kali sehingga consumer tidak perlu idempotent.
+
+c. Workflow engine seperti Temporal cocok untuk alur dengan banyak langkah, penantian yang lama, atau kebutuhan undo.
+
+d. Pada choreography, setiap layanan bereaksi terhadap event sebelumnya tanpa satu pihak yang memiliki seluruh alur.
+
+> [!example]- Jawaban
+> Jawaban benar: a, c, dan d.
+>
+> Pernyataan b salah karena relay dapat menerbitkan event yang sama dua kali, misalnya bila crash setelah publish tetapi sebelum menandai baris outbox.
+
+### Esai
 
 #### Request lama dan pekerjaan lama
 
@@ -878,116 +1157,6 @@ Payment API menyimpan pembayaran ke database lalu menerbitkan `PaymentConfirmed`
 >
 > Consumer karena itu harus idempotent.
 
-### Soal pilihan
-
-Setiap soal dapat memiliki lebih dari satu jawaban benar. Pilih semua pernyataan yang benar.
-
-#### HTTP 202 Accepted
-
-Manakah pernyataan yang benar tentang status `202 Accepted` pada pemrosesan asinkron?
-
-a. Status ini menyatakan bahwa pekerjaan sudah berhasil diselesaikan oleh server.
-
-b. Response sebaiknya memuat identifier job dan URL untuk melihat status.
-
-c. Client dapat mengetahui hasil akhir melalui polling, webhook, atau live update.
-
-d. Setelah membalas `202`, server tidak perlu mendefinisikan bentuk kegagalan karena pekerjaan sudah diterima.
-
-> [!example]- Jawaban
-> Jawaban benar: b dan c.
->
-> Pernyataan a salah karena `202` hanya berarti diterima untuk diproses, bukan berhasil.
->
-> Pernyataan d salah karena job dapat berakhir `FAILED`, sehingga API harus mendefinisikan bentuk error yang dibaca client.
-
-#### Queue dan pub/sub
-
-Manakah pernyataan yang benar tentang queue dengan competing consumers dan pub/sub?
-
-a. Pada queue, setiap message diterima oleh tepat satu worker yang tersedia.
-
-b. Pada pub/sub, setiap subscription menerima salinan event sendiri dan maju secara independen.
-
-c. Menambah worker pada satu queue dapat menaikkan throughput, tetapi urutan penyelesaian menjadi lebih sulit dijaga.
-
-d. Mengirim job pembuatan laporan melalui pub/sub ke tiga worker membagi pekerjaan sehingga laporan dibuat satu kali.
-
-> [!example]- Jawaban
-> Jawaban benar: a, b, dan c.
->
-> Pernyataan d salah karena pub/sub menyalin event ke setiap subscription, sehingga laporan akan dibuat tiga kali. Pembagian pekerjaan adalah sifat queue.
-
-#### Log-based broker
-
-Manakah pernyataan yang benar tentang log-based broker seperti Kafka dan Redpanda?
-
-a. Message dihapus dari log segera setelah satu consumer mengirim acknowledgement.
-
-b. Setiap consumer group melacak offset-nya sendiri, sehingga dapat melakukan replay.
-
-c. Urutan message dijamin di dalam satu partisi, dan message dengan key yang sama masuk ke partisi yang sama.
-
-d. Dalam satu consumer group, jumlah consumer aktif paling banyak sama dengan jumlah partisi.
-
-> [!example]- Jawaban
-> Jawaban benar: b, c, dan d.
->
-> Pernyataan a salah karena log menyimpan message sampai masa retensi habis. Penghapusan setelah acknowledgement adalah sifat queue broker seperti RabbitMQ.
-
-#### Pemrosesan message yang andal
-
-Manakah praktik yang membuat pemrosesan message lebih andal?
-
-a. Mengirim ACK sebelum worker mulai memproses message agar broker tidak mengirim ulang.
-
-b. Menerapkan exponential backoff dengan jitter dan batas jumlah attempt.
-
-c. Memindahkan message yang terus gagal ke dead-letter queue untuk diamati, diperbaiki, lalu di-replay.
-
-d. Memakai key yang stabil seperti `eventId` untuk memeriksa apakah message sudah pernah diproses.
-
-> [!example]- Jawaban
-> Jawaban benar: b, c, dan d.
->
-> Pernyataan a salah karena ACK sebelum pemrosesan membuat message hilang bila worker crash di tengah pekerjaan. ACK dikirim setelah pemrosesan berhasil.
-
-#### Command, event, dan coupling
-
-Manakah pernyataan yang benar tentang command, event, dan loose coupling?
-
-a. Event diberi nama dalam bentuk lampau, misalnya `OrderPaid`, dan dapat memiliki nol, satu, atau banyak consumer.
-
-b. Command menyatakan intent dan biasanya ditujukan kepada satu handler.
-
-c. Dengan event, layanan baru dapat melakukan subscribe tanpa mengubah kode producer.
-
-d. Menambah field opsional pada event adalah breaking change yang selalu memerlukan versi event baru.
-
-> [!example]- Jawaban
-> Jawaban benar: a, b, dan c.
->
-> Pernyataan d salah karena field opsional termasuk perubahan compatible: consumer lama cukup mengabaikan field yang tidak dikenal.
-
-#### Transactional outbox dan workflow
-
-Manakah pernyataan yang benar?
-
-a. Transactional outbox menulis fakta bisnis dan event dalam satu transaksi database.
-
-b. Dengan outbox, relay dijamin menerbitkan setiap event tepat satu kali sehingga consumer tidak perlu idempotent.
-
-c. Workflow engine seperti Temporal cocok untuk alur dengan banyak langkah, penantian yang lama, atau kebutuhan undo.
-
-d. Pada choreography, setiap layanan bereaksi terhadap event sebelumnya tanpa satu pihak yang memiliki seluruh alur.
-
-> [!example]- Jawaban
-> Jawaban benar: a, c, dan d.
->
-> Pernyataan b salah karena relay dapat menerbitkan event yang sama dua kali, misalnya bila crash setelah publish tetapi sebelum menandai baris outbox.
-
-### Soal hitungan
-
 #### Kapasitas worker
 
 Layanan pembuatan invoice menerima rata-rata 120 pesanan per menit. Satu job invoice membutuhkan 4 s, dan setiap slot worker hanya mengerjakan satu job pada satu waktu.
@@ -1123,8 +1292,6 @@ Sebuah worker memanggil layanan pihak ketiga yang berhasil dengan peluang 0,6 pa
 > Hasil: total waktu tunggu sebelum attempt keempat adalah $1 + 3 + 9 = 13$ s.
 >
 > Jitter ditambahkan agar banyak job yang gagal bersamaan tidak mencoba ulang pada detik yang sama.
-
-### Soal studi kasus
 
 #### Transkrip PDF akhir semester
 
@@ -1299,7 +1466,75 @@ Sebuah platform pengumpulan tugas menerima unggahan video presentasi. Setiap vid
 
 ## Latihan Microservices
 
-### Soal UAS
+### Resep pengerjaan
+
+#### Alasan Memakai Microservices
+
+Langkah ini dipakai untuk soal "sebutkan keuntungan microservices", baik berdiri sendiri maupun dalam studi kasus.
+
+Input soal: jumlah keuntungan yang diminta dan, bila ada, deskripsi sistem atau organisasi.
+
+1. Ambil keuntungan dari lima manfaat utama: team autonomy, independent deployment, targeted scaling, fault isolation, dan technology choice. Pilih yang paling relevan dengan kasus; tanpa kasus, independent deployment dan targeted scaling adalah pasangan yang paling mudah dijelaskan.
+2. Untuk setiap keuntungan, tulis rasa sakit yang dijawabnya pada monolith, misalnya release train atau keharusan menyalin seluruh aplikasi.
+3. Tulis mekanismenya dalam satu kalimat, misalnya "Ticket service di-scale sendiri karena di-deploy sebagai proses terpisah".
+4. Tambahkan syarat agar keuntungan itu benar-benar muncul, misalnya fault isolation hanya terjadi bila tidak ada panggilan sinkron yang menunggu service yang gagal, dan independent deployment hanya terjadi bila tidak ada shared database.
+5. Bila ada kasus, kaitkan setiap keuntungan dengan bagian kasus, misalnya checkout tiket saat flash sale.
+
+Bentuk jawaban akhir: daftar bernomor; setiap butir berisi nama keuntungan, masalah monolith yang diatasinya, mekanisme, dan syaratnya.
+
+#### Menentukan Batas Layanan
+
+Langkah ini dipakai ketika soal studi kasus meminta arsitektur atau komponen, karena daftar service harus ditentukan sebelum komponen penghubungnya.
+
+Input soal: deskripsi aplikasi beserta fitur, pengguna, dan bila ada, kebutuhan khusus seperti realtime atau beban puncak.
+
+1. Tulis daftar kata kerja bisnis dari fitur, misalnya "melihat katalog", "memesan", "membayar", "memberi notifikasi".
+2. Kelompokkan kata kerja itu menjadi kapabilitas bisnis atau bounded context; satu kelompok menjadi kandidat satu service.
+3. Gabungkan kandidat yang datanya harus konsisten kuat bersama, misalnya stok kursi dan penerbitan tiket.
+4. Tandai subdomain generic, misalnya email atau pembayaran, yang dapat memakai layanan pihak ketiga.
+5. Pisahkan bagian yang berbeda kebutuhan scaling atau sering berubah, misalnya checkout saat flash sale.
+6. Tetapkan satu pemilik untuk setiap data penting, misalnya `tickets` dimiliki Ticket service.
+
+Bentuk jawaban akhir: tabel atau daftar service, masing-masing dengan tanggung jawab dan data yang dimilikinya, ditambah satu kalimat alasan pemisahan.
+
+#### Komunikasi Antarlayanan
+
+Langkah ini dipakai untuk soal "jelaskan arsitektur dan komponen yang digunakan" pada studi kasus, serta untuk soal hitungan availability dan latency rantai panggilan.
+
+Input soal: deskripsi aplikasi dan fiturnya; untuk soal hitungan, daftar hop beserta availability dan latency masing-masing.
+
+1. Tentukan dahulu apakah microservices pantas dengan kriteria "Monolith first?" pada bagian berikutnya; jika tidak, jawab modular monolith dan beri alasannya.
+2. Tentukan daftar service dengan langkah pada bagian Menentukan Batas Layanan.
+3. Pasang komponen tepi: API gateway untuk routing, authentication, rate limiting, dan TLS.
+4. Pasang komponen penghubung internal: service registry dan load balancer untuk service yang punya banyak instance, serta message broker (queue, pub/sub, atau log seperti Kafka) untuk event.
+5. Untuk setiap panggilan antar-service, pilih sinkron hanya bila pemanggil benar-benar butuh jawaban saat itu; selain itu, pilih event asinkron. Pilih teknologinya sesudahnya: REST, gRPC, atau GraphQL.
+6. Tetapkan satu database per service dan sebutkan pemilik setiap data.
+7. Untuk alur multi-langkah, pilih orkestrasi atau koreografi dan sebutkan alasannya.
+8. Untuk soal hitungan, kalikan availability semua hop sinkron, jumlahkan latency-nya, lalu ubah $1 - A$ menjadi downtime dengan jumlah jam per bulan yang disepakati (di sini 730 jam). Hop yang menjadi consumer asinkron dikeluarkan dari rantai yang ditunggu client.
+
+Bentuk jawaban akhir: diagram kotak atau daftar komponen berlapis (client, gateway, service dengan database, broker, registry), satu kalimat alasan per komponen; untuk soal hitungan, rumus, substitusi, dan hasil dalam persen, jam, dan milidetik.
+
+Soal terkait ada di Question Map, bagian Latihan Microservices.
+
+#### Biaya, Saga, dan Migrasi
+
+Langkah ini dipakai untuk soal "sebutkan keuntungan dan kerugian microservices", soal "pilih monolith atau microservices untuk kasus ini", dan soal merancang saga.
+
+Input soal: jumlah keuntungan dan kerugian yang diminta, atau deskripsi kasus (ukuran tim, umur produk, kejelasan domain, kebutuhan scaling, kemampuan otomasi), atau alur transaksi multi-langkah.
+
+1. Untuk keuntungan, ikuti langkah pada bagian Alasan Memakai Microservices.
+2. Untuk kerugian, ambil dari delapan biaya; pasangan yang paling kuat adalah data consistency (tidak ada transaksi lintas service) dan latency serta availability rantai sinkron, disusul monitoring dan infrastructure cost.
+3. Untuk setiap kerugian, tulis akibat konkretnya dan cara meredamnya, misalnya data consistency diredam dengan saga dan outbox, latency diredam dengan event asinkron.
+4. Untuk soal pilihan arsitektur, cocokkan kasus dengan tabel "Monolith first": hitung kondisi yang mengarah ke monolith dan yang mengarah ke microservices, lalu putuskan. Bila ragu, pilih modular monolith dengan jalur ekstraksi strangler fig.
+5. Untuk soal saga, tulis langkah berurutan, transaksi lokal dan event setiap langkah, lalu untuk setiap langkah yang dapat gagal tulis compensating transaction bagi langkah-langkah sebelumnya, dengan urutan kompensasi terbalik.
+
+Bentuk jawaban akhir: dua daftar bernomor (keuntungan dan kerugian), masing-masing dengan alasan; untuk soal pilihan, keputusan dalam satu kalimat diikuti kondisi kasus yang mendukungnya; untuk soal saga, tabel langkah, event, dan kompensasi.
+
+### Pilihan ganda
+
+Belum ada soal pilihan ganda langsung untuk Materi ini pada bundel UAS lama.
+
+### Esai
 
 #### Keuntungan dan kerugian microservice
 
@@ -1370,8 +1605,6 @@ UAS 2024/2025 versi 1 Bagian B no. 4a. Sebuah aplikasi web simulasi laboratorium
 > Teknik komunikasi realtime (WebSocket atau WebRTC) dibahas pada latihan PWA dan WebRTC.
 >
 > Metrik performanya (no. 4c) dibahas pada latihan Performance Engineering.
-
-### Variasi soal
 
 #### Kerugian dan cara meredamnya
 
@@ -1576,7 +1809,168 @@ Sebuah tim memecah aplikasinya menjadi lima service. Kelimanya membaca dan menul
 
 ## Latihan Performance Engineering
 
-### Soal UAS
+### Resep pengerjaan
+
+#### Fitur HTTP/2
+
+1. Nilai setiap opsi secara terpisah karena soal berbentuk jawaban jamak.
+2. Tandai binary framing dan multiplexing banyak stream pada satu koneksi sebagai fitur baru HTTP/2.
+3. Bedakan kompresi header HPACK dari kompresi body melalui `Content-Encoding`.
+4. Jangan pilih persistent connection sebagai fitur baru karena satu koneksi untuk request berurutan sudah tersedia pada HTTP/1.1.
+5. Tulis pilihan benar beserta alasan singkat untuk setiap opsi.
+
+#### Konsep dan Metrik Performa
+
+Soal tipe ini memberi daftar atau distribusi response time, lalu meminta rata-rata, persentil, dan interpretasinya.
+
+1. Urutkan semua nilai dari terkecil ke terbesar, lalu catat jumlah data $n$.
+2. Hitung rata-rata $\bar{x} = \frac{1}{n}\sum x_i$; untuk data berkelompok, kalikan nilai dengan frekuensinya.
+3. Untuk setiap persentil $p$, hitung peringkat $r = \lceil \frac{p}{100} \times n \rceil$ (metode nearest rank), lalu ambil nilai pada urutan ke-$r$. Sebutkan metode ini di jawaban, karena alat lain dapat memakai interpolasi.
+4. Bandingkan rata-rata dengan p50 dan p95. Jika rata-rata jauh di atas p50, sebagian kecil request yang sangat lambat sedang menarik rata-rata.
+5. Bandingkan persentil dengan target, misalnya threshold k6 `p(95)<500`.
+
+Jawaban akhir berbentuk tabel kecil (rata-rata, p50, p95, p99) disertai satu kalimat interpretasi tentang kelompok pengguna yang lambat.
+
+#### Hukum Dasar Performa dan Studi Kasus
+
+Soal tipe ini memberi laju kedatangan, waktu layanan atau response time, dan jumlah unit paralel, lalu menanyakan utilization, jumlah request in-flight, bottleneck, kapasitas aman, atau pembagian anggaran CPU.
+
+1. Samakan satuan: ubah transaksi per jam menjadi per detik ($\div 3600$) dan milidetik menjadi detik ($\div 1000$).
+2. Untuk setiap sumber daya (CPU API, connection pool, disk), hitung beban $T \times S$, lalu bagi dengan jumlah unit $c$ untuk memperoleh $U$.
+3. Sumber daya dengan $U$ terbesar adalah bottleneck; jika $U \ge 1$, sistem pasti tertinggal.
+4. Hitung throughput maksimum $T_{\max} = c / S$ dan throughput aman $U_{\text{target}} \times c / S$, dengan $U_{\text{target}}$ yang dinyatakan, misalnya 0,5 atau 0,7.
+5. Gunakan Little's Law $q = T \times R$ bila soal menanyakan jumlah request in-flight, koneksi yang sibuk, atau jumlah virtual user.
+6. Untuk anggaran CPU: kalikan batas utilization dengan 1000 ms untuk memperoleh ms CPU per detik, kurangi beban berkala (ms per detik, flush dibagi panjang periodenya), lalu bagi sisanya dengan laju transaksi dan pecah menurut rasio langkah.
+
+Jawaban akhir menyebut angka $U$ setiap sumber daya, sumber daya yang menjadi bottleneck, kapasitas maksimum dan aman, serta satu tindakan perbaikan (menambah unit, mengurangi $S$, atau memasang cache).
+
+#### HTTP Caching dan CDN
+
+Soal tipe ini memberi jenis respons (static asset, API publik, data personal, data sensitif) dan meminta header cache yang tepat atau penjelasan alur cache.
+
+1. Tentukan apakah respons sama untuk semua pengguna. Jika ya, gunakan `public`; jika bergantung pada pengguna, gunakan `private`; jika sensitif, gunakan `no-store`.
+2. Tentukan seberapa cepat data berubah. Asset dengan nama ber-hash dapat memakai `max-age` sangat panjang, katalog dapat memakai beberapa menit, dan data yang harus selalu segar memakai `no-cache` dengan ETag.
+3. Jelaskan jalur request: browser cache, lalu CDN edge, lalu origin; sebutkan kapan terjadi hit, miss, dan revalidasi 304.
+4. Sebutkan respons yang tidak boleh masuk CDN (autentikasi, personal, mutasi).
+
+Jawaban akhir berupa pasangan jenis respons dan header `Cache-Control`, disertai alasan satu kalimat untuk setiap pasangan.
+
+#### Redis Caching
+
+Soal tipe ini memberi skenario data (katalog, sesi, hasil pencarian) atau angka hits dan misses, lalu meminta desain cache, strategi invalidasi, atau hit rate.
+
+1. Tuliskan alur cache-aside lima langkah: `GET`, hit atau miss, query DB, hasil, `SET` dengan TTL.
+2. Rancang key dengan pola `entitas:id:atribut` dan pilih TTL sesuai jenis data.
+3. Pilih strategi invalidasi: TTL bila keusangan singkat dapat diterima, write-through bila harus konsisten, event-driven bila banyak layanan menulis data yang sama.
+4. Bila diberi angka, hitung hit rate $= \text{hits} / (\text{hits} + \text{misses})$ lalu bandingkan dengan target jenis datanya.
+
+Jawaban akhir memuat alur, contoh key dan TTL, strategi invalidasi beserta alasannya, dan hit rate bila diminta.
+
+#### Load Testing dengan k6
+
+Soal tipe ini meminta pemilihan jenis uji, penulisan threshold, atau interpretasi keluaran k6.
+
+1. Pilih jenis uji dari pertanyaan bisnisnya: beban normal (load), mencari batas (stress), lonjakan mendadak (spike), atau ketahanan berjam-jam (soak).
+2. Tulis `stages` sesuai pola beban dan `thresholds` dari target persentil serta error rate, per endpoint bila alurnya berisi beberapa langkah.
+3. Saat membaca keluaran, abaikan avg dan max sebagai dasar keputusan, bandingkan p(95) dengan threshold, lalu periksa `http_req_failed`.
+4. Bila diminta memperkirakan throughput, gunakan Little's Law dengan jumlah VU sebagai $q$ dan durasi satu iterasi sebagai $R$.
+
+Jawaban akhir menyebut jenis uji, konfigurasi atau threshold, dan keputusan lulus atau gagal beserta alasannya.
+
+#### Core Web Vitals
+
+Soal tipe ini memberi gejala halaman (lambat tampil, tidak responsif saat diklik, tata letak melompat) atau nilai metrik, lalu meminta diagnosis dan perbaikan.
+
+1. Petakan gejala ke metrik: lambat tampil ke LCP, lambat bereaksi ke INP, tata letak melompat ke CLS.
+2. Bandingkan nilai dengan batas baik (2,5 s, 200 ms, 0,1).
+3. Pilih penyebab dari daftar slide untuk metrik itu, lalu pasangkan perbaikannya.
+4. Sebutkan alat ukur: Lighthouse untuk laboratorium, Playwright dan web-vitals sebagai gerbang CI.
+
+Jawaban akhir berupa tabel metrik, nilai, penyebab, perbaikan, dan alat ukur.
+
+#### Frontend Performance
+
+#### Langkah browser membuka SPA
+
+Soal tipe ini memberi URL, jenis aplikasi (SPA), kadang alamat proxy dan jenis isi request (HTML, CSS, JS, PNG, JSON), lalu meminta sejumlah langkah atau komponen.
+
+1. Periksa skema URL (HTTP atau HTTPS), ada atau tidaknya proxy, dan jumlah langkah yang diminta.
+2. Tulis langkah koneksi: DNS (nama proxy bila memakai proxy), TCP ke proxy atau server, `CONNECT host:443` dan `200 Connection Established` bila HTTPS melalui proxy, lalu TLS handshake.
+3. Tulis langkah konten berurutan: `GET /` menghasilkan HTML kerangka, parse HTML menemukan CSS dan JS, unduh dan jalankan bundle, `fetch` API menghasilkan JSON, unduh PNG.
+4. Tutup dengan render: bangun DOM, layout, paint, composite, pasang event handler sehingga interaktif.
+5. Sesuaikan jumlah langkah: untuk 5 langkah gabungkan DNS dan TCP serta CONNECT dan TLS; untuk 8 langkah pisahkan seperti diagram di atas.
+6. Bila ditanya komponen, petakan langkah ke komponen browser (networking, rendering engine, JavaScript interpreter, data persistence, UI) dan ke komponen jaringan (DNS, proxy, server, API, CDN).
+
+Jawaban akhir berupa daftar bernomor, satu langkah per nomor, dan setiap langkah menyebut pihak yang berkomunikasi serta isi request atau respons.
+
+#### Mengapa first load lambat
+
+1. Sebutkan biaya koneksi baru: DNS, TCP, `CONNECT`, TLS, tanpa koneksi yang dapat dipakai ulang.
+2. Sebutkan bundle JS besar yang harus diunduh, di-parse, dan dikompilasi, dengan angka slide 1 MB sekitar 3 s unduh dan 1 sampai 2 s parse di 4G.
+3. Sebutkan rantai berurutan HTML, lalu JS, lalu API, lalu render, karena konten SPA dirender di klien.
+4. Sebutkan cache yang masih kosong di browser dan CDN, berbeda dengan kunjungan berikutnya.
+5. Tutup dengan mitigasi yang memasangkan setiap penyebab dengan perbaikannya.
+
+Jawaban akhir berupa daftar penyebab dan pasangan mitigasinya.
+
+#### Optimasi Database
+
+Soal tipe ini memberi query atau keluaran `EXPLAIN ANALYZE` dan meminta diagnosis serta perbaikan.
+
+1. Cari jenis scan: `Seq Scan` pada tabel besar menandakan index yang hilang, sedangkan `Index Scan` menandakan index terpakai.
+2. Bandingkan baris yang dibaca dengan baris yang dihasilkan melalui `Rows Removed by Filter`.
+3. Baca `Execution Time` sebagai waktu nyata.
+4. Periksa jebakan lain pada query: `SELECT *`, tanpa `LIMIT`, pola N+1, transaksi panjang.
+5. Usulkan perbaikan: index pada kolom filter dan urutan, pilih kolom yang dibutuhkan saja, `LIMIT`, join atau batch untuk N+1.
+
+Jawaban akhir menyebut masalah, bukti dari rencana eksekusi, perintah perbaikan, dan cara memverifikasinya dengan `EXPLAIN ANALYZE` ulang.
+
+#### Full-Stack Performance Testing
+
+Soal tipe ini memberi deskripsi aplikasi, misalnya aplikasi simulasi laboratorium 3D dengan interaksi realtime, lalu menanyakan komponen performa yang perlu dicek dan metrik yang dipakai.
+
+1. Uraikan aplikasi menjadi lapisan slide: frontend, API, cache, database, unit; tambahkan kanal realtime bila aplikasi memakai WebSocket atau WebRTC.
+2. Untuk setiap lapisan, pilih metrik: frontend memakai LCP, INP, CLS (dan frame rate atau waktu render frame untuk grafis 3D); API memakai p95 dan p99 latency, throughput, error rate; cache memakai hit rate dan eviction rate; database memakai waktu query terlambat dan `EXPLAIN ANALYZE`; server memakai utilization CPU dan memori; kanal realtime memakai latensi pesan ujung ke ujung dan jumlah koneksi serentak.
+3. Pasangkan setiap metrik dengan alat ukurnya: Lighthouse dan Playwright web-vitals, k6, redis-cli, pg_stat_statements, Go benchmark dan pprof.
+4. Tetapkan target yang terukur, misalnya LCP di bawah 2,5 s, INP di bawah 200 ms, p95 API di bawah 500 ms, error rate di bawah 1%.
+5. Sebutkan jenis uji yang relevan: load untuk beban normal, spike untuk lonjakan pengguna, soak untuk kebocoran memori pada sesi panjang.
+
+Jawaban akhir berupa tabel lapisan, metrik, target, dan alat, diikuti satu atau dua kalimat tentang lapisan yang paling kritis bagi aplikasi tersebut.
+
+Soal terkait ada pada Peta Soal, bagian Latihan Performance Engineering.
+
+### Pilihan ganda
+
+#### UAS 2020/2021 Bagian A no. 28
+
+Pilih semua pernyataan yang merupakan fitur baru HTTP/2: (a) merupakan binary protocol; (b) melakukan kompresi terhadap body dari request; (c) dapat melakukan banyak HTTP request dalam satu waktu di satu koneksi TCP; (d) dapat menggunakan satu koneksi TCP untuk sejumlah HTTP request.
+
+> [!example]- Jawaban
+> Jawaban yang benar adalah a dan c.
+>
+> 1. Pilihan a benar: HTTP/2 mengirim pesan sebagai frame biner, bukan teks seperti HTTP/1.1.
+> 2. Pilihan b salah: HTTP/2 mengompresi header dengan HPACK; body tetap dikompresi lewat `Content-Encoding` seperti pada HTTP/1.1.
+> 3. Pilihan c benar: multiplexing menjalankan banyak request dan respons bersamaan pada satu koneksi.
+> 4. Pilihan d salah sebagai fitur baru: satu koneksi untuk beberapa request berurutan sudah ada sejak HTTP/1.1 (persistent connection).
+>
+> Dua fitur baru yang ditanyakan adalah binary framing dan multiplexing, yaitu pilihan a dan c.
+
+#### Variasi buatan penulis: HTTP/2 dan HTTP/1.1
+
+Pilih semua pernyataan yang benar. (a) HTTP/2 memakai frame biner. (b) HPACK mengompresi body. (c) Multiplexing mengirim banyak stream serentak pada satu koneksi. (d) Persistent connection baru muncul pada HTTP/2.
+
+> [!example]- Jawaban
+> Jawaban yang benar adalah a dan c.
+>
+> (a) benar karena pesan HTTP/2 dibagi menjadi frame biner.
+>
+> (b) salah karena HPACK mengompresi header, bukan body.
+>
+> (c) benar karena multiplexing menjalankan banyak stream serentak pada satu koneksi.
+>
+> (d) salah karena HTTP/1.1 sudah mendukung persistent connection untuk request berurutan.
+
+### Esai
 
 #### UAS 2024/2025 versi 1 no. 1
 
@@ -1672,22 +2066,6 @@ Sebuah aplikasi web simulasi laboratorium 3D interaktif memiliki interaksi realt
 >
 > Jenis uji yang relevan: load test untuk satu kelas praktikum, spike test saat praktikum dimulai, soak test untuk kebocoran memori.
 
-#### UAS 2020/2021 Bagian A no. 28
-
-Pilih semua pernyataan yang merupakan fitur baru HTTP/2: (a) merupakan binary protocol; (b) melakukan kompresi terhadap body dari request; (c) dapat melakukan banyak HTTP request dalam satu waktu di satu koneksi TCP; (d) dapat menggunakan satu koneksi TCP untuk sejumlah HTTP request.
-
-> [!example]- Jawaban
-> Jawaban yang benar adalah a dan c.
->
-> 1. Pilihan a benar: HTTP/2 mengirim pesan sebagai frame biner, bukan teks seperti HTTP/1.1.
-> 2. Pilihan b salah: HTTP/2 mengompresi header dengan HPACK; body tetap dikompresi lewat `Content-Encoding` seperti pada HTTP/1.1.
-> 3. Pilihan c benar: multiplexing menjalankan banyak request dan respons bersamaan pada satu koneksi.
-> 4. Pilihan d salah sebagai fitur baru: satu koneksi untuk beberapa request berurutan sudah ada sejak HTTP/1.1 (persistent connection).
->
-> Yang baru pada HTTP/2 adalah multiplexing serentak pada satu koneksi, yaitu pilihan c.
-
-### Variasi langkah membuka SPA
-
 #### Melalui proxy dengan HTTP biasa
 
 Browser dikonfigurasi memakai proxy cache `167.205.22.103:8080` dan pengguna membuka `http://intranet.contoh.ac.id/` (tanpa TLS), sebuah SPA. (a) Tuliskan enam langkah yang terjadi. (b) Apa yang berbeda ketika pengguna kedua membuka halaman yang sama melalui proxy yang sama?
@@ -1778,8 +2156,6 @@ Bundle JavaScript sebuah SPA berukuran 2,4 MB. Gunakan angka slide, yaitu 1 MB d
 >
 > SSR atau `preload` untuk data `/api/products` membuat konten tampil lebih awal, sehingga LCP membaik.
 
-### Variasi komponen dan metrik performa
-
 #### Flash sale e-commerce
 
 Sebuah toko daring mengadakan flash sale pukul 12.00 dan memperkirakan lalu lintas melonjak tiga kali lipat dalam satu menit. Komponen performa apa yang perlu dicek, metrik dan alat apa yang dipakai, dan jenis uji apa yang dijalankan?
@@ -1818,8 +2194,6 @@ Sebuah portal berita memiliki banyak gambar, iklan, dan web font, dan pembaca me
 > Alat ukurnya Lighthouse untuk diagnosis dan Playwright web-vitals sebagai gerbang CI.
 >
 > Target yang dipakai: LCP di bawah 2,5 s dan CLS di bawah 0,1; di sisi CDN, hit rate edge dipantau agar origin jarang dihubungi.
-
-### Variasi hitungan hukum performa
 
 #### Little's Law
 
@@ -2124,8 +2498,6 @@ Sebuah blok konten setinggi 50% viewport terdorong turun sejauh 25% tinggi viewp
 >
 > Skor 0,1875 melebihi batas baik 0,1; perbaikannya adalah menyediakan ruang banner sejak awal dengan `min-height`.
 
-### Variasi caching, k6, dan database
-
 #### Memilih header Cache-Control
 
 Tentukan header `Cache-Control` untuk empat respons berikut dan jelaskan alasannya: (a) bundle `app.3f9c.js` yang namanya mengandung hash; (b) `GET /api/products` yang publik dan berubah beberapa kali per jam; (c) `GET /api/me/orders` milik pengguna yang login; (d) halaman yang menampilkan nomor kartu identitas.
@@ -2185,91 +2557,13 @@ Query `SELECT * FROM orders WHERE user_id = 1001 ORDER BY created_at DESC LIMIT 
 
 ## Latihan Observability
 
-### Soal konsep
+### Resep pengerjaan
 
-**Konsep 1.** Jelaskan perbedaan peran logs, metrics, dan traces dalam observability aplikasi web. Untuk setiap sinyal, sebutkan pertanyaan yang dijawabnya dan satu kegiatan yang memakainya. Jelaskan pula mengapa ketiganya tidak dapat saling menggantikan.
+Materi ini tidak memiliki resep terpisah; gunakan langkah jawaban pada soal esai.
 
-> [!example]- Jawaban
-> Ketiga sinyal menjawab pertanyaan yang berbeda:
->
-> - Logs menjawab apa yang terjadi secara rinci, misalnya pesan error dan nilai field pada satu request; logs dipakai untuk debugging dan mencari root cause.
-> - Metrics menjawab berapa banyak dan seberapa sering, misalnya laju request, error rate, dan p95 latency; metrics dipakai untuk alerting dan deteksi anomali.
-> - Traces menjawab bagaimana satu request berjalan antarkomponen dan di mana waktunya habis; traces dipakai untuk profiling dan rincian latency.
->
-> Ketiganya tidak saling menggantikan karena kekuatan satu sinyal adalah kelemahan sinyal lain.
->
-> Metrics murah dan cocok untuk alert, tetapi angka agregat tidak menjelaskan sebab.
->
-> Logs menjelaskan sebab, tetapi volumenya besar sehingga sulit dicari tanpa tahu layanan, waktu, dan request ID.
->
-> Traces menunjukkan operasi yang lambat, tetapi tidak memuat rincian pesan error.
->
-> Karena itu, investigasi berpindah dari metrics ke traces lalu ke logs, dan perpindahan itu dimungkinkan oleh correlation ID yang sama.
+### Pilihan ganda
 
-**Konsep 2.** Sebuah tim menyimpan log dalam bentuk teks bebas, misalnya "User 1001 logged in from 192.168.1.5 in 45ms". Jelaskan kelemahan bentuk ini, tuliskan bentuk structured log yang setara, dan jelaskan field mana yang membuat log tersebut dapat dihubungkan dengan trace.
-
-> [!example]- Jawaban
-> Log teks bebas masih dapat dicari dengan `grep`, tetapi setiap upaya mengambil field (user, IP, durasi) bergantung pada format kalimat.
->
-> Akibatnya, parser rusak ketika format kalimat berubah, dan query seperti "semua login di atas 1000 ms" tidak dapat dijalankan dengan andal.
->
-> Bentuk structured log yang setara adalah objek JSON dengan field bernama:
->
-> 1. `"time": "2026-11-08T10:23:11Z"`
-> 2. `"level": "info"`
-> 3. `"msg": "user login"`
-> 4. `"user_id": 1001`
-> 5. `"ip": "192.168.1.5"`
-> 6. `"duration_ms": 45`
-> 7. `"request_id": "req-7f3a"`
->
-> Field `request_id` adalah penghubung ke trace, karena nilai yang sama dilekatkan pada setiap span milik request tersebut.
->
-> Dengan field itu, log dan span satu request dapat ditarik dengan satu pencarian.
-
-**Konsep 3.** Jelaskan mengapa durasi request sebaiknya dicatat dengan histogram, bukan summary, pada layanan yang berjalan dengan beberapa instance. Jelaskan pula mengapa label `path` diisi dengan pola route seperti `/api/products`, bukan URL lengkap.
-
-> [!example]- Jawaban
-> Histogram menyimpan jumlah observasi per bucket di setiap instance.
->
-> Jumlah per bucket dapat dijumlahkan lintas instance, lalu percentile dihitung di server Prometheus dengan `histogram_quantile`.
->
-> Summary menghitung percentile di sisi client, yaitu di setiap instance.
->
-> Percentile beberapa instance tidak dapat dirata-ratakan menjadi percentile gabungan yang benar.
->
-> Akibatnya, p95 seluruh layanan tidak dapat diperoleh dari summary.
->
-> Label `path` diisi pola route karena setiap nilai label yang berbeda membentuk time-series baru.
->
-> URL lengkap seperti `/api/products/9812` menghasilkan satu time-series per ID produk.
->
-> Akibatnya, jumlah time-series meledak dan Prometheus menjadi lambat serta boros memori.
-
-**Konsep 4.** Jelaskan perbedaan SLI, SLO, dan SLA dengan contoh untuk endpoint `POST /api/orders`. Jelaskan juga apa yang dimaksud error budget dan mengapa SLO 100% bukan target yang baik.
-
-> [!example]- Jawaban
-> SLI adalah metrik yang diukur, misalnya error rate `POST /api/orders`, yaitu laju respons 5xx dibagi laju seluruh respons.
->
-> SLO adalah target yang disepakati untuk SLI tersebut, misalnya error rate di bawah 0,1%.
->
-> SLA adalah kontrak dengan pengguna atau pelanggan, misalnya "bila SLO terlewati dalam satu bulan, pelanggan memperoleh potongan biaya".
->
-> Error budget adalah sisa toleransi kegagalan yang diizinkan SLO.
->
-> Rumus:
->
-> $$
-> \text{error budget} = (1 - S) \times T
-> $$
->
-> Dengan $S$ adalah target SLO dan $T$ adalah periode (atau total request untuk SLO berbasis request).
->
-> SLO 100% memberi error budget nol, sehingga setiap rilis, restart, atau gangguan jaringan kecil langsung menjadi pelanggaran.
->
-> SLO yang realistis menyisakan budget untuk rilis dan eksperimen, dan budget yang menipis menjadi alasan objektif untuk memperlambat perubahan.
-
-### Soal pilihan
+#### Soal pilihan
 
 Setiap soal dapat memiliki lebih dari satu jawaban benar. Pilih semua pernyataan yang benar.
 
@@ -2353,7 +2647,93 @@ Setiap soal dapat memiliki lebih dari satu jawaban benar. Pilih semua pernyataan
 >
 > Pernyataan b salah karena OpenTelemetry dapat mengirim data ke backend apa pun, misalnya Jaeger, Zipkin, Tempo, atau Datadog.
 
-### Soal hitungan SLO dan error budget
+### Esai
+
+#### Soal konsep
+
+**Konsep 1.** Jelaskan perbedaan peran logs, metrics, dan traces dalam observability aplikasi web. Untuk setiap sinyal, sebutkan pertanyaan yang dijawabnya dan satu kegiatan yang memakainya. Jelaskan pula mengapa ketiganya tidak dapat saling menggantikan.
+
+> [!example]- Jawaban
+> Ketiga sinyal menjawab pertanyaan yang berbeda:
+>
+> - Logs menjawab apa yang terjadi secara rinci, misalnya pesan error dan nilai field pada satu request; logs dipakai untuk debugging dan mencari root cause.
+> - Metrics menjawab berapa banyak dan seberapa sering, misalnya laju request, error rate, dan p95 latency; metrics dipakai untuk alerting dan deteksi anomali.
+> - Traces menjawab bagaimana satu request berjalan antarkomponen dan di mana waktunya habis; traces dipakai untuk profiling dan rincian latency.
+>
+> Ketiganya tidak saling menggantikan karena kekuatan satu sinyal adalah kelemahan sinyal lain.
+>
+> Metrics murah dan cocok untuk alert, tetapi angka agregat tidak menjelaskan sebab.
+>
+> Logs menjelaskan sebab, tetapi volumenya besar sehingga sulit dicari tanpa tahu layanan, waktu, dan request ID.
+>
+> Traces menunjukkan operasi yang lambat, tetapi tidak memuat rincian pesan error.
+>
+> Karena itu, investigasi berpindah dari metrics ke traces lalu ke logs, dan perpindahan itu dimungkinkan oleh correlation ID yang sama.
+
+**Konsep 2.** Sebuah tim menyimpan log dalam bentuk teks bebas, misalnya "User 1001 logged in from 192.168.1.5 in 45ms". Jelaskan kelemahan bentuk ini, tuliskan bentuk structured log yang setara, dan jelaskan field mana yang membuat log tersebut dapat dihubungkan dengan trace.
+
+> [!example]- Jawaban
+> Log teks bebas masih dapat dicari dengan `grep`, tetapi setiap upaya mengambil field (user, IP, durasi) bergantung pada format kalimat.
+>
+> Akibatnya, parser rusak ketika format kalimat berubah, dan query seperti "semua login di atas 1000 ms" tidak dapat dijalankan dengan andal.
+>
+> Bentuk structured log yang setara adalah objek JSON dengan field bernama:
+>
+> 1. `"time": "2026-11-08T10:23:11Z"`
+> 2. `"level": "info"`
+> 3. `"msg": "user login"`
+> 4. `"user_id": 1001`
+> 5. `"ip": "192.168.1.5"`
+> 6. `"duration_ms": 45`
+> 7. `"request_id": "req-7f3a"`
+>
+> Field `request_id` adalah penghubung ke trace, karena nilai yang sama dilekatkan pada setiap span milik request tersebut.
+>
+> Dengan field itu, log dan span satu request dapat ditarik dengan satu pencarian.
+
+**Konsep 3.** Jelaskan mengapa durasi request sebaiknya dicatat dengan histogram, bukan summary, pada layanan yang berjalan dengan beberapa instance. Jelaskan pula mengapa label `path` diisi dengan pola route seperti `/api/products`, bukan URL lengkap.
+
+> [!example]- Jawaban
+> Histogram menyimpan jumlah observasi per bucket di setiap instance.
+>
+> Jumlah per bucket dapat dijumlahkan lintas instance, lalu percentile dihitung di server Prometheus dengan `histogram_quantile`.
+>
+> Summary menghitung percentile di sisi client, yaitu di setiap instance.
+>
+> Percentile beberapa instance tidak dapat dirata-ratakan menjadi percentile gabungan yang benar.
+>
+> Akibatnya, p95 seluruh layanan tidak dapat diperoleh dari summary.
+>
+> Label `path` diisi pola route karena setiap nilai label yang berbeda membentuk time-series baru.
+>
+> URL lengkap seperti `/api/products/9812` menghasilkan satu time-series per ID produk.
+>
+> Akibatnya, jumlah time-series meledak dan Prometheus menjadi lambat serta boros memori.
+
+**Konsep 4.** Jelaskan perbedaan SLI, SLO, dan SLA dengan contoh untuk endpoint `POST /api/orders`. Jelaskan juga apa yang dimaksud error budget dan mengapa SLO 100% bukan target yang baik.
+
+> [!example]- Jawaban
+> SLI adalah metrik yang diukur, misalnya error rate `POST /api/orders`, yaitu laju respons 5xx dibagi laju seluruh respons.
+>
+> SLO adalah target yang disepakati untuk SLI tersebut, misalnya error rate di bawah 0,1%.
+>
+> SLA adalah kontrak dengan pengguna atau pelanggan, misalnya "bila SLO terlewati dalam satu bulan, pelanggan memperoleh potongan biaya".
+>
+> Error budget adalah sisa toleransi kegagalan yang diizinkan SLO.
+>
+> Rumus:
+>
+> $$
+> \text{error budget} = (1 - S) \times T
+> $$
+>
+> Dengan $S$ adalah target SLO dan $T$ adalah periode (atau total request untuk SLO berbasis request).
+>
+> SLO 100% memberi error budget nol, sehingga setiap rilis, restart, atau gangguan jaringan kecil langsung menjadi pelanggaran.
+>
+> SLO yang realistis menyisakan budget untuk rilis dan eksperimen, dan budget yang menipis menjadi alasan objektif untuk memperlambat perubahan.
+
+#### Soal hitungan SLO dan error budget
 
 **Hitungan 1.** Sebuah layanan memiliki SLO availability 99,9% per periode 30 hari.
 
@@ -2535,7 +2915,7 @@ Setiap soal dapat memiliki lebih dari satu jawaban benar. Pilih semua pernyataan
 >
 > Hasil: sekitar 1,39% budget terbakar dalam 2 jam.
 
-### Soal studi kasus
+#### Soal studi kasus
 
 **Kasus 1.** Toko daring "BelanjaCepat" baru merilis fitur checkout. Dashboard menunjukkan rata-rata latency `POST /api/checkout` stabil di sekitar 300 ms, tetapi sejumlah pengguna mengeluh checkout kadang membutuhkan lebih dari 10 detik. Aplikasi terdiri atas API Gateway, Order Service, Payment Service, dan PostgreSQL.
 
@@ -2712,7 +3092,195 @@ Setiap soal dapat memiliki lebih dari satu jawaban benar. Pilih semua pernyataan
 
 Soal pilihan ganda UAS bersifat multiple answer, yaitu setiap opsi dapat benar atau salah. Bundel soal tidak memuat kunci resmi untuk bagian UAS, sehingga semua jawaban di bawah disusun penulis berdasarkan slide kuliah.
 
-### Esai dari UAS
+### Resep pengerjaan
+
+#### Konsep Keamanan Informasi
+
+Resep ini dipakai setiap kali soal meminta menjelaskan sebuah kerentanan beserta eksploitasi dan solusinya, misalnya bagian (b), (c), dan (d) soal studi kasus atau bagian (c) soal OWASP.
+
+Input soal: nama kerentanan atau fitur aplikasi yang rawan.
+
+1. Tuliskan **vulnerability** dalam satu kalimat yang menyebut letaknya di aplikasi, misalnya "parameter `id` pada `/nilai/{id}` tidak dicek kepemilikannya".
+2. Tuliskan **attack** (eksploitasi) sebagai langkah konkret penyerang, termasuk input yang ia kirim.
+3. Tuliskan **dampak** dengan menyebut sifat CIA yang rusak dan data apa yang bocor atau berubah.
+4. Tuliskan **control** utama (prevent) dan satu control pendukung (detect atau limit damage), masing-masing dengan cara kerjanya.
+5. Bila soal menyebut OWASP, tambahkan kode risikonya, misalnya A01 Broken Access Control.
+
+Bentuk jawaban akhir: satu paragraf atau satu baris tabel per kerentanan dengan urutan vulnerability, eksploitasi, dampak, solusi.
+
+#### Software Security dan OWASP Top 10
+
+#### Kerentanan OWASP Top 10 untuk mencuri data pengguna
+
+Input soal: jumlah kerentanan yang diminta (biasanya empat).
+
+1. Pilih empat risiko inti: A01 Broken Access Control, A04 Cryptographic Failures, A05 Injection, dan A07 Authentication Failures. Bila diminta lebih dari empat, tambahkan A02 Security Misconfiguration dan A06 Insecure Design.
+2. Untuk setiap risiko, tulis nama resminya, satu kalimat arti, lalu satu contoh serangan konkret yang mencuri data (IDOR, sniffing atau hash lemah, XSS atau SQL injection, session hijacking atau brute force).
+3. Tutup setiap butir dengan satu perbaikan singkat, karena penguji menghargai jawaban yang menunjukkan pemahaman sebab dan solusi.
+
+Bentuk jawaban akhir: daftar bernomor "kode dan nama risiko: arti, contoh pencurian data, perbaikan".
+
+#### Pilihan ganda tindakan web application security
+
+Input soal: daftar tindakan, sebagian di lapisan jaringan dan sebagian di lapisan aplikasi.
+
+1. Tandai tindakan lapisan jaringan sebagai salah: firewall, NIDS, inspeksi routing table, penempatan server di DMZ.
+2. Tandai tindakan yang mengubah perilaku kode aplikasi sebagai benar: CSRF token, prepared statement, output encoding, pemeriksaan otorisasi di server, cookie `HttpOnly`.
+3. Bila soal berbunyi "tindakan pada web application security" secara umum, tetap gunakan batas lapisan tersebut, karena slide menyatakan bahwa perlindungan jaringan tidak menghentikan serangan aplikasi.
+
+Bentuk jawaban akhir: setiap opsi dinyatakan benar atau salah dengan alasan lapisannya.
+
+#### Injection dan Cross-Site Scripting
+
+#### Tinjauan kode: masalah keamanan, letak, dan perbaikan
+
+Input soal: potongan kode bernomor baris, biasanya PHP.
+
+1. Tandai setiap **sumber input tak tepercaya**: `$_GET`, `$_POST`, `$_REQUEST`, `$_COOKIE`, header, dan isi file unggahan.
+2. Ikuti setiap input sampai ke **sink**, yaitu fungsi yang menafsirkan teks sebagai kode atau perintah: `include`/`require` (file inclusion), `exec`/`system`/`shell_exec` (command injection), query SQL (SQL injection), `echo` ke HTML (XSS).
+3. Untuk setiap pasangan sumber dan sink, periksa apakah ada perlindungan yang sesuai konteks: allowlist, validasi pola, prepared statement, `escapeshellarg`, atau `htmlspecialchars`/`htmlentities`.
+4. Periksa juga **kesalahan logika** di sekitar perlindungan, misalnya `isset()` dipanggil pada variabel hasil fungsi sehingga selalu bernilai benar.
+5. Tulis setiap temuan dengan format nomor baris, nama kerentanan, contoh input penyerang, dampak, dan kode perbaikan.
+
+Bentuk jawaban akhir: tabel atau daftar per baris rentan, diikuti kode perbaikan lengkap.
+
+#### Pilihan ganda ancaman pencuri data di browser pengguna
+
+Input soal: daftar nama serangan.
+
+1. Tanyakan untuk setiap opsi: apakah serangan ini membuat data korban terbaca oleh penyerang?
+2. XSS membaca cookie dan DOM korban, sehingga benar. IDOR (Insecure Direct Object Reference) membuat penyerang membaca data milik pengguna lain dengan mengganti ID, sehingga benar. Client-state manipulation (mengubah data yang disimpan di sisi klien, seperti hidden field atau cookie berisi harga atau peran) dapat membuka data atau hak yang bukan milik penyerang, sehingga benar.
+3. CSRF membuat korban melakukan aksi tanpa sadar, tetapi penyerang tidak dapat membaca respons karena SOP, sehingga CSRF lebih tepat disebut ancaman integritas. Nyatakan alasan ini bila memilihnya sebagai salah.
+
+Bentuk jawaban akhir: setiap opsi dinyatakan benar atau salah dengan satu kalimat alasan.
+
+#### CORS dan Security Header
+
+Input soal: pernyataan pilihan ganda tentang CORS.
+
+1. Periksa **siapa yang menegakkan**: jawaban yang benar adalah browser; server hanya mengirim header izin.
+2. Periksa **apa yang dilindungi**: CORS melonggarkan SOP secara terkendali untuk pembacaan respons; ia tidak mencegah request terkirim dan tidak melindungi server.
+3. Periksa **kaitan dengan serangan**: CORS tidak mencegah CSRF; salah konfigurasi CORS (Origin dipantulkan bersama credentials) justru membocorkan data dan termasuk A02.
+4. Periksa **preflight**: terjadi untuk `PUT`/`PATCH`/`DELETE`, JSON, atau header khusus, dengan method `OPTIONS`.
+
+Bentuk jawaban akhir: setiap pernyataan dinyatakan benar atau salah dengan satu kalimat alasan dari keempat pemeriksaan di atas.
+
+#### SQL Injection
+
+Input soal: daftar opsi "cara mencegah injection".
+
+1. Nyatakan benar setiap opsi yang **memisahkan data dari kode**: menghindari string concatenation, memakai bind variable, memakai prepared statement.
+2. Nyatakan benar opsi **encoding atau escaping input sebelum masuk interpreter**, dengan catatan bahwa cara ini adalah pertahanan pelengkap yang harus sesuai konteks interpreter.
+3. Nyatakan salah opsi yang **menghindari teknologi** tanpa menutup akar masalah, misalnya "tidak memakai SQL", karena interpreter lain tetap dapat disuntik.
+4. Bila ada opsi least privilege atau allowlist identifier, nyatakan benar sebagai pembatas dampak.
+
+Bentuk jawaban akhir: setiap opsi benar atau salah dengan alasan "memisahkan data dari kode" atau "tidak menyentuh akar masalah".
+
+#### Security Control
+
+#### Risiko route yang tidak dibatasi autentikasi
+
+Input soal: daftar fitur aplikasi beserta route-nya, dan route mana yang tidak dilindungi.
+
+1. Kelompokkan route menjadi route baca publik (misalnya cek ketersediaan) dan route pengubah state (misalnya memesan, membatalkan, mengedit, menghapus).
+2. Untuk route pengubah state tanpa autentikasi, uraikan risikonya: siapa pun dapat memanggil route itu langsung dengan `curl`; tidak ada identitas pelaku sehingga accountability hilang; penyerang dapat membatalkan atau mengubah data milik orang lain (IDOR, A01); bot dapat memborong slot sehingga pengguna sah tidak kebagian (DoS logis, availability); data pribadi pemesan dapat terbaca bila respons memuatnya (confidentiality).
+3. Tambahkan risiko turunan: tanpa sesi, CSRF token tidak dapat diikat ke pengguna, dan audit log tidak dapat menunjuk pelaku.
+4. Tutup dengan solusi: middleware autentikasi pada route pengubah state, pemeriksaan kepemilikan pada handler, rate limit, dan logging.
+5. Bila soal meminta konfigurasi route, tulis route publik tanpa middleware dan route pengubah state dengan middleware autentikasi.
+
+Bentuk jawaban akhir: daftar risiko yang masing-masing menyebut sifat CIA atau risiko OWASP-nya, diikuti potongan konfigurasi route dengan middleware.
+
+#### Pilihan ganda prinsip software security design
+
+Input soal: daftar nama prinsip, sering dengan ejaan yang menjebak.
+
+1. Cocokkan setiap opsi dengan empat prinsip: least privilege, defense in depth, fail-safe, secure by default.
+2. Perhatikan salah ketik pada soal: "File-safe" dimaksudkan sebagai fail-safe, dan "Less privilege" dimaksudkan sebagai least privilege. Nyatakan asumsi ini dalam jawaban.
+3. Opsi yang merupakan alat jaringan (firewall, DMZ) bukan prinsip desain software.
+
+Bentuk jawaban akhir: setiap opsi benar atau salah beserta prinsip yang dimaksud.
+
+#### Privasi dan Perlindungan Data
+
+#### Aspek pembeda privacy dan security
+
+Input soal: permintaan menjelaskan perbedaan paling mendasar.
+
+1. Tulis definisi satu kalimat untuk masing-masing: security melindungi data dan sistem dari pihak tak berhak (CIA); privacy mengatur pengumpulan, penggunaan, dan pembagian data pribadi secara layak oleh pihak yang memegangnya.
+2. Sebut aspek pembeda utama: **siapa ancamannya** (penyerang untuk security; pemegang data yang sah pun dapat melanggar privacy).
+3. Tambahkan dua aspek pendukung dari tabel: objek yang dilindungi dan alat atau acuannya.
+4. Tutup dengan hubungan: security adalah syarat perlu, tetapi tidak cukup untuk privacy, beserta satu contoh sistem aman yang melanggar privasi.
+
+Bentuk jawaban akhir: dua definisi, satu aspek pembeda utama, dua aspek pendukung, satu contoh.
+
+#### Praktik pengancam privasi, solusi, dan kerentanan OWASP
+
+Input soal: jumlah praktik (minimal dua), jumlah solusi, dan jumlah kerentanan OWASP (minimal empat).
+
+1. Bagian (a): pilih dua praktik dari tabel praktik pengancam privasi, utamakan third-party tracking cookie dan pengumpulan atau pembagian data tanpa persetujuan. Untuk setiap praktik, jelaskan **cara kerjanya** secara teknis, karena soal selalu bertanya "bagaimana hal tersebut berfungsi".
+2. Bagian (b): untuk setiap praktik, tulis satu solusi yang sesuai prinsip perlindungan data (consent, purpose, minimisation, data lifetime) dan jelaskan cara kerjanya. Sebutkan UU PDP sebagai dasar kewajiban.
+3. Bagian (c): pakai resep OWASP pada bagian Software Security dan OWASP Top 10, yaitu A01, A04, A05, A07, masing-masing dengan contoh pencurian data dan perbaikannya.
+4. Pastikan bagian (a) dan (b) membahas privasi (perilaku aplikasi itu sendiri), sedangkan bagian (c) membahas security (serangan pihak luar), karena penguji menilai pemisahan ini.
+
+Bentuk jawaban akhir: tiga blok berlabel (a), (b), (c), masing-masing berupa daftar bernomor.
+
+#### Analisis Keamanan dan Privasi pada Studi Kasus
+
+Templat ini menjawab soal "2 issue security dan 2 issue privacy, 2 vulnerability security dan 2 vulnerability privacy, eksploitasi, solusi" untuk aplikasi studi kasus apa pun.
+
+Input soal: deskripsi aplikasi, jumlah pengguna, dan pembagian subsoal.
+
+1. **Identifikasi konteks** dalam dua kalimat: aset bernilai, aktor, dan titik masuk. Sebut jumlah pengguna bila relevan, misalnya 1000 pengguna membuat dampak kebocoran besar dan menjadikan availability penting saat jam sibuk.
+2. **Issue security (dua butir)**: pilih dua dari pengambilalihan akun, pengubahan nilai atau data, pencurian sesi, kebocoran database, dan gangguan ketersediaan. Tulis sebagai dampak bisnis dan sebut sifat CIA-nya.
+3. **Issue privacy (dua butir)**: pilih dua dari data pribadi terbuka ke pengguna lain, pelacakan tanpa persetujuan, retensi berlebih, dan data pribadi di log. Sebut prinsip perlindungan data yang dilanggar.
+4. **Vulnerability (dua per jenis)**: untuk setiap issue, tulis kelemahan teknis penyebabnya dan kode OWASP-nya bila ada (A01 IDOR, A05 XSS atau SQL injection, A07 login lemah, A02 CORS longgar). Untuk privacy, tulis kelemahan desain data (field berlebih, tanpa consent, tanpa retensi, logging berlebih).
+5. **Eksploitasi**: untuk setiap vulnerability, tulis langkah penyerang secara konkret, termasuk input atau request yang dikirim, dan hasil yang didapat.
+6. **Solusi**: untuk setiap vulnerability, tulis control utama dan satu control pendukung, lalu sebut cara kerjanya. Ambil dari daftar hardening agar setiap solusi terpetakan ke risiko OWASP atau UU PDP.
+7. **Periksa kelengkapan**: jumlah butir per jenis sesuai permintaan, setiap vulnerability punya eksploitasi dan solusi, dan butir privacy tidak berisi serangan pihak luar saja.
+
+Bentuk jawaban akhir: satu blok per subsoal; untuk subsoal gabungan, satu tabel dengan kolom issue, vulnerability, eksploitasi, solusi, dan baris terpisah untuk security dan privacy.
+
+Bila aplikasi studi kasus juga menuntut pembahasan performa atau penerapan di produksi, gunakan materi [Performance Engineering](performa.md) dan [From Classroom to Production](produksi.md) sebagai pelengkap.
+
+### Pilihan ganda
+
+#### Variasi pilihan ganda pertahanan CSRF
+
+Berikut adalah cara yang efektif mencegah CSRF: (a) mengatur cookie sesi dengan `SameSite=Lax`; (b) mengonfigurasi CORS hanya untuk origin sendiri; (c) memakai anti-CSRF token yang diperiksa pada setiap request pengubah state; (d) memindahkan semua aksi pengubah state ke method GET agar mudah di-cache.
+
+> [!example]- Jawaban
+> Jawaban benar: a, c.
+>
+> - a. Benar. Cookie `SameSite=Lax` tidak dikirim pada POST lintas situs, sehingga request palsu tidak membawa sesi.
+> - b. Salah. CORS hanya mencegah evil.com membaca respons; request palsu tetap terkirim beserta cookie.
+> - c. Benar. Penyerang tidak mengetahui token acak, sehingga server menolak request palsu dengan 403.
+> - d. Salah. GET seharusnya hanya membaca; aksi pengubah state di GET justru mudah dipicu dari tag `<img>` di situs lain.
+
+#### Variasi pilihan ganda CSP dan atribut cookie
+
+Berikut adalah pernyataan yang benar: (a) source value `'unsafe-inline'` pada `script-src` membuat XSS inline dapat berjalan kembali; (b) cookie dengan atribut `HttpOnly` tidak dapat dibaca oleh `document.cookie`; (c) CSP memperbaiki bug XSS sehingga output encoding tidak lagi diperlukan; (d) nonce CSP boleh dipakai ulang di setiap respons agar dapat di-cache.
+
+> [!example]- Jawaban
+> Jawaban benar: a, b.
+>
+> - a. Benar. `'unsafe-inline'` mengizinkan setiap inline script dan handler `onclick`, termasuk yang disuntikkan penyerang.
+> - b. Benar. `HttpOnly` menyembunyikan cookie dari JavaScript, sehingga script XSS tidak dapat mencurinya.
+> - c. Salah. CSP tidak memperbaiki bug; ia hanya lapis kedua yang menahan script tak terdaftar, dan injeksi HTML non-script tetap lolos.
+> - d. Salah. Nonce harus acak dan baru di setiap respons; nonce yang dipakai ulang dapat ditiru penyerang.
+
+#### Variasi pilihan ganda CORS lengkap
+
+Berikut adalah pernyataan terkait CORS: (a) CORS ditegakkan oleh browser; (b) request lintas origin yang tidak diizinkan tidak pernah sampai ke server; (c) method `PUT` dengan body JSON memicu preflight `OPTIONS`; (d) `Access-Control-Allow-Origin: *` boleh dipakai bersama `Access-Control-Allow-Credentials: true`.
+
+> [!example]- Jawaban
+> Jawaban benar: a, c.
+>
+> - a. Benar. Browser yang memeriksa header izin dan memutuskan apakah JavaScript boleh membaca respons.
+> - b. Salah. Untuk request sederhana, request tetap sampai ke server; browser hanya memblokir pembacaan respons.
+> - c. Benar. `PUT`, `PATCH`, `DELETE`, `Content-Type: application/json`, dan header khusus memicu preflight.
+> - d. Salah. Credentials tidak pernah boleh dipakai bersama `*`; origin harus disebut eksplisit.
+
+### Esai
 
 #### Praktik pengancam privasi, solusinya, dan kerentanan OWASP
 
@@ -3010,8 +3578,6 @@ Sebuah tim membangun aplikasi web pemesanan ruang belajar dengan fitur mengecek 
 >
 > Solusinya adalah middleware autentikasi pada route pengubah state, pemeriksaan kepemilikan di handler, rate limit, dan logging setiap pemesanan.
 
-### Pilihan ganda dari UAS
-
 #### Tindakan pada web application security
 
 Sumber: UAS 2015/2016 Bagian A no. 37. Berikut adalah tindakan-tindakan yang dilakukan pada web application security: (a) pemasangan firewall untuk melindungi web server; (b) pemasangan Network Intrusion Detection Service; (c) inspeksi network routing table; (d) meletakkan web server pada DMZ.
@@ -3091,8 +3657,6 @@ Sumber: UAS 2020/2021 Bagian A no. 37. Berikut adalah pernyataan terkait CORS: (
 > Pernyataan b sering dianggap benar karena CORS berkaitan dengan keamanan browser.
 >
 > Bila penguji memaknainya sebagai bagian dari model keamanan browser, b dapat dinilai benar.
-
-### Variasi soal
 
 #### Variasi praktik pengancam privasi dengan jumlah butir berbeda
 
@@ -3318,47 +3882,143 @@ Sebuah website blog memiliki fitur membuka post (publik), membuat dan mengedit p
 >
 > Laravel juga memeriksa CSRF token pada route `POST`, `PUT`, dan `DELETE` di `web.php`, sehingga form harus menyertakan `@csrf`.
 
-#### Variasi pilihan ganda pertahanan CSRF
-
-Berikut adalah cara yang efektif mencegah CSRF: (a) mengatur cookie sesi dengan `SameSite=Lax`; (b) mengonfigurasi CORS hanya untuk origin sendiri; (c) memakai anti-CSRF token yang diperiksa pada setiap request pengubah state; (d) memindahkan semua aksi pengubah state ke method GET agar mudah di-cache.
-
-> [!example]- Jawaban
-> Jawaban benar: a, c.
->
-> - a. Benar. Cookie `SameSite=Lax` tidak dikirim pada POST lintas situs, sehingga request palsu tidak membawa sesi.
-> - b. Salah. CORS hanya mencegah evil.com membaca respons; request palsu tetap terkirim beserta cookie.
-> - c. Benar. Penyerang tidak mengetahui token acak, sehingga server menolak request palsu dengan 403.
-> - d. Salah. GET seharusnya hanya membaca; aksi pengubah state di GET justru mudah dipicu dari tag `<img>` di situs lain.
-
-#### Variasi pilihan ganda CSP dan atribut cookie
-
-Berikut adalah pernyataan yang benar: (a) source value `'unsafe-inline'` pada `script-src` membuat XSS inline dapat berjalan kembali; (b) cookie dengan atribut `HttpOnly` tidak dapat dibaca oleh `document.cookie`; (c) CSP memperbaiki bug XSS sehingga output encoding tidak lagi diperlukan; (d) nonce CSP boleh dipakai ulang di setiap respons agar dapat di-cache.
-
-> [!example]- Jawaban
-> Jawaban benar: a, b.
->
-> - a. Benar. `'unsafe-inline'` mengizinkan setiap inline script dan handler `onclick`, termasuk yang disuntikkan penyerang.
-> - b. Benar. `HttpOnly` menyembunyikan cookie dari JavaScript, sehingga script XSS tidak dapat mencurinya.
-> - c. Salah. CSP tidak memperbaiki bug; ia hanya lapis kedua yang menahan script tak terdaftar, dan injeksi HTML non-script tetap lolos.
-> - d. Salah. Nonce harus acak dan baru di setiap respons; nonce yang dipakai ulang dapat ditiru penyerang.
-
-#### Variasi pilihan ganda CORS lengkap
-
-Berikut adalah pernyataan terkait CORS: (a) CORS ditegakkan oleh browser; (b) request lintas origin yang tidak diizinkan tidak pernah sampai ke server; (c) method `PUT` dengan body JSON memicu preflight `OPTIONS`; (d) `Access-Control-Allow-Origin: *` boleh dipakai bersama `Access-Control-Allow-Credentials: true`.
-
-> [!example]- Jawaban
-> Jawaban benar: a, c.
->
-> - a. Benar. Browser yang memeriksa header izin dan memutuskan apakah JavaScript boleh membaca respons.
-> - b. Salah. Untuk request sederhana, request tetap sampai ke server; browser hanya memblokir pembacaan respons.
-> - c. Benar. `PUT`, `PATCH`, `DELETE`, `Content-Type: application/json`, dan header khusus memicu preflight.
-> - d. Salah. Credentials tidak pernah boleh dipakai bersama `*`; origin harus disebut eksplisit.
-
 ## Latihan From Classroom to Production
 
 Bundel soal tidak memuat kunci jawaban resmi untuk UAS, sehingga semua jawaban di bawah disusun penulis berdasarkan materi From Classroom to Production. Soal pilihan ganda UAS IF3110 bersifat multiple answer: pilih semua opsi yang benar.
 
-### Soal UAS
+### Resep pengerjaan
+
+#### Public API, WebGL, dan Three.js
+
+Langkah ini dipakai untuk soal yang meminta arsitektur, komponen, implementasi, dan alasan bagi aplikasi web 3D interaktif, misalnya aplikasi simulasi laboratorium 3D dengan realtime interaction dan manipulasi objek 3D.
+
+1. **Input soal**: daftar fitur (tampilan 3D, manipulasi objek, interaksi antar-user, sumber data), jumlah user, dan pertanyaan yang diminta (arsitektur, komponen, implementasi, alasan, metrik).
+2. Tetapkan gaya arsitektur secara eksplisit. Untuk aplikasi 3D multi-user, pilihan yang wajar adalah client-server: rendering 3D di client (browser), sedangkan state bersama, autentikasi, dan penyimpanan di server. Sebutkan bahwa rendering di client memanfaatkan GPU user melalui WebGL, sehingga server tidak menanggung beban grafis.
+3. Uraikan komponen client: Renderer (`WebGLRenderer` di atas `<canvas>`), Scene, Camera, Mesh (Geometry dan Material), Light, animation loop, serta penangkap input manipulasi objek (event pointer; pemilihan objek dengan raycasting adalah tambahan penulis di luar slide). Tambahkan loader model glTF bila objek laboratorium berupa model 3D.
+4. Uraikan komponen server dan data: backend API yang menyimpan kunci di environment variable, database untuk state dan hasil, serta public API atau gateway bila ada data eksternal. Untuk realtime interaction, sebutkan kanal real-time (WebSocket atau WebRTC) dan rujuk materi [WebRTC](webrtc.md) serta [Progressive Web App dan Teknik Komunikasi](pwa-komunikasi.md) untuk pemilihannya.
+5. Uraikan komponen produksi: hosting dengan URL publik dan HTTPS, penanganan kegagalan (`try`/`catch`, data fallback, pesan ramah), versioning dengan Git, aksesibilitas (canvas dengan `role="img"` dan `aria-label`, tombol jeda, reduced motion), dan pengukuran (Core Web Vitals, FPS, event GA4).
+6. Untuk setiap komponen, tulis implementasi konkret (nama kelas atau API) dan alasannya dalam satu kalimat yang mengaitkan komponen dengan fitur soal.
+7. **Bentuk jawaban akhir**: satu kalimat gaya arsitektur, lalu tabel "komponen, implementasi, alasan" yang dikelompokkan menjadi client, server, real-time, dan produksi.
+
+Soal terkait: Latihan From Classroom to Production pada Peta Soal.
+
+#### Deployment ke Produksi
+
+Langkah ini dipakai untuk dua bentuk soal: bagian deployment pada soal arsitektur atau tech stack, dan soal pilihan ganda tentang cloud computing.
+
+1. **Input soal**: deskripsi aplikasi (statis atau memerlukan backend, ada rahasia atau tidak, perkiraan beban) atau pernyataan pilihan ganda tentang cloud.
+2. Untuk bagian deployment, tentukan dahulu apakah aplikasi cukup berupa static site. Jika tidak ada rahasia dan semua data berasal dari API tanpa kunci, static hosting seperti GitHub Pages atau Netlify cukup. Jika ada rahasia, tambahkan backend atau serverless function dengan environment variable.
+3. Lengkapi kebutuhan produksi minimum dari tabel di atas: URL publik, HTTPS, secrets, penanganan kegagalan, versioning dengan Git, dan (bila diminta) CI/CD yang melakukan redeploy saat push.
+4. Untuk soal karakteristik cloud, cocokkan setiap opsi dengan lima karakteristik NIST. Opsi yang menyebut elastic atau on-demand benar; opsi yang menyebut dedicated resources atau tarif bulanan tetap salah karena bertentangan dengan resource pooling dan measured service.
+5. Untuk soal tingkatan layanan, pilih IaaS, PaaS, dan SaaS sebagai tiga model standar; sebutkan BaaS sebagai kategori tambahan bila soal menanyakan layanan yang ditawarkan penyedia secara umum.
+6. Untuk soal keuntungan cloud, terima opsi yang terkait elastisitas dan biaya (skalabilitas, investasi awal, biaya operasional) dan tolak opsi yang tidak berhubungan dengan model penyediaan sumber daya.
+7. **Bentuk jawaban akhir**: untuk esai, daftar "kebutuhan produksi, pilihan, alasan"; untuk pilihan ganda, huruf opsi yang benar disertai satu alasan per opsi.
+
+Soal terkait: Latihan From Classroom to Production pada Peta Soal.
+
+#### Mengukur dan Memperbaiki
+
+Langkah ini dipakai untuk bagian soal yang menanyakan komponen performa dan metrik bagi aplikasi web 3D. Metrik backend seperti latency percentile, throughput, dan error rate dibahas pada materi [Performance Engineering](performa.md).
+
+1. **Input soal**: jenis aplikasi (halaman 3D statis atau multi-user real-time) dan bagian yang diminta (komponen yang dicek, metrik, alat ukur).
+2. Pisahkan sisi frontend dan sisi backend. Untuk frontend, sebutkan Core Web Vitals beserta targetnya: LCP $\le 2{,}5$ s, INP $\le 200$ ms, dan CLS $\le 0{,}1$.
+3. Tambahkan metrik khusus 3D: FPS dan waktu per frame, dengan jatah sekitar 16,67 ms per frame untuk 60 fps, serta ukuran unduhan library dan model (glTF).
+4. Untuk sisi backend dan real-time, sebutkan metrik dari materi Performance Engineering dan latensi kanal real-time dari materi WebRTC.
+5. Sebutkan alat ukurnya: Lighthouse (lab data) pada URL hasil deploy, PageSpeed Insights (field data), dan event GA4 untuk pemakaian fitur.
+6. Kaitkan setiap metrik dengan tindakan perbaikan dari bagian Membuat 3D cepat, misalnya CLS buruk diperbaiki dengan tinggi canvas tetap.
+7. **Bentuk jawaban akhir**: tabel "komponen, metrik, target, alat ukur", dengan baris frontend, 3D, dan backend dipisahkan.
+
+Soal terkait: Latihan From Classroom to Production pada Peta Soal.
+
+#### Ringkasan dan Starter Code
+
+Langkah ini dipakai untuk soal yang meminta tech stack bagi sebuah sistem beserta alasannya, misalnya sistem pencatatan cuti, dan pertanyaan lanjutan mengapa programmer perlu mengetahui banyak cara mengimplementasikan web app.
+
+1. **Input soal**: jenis sistem, siapa penggunanya (internal atau publik), data apa yang disimpan, dan kebutuhan khusus (login, persetujuan, real-time, 3D, SEO).
+2. Susun stack per lapisan, satu pilihan per lapisan: frontend (HTML, CSS, JavaScript atau framework SPA), backend dan API (misalnya Node.js dengan Express, Laravel, atau Django dengan REST), database (relasional bila datanya terstruktur dan transaksional), autentikasi, serta hosting dan deployment.
+3. Tambahkan lapisan produksi dari kuliah ini: HTTPS, secrets di environment variable, penanganan kegagalan, Git untuk versioning, dan pengukuran (Lighthouse, event analytics dengan consent). Tambahkan SEO hanya bila sistem bersifat publik.
+4. Beri alasan setiap pilihan dengan mengaitkannya pada kebutuhan soal, misalnya database relasional karena data cuti memiliki relasi pegawai, atasan, dan saldo cuti.
+5. Untuk pertanyaan "mengapa perlu tahu banyak cara", jawab dengan tiga alasan: kebutuhan dan batasan setiap proyek berbeda (skala, biaya, tim, rahasia), setiap pilihan memiliki trade-off sehingga pilihan terbaik bergantung konteks, dan pilihan cadangan diperlukan ketika satu cara gagal. Contoh dari kuliah: static site cukup untuk API tanpa kunci tetapi backend diperlukan bila ada kunci, GitHub Pages dapat diganti Netlify Drop, dan RPC yang diblokir dapat diganti data fallback.
+6. **Bentuk jawaban akhir**: tabel "lapisan, pilihan, alasan", diikuti satu paragraf alasan perlunya menguasai banyak cara implementasi.
+
+Soal terkait: Latihan From Classroom to Production pada Peta Soal.
+
+### Pilihan ganda
+
+#### Karakteristik cloud computing
+
+UAS 2015/2016 Bagian A no. 36 dan UAS 2020/2021 Bagian A no. 22 (soal identik). Berikut adalah karakteristik dari cloud computing: (a) Elastic; (b) Pay-per-month model; (c) Dedicated resources that are available; (d) On-demand service.
+
+> [!example]- Jawaban
+> Jawaban: opsi a dan d.
+>
+> **(a)**
+>
+> Benar. Rapid elasticity berarti kapasitas dapat ditambah atau dikurangi dengan cepat mengikuti beban.
+>
+> **(b)**
+>
+> Salah. Cloud memakai measured service: penagihan mengikuti pemakaian yang terukur (pay-per-use), bukan tarif bulanan tetap.
+>
+> **(c)**
+>
+> Salah. Cloud memakai resource pooling: sumber daya fisik dipakai bersama banyak penyewa, bukan didedikasikan.
+>
+> **(d)**
+>
+> Benar. On-demand self-service berarti pengguna menyewa sumber daya sendiri kapan saja tanpa menghubungi penyedia.
+
+#### Keuntungan penggunaan cloud
+
+UAS 2020/2021 Bagian A no. 8. Keuntungan penggunaan cloud: (a) Lebih mudah mendapatkan high scalability; (b) Kebutuhan investasi yang lebih murah; (c) Kebutuhan biaya operasional yang lebih murah; (d) Lebih mudah mencari pengembang.
+
+> [!example]- Jawaban
+> Jawaban: opsi a, b, dan c.
+>
+> **(a)**
+>
+> Benar. Elastisitas membuat kapasitas dapat dinaikkan saat beban tinggi tanpa membeli server baru.
+>
+> **(b)**
+>
+> Benar. Investasi awal lebih murah karena organisasi tidak membeli perangkat keras di depan; biaya berubah menjadi biaya pemakaian.
+>
+> **(c)**
+>
+> Benar pada umumnya. Pemeliharaan perangkat keras, listrik, dan ruang server ditanggung penyedia, sehingga biaya operasional biasanya turun.
+>
+> Biaya ini tetap bergantung pada pola pemakaian; beban tinggi yang konstan dapat membuat cloud lebih mahal.
+>
+> **(d)**
+>
+> Salah. Model penyediaan sumber daya tidak memengaruhi ketersediaan pengembang.
+
+#### Tingkatan layanan cloud provider
+
+UAS 2020/2021 Bagian A no. 26. Tingkatan layanan yang disediakan oleh cloud provider: (a) Backend as a Service; (b) Software as a Service; (c) Infrastructure as a Service; (d) Platform as a Service.
+
+> [!example]- Jawaban
+> Jawaban: opsi b, c, dan d sebagai tiga model layanan standar NIST.
+>
+> **(a)**
+>
+> BaaS memang ditawarkan sebagian penyedia, misalnya database dan auth siap pakai lewat API, tetapi BaaS bukan salah satu dari tiga tingkatan standar.
+>
+> BaaS dapat dipandang sebagai bentuk khusus PaaS. Jika soal menanyakan semua jenis layanan yang ditawarkan penyedia, opsi ini dapat ikut dipilih.
+>
+> **(b)**
+>
+> Benar. SaaS menyediakan aplikasi jadi; pengguna hanya memakai dan mengonfigurasi, misalnya Google Analytics 4.
+>
+> **(c)**
+>
+> Benar. IaaS menyediakan mesin virtual, jaringan, dan storage; pengguna mengelola sistem operasi sampai aplikasi.
+>
+> **(d)**
+>
+> Benar. PaaS menyediakan runtime dan platform deploy; pengguna hanya mengelola kode dan data, misalnya GitHub Pages atau Netlify.
+
+### Esai
 
 #### Tech stack sistem pencatatan cuti
 
@@ -3469,83 +4129,6 @@ UAS 2024/2025 versi 1 Bagian B no. 4. Sebuah aplikasi web simulasi laboratorium 
 > Alat ukurnya adalah Lighthouse pada URL hasil deploy untuk lab data dan PageSpeed Insights untuk field data.
 >
 > Komponen backend dan kanal real-time dicek dengan latency, throughput, dan error rate sesuai materi Performance Engineering.
-
-### Soal pilihan ganda cloud
-
-#### Karakteristik cloud computing
-
-UAS 2015/2016 Bagian A no. 36 dan UAS 2020/2021 Bagian A no. 22 (soal identik). Berikut adalah karakteristik dari cloud computing: (a) Elastic; (b) Pay-per-month model; (c) Dedicated resources that are available; (d) On-demand service.
-
-> [!example]- Jawaban
-> Jawaban: opsi a dan d.
->
-> **(a)**
->
-> Benar. Rapid elasticity berarti kapasitas dapat ditambah atau dikurangi dengan cepat mengikuti beban.
->
-> **(b)**
->
-> Salah. Cloud memakai measured service: penagihan mengikuti pemakaian yang terukur (pay-per-use), bukan tarif bulanan tetap.
->
-> **(c)**
->
-> Salah. Cloud memakai resource pooling: sumber daya fisik dipakai bersama banyak penyewa, bukan didedikasikan.
->
-> **(d)**
->
-> Benar. On-demand self-service berarti pengguna menyewa sumber daya sendiri kapan saja tanpa menghubungi penyedia.
-
-#### Keuntungan penggunaan cloud
-
-UAS 2020/2021 Bagian A no. 8. Keuntungan penggunaan cloud: (a) Lebih mudah mendapatkan high scalability; (b) Kebutuhan investasi yang lebih murah; (c) Kebutuhan biaya operasional yang lebih murah; (d) Lebih mudah mencari pengembang.
-
-> [!example]- Jawaban
-> Jawaban: opsi a, b, dan c.
->
-> **(a)**
->
-> Benar. Elastisitas membuat kapasitas dapat dinaikkan saat beban tinggi tanpa membeli server baru.
->
-> **(b)**
->
-> Benar. Investasi awal lebih murah karena organisasi tidak membeli perangkat keras di depan; biaya berubah menjadi biaya pemakaian.
->
-> **(c)**
->
-> Benar pada umumnya. Pemeliharaan perangkat keras, listrik, dan ruang server ditanggung penyedia, sehingga biaya operasional biasanya turun.
->
-> Biaya ini tetap bergantung pada pola pemakaian; beban tinggi yang konstan dapat membuat cloud lebih mahal.
->
-> **(d)**
->
-> Salah. Model penyediaan sumber daya tidak memengaruhi ketersediaan pengembang.
-
-#### Tingkatan layanan cloud provider
-
-UAS 2020/2021 Bagian A no. 26. Tingkatan layanan yang disediakan oleh cloud provider: (a) Backend as a Service; (b) Software as a Service; (c) Infrastructure as a Service; (d) Platform as a Service.
-
-> [!example]- Jawaban
-> Jawaban: opsi b, c, dan d sebagai tiga model layanan standar NIST.
->
-> **(a)**
->
-> BaaS memang ditawarkan sebagian penyedia, misalnya database dan auth siap pakai lewat API, tetapi BaaS bukan salah satu dari tiga tingkatan standar.
->
-> BaaS dapat dipandang sebagai bentuk khusus PaaS. Jika soal menanyakan semua jenis layanan yang ditawarkan penyedia, opsi ini dapat ikut dipilih.
->
-> **(b)**
->
-> Benar. SaaS menyediakan aplikasi jadi; pengguna hanya memakai dan mengonfigurasi, misalnya Google Analytics 4.
->
-> **(c)**
->
-> Benar. IaaS menyediakan mesin virtual, jaringan, dan storage; pengguna mengelola sistem operasi sampai aplikasi.
->
-> **(d)**
->
-> Benar. PaaS menyediakan runtime dan platform deploy; pengguna hanya mengelola kode dan data, misalnya GitHub Pages atau Netlify.
-
-### Variasi soal
 
 #### Tech stack portal informasi publik
 

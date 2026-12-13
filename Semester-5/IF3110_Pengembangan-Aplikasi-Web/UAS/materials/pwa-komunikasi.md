@@ -3,12 +3,6 @@ title: Progressive Web App dan Teknik Komunikasi
 mode: pola-ujian
 ---
 
-## Gambaran besar
-
-Pengguna masa kini mengharapkan aplikasi web berperilaku seperti aplikasi native: dapat dipasang, cepat dibuka, tetap berguna saat jaringan buruk, dan menampilkan informasi baru tanpa tombol refresh. Materi ini menjawab harapan tersebut dengan dua kelompok teknik. Kelompok pertama adalah Progressive Web App (PWA), yaitu kombinasi web app manifest, service worker, dan Cache API yang membuat aplikasi dapat dipasang dan bekerja offline. Kelompok kedua adalah teknik komunikasi web, yaitu short polling, long polling, Server-Sent Events, WebSocket, dan Web Push, yang membuat informasi baru sampai ke pengguna walaupun HTTP pada dasarnya hanya menjawab permintaan klien.
-
-Soal UAS yang berkaitan dengan materi ini muncul dalam dua pola. Pola pertama adalah soal pilihan ganda jawaban jamak tentang pernyataan service worker, Web Storage, dan fitur offline. Pola kedua adalah soal pemilihan teknik komunikasi, baik pilihan ganda (aplikasi chat berbasis AJAX) maupun esai rancangan aplikasi realtime. Setiap konsep yang diuji memiliki subbagian Langkah pengerjaan, sedangkan soal dan pembahasannya ada pada [Peta Soal](question-map.md#user-content-latihan-progressive-web-app-dan-teknik-komunikasi).
-
 ## Konsep Progressive Web App
 
 Masalah awal yang dijawab PWA berasal dari empat harapan pengguna. Pengguna ingin aplikasi dapat dipasang sebagai ikon di layar utama atau desktop, terbuka seketika walaupun jaringan lambat, tetap bekerja di kereta, ruang bawah tanah, atau Wi-Fi kampus yang lemah, serta menampilkan informasi baru tanpa perlu menekan refresh. Aplikasi web biasa tidak memenuhi keempat harapan itu karena setiap pembukaan halaman bergantung pada jaringan.
@@ -32,19 +26,6 @@ Ketiga tujuan itu diturunkan menjadi delapan karakteristik. Tabel berikut memasa
 
 Tabel tersebut menunjukkan bahwa sebagian besar karakteristik bertumpu pada dua komponen, yaitu web app manifest untuk aspek "terpasang seperti aplikasi" dan service worker untuk aspek offline, mutakhir, serta notifikasi. Kedua komponen itu dibahas pada dua bagian berikutnya.
 
-> [!warning] Miskonsepsi umum
-> Dibuat penulis. PWA sering dianggap sebagai aplikasi yang harus diunduh dari app store atau sebagai framework tertentu. Anggapan itu keliru: PWA tetap aplikasi web yang dibuka dari URL, lalu dapat dipasang langsung dari browser melalui manifest. Framework apa pun dapat menghasilkan PWA selama aplikasi memiliki manifest, service worker, dan disajikan lewat HTTPS.
-
-### Langkah pengerjaan
-
-Soal pada pola ini berbentuk pilihan ganda jawaban jamak, misalnya "fitur yang mendukung offline web application" atau "hal yang dapat dilakukan PWA". Masukan soal adalah empat pernyataan atau empat nama fitur.
-
-1. Tentukan kebutuhan yang ditanyakan: offline, terpasang seperti aplikasi, notifikasi, atau eksekusi di latar.
-2. Petakan setiap opsi ke komponen PWA dengan tabel karakteristik di atas. Offline dipetakan ke service worker, Cache API, IndexedDB, dan Web Storage; terpasang dipetakan ke manifest; notifikasi dipetakan ke Push API dan Notifications API melalui service worker.
-3. Coret opsi yang memang fitur HTML5 tetapi tidak menjawab kebutuhan tersebut. Geolocation memberi lokasi, Canvas menggambar grafik, dan Web Worker biasa memindahkan komputasi berat dari main thread; ketiganya tidak menyimpan data untuk offline.
-4. Periksa jebakan kata mutlak seperti "selalu", "langsung", dan "sinkron dengan server"; bagian Service Worker dan Cache API memberi daftar jebakannya.
-5. Tulis jawaban sebagai daftar opsi, masing-masing benar atau salah dengan satu alasan yang menyebut komponen terkait.
-
 ## Web App Manifest dan Display Mode
 
 Karakteristik installable memerlukan cara bagi browser untuk mengetahui identitas aplikasi. Web app manifest adalah berkas JSON sederhana yang memberi tahu browser cara menampilkan aplikasi saat dibuka dari layar utama. Manifest mengatur splash screen, warna tema, dan bahkan URL yang dibuka. Dengan manifest, pengguna dapat menyimpan bookmark situs ke layar utama perangkat, dan situs yang dibuka dengan cara itu memperoleh empat sifat: situs memiliki ikon dan nama unik sehingga mudah dibedakan dari situs lain; situs menampilkan sesuatu selama sumber daya diunduh atau dipulihkan dari cache; situs memberi karakteristik tampilan bawaan kepada browser agar transisi tidak terlalu mendadak; dan semua itu dicapai hanya melalui metadata dalam sebuah berkas teks.
@@ -55,23 +36,7 @@ Pemasangan manifest terdiri atas dua langkah. Pengembang menambahkan berkas `man
 <link rel="manifest" href="/manifest.webmanifest">
 ```
 
-Isi manifest pada slide adalah contoh untuk aplikasi kelas berikut.
-
-```json
-{
-  "name": "Classroom App",
-  "short_name": "Classroom",
-  "start_url": "/?source=pwa",
-  "scope": "/",
-  "display": "standalone",
-  "theme_color": "#1e40af",
-  "background_color": "#ffffff",
-  "icons": [
-    { "src": "/icons/192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/icons/512.png", "sizes": "512x512", "type": "image/png" }
-  ]
-}
-```
+Manifest pada slide memakai contoh aplikasi kelas.
 
 Setiap field pada contoh tersebut memiliki peran yang berbeda. Field `name` adalah nama lengkap aplikasi, sedangkan `short_name` dipakai bila ruang terbatas, misalnya di bawah ikon layar utama. Field `start_url` adalah URL yang dibuka saat ikon ditekan; parameter `?source=pwa` membantu analitik membedakan kunjungan dari ikon terpasang. Field `scope` membatasi URL yang dianggap bagian aplikasi; navigasi di luar scope dibuka seperti situs biasa. Field `theme_color` mewarnai elemen antarmuka sistem seperti status bar, sedangkan `background_color` menjadi warna splash screen sebelum halaman selesai dimuat. Field `icons` memberi beberapa ukuran ikon agar perangkat dapat memilih ukuran yang paling sesuai.
 
@@ -86,21 +51,6 @@ Field `display` menentukan seberapa banyak antarmuka browser yang tetap terlihat
 
 Urutan tabel bergerak dari antarmuka browser paling sedikit ke paling banyak. Pada tangkapan layar slide, mode standalone masih menampilkan status bar dan navigation bar Android tetapi tanpa toolbar browser, mode minimal UI menambahkan toolbar kecil berisi judul dan URL, sedangkan mode fullscreen menghilangkan status bar dan navigation bar sehingga seluruh layar menjadi milik aplikasi.
 
-> [!example] Contoh
-> Adaptasi slide. Aplikasi kuis kelas memakai `"display": "standalone"` karena pengguna tidak membutuhkan address bar. Aplikasi pembaca dokumen yang sering membuka tautan antar-halaman lebih cocok dengan `minimal-ui` karena pengguna membutuhkan tombol back. Game 3D memilih `fullscreen` agar seluruh layar dipakai untuk adegan.
-
-> [!warning] Miskonsepsi umum
-> Dibuat penulis. Manifest sering dianggap membuat aplikasi bekerja offline. Manifest hanya berisi metadata tampilan dan identitas; tanpa service worker, aplikasi yang dibuka dari ikon tetap gagal saat jaringan putus.
-
-### Langkah pengerjaan
-
-Soal pada pola ini menguji pernyataan tentang manifest atau meminta display mode untuk suatu kasus. Masukan soal adalah pernyataan tentang manifest atau deskripsi kebutuhan tampilan.
-
-1. Pastikan pernyataan membicarakan metadata (nama, ikon, URL awal, warna, tampilan). Bila pernyataan menyebut caching, offline, atau notifikasi, pernyataan itu salah untuk manifest karena fungsi tersebut milik service worker.
-2. Untuk pertanyaan display mode, tentukan apakah pengguna membutuhkan address bar, tombol back atau reload, atau seluruh layar.
-3. Pilih mode dari tabel: tanpa kebutuhan navigasi browser memilih `standalone`, butuh back atau reload memilih `minimal-ui`, butuh seluruh layar memilih `fullscreen`, dan situs biasa tetap `browser`.
-4. Tulis jawaban berupa nama field atau nama mode beserta satu kalimat alasan yang menyebut kebutuhan pengguna.
-
 ## Service Worker
 
 Karakteristik connectivity independent membutuhkan komponen yang tetap dapat menjawab request ketika jaringan tidak tersedia. Service worker adalah script yang dijalankan browser di latar (background), terpisah dari halaman web, sehingga membuka jalan bagi fitur yang tidak memerlukan halaman atau interaksi pengguna. Slide menggambarkan service worker sebagai client-side proxy yang ditulis dalam JavaScript: tanpa service worker, halaman berbicara langsung dengan web server; dengan service worker, setiap request halaman melewati service worker terlebih dahulu sebelum diteruskan ke web server. Selain request jaringan, service worker juga menangani push dan background sync.
@@ -114,24 +64,11 @@ Posisi sebagai proxy di latar menghasilkan enam sifat yang paling sering diuji.
 - Service worker dapat membuat request dan menyimpan responsnya di cache untuk performa yang lebih baik dan pemakaian jaringan yang lebih rendah.
 - Service worker banyak memakai promise karena hampir semua operasinya (cache, fetch) asinkron.
 
-Secara teknis, service worker adalah salah satu bentuk worker pada platform web, sama seperti Web Worker: keduanya berjalan di thread terpisah dari main thread dan sama-sama tidak memiliki akses DOM. Perbedaannya, Web Worker biasa terikat pada satu halaman dan berakhir bersama halaman itu, sedangkan service worker terikat pada scope URL, dapat melayani banyak tab, dan dapat dibangunkan oleh event walaupun tidak ada tab yang terbuka. Browser juga hanya mengizinkan service worker pada halaman HTTPS (kecuali `localhost` saat pengembangan), karena proxy yang dapat mengubah setiap respons berbahaya bila dipasang lewat koneksi yang dapat disadap.
+Untuk menjawab UAS 2020/2021 Bagian A no. 39, service worker perlu dikenali sebagai salah satu bentuk worker pada platform web, sama seperti Web Worker: keduanya berjalan di thread terpisah dari main thread dan tidak memiliki akses DOM. Web Worker biasa terikat pada satu halaman, sedangkan service worker terikat pada scope URL, dapat melayani banyak tab, dan dapat dibangunkan oleh event. Browser juga hanya mengizinkan service worker pada HTTPS, kecuali `localhost` saat pengembangan.
 
 ### Registrasi
 
-Halaman mendaftarkan service worker dengan script berikut. Pemeriksaan `'serviceWorker' in navigator` menerapkan karakteristik progressive: browser lama tetap menjalankan aplikasi, hanya tanpa fitur offline. Pendaftaran dilakukan setelah event `load` agar tidak memperlambat pemuatan halaman pertama.
-
-```javascript
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', async () => {
-    try {
-      const reg = await navigator.serviceWorker.register('/sw.js');
-      console.log('SW registered, scope:', reg.scope);
-    } catch (err) {
-      console.error('SW registration failed:', err);
-    }
-  });
-}
-```
+Pada kode slide, halaman memeriksa `'serviceWorker' in navigator` sebelum mendaftarkan service worker. Pemeriksaan ini menerapkan karakteristik progressive: browser lama tetap menjalankan aplikasi, hanya tanpa fitur offline. Pendaftaran dilakukan setelah event `load` agar tidak memperlambat pemuatan halaman pertama.
 
 Nilai `reg.scope` yang dicetak adalah rentang URL yang dikendalikan service worker. Secara bawaan, scope sama dengan direktori tempat `sw.js` berada, sehingga `/sw.js` mengendalikan seluruh situs.
 
@@ -143,79 +80,21 @@ Setelah registrasi, service worker melewati beberapa state yang digambarkan diag
 
 Diagram tersebut dibaca dari atas ke bawah. Halaman tanpa service worker memanggil `register`, lalu service worker masuk ke state Installing dan menjalankan event `install`; bila install gagal, service worker berakhir di Error dan tidak pernah aktif. Bila install berhasil, service worker menjadi Activated dan menjalankan event `activate`, lalu berada di Idle. Dari Idle, service worker hanya bergerak karena event: request halaman atau `postMessage` membawanya ke Fetch / Message lalu kembali ke Idle, sedangkan idle yang lama membuat browser menghentikannya (Terminated) sampai event berikutnya menyalakannya lagi.
 
-Listener untuk ketiga event utama ditulis di dalam `sw.js`. Contoh slide berikut memakai event install untuk menyimpan gambar kucing ke cache, lalu memakai event fetch untuk menjawab request `/dog.svg` dengan gambar kucing tersebut.
-
-```javascript
-self.addEventListener('install', event => {
-  console.log('V1 installing…');
-  event.waitUntil(
-    caches.open('static-v1').then(cache => cache.add('/cat.svg'))
-  );
-});
-
-self.addEventListener('activate', event => {
-  console.log('V1 now ready to handle fetches!');
-});
-
-self.addEventListener('fetch', event => {
-  const url = new URL(event.request.url);
-  if (url.origin == location.origin && url.pathname == '/dog.svg') {
-    event.respondWith(caches.match('/cat.svg'));
-  }
-});
-```
+Pada kode `sw.js` di slide, event install menyimpan gambar ke cache dan event fetch dapat mengganti respons request dengan aset dari cache.
 
 Tiga detail pada kode tersebut menjelaskan perilaku siklus hidup. Pertama, `event.waitUntil` menahan state Installing sampai promise caching selesai; bila promise gagal, install dianggap gagal. Kedua, event `activate` adalah tempat yang tepat untuk menghapus cache versi lama, karena pada saat itu versi baru sudah siap mengambil alih. Ketiga, `event.respondWith` mengganti respons jaringan dengan respons pilihan service worker; inilah wujud nyata "membajak" request, dan request yang tidak dijawab dengan `respondWith` diteruskan ke jaringan seperti biasa.
-
-> [!example] Contoh
-> Dari slide. Halaman memuat `<img src="/dog.svg">`. Karena request itu same-origin dan path-nya `/dog.svg`, service worker menjawab dengan `/cat.svg` dari cache `static-v1`, sehingga pengguna melihat gambar kucing. Halaman tidak mengetahui penggantian ini, karena service worker bekerja di lapisan jaringan, bukan di DOM.
-
-> [!warning] Miskonsepsi umum
-> Dibuat penulis. Service worker sering dianggap "selalu berjalan di background" sehingga dapat menyimpan data di variabel global. Kenyataannya, browser menghentikan service worker saat idle; variabel global hilang setiap kali service worker dinyalakan ulang, sehingga data yang harus bertahan disimpan di Cache API atau IndexedDB.
-
-### Langkah pengerjaan
-
-Soal pada pola ini berbentuk pilihan ganda jawaban jamak berisi empat pernyataan tentang service worker. Masukan soal adalah keempat pernyataan tersebut.
-
-1. Cari kata kerja yang menyentuh halaman, seperti "mengubah DOM" atau "mengubah tampilan secara langsung". Pernyataan seperti itu salah, karena service worker tidak memiliki akses DOM dan hanya dapat mengirim pesan dengan `postMessage`.
-2. Cari kata mutlak tentang waktu hidup, seperti "selalu berjalan". Pernyataan seperti itu salah, karena service worker dihentikan saat idle dan dinyalakan oleh event.
-3. Cek klaim jenis: service worker adalah bentuk worker (keluarga Web Worker) yang berjalan di thread terpisah, sehingga pernyataan "salah satu bentuk Web Worker" atau "berjalan di thread terpisah dari main thread" benar.
-4. Cek kemampuan: mencegat request dan menjawab dari cache, menerima push, menampilkan notifikasi lewat Notifications API, dan background sync adalah kemampuan service worker, sehingga pernyataan tentang kemampuan tersebut benar.
-5. Cek syarat: service worker memerlukan HTTPS (kecuali `localhost`) dan registrasi dari halaman; pernyataan yang menyebut service worker dapat dipasang pada HTTP biasa di produksi salah.
-6. Tulis jawaban sebagai daftar opsi dengan label benar atau salah dan satu alasan yang menunjuk sifat pada langkah 1 sampai 5.
 
 ## Cache API dan Caching Strategy
 
 Service worker dapat mencegat request, tetapi service worker memerlukan tempat untuk menyimpan respons. Cache API menyimpan pasangan request jaringan dan responsnya untuk dipakai ulang. Cache API tersedia baik di halaman web maupun di service worker melalui objek global `caches`. Di dalam service worker, event `fetch` memberi kesempatan untuk memutuskan apakah respons diambil dari cache atau dari jaringan. Keputusan itu berguna karena HTML, CSS, JavaScript, dan gambar yang tersimpan di cache membuat aplikasi termuat lebih cepat dan tetap dapat dipakai saat offline.
 
-Kode slide berikut menerapkan pola paling dasar: hanya request `GET` yang di-cache, respons dari cache dipakai bila ada, dan respons jaringan yang berhasil disalin ke cache.
-
-```javascript
-// sw.js
-self.addEventListener('fetch', (event) => {
-  const request = event.request;
-  // Only cache GET requests.
-  if (request.method !== 'GET') return;
-
-  event.respondWith((async () => {
-    const cache = await caches.open('static-v1');
-    const cached = await cache.match(request);
-    if (cached) return cached;
-
-    const response = await fetch(request);
-    if (response.ok) {
-      await cache.put(request, response.clone());
-    }
-    return response;
-  })());
-});
-```
+Kode slide menerapkan pola paling dasar: hanya request `GET` yang di-cache, respons dari cache dipakai bila ada, dan respons jaringan yang berhasil disalin ke cache.
 
 Dua baris pada kode tersebut sering ditanyakan. Baris `if (request.method !== 'GET') return;` ada karena request `POST`, `PUT`, atau `DELETE` mengubah data di server, sehingga menjawabnya dari cache akan memalsukan hasil operasi. Baris `response.clone()` ada karena body respons hanya dapat dibaca sekali; satu salinan disimpan ke cache dan salinan lain dikirim ke halaman.
 
 ### Strategi caching
 
-Kode di atas hanyalah satu dari beberapa cara menjawab request. Slide mendaftar sembilan strategi: cache only, network only, cache falling back to network, network falling back to cache, stale-while-revalidate, cache and network race, cache then network, generic fallback, dan SW push notification flow. Empat di antaranya dibahas rinci dan digambarkan berdampingan pada diagram berikut, karena perbedaan keempatnya terletak pada urutan langkah, bukan pada definisinya.
+Pola pada kode slide hanyalah satu dari beberapa cara menjawab request. Slide mendaftar sembilan strategi: cache only, network only, cache falling back to network, network falling back to cache, stale-while-revalidate, cache and network race, cache then network, generic fallback, dan SW push notification flow. Empat di antaranya dibahas rinci dan digambarkan berdampingan pada diagram berikut, karena perbedaan keempatnya terletak pada urutan langkah, bukan pada definisinya.
 
 ![Empat strategi caching: cache first, network first, stale-while-revalidate, dan cache only sebagai diagram urutan](diagrams/pwa-komunikasi-strategi-cache.svg)
 
@@ -244,7 +123,7 @@ Menulis semua teknik tersebut secara manual rawan kesalahan, sehingga slide memp
 
 ### Penyimpanan sisi klien untuk offline
 
-Soal UAS juga menguji Web Storage sebagai bagian dari fitur offline HTML5, sehingga penyimpanan sisi klien perlu dibedakan dengan jelas. Web Storage terdiri atas `localStorage`, yang bertahan setelah browser ditutup, dan `sessionStorage`, yang hilang ketika tab ditutup. Web Storage hanya menyimpan pasangan key/value berupa string, bersifat sinkron, dan berkapasitas sekitar beberapa megabyte per origin. Web Storage mirip cookie karena sama-sama tersimpan di browser, tetapi kapasitasnya jauh lebih besar dan isinya tidak dikirim otomatis ke server pada setiap request.
+Untuk menjawab UAS 2020/2021 Bagian A no. 38 dan UAS 2015/2016 Bagian A no. 10, Web Storage perlu dibedakan dari penyimpanan offline lain. `localStorage` bertahan setelah browser ditutup, sedangkan `sessionStorage` hilang ketika tab ditutup. Web Storage menyimpan pasangan key/value berupa string dan berkapasitas lebih besar daripada cookie; isinya tidak dikirim otomatis ke server pada setiap request.
 
 | Penyimpanan | Bentuk data | Dikirim ke server otomatis | Dapat dipakai di service worker | Kegunaan offline |
 | --- | --- | --- | --- | --- |
@@ -254,22 +133,6 @@ Soal UAS juga menguji Web Storage sebagai bagian dari fitur offline HTML5, sehin
 | Cache API | Pasangan request dan respons | Tidak | Ya | Aset dan respons HTTP |
 
 Tabel tersebut memperlihatkan bahwa tidak ada satu pun penyimpanan sisi klien yang otomatis sinkron dengan server. Sinkronisasi selalu menjadi tugas aplikasi, misalnya melalui Background Sync atau request ulang setelah koneksi pulih.
-
-> [!example] Contoh
-> Dibuat penulis. Aplikasi materi kuliah offline memakai cache only untuk halaman offline dan ikon, cache first untuk gambar diagram, network first untuk daftar pengumuman, dan stale-while-revalidate untuk daftar mata kuliah. Draf jawaban tugas disimpan di IndexedDB, lalu dikirim dengan Background Sync ketika jaringan kembali.
-
-> [!warning] Miskonsepsi umum
-> Dibuat penulis. Web Storage sering dianggap selalu sinkron dengan data di server karena "mirip cookie". Web Storage hanya penyimpanan lokal; isinya dapat berbeda dengan server sampai aplikasi sendiri mengirim atau mengambil ulang datanya. Kata "sinkron" pada Web Storage berarti API-nya blocking, bukan tersinkronisasi dengan server.
-
-### Langkah pengerjaan
-
-Soal pada pola ini meminta strategi caching untuk beberapa sumber daya atau menilai pernyataan tentang Web Storage dan penyimpanan offline. Masukan soal adalah daftar sumber daya atau empat pernyataan.
-
-1. Untuk setiap sumber daya, tentukan dua sifat: seberapa sering sumber daya berubah, dan apa akibatnya bila pengguna melihat versi lama.
-2. Pilih strategi: tidak pernah berubah dalam satu versi aplikasi memilih cache only (dengan pre-cache), jarang berubah memilih cache first, harus mutakhir tetapi lebih baik basi daripada error memilih network first, boleh tertinggal satu kunjungan memilih stale-while-revalidate, dan data transaksi yang tidak boleh basi memilih network only.
-3. Untuk pernyataan penyimpanan, tentukan dahulu penyimpanan yang dimaksud dengan tabel penyimpanan sisi klien, lalu uji tiga jebakan: "selalu sinkron dengan server" salah, "hanya key/value" benar untuk Web Storage, dan "dikirim ke server pada setiap request" hanya benar untuk cookie.
-4. Ingat peringatan cache only: request gagal walaupun online bila sumber daya tidak ada di cache.
-5. Tulis jawaban sebagai tabel atau daftar sumber daya dan strategi, atau daftar opsi benar atau salah, masing-masing dengan satu alasan.
 
 ## Kebutuhan Teknik Komunikasi Web
 
@@ -292,24 +155,6 @@ Pola tabel dapat dibaca menurut arah. Short polling dan long polling tetap memak
 
 Lajur waktu tersebut memperlihatkan dua hal sekaligus. Pertama, jumlah request: short polling mengirim request terus-menerus walaupun jawabannya kosong, long polling mengirim request baru hanya setelah ada jawaban, sedangkan SSE dan WebSocket hanya membuka koneksi sekali. Kedua, arah: hanya WebSocket yang memiliki panah dari browser ke server setelah koneksi terbentuk.
 
-> [!warning] Miskonsepsi umum
-> Dibuat penulis. AJAX sering dianggap teknik realtime tersendiri. AJAX (Asynchronous JavaScript and XML, sekarang biasanya `fetch` dengan JSON) hanyalah cara mengirim request HTTP dari JavaScript tanpa memuat ulang halaman. Short polling dan long polling dibangun di atas AJAX, sedangkan SSE dan WebSocket memakai mekanisme koneksi persisten yang berbeda.
-
-### Langkah pengerjaan
-
-Soal pada pola ini memberi skenario aplikasi lalu meminta teknik komunikasi yang tepat, atau meminta arsitektur dan komponen aplikasi realtime. Masukan soal adalah deskripsi fitur aplikasi. Diagram keputusan berikut merangkum prosedurnya.
-
-![Diagram keputusan pemilihan teknik komunikasi dari Web Push sampai short polling](diagrams/pwa-komunikasi-pemilihan-teknik.svg)
-
-1. Pecah skenario menjadi aliran data: siapa pengirim, siapa penerima, seberapa sering data berubah, dan apakah pengguna harus menerima data saat aplikasi tertutup.
-2. Untuk setiap aliran, tentukan arah komunikasi. Klien ke server satu kali cukup dengan request HTTP biasa atau AJAX; server ke klien membutuhkan polling, SSE, atau Web Push; dua arah yang sering membutuhkan WebSocket; media langsung antar-pengguna membutuhkan WebRTC.
-3. Tentukan toleransi latensi. Delay satu interval yang dapat diterima memungkinkan short polling; update harus segera tampil menuntut long polling, SSE, atau WebSocket.
-4. Tentukan skala koneksi. Short polling membebani server dengan banyak request, sedangkan long polling, SSE, dan WebSocket menahan satu koneksi terbuka per klien; bila diminta angka, hitung beban dengan langkah pada bagian Short Polling.
-5. Periksa lingkungan jaringan. Bila proxy atau firewall memutus atau membuffer koneksi panjang, pakai long polling dengan waktu tunggu di bawah timeout proxy sebagai fallback, atau atur buffering dan timeout proxy untuk SSE dan WebSocket.
-6. Tulis jawaban per aliran data: nama teknik, arah, dan satu alasan dari langkah 2 sampai 5. Untuk soal esai arsitektur, susun jawaban sebagai daftar komponen (klien, kanal realtime, API, penyimpanan) beserta teknik dan alasannya, seperti pada Langkah pengerjaan bagian WebSocket.
-
-Demo terkait: Simulasi Teknik Komunikasi di Laboratorium membandingkan keempat teknik untuk pola event yang dapat diubah.
-
 ## Short Polling
 
 Teknik paling sederhana untuk mendapatkan update adalah bertanya berulang-ulang. Pada short polling, browser meminta update secara berkala, misalnya setiap lima detik. Server menjawab segera, baik dengan record baru maupun dengan hasil kosong. Browser memperbarui antarmuka, menunggu, lalu mengirim request berikutnya.
@@ -318,49 +163,9 @@ Short polling cocok untuk tiga jenis kebutuhan. Kebutuhan pertama adalah update 
 
 Kesederhanaan itu dibayar dengan empat trade-off. Data baru tidak terlihat sampai request berikutnya (update delay). Klien terus bertanya walaupun tidak ada perubahan (unnecessary requests). Polling yang sering menaikkan lalu lintas dan biaya pemrosesan server (high server load). Request juga dapat menumpuk bila respons lebih lama daripada interval polling (overlapping requests).
 
-Contoh klien pada slide menghindari penumpukan request dengan menjadwalkan polling berikutnya hanya setelah request sebelumnya selesai.
-
-```javascript
-let lastID = 0;
-const controller = new AbortController();
-async function poll() {
-  try {
-    const r = await fetch(`/announcements?after=${lastID}`, {
-      signal: controller.signal, cache: 'no-store'
-    });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    for (const item of await r.json()) {
-      renderAnnouncement(item);
-      lastID = item.id;
-    }
-  } catch (e) {
-    if (e.name !== 'AbortError') console.error(e);
-  }
-  if (!controller.signal.aborted) setTimeout(poll, 5000);
-}
-poll();
-```
+Klien pada slide menghindari penumpukan request dengan menjadwalkan polling berikutnya hanya setelah request sebelumnya selesai.
 
 Tiga keputusan desain terlihat pada kode tersebut. Parameter `after=${lastID}` membuat server hanya mengirim record yang belum pernah diterima, sehingga respons kosong bila tidak ada perubahan. Opsi `cache: 'no-store'` mencegah browser atau service worker menjawab dari cache, karena polling justru mencari data terbaru. Pemanggilan `setTimeout(poll, 5000)` di akhir fungsi, bukan `setInterval`, menjamin jeda lima detik dihitung setelah respons tiba sehingga request tidak pernah tumpang tindih; `AbortController` menghentikan polling ketika fitur ditinggalkan.
-
-Beban short polling dapat dihitung dari jumlah klien $N$ dan interval $T$ detik. Setiap klien mengirim satu request per interval, sehingga laju request server dan delay update adalah sebagai berikut, dengan asumsi event muncul pada saat acak di dalam interval dan waktu respons diabaikan.
-
-$$
-\text{laju request} = \frac{N}{T}, \qquad \text{delay rata-rata} = \frac{T}{2}, \qquad \text{delay terburuk} = T
-$$
-
-> [!example] Contoh
-> Dibuat penulis, dengan interval lima detik dari slide. Sebanyak $N = 1000$ klien melakukan polling setiap $T = 5$ detik. Laju request server adalah $1000/5 = 200$ request per detik, atau $3600/5 = 720$ request per klien per jam, walaupun sebagian besar jawabannya kosong. Pengumuman baru rata-rata terlihat setelah $5/2 = 2{,}5$ detik dan paling lambat setelah 5 detik. Bila server memakai long polling dengan timeout 25 detik dan tidak ada event, setiap klien hanya mengirim $3600/25 = 144$ request per jam, lima kali lebih sedikit, tetapi server menahan 1000 request terbuka sekaligus.
-
-### Langkah pengerjaan
-
-Soal pada pola ini memberi aplikasi berbasis AJAX atau polling, misalnya aplikasi chat, lalu menanyakan data yang dikirim secara asinkron atau beban polling. Masukan soal adalah daftar data atau fitur, dan bila ada, jumlah klien serta interval.
-
-1. Daftar semua data yang berpindah selama aplikasi dipakai, lalu pisahkan data yang dikirim sekali saat halaman atau sesi dimulai (misalnya nickname saat login melalui form biasa) dari data yang berpindah selama halaman tetap terbuka.
-2. Tandai data yang berpindah selama halaman terbuka sebagai asinkron. Data dari klien ke server (pesan yang diketik) dikirim dengan request AJAX `POST`; data dari server ke klien (pesan pengguna lain, status masuk atau keluar) diambil dengan polling.
-3. Bila soal memberi angka, hitung laju request $N/T$, request per klien per jam $3600/T$, delay rata-rata $T/2$, dan delay terburuk $T$.
-4. Bandingkan dengan alternatif bila diminta: long polling mengurangi request kosong, SSE atau WebSocket menghapus request berulang.
-5. Tulis jawaban sebagai daftar data yang asinkron beserta arahnya, atau sebagai angka beban dengan satuan request per detik dan detik delay.
 
 ## Long Polling
 
@@ -372,69 +177,9 @@ Trade-off long polling ada dua. Setiap klien yang menunggu memakai koneksi dan s
 
 Klien slide menjalankan loop yang langsung mengirim request baru setelah setiap respons, dan menunggu tiga detik sebelum mencoba lagi bila terjadi error agar server yang bermasalah tidak dibanjiri request.
 
-```javascript
-let lastID = 0;
-const controller = new AbortController();
-const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
-async function listen() {
-  while (!controller.signal.aborted) {
-    try {
-      const r = await fetch(`/announcements/wait?after=${lastID}`, {
-        signal: controller.signal, cache: 'no-store'
-      });
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      for (const item of await r.json()) {
-        renderAnnouncement(item);
-        lastID = item.id;
-      }
-    } catch (e) {
-      if (controller.signal.aborted) break;
-      await delay(3000);
-    }
-  }
-}
-listen();
-```
-
 Server Go pada slide menahan request dengan `select` atas tiga kemungkinan kejadian.
 
-```go
-func announcementWait(w http.ResponseWriter, r *http.Request) {
-    timer := time.NewTimer(25 * time.Second)
-    defer timer.Stop()
-
-    w.Header().Set("Content-Type", "application/json")
-    w.Header().Set("Cache-Control", "no-store")
-
-    // Subscribe returns a separate channel for this client.
-    updates, unsubscribe := subscribe()
-    defer unsubscribe()
-
-    select {
-    case message := <-updates:
-        json.NewEncoder(w).Encode(message)
-    case <-timer.C:
-        json.NewEncoder(w).Encode(nil) // Timeout: return null.
-    case <-r.Context().Done():
-        return // Client disconnected.
-    }
-}
-```
-
 Ketiga cabang `select` memetakan perilaku long polling secara langsung. Cabang `updates` menjawab segera ketika pesan datang. Cabang `timer.C` menjawab `null` setelah 25 detik, nilai yang sengaja dibuat lebih pendek daripada timeout proxy umum, sehingga klien menyambung ulang dengan bersih. Cabang `r.Context().Done()` membebaskan sumber daya ketika klien memutus koneksi, dan `defer unsubscribe()` menjamin langganan selalu dilepas.
-
-> [!warning] Miskonsepsi umum
-> Dibuat penulis. Long polling sering dianggap sama dengan koneksi persisten seperti WebSocket. Setiap putaran long polling tetap satu request dan satu respons HTTP yang lengkap; koneksi "panjang" hanya karena server menunda jawaban. Karena itu long polling tetap satu arah per request dan klien harus mengirim request baru setelah setiap respons.
-
-### Langkah pengerjaan
-
-Soal pada pola ini menanyakan alasan memilih long polling, atau menanyakan waktu tunggu server bila ada proxy dan load balancer. Masukan soal adalah kebutuhan update dan, bila ada, timeout perangkat di jalur koneksi.
-
-1. Pastikan kebutuhan adalah server ke klien dengan update yang jarang tetapi harus segera tampil, atau lingkungan yang tidak mendukung streaming.
-2. Kumpulkan timeout setiap perangkat di jalur (proxy, load balancer, reverse proxy) dan ambil nilai terkecil.
-3. Pilih waktu tunggu server yang lebih kecil daripada timeout terkecil tersebut, dengan sedikit margin, misalnya 25 detik untuk batas 30 detik.
-4. Bila diminta beban saat tidak ada event, hitung request per klien per jam sebagai $3600$ dibagi waktu tunggu, dan catat bahwa jumlah koneksi terbuka sama dengan jumlah klien yang menunggu.
-5. Tulis jawaban sebagai nilai waktu tunggu beserta perbandingannya dengan timeout terkecil, atau sebagai alasan pemilihan yang menyebut arah, latensi, dan kompatibilitas.
 
 ## Server-Sent Events
 
@@ -446,73 +191,15 @@ Trade-off SSE ada empat. Komunikasi bersifat satu arah, sehingga aksi klien memb
 
 Respons HTTP SSE memiliki bentuk yang khas. Header `Content-Type: text/event-stream` menandai aliran event, `Cache-Control: no-cache` mencegah aliran disimpan di cache, dan `Connection: keep-alive` menjaga koneksi tetap terbuka. Setiap event terdiri atas baris `event:`, `id:`, dan `data:`, lalu diakhiri satu baris kosong.
 
-```text
-HTTP/1.1 200 OK
-Content-Type: text/event-stream
-Cache-Control: no-cache
-Connection: keep-alive
-
-event: announcement
-id: 1
-data: {"data": "New Assignment", "timestamp": 1718872000}
-
-```
-
-Klien JavaScript cukup membuat `EventSource` dan mendaftarkan listener untuk nama event yang dikirim server. `EventSource` menyambung ulang secara otomatis bila koneksi terputus, dan mengirim header `Last-Event-ID` berisi `id` terakhir sehingga server dapat memutar ulang event yang terlewat.
-
-```javascript
-const source = new EventSource('/events');
-source.addEventListener('announcement', event => {
-  try {
-    const item = JSON.parse(event.data);
-    renderAnnouncement(item);
-  } catch (error) {
-    console.error('Invalid event', error);
-  }
-});
-source.onopen = () => console.log('Feed connected');
-source.onerror = () => console.log('Feed interrupted');
-// Call source.close() when leaving this feature.
-```
+Klien JavaScript membuat `EventSource` dan mendaftarkan listener untuk nama event yang dikirim server.
 
 Server Go menulis setiap event dengan format teks di atas lalu memanggil `Flush` agar event langsung terkirim, bukan tertahan di buffer.
 
-```go
-func eventHandler(w http.ResponseWriter, r *http.Request) {
-    events, unsubscribe := subscribe()
-    defer unsubscribe()
-
-    w.Header().Set("Content-Type", "text/event-stream")
-    w.Header().Set("Cache-Control", "no-cache")
-    rc := http.NewResponseController(w)
-    if err := rc.Flush(); err != nil { return }
-
-    for {
-        select {
-        case item, ok := <-events:
-            if !ok { return }
-            data, err := json.Marshal(item)
-            if err != nil { return }
-            if _, err := fmt.Fprintf(w,
-                "event: announcement\ndata: %s\n\n", data); err != nil {
-                return
-            }
-            if err := rc.Flush(); err != nil { return }
-        case <-r.Context().Done():
-            return
-        }
-    }
-}
-```
-
 Perbedaan dengan server long polling terletak pada loop `for`. Server long polling menjawab satu kali lalu selesai, sedangkan server SSE tetap berada di dalam loop dan menulis banyak event pada respons yang sama sampai klien pergi. Pemanggilan `Flush` inilah yang juga membuat proxy dengan buffering menjadi masalah: bila proxy menahan respons sampai selesai, event tidak pernah sampai ke browser.
-
-> [!example] Contoh
-> Dibuat penulis. Fitur progres unggah tugas besar memakai SSE: server mengirim event `progress` berisi persentase setiap kali tahap pemrosesan selesai. Mahasiswa yang membatalkan unggahan mengirim `POST /uploads/42/cancel` sebagai request terpisah, karena aliran SSE tidak dapat membawa data dari klien.
 
 ## WebSocket
 
-SSE tidak cukup ketika klien juga harus mengirim pesan secara sering dengan latensi rendah. WebSocket menyediakan koneksi persisten dua arah. Setelah koneksi terbentuk melalui handshake HTTP `Upgrade` yang dijawab `101 Switching Protocols`, browser dan server dapat mengirim pesan secara independen kapan saja (full-duplex). Pesan dapat berupa teks atau data biner, dan aplikasi sendiri yang mendefinisikan jenis pesan beserta maknanya, karena WebSocket hanya menyediakan saluran tanpa format pesan bawaan.
+SSE tidak cukup ketika klien juga harus mengirim pesan secara sering dengan latensi rendah. WebSocket menyediakan koneksi persisten dua arah, sehingga browser dan server dapat mengirim pesan secara independen kapan saja (full-duplex). Pesan dapat berupa teks atau data biner, dan aplikasi sendiri yang mendefinisikan jenis pesan beserta maknanya.
 
 WebSocket cocok untuk empat jenis kebutuhan. Aplikasi chat bertukar pesan dan indikator mengetik. Editing kolaboratif berbagi perubahan dokumen dan posisi kursor. Game multiplayer bertukar aksi pemain dan state permainan. Dashboard interaktif menerima update langsung sekaligus mengirim perintah pengguna.
 
@@ -520,70 +207,9 @@ Kemampuan dua arah itu membawa lima trade-off. Manajemen koneksi memerlukan logi
 
 Klien JavaScript memilih skema `wss` pada halaman HTTPS dan `ws` pada HTTP, lalu memeriksa `readyState` sebelum mengirim.
 
-```javascript
-const scheme = location.protocol === 'https:' ? 'wss' : 'ws';
-const socket = new WebSocket(`${scheme}://${location.host}/chat`);
-socket.onopen = () => console.log('Chat connected');
-socket.onmessage = event => {
-  const message = JSON.parse(event.data);
-  renderMessage(message);
-};
-socket.onerror = () => console.log('Connection error');
-socket.onclose = () => console.log('Chat disconnected');
-function sendChat(text) {
-  if (socket.readyState !== WebSocket.OPEN) return false;
-  socket.send(JSON.stringify({ type: 'chat', text }));
-  return true;
-}
-```
-
 Server Go menerima koneksi, membatasi ukuran pesan, lalu membaca pesan dalam loop dan meneruskannya ke semua anggota room.
 
-```go
-import (
-    "net/http"
-    "strings"
-    "github.com/coder/websocket"
-    "github.com/coder/websocket/wsjson"
-)
-
-func chat(w http.ResponseWriter, r *http.Request) {
-    c, err := websocket.Accept(w, r, nil)
-    if err != nil {
-        return
-    }
-    defer c.CloseNow()
-    c.SetReadLimit(4096)
-    client := room.Join(c)
-    defer room.Leave(client)
-    for {
-        var msg Message
-        if err := wsjson.Read(r.Context(), c, &msg); err != nil {
-            return
-        }
-        if msg.Type != "chat" || strings.TrimSpace(msg.Text) == "" {
-            continue
-        }
-        room.Publish(client, msg)
-    }
-}
-```
-
 Kode server tersebut menerapkan tiga trade-off secara langsung. `SetReadLimit(4096)` membatasi pesan maksimum 4096 byte agar klien jahat tidak menghabiskan memori. Pemeriksaan `msg.Type` dan teks kosong menunjukkan bahwa aplikasi sendiri yang memvalidasi jenis pesan. `room.Join` dan `room.Leave` dengan `defer` adalah cleanup yang menjamin pengguna yang terputus dikeluarkan dari room; pada beberapa server, `room.Publish` perlu diteruskan melalui message broker agar pengguna di server lain ikut menerima pesan.
-
-> [!warning] Miskonsepsi umum
-> Dibuat penulis. WebSocket sering dianggap hanya dapat mengirim dari server ke browser, atau dianggap harus menangani data secara synchronous. WebSocket bersifat full-duplex, dan penerimaan pesan ditangani secara asinkron melalui event `onmessage`; pernyataan sebaliknya adalah jebakan yang pernah muncul pada soal HTML5.
-
-### Langkah pengerjaan
-
-Soal pada pola ini berbentuk esai rancangan aplikasi realtime, misalnya aplikasi simulasi laboratorium 3D interaktif dengan realtime interaction: jelaskan arsitektur, komponen, implementasi tiap komponen, dan alasannya. Masukan soal adalah daftar fitur aplikasi.
-
-1. Turunkan aliran data dari setiap fitur dengan Langkah pengerjaan pada bagian Kebutuhan Teknik Komunikasi Web, lalu kelompokkan aliran yang realtime dan yang tidak.
-2. Tetapkan arsitektur client-server dengan klien SPA dan server terpisah untuk API serta kanal realtime; sebut layanan terpisah (microservices) hanya bila skala atau tim menuntutnya.
-3. Untuk setiap komponen, tulis teknologi dan alasan: renderer klien (misalnya WebGL melalui Three.js) untuk objek 3D; kanal realtime WebSocket untuk manipulasi objek dua arah dengan latensi rendah; server state room yang menjadi sumber kebenaran dan menyiarkan perubahan; REST API untuk login, daftar percobaan, dan penyimpanan hasil; basis data untuk data persisten; CDN dan service worker cache first untuk model 3D yang besar dan jarang berubah.
-4. Tambahkan teknik pelengkap bila fitur memintanya: SSE untuk progres atau feed satu arah, Web Push untuk pengingat saat tab tertutup, WebRTC untuk suara atau video antar-peserta.
-5. Sebut trade-off yang ditangani: reconnect dan heartbeat, replay state saat tersambung ulang, koordinasi antar-server melalui message broker, dan batas ukuran pesan.
-6. Tulis jawaban sebagai daftar atau tabel komponen, teknologi, dan alasan; untuk bagian performa, lanjutkan dengan metrik pada Materi [Performance Engineering](performa.md).
 
 ## Web Push Notification
 
@@ -596,21 +222,3 @@ Firebase Cloud Messaging (FCM) adalah layanan pesan Google yang memungkinkan bac
 ![Alur Web Push dengan FCM dari izin notifikasi sampai notifikasi ditampilkan service worker](diagrams/pwa-komunikasi-alur-web-push.svg)
 
 Tahap subscribe dimulai ketika pengguna memberi izin notifikasi; aplikasi web mendaftarkan service worker dan memperoleh FCM registration token, lalu mengirim token itu ke backend. Tahap send terjadi ketika backend mengirim pesan melalui FCM dengan target token tersebut. Tahap receive terjadi ketika browser menerima push: service worker menangani pesan latar belakang dan menampilkan notifikasi, sedangkan halaman yang sedang aktif menangani pesan foreground sendiri. Garis putus-putus pada diagram menandai titik ketika tab ditutup; setelah titik itu, hanya backend, push service, dan service worker yang terlibat.
-
-> [!example] Contoh
-> Dibuat penulis. Sistem akademik ingin mengingatkan tenggat tugas satu jam sebelumnya. Polling, SSE, dan WebSocket gagal bila mahasiswa tidak sedang membuka situs, sehingga sistem memakai Web Push: backend mengirim pesan ke FCM dengan token mahasiswa, lalu service worker menampilkan notifikasi "Tugas IF3110 berakhir pukul 23.59". Waktu tiba notifikasi dapat bervariasi, sehingga Web Push tidak dipakai untuk data yang menuntut latensi rendah.
-
-> [!warning] Miskonsepsi umum
-> Dibuat penulis. Server sering dianggap mengirim push langsung ke browser. Server aplikasi tidak pernah membuka koneksi ke browser; server mengirim pesan ke push service milik vendor browser (misalnya FCM), dan push service yang mengantarkannya ke service worker. Karena itu pengguna harus memberi izin dan aplikasi harus memiliki service worker terdaftar.
-
-### Langkah pengerjaan
-
-Soal pada pola ini menanyakan cara menyampaikan informasi ketika aplikasi tidak dibuka, atau menilai pernyataan bahwa service worker dapat menampilkan notifikasi. Masukan soal adalah skenario notifikasi atau pernyataan pilihan ganda.
-
-1. Periksa apakah penerima mungkin tidak sedang membuka aplikasi. Bila ya, hanya Web Push yang menjawab kebutuhan; polling, SSE, dan WebSocket gugur.
-2. Sebut komponen yang wajib ada: izin pengguna, service worker terdaftar, push service seperti FCM, token registrasi yang disimpan backend, Push API, dan Notifications API.
-3. Urutkan alurnya: subscribe, kirim token ke backend, backend mengirim ke push service, push service membangunkan service worker, service worker menampilkan notifikasi.
-4. Untuk pernyataan pilihan ganda, nilai benar pernyataan bahwa service worker dapat menampilkan notifikasi dari server, dan nilai salah pernyataan bahwa server mengirim langsung ke browser tanpa push service atau bahwa notifikasi dijamin tiba seketika.
-5. Tulis jawaban sebagai urutan langkah alur atau daftar opsi benar atau salah dengan alasan yang menyebut komponen pada langkah 2.
-
-Soal terkait ada pada [Peta Soal](question-map.md#user-content-latihan-progressive-web-app-dan-teknik-komunikasi), bagian Latihan Progressive Web App dan Teknik Komunikasi.
