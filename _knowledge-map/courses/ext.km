@@ -66,3 +66,91 @@ topic pointer | Pointer dan Array C | -/unknown | -
   rel pointer -> tipe-pointer : tipe menentukan ukuran langkah aritmetika pointer
   rel tipe-pointer -> pointer-array : a[i] setara dengan *(a + i)
   rel pointer-array -> pointer-string : string adalah array char diakhiri '\0'
+
+course ext-finance | Finance Automation | Extracurricular/Finance-Automation | 0 | ekstra
+note Persiapan magang Finance Automation Intern. Material diisi pada fase produksi; sebelum itu topik merujuk berkas sumber.
+
+topic peran-dan-alur-kerja | Peran dan Alur Kerja | -/unknown | materials/peran-dan-alur-kerja
+  src sources/ringkasan-posisi.txt
+  concept peran | Peran Finance Automation
+  concept pemilihan-proses | Pemetaan dan Pemilihan Proses
+  concept etl | Pola ETL
+  concept kemampuan | Kemampuan yang Dibutuhkan
+  rel peran -> pemilihan-proses : proses dipilih dari pekerjaan manual fungsi keuangan
+  rel etl -> pemilihan-proses : proses dirancang ulang per tahap extract, transform, load
+  rel peran -> kemampuan : kemampuan diturunkan dari tugas peran
+
+topic dasar-akuntansi | Dasar Akuntansi | -/unknown | materials/dasar-akuntansi
+  src sources/openstax-akuntansi.txt
+  concept persamaan | Persamaan Akuntansi
+  concept debit-kredit | Aturan Debit dan Kredit
+  concept bagan-akun | Bagan Akun
+  concept jurnal | Jurnal
+  concept buku-besar | Buku Besar
+  concept neraca-saldo | Neraca Saldo
+  concept rekonsiliasi-bank | Rekonsiliasi Bank
+  rel persamaan -> debit-kredit : aturan debit-kredit menjaga persamaan tetap seimbang
+  rel debit-kredit -> jurnal : setiap entri jurnal memuat debit dan kredit yang sama besar
+  rel bagan-akun -> jurnal : entri jurnal memakai akun dari bagan akun
+  rel jurnal -> buku-besar : entri jurnal diposting ke akun buku besar
+  rel buku-besar -> neraca-saldo : neraca saldo mendaftar saldo akhir buku besar
+  rel buku-besar -> rekonsiliasi-bank : saldo kas menurut buku dibandingkan dengan rekening koran
+
+topic power-query | Power Query | -/unknown | materials/power-query
+  src sources/microsoft-learn-power-query.txt
+  concept editor | Editor Power Query
+  concept applied-steps | Applied Steps dan Bahasa M
+  concept append-merge | Append dan Merge
+  concept profil-data | Profil Data
+  rel editor -> applied-steps : setiap transformasi di editor dicatat sebagai langkah
+  rel editor -> append-merge : append dan merge dijalankan dari editor
+  rel editor -> profil-data : profil kolom ditampilkan di pratinjau editor
+
+topic power-bi | Power BI | -/unknown | materials/power-bi
+  src sources/microsoft-learn-power-bi.txt
+  concept desktop-service | Power BI Desktop dan Service
+  concept star-schema | Star Schema
+  concept dax-measure | DAX dan Measure
+  concept refresh | Refresh Data
+  concept rls | Row-Level Security
+  rel desktop-service -> star-schema : model dibangun di Power BI Desktop
+  rel star-schema -> dax-measure : measure merangkum kolom tabel fakta
+  rel desktop-service -> refresh : refresh terjadwal diatur pada semantic model di service
+  rel dax-measure -> rls : aturan RLS ditulis sebagai ekspresi filter DAX
+
+topic power-automate | Power Automate | -/unknown | materials/power-automate
+  src sources/microsoft-learn-power-automate.txt
+  concept cloud-flow | Cloud Flow, Trigger, dan Action
+  concept ekspresi | Kondisi dan Ekspresi
+  concept approval | Alur Persetujuan
+  concept desktop-flow | Desktop Flow dan RPA
+  concept error-handling | Penanganan Error
+  rel cloud-flow -> ekspresi : kondisi dievaluasi sebagai langkah dalam flow
+  rel cloud-flow -> approval : aksi approval berjalan di dalam cloud flow
+  rel cloud-flow -> error-handling : run after dan scope mengatur aksi dalam flow
+  rel cloud-flow -> desktop-flow : desktop flow memakai konsep flow yang sama untuk UI
+
+topic power-apps | Power Apps | -/unknown | materials/power-apps
+  src sources/microsoft-learn-power-apps.txt
+  concept jenis-app | Canvas App dan Model-Driven App
+  concept sumber-data | Koneksi Sumber Data
+  concept power-fx | Power Fx
+  concept delegasi | Delegasi
+  rel jenis-app -> sumber-data : canvas app terhubung ke data lewat connector
+  rel power-fx -> delegasi : delegasi menentukan fungsi Power Fx yang diproses di sumber
+  rel sumber-data -> delegasi : batas delegasi bergantung pada sumber data
+
+topic tata-kelola | Tata Kelola Otomasi | -/unknown | materials/tata-kelola
+  src sources/microsoft-learn-tata-kelola.txt
+  concept pengendalian-internal | Pengendalian Internal
+  concept environment | Environment
+  concept dlp | Kebijakan DLP
+  concept alm | ALM dan Solution
+  rel environment -> dlp : kebijakan DLP diterapkan pada environment
+  rel environment -> alm : solution dipindah antar environment
+  rel pengendalian-internal -> dlp : DLP adalah kontrol preventif atas aliran data
+
+rel peran-dan-alur-kerja.etl -> power-query.applied-steps : langkah query menjalankan transform ETL secara berulang
+rel power-query.applied-steps -> power-bi.star-schema : data dibersihkan sebelum dimodelkan
+rel power-automate.cloud-flow -> tata-kelola.dlp : DLP mengatur connector yang dipakai flow
+rel power-apps.sumber-data -> tata-kelola.dlp : DLP mengatur connector yang dipakai app

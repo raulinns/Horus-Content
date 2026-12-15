@@ -1,0 +1,11 @@
+Microsoft Learn: dokumentasi Power Apps dan Power Fx
+Diakses 12 Desember 2026. Berkas ini hanya mendaftar artikel yang menjadi dasar catatan.
+
+- What is Power Apps?
+  https://learn.microsoft.com/en-us/power-apps/powerapps-overview
+- What are canvas apps?
+  https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/getting-started
+- Microsoft Power Fx overview
+  https://learn.microsoft.com/en-us/power-platform/power-fx/overview
+- Query limitations: Delegation and query limits
+  https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/delegation-overview

@@ -1,0 +1,13 @@
+Microsoft Learn: dokumentasi Power Query
+Diakses 12 Desember 2026. Berkas ini hanya mendaftar artikel yang menjadi dasar catatan.
+
+- What is Power Query?
+  https://learn.microsoft.com/en-us/power-query/power-query-what-is-power-query
+- Use Power Query to transform data
+  https://learn.microsoft.com/en-us/power-query/power-query-ui
+- Append queries
+  https://learn.microsoft.com/en-us/power-query/append-queries
+- Merge queries overview
+  https://learn.microsoft.com/en-us/power-query/merge-queries-overview
+- Using the data profiling tools
+  https://learn.microsoft.com/en-us/power-query/data-profiling-tools

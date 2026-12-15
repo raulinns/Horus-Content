@@ -1,0 +1,15 @@
+Executive Summary: Finance Automation Intern, PT Zurich Topas Life
+
+Finance Automation Intern di PT Zurich Topas Life, entitas asuransi jiwa dalam grup Zurich Indonesia, membantu fungsi keuangan beralih dari pekerjaan manual berbasis spreadsheet ke alur kerja otomatis yang lebih cepat, akurat, dan mudah ditelusuri. Tim keuangan menerima data dari berbagai divisi dan sistem, seperti data premi, klaim, biaya operasional, reimbursement, dan laporan keuangan, dalam format yang beragam seperti CSV, Excel, dan ekspor dari sistem inti. Intern membantu menyederhanakan proses tersebut dari hulu ke hilir: memetakan proses manual bersama tim keuangan, memilih proses yang layak diotomasi, lalu membangun alur kerja yang menarik, membersihkan, mengolah, dan menyajikan data secara otomatis. Fokusnya diperkirakan mencakup akuntansi dan pelaporan, serta perencanaan dan pengukuran kinerja.
+
+Pola kerja dan tool
+
+Pekerjaan ini mengikuti pola ETL (extract, transform, load): data diambil dari sumbernya, distandarkan dan divalidasi, lalu dimuat ke laporan atau basis data tujuan. Tool yang paling mungkin dipakai berasal dari ekosistem Microsoft, karena Zurich Indonesia diketahui menggunakan Power Automate, Power Apps, dan RPA untuk otomasi internal. Pengolahan data dilakukan dengan Excel dan SQL, dan dapat dilengkapi Python untuk pengolahan yang lebih kompleks. Hasilnya disajikan melalui dashboard seperti Power BI. Output akhirnya dapat berupa laporan rutin yang tersusun otomatis, hasil rekonsiliasi beserta daftar pengecualian, dashboard KPI keuangan, atau notifikasi dan alur persetujuan. Selain membangun otomasi, intern juga mendokumentasikan setiap solusi, memperbaiki error, dan berkoordinasi dengan tim keuangan agar otomasi sesuai dengan aturan bisnis dan tetap dapat dipelihara setelah masa magang selesai.
+
+Kemampuan yang dibutuhkan
+
+Posisi ini cocok untuk mahasiswa IT, karena intinya adalah data dan otomasi, bukan analisis keuangan murni. Kemampuan teknis yang dibutuhkan meliputi SQL, Excel tingkat lanjut, dasar pemrograman seperti Python, serta kemauan mempelajari Power Automate dan Power BI dengan cepat. Kemampuan nonteknis yang menentukan keberhasilan adalah analisis proses, ketelitian terhadap akurasi data, dokumentasi yang rapi, dan komunikasi dengan pengguna nonteknis. Kesenjangan terbesar bagi mahasiswa IT justru ada pada dasar akuntansi, seperti jurnal, buku besar, dan rekonsiliasi, yang perlu dipelajari agar arti angka yang diolah dapat dipahami. Karena data keuangan perusahaan asuransi bersifat sensitif dan diawasi regulator, setiap otomasi juga perlu memperhatikan kontrol akses, jejak audit, dan integritas data.
+
+Catatan validasi
+
+Catatan validasi: penggunaan Power Automate, Power Apps, dan RPA di Zurich Indonesia sudah terverifikasi secara tidak langsung. Kebutuhan Excel, SQL, dan Python juga cukup terverifikasi. Penggunaan Power BI, Power Query, VBA, dan UiPath, fokus area kerja, serta durasi magang belum terkonfirmasi dari sumber resmi dan perlu ditanyakan kepada HR.

@@ -1,0 +1,9 @@
+Microsoft Learn: dokumentasi administrasi Power Platform
+Diakses 12 Desember 2026. Berkas ini hanya mendaftar artikel yang menjadi dasar catatan.
+
+- Data policies
+  https://learn.microsoft.com/en-us/power-platform/admin/wp-data-loss-prevention
+- Power Platform environments overview
+  https://learn.microsoft.com/en-us/power-platform/admin/environments-overview
+- Overview of application lifecycle management with Microsoft Power Platform
+  https://learn.microsoft.com/en-us/power-platform/alm/overview-alm

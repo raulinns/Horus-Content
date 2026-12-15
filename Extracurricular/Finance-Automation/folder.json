@@ -1,0 +1,9 @@
+{
+  "id": "finance-automation",
+  "name": "Finance Automation",
+  "version": 1,
+  "order": {
+    "materials": ["guide", "peran-dan-alur-kerja", "dasar-akuntansi", "power-query", "power-bi", "power-automate", "power-apps", "tata-kelola", "laboratory", "question-map", "gallery", "sources"],
+    "demos": []
+  }
+}
