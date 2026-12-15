@@ -2125,6 +2125,57 @@ Catatan Obsidian lama, belum berformat Horus.
 - **IF1210: ADT List Berkait → Pointer dan Array C**
     - Node dan Pointer Next → Pointer dan Dereferensi: node berkait disambung dengan pointer
 
+### Finance Automation (Extracurricular)
+
+Persiapan magang Finance Automation Intern. Material diisi pada fase produksi; sebelum itu topik merujuk berkas sumber.
+
+#### Topik
+
+1. **Peran dan Alur Kerja** ✓ (-). Konsep: Peran Finance Automation; Pemetaan dan Pemilihan Proses; Pola ETL; Kemampuan yang Dibutuhkan.
+    - Peran Finance Automation → Pemetaan dan Pemilihan Proses: proses dipilih dari pekerjaan manual fungsi keuangan
+    - Pola ETL → Pemetaan dan Pemilihan Proses: proses dirancang ulang per tahap extract, transform, load
+    - Peran Finance Automation → Kemampuan yang Dibutuhkan: kemampuan diturunkan dari tugas peran
+2. **Dasar Akuntansi** ✓ (-). Konsep: Persamaan Akuntansi; Aturan Debit dan Kredit; Bagan Akun; Jurnal; Buku Besar; Neraca Saldo; Rekonsiliasi Bank.
+    - Persamaan Akuntansi → Aturan Debit dan Kredit: aturan debit-kredit menjaga persamaan tetap seimbang
+    - Aturan Debit dan Kredit → Jurnal: setiap entri jurnal memuat debit dan kredit yang sama besar
+    - Bagan Akun → Jurnal: entri jurnal memakai akun dari bagan akun
+    - Jurnal → Buku Besar: entri jurnal diposting ke akun buku besar
+    - Buku Besar → Neraca Saldo: neraca saldo mendaftar saldo akhir buku besar
+    - Buku Besar → Rekonsiliasi Bank: saldo kas menurut buku dibandingkan dengan rekening koran
+3. **Power Query** ✓ (-). Konsep: Editor Power Query; Applied Steps dan Bahasa M; Append dan Merge; Profil Data.
+    - Editor Power Query → Applied Steps dan Bahasa M: setiap transformasi di editor dicatat sebagai langkah
+    - Editor Power Query → Append dan Merge: append dan merge dijalankan dari editor
+    - Editor Power Query → Profil Data: profil kolom ditampilkan di pratinjau editor
+4. **Power BI** ✓ (-). Konsep: Power BI Desktop dan Service; Star Schema; DAX dan Measure; Refresh Data; Row-Level Security.
+    - Power BI Desktop dan Service → Star Schema: model dibangun di Power BI Desktop
+    - Star Schema → DAX dan Measure: measure merangkum kolom tabel fakta
+    - Power BI Desktop dan Service → Refresh Data: refresh terjadwal diatur pada semantic model di service
+    - DAX dan Measure → Row-Level Security: aturan RLS ditulis sebagai ekspresi filter DAX
+5. **Power Automate** ✓ (-). Konsep: Cloud Flow, Trigger, dan Action; Kondisi dan Ekspresi; Alur Persetujuan; Desktop Flow dan RPA; Penanganan Error.
+    - Cloud Flow, Trigger, dan Action → Kondisi dan Ekspresi: kondisi dievaluasi sebagai langkah dalam flow
+    - Cloud Flow, Trigger, dan Action → Alur Persetujuan: aksi approval berjalan di dalam cloud flow
+    - Cloud Flow, Trigger, dan Action → Penanganan Error: run after dan scope mengatur aksi dalam flow
+    - Cloud Flow, Trigger, dan Action → Desktop Flow dan RPA: desktop flow memakai konsep flow yang sama untuk UI
+6. **Power Apps** ✓ (-). Konsep: Canvas App dan Model-Driven App; Koneksi Sumber Data; Power Fx; Delegasi.
+    - Canvas App dan Model-Driven App → Koneksi Sumber Data: canvas app terhubung ke data lewat connector
+    - Power Fx → Delegasi: delegasi menentukan fungsi Power Fx yang diproses di sumber
+    - Koneksi Sumber Data → Delegasi: batas delegasi bergantung pada sumber data
+7. **Tata Kelola Otomasi** ✓ (-). Konsep: Pengendalian Internal; Environment; Kebijakan DLP; ALM dan Solution.
+    - Environment → Kebijakan DLP: kebijakan DLP diterapkan pada environment
+    - Environment → ALM dan Solution: solution dipindah antar environment
+    - Pengendalian Internal → Kebijakan DLP: DLP adalah kontrol preventif atas aliran data
+
+#### Hubungan antartopik
+
+- **Power Query → Power BI**
+    - Applied Steps dan Bahasa M → Star Schema: data dibersihkan sebelum dimodelkan
+- **Peran dan Alur Kerja → Power Query**
+    - Pola ETL → Applied Steps dan Bahasa M: langkah query menjalankan transform ETL secara berulang
+- **Power Apps → Tata Kelola Otomasi**
+    - Koneksi Sumber Data → Kebijakan DLP: DLP mengatur connector yang dipakai app
+- **Power Automate → Tata Kelola Otomasi**
+    - Cloud Flow, Trigger, dan Action → Kebijakan DLP: DLP mengatur connector yang dipakai flow
+
 ### Arsitektur Horus (Extracurricular)
 
 #### Topik
@@ -2168,4 +2219,4 @@ Catatan Obsidian lama, belum berformat Horus.
 
 ## Ringkasan
 
-21 kuliah atau topik ekstrakurikuler, 258 topik (61 sudah punya Material Horus), 1100 konsep, 1241 relasi konsep, 398 hubungan antartopik.
+22 kuliah atau topik ekstrakurikuler, 265 topik (68 sudah punya Material Horus), 1133 konsep, 1271 relasi konsep, 402 hubungan antartopik.

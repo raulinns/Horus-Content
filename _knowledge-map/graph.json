@@ -230,6 +230,252 @@
    ]
   },
   {
+   "id": "ext-finance",
+   "label": "Finance Automation",
+   "path": "Extracurricular/Finance-Automation",
+   "semester": 0,
+   "domain": "ekstra",
+   "topics": [
+    {
+     "id": "peran-dan-alur-kerja",
+     "label": "Peran dan Alur Kerja",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/peran-dan-alur-kerja",
+     "sources": [
+      "sources/ringkasan-posisi.txt"
+     ],
+     "notes": [
+      "Extracurricular/Finance-Automation/materials/peran-dan-alur-kerja"
+     ],
+     "concepts": [
+      {
+       "id": "peran",
+       "label": "Peran Finance Automation"
+      },
+      {
+       "id": "pemilihan-proses",
+       "label": "Pemetaan dan Pemilihan Proses"
+      },
+      {
+       "id": "etl",
+       "label": "Pola ETL"
+      },
+      {
+       "id": "kemampuan",
+       "label": "Kemampuan yang Dibutuhkan"
+      }
+     ]
+    },
+    {
+     "id": "dasar-akuntansi",
+     "label": "Dasar Akuntansi",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/dasar-akuntansi",
+     "sources": [
+      "sources/openstax-akuntansi.txt"
+     ],
+     "notes": [
+      "Extracurricular/Finance-Automation/materials/dasar-akuntansi"
+     ],
+     "concepts": [
+      {
+       "id": "persamaan",
+       "label": "Persamaan Akuntansi"
+      },
+      {
+       "id": "debit-kredit",
+       "label": "Aturan Debit dan Kredit"
+      },
+      {
+       "id": "bagan-akun",
+       "label": "Bagan Akun"
+      },
+      {
+       "id": "jurnal",
+       "label": "Jurnal"
+      },
+      {
+       "id": "buku-besar",
+       "label": "Buku Besar"
+      },
+      {
+       "id": "neraca-saldo",
+       "label": "Neraca Saldo"
+      },
+      {
+       "id": "rekonsiliasi-bank",
+       "label": "Rekonsiliasi Bank"
+      }
+     ]
+    },
+    {
+     "id": "power-query",
+     "label": "Power Query",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/power-query",
+     "sources": [
+      "sources/microsoft-learn-power-query.txt"
+     ],
+     "notes": [
+      "Extracurricular/Finance-Automation/materials/power-query"
+     ],
+     "concepts": [
+      {
+       "id": "editor",
+       "label": "Editor Power Query"
+      },
+      {
+       "id": "applied-steps",
+       "label": "Applied Steps dan Bahasa M"
+      },
+      {
+       "id": "append-merge",
+       "label": "Append dan Merge"
+      },
+      {
+       "id": "profil-data",
+       "label": "Profil Data"
+      }
+     ]
+    },
+    {
+     "id": "power-bi",
+     "label": "Power BI",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/power-bi",
+     "sources": [
+      "sources/microsoft-learn-power-bi.txt"
+     ],
+     "notes": [
+      "Extracurricular/Finance-Automation/materials/power-bi"
+     ],
+     "concepts": [
+      {
+       "id": "desktop-service",
+       "label": "Power BI Desktop dan Service"
+      },
+      {
+       "id": "star-schema",
+       "label": "Star Schema"
+      },
+      {
+       "id": "dax-measure",
+       "label": "DAX dan Measure"
+      },
+      {
+       "id": "refresh",
+       "label": "Refresh Data"
+      },
+      {
+       "id": "rls",
+       "label": "Row-Level Security"
+      }
+     ]
+    },
+    {
+     "id": "power-automate",
+     "label": "Power Automate",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/power-automate",
+     "sources": [
+      "sources/microsoft-learn-power-automate.txt"
+     ],
+     "notes": [
+      "Extracurricular/Finance-Automation/materials/power-automate"
+     ],
+     "concepts": [
+      {
+       "id": "cloud-flow",
+       "label": "Cloud Flow, Trigger, dan Action"
+      },
+      {
+       "id": "ekspresi",
+       "label": "Kondisi dan Ekspresi"
+      },
+      {
+       "id": "approval",
+       "label": "Alur Persetujuan"
+      },
+      {
+       "id": "desktop-flow",
+       "label": "Desktop Flow dan RPA"
+      },
+      {
+       "id": "error-handling",
+       "label": "Penanganan Error"
+      }
+     ]
+    },
+    {
+     "id": "power-apps",
+     "label": "Power Apps",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/power-apps",
+     "sources": [
+      "sources/microsoft-learn-power-apps.txt"
+     ],
+     "notes": [
+      "Extracurricular/Finance-Automation/materials/power-apps"
+     ],
+     "concepts": [
+      {
+       "id": "jenis-app",
+       "label": "Canvas App dan Model-Driven App"
+      },
+      {
+       "id": "sumber-data",
+       "label": "Koneksi Sumber Data"
+      },
+      {
+       "id": "power-fx",
+       "label": "Power Fx"
+      },
+      {
+       "id": "delegasi",
+       "label": "Delegasi"
+      }
+     ]
+    },
+    {
+     "id": "tata-kelola",
+     "label": "Tata Kelola Otomasi",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/tata-kelola",
+     "sources": [
+      "sources/microsoft-learn-tata-kelola.txt"
+     ],
+     "notes": [
+      "Extracurricular/Finance-Automation/materials/tata-kelola"
+     ],
+     "concepts": [
+      {
+       "id": "pengendalian-internal",
+       "label": "Pengendalian Internal"
+      },
+      {
+       "id": "environment",
+       "label": "Environment"
+      },
+      {
+       "id": "dlp",
+       "label": "Kebijakan DLP"
+      },
+      {
+       "id": "alm",
+       "label": "ALM dan Solution"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "if1210",
    "label": "IF1210 Algoritma dan Pemrograman 1",
    "path": "Semester-2/IF1210_Algoritma-dan-Pemrograman-1",
@@ -8352,6 +8598,156 @@
    "from": "ext-c/pointer.pointer-array",
    "to": "ext-c/pointer.pointer-string",
    "text": "string adalah array char diakhiri '\\0'"
+  },
+  {
+   "from": "ext-finance/peran-dan-alur-kerja.peran",
+   "to": "ext-finance/peran-dan-alur-kerja.pemilihan-proses",
+   "text": "proses dipilih dari pekerjaan manual fungsi keuangan"
+  },
+  {
+   "from": "ext-finance/peran-dan-alur-kerja.etl",
+   "to": "ext-finance/peran-dan-alur-kerja.pemilihan-proses",
+   "text": "proses dirancang ulang per tahap extract, transform, load"
+  },
+  {
+   "from": "ext-finance/peran-dan-alur-kerja.peran",
+   "to": "ext-finance/peran-dan-alur-kerja.kemampuan",
+   "text": "kemampuan diturunkan dari tugas peran"
+  },
+  {
+   "from": "ext-finance/dasar-akuntansi.persamaan",
+   "to": "ext-finance/dasar-akuntansi.debit-kredit",
+   "text": "aturan debit-kredit menjaga persamaan tetap seimbang"
+  },
+  {
+   "from": "ext-finance/dasar-akuntansi.debit-kredit",
+   "to": "ext-finance/dasar-akuntansi.jurnal",
+   "text": "setiap entri jurnal memuat debit dan kredit yang sama besar"
+  },
+  {
+   "from": "ext-finance/dasar-akuntansi.bagan-akun",
+   "to": "ext-finance/dasar-akuntansi.jurnal",
+   "text": "entri jurnal memakai akun dari bagan akun"
+  },
+  {
+   "from": "ext-finance/dasar-akuntansi.jurnal",
+   "to": "ext-finance/dasar-akuntansi.buku-besar",
+   "text": "entri jurnal diposting ke akun buku besar"
+  },
+  {
+   "from": "ext-finance/dasar-akuntansi.buku-besar",
+   "to": "ext-finance/dasar-akuntansi.neraca-saldo",
+   "text": "neraca saldo mendaftar saldo akhir buku besar"
+  },
+  {
+   "from": "ext-finance/dasar-akuntansi.buku-besar",
+   "to": "ext-finance/dasar-akuntansi.rekonsiliasi-bank",
+   "text": "saldo kas menurut buku dibandingkan dengan rekening koran"
+  },
+  {
+   "from": "ext-finance/power-query.editor",
+   "to": "ext-finance/power-query.applied-steps",
+   "text": "setiap transformasi di editor dicatat sebagai langkah"
+  },
+  {
+   "from": "ext-finance/power-query.editor",
+   "to": "ext-finance/power-query.append-merge",
+   "text": "append dan merge dijalankan dari editor"
+  },
+  {
+   "from": "ext-finance/power-query.editor",
+   "to": "ext-finance/power-query.profil-data",
+   "text": "profil kolom ditampilkan di pratinjau editor"
+  },
+  {
+   "from": "ext-finance/power-bi.desktop-service",
+   "to": "ext-finance/power-bi.star-schema",
+   "text": "model dibangun di Power BI Desktop"
+  },
+  {
+   "from": "ext-finance/power-bi.star-schema",
+   "to": "ext-finance/power-bi.dax-measure",
+   "text": "measure merangkum kolom tabel fakta"
+  },
+  {
+   "from": "ext-finance/power-bi.desktop-service",
+   "to": "ext-finance/power-bi.refresh",
+   "text": "refresh terjadwal diatur pada semantic model di service"
+  },
+  {
+   "from": "ext-finance/power-bi.dax-measure",
+   "to": "ext-finance/power-bi.rls",
+   "text": "aturan RLS ditulis sebagai ekspresi filter DAX"
+  },
+  {
+   "from": "ext-finance/power-automate.cloud-flow",
+   "to": "ext-finance/power-automate.ekspresi",
+   "text": "kondisi dievaluasi sebagai langkah dalam flow"
+  },
+  {
+   "from": "ext-finance/power-automate.cloud-flow",
+   "to": "ext-finance/power-automate.approval",
+   "text": "aksi approval berjalan di dalam cloud flow"
+  },
+  {
+   "from": "ext-finance/power-automate.cloud-flow",
+   "to": "ext-finance/power-automate.error-handling",
+   "text": "run after dan scope mengatur aksi dalam flow"
+  },
+  {
+   "from": "ext-finance/power-automate.cloud-flow",
+   "to": "ext-finance/power-automate.desktop-flow",
+   "text": "desktop flow memakai konsep flow yang sama untuk UI"
+  },
+  {
+   "from": "ext-finance/power-apps.jenis-app",
+   "to": "ext-finance/power-apps.sumber-data",
+   "text": "canvas app terhubung ke data lewat connector"
+  },
+  {
+   "from": "ext-finance/power-apps.power-fx",
+   "to": "ext-finance/power-apps.delegasi",
+   "text": "delegasi menentukan fungsi Power Fx yang diproses di sumber"
+  },
+  {
+   "from": "ext-finance/power-apps.sumber-data",
+   "to": "ext-finance/power-apps.delegasi",
+   "text": "batas delegasi bergantung pada sumber data"
+  },
+  {
+   "from": "ext-finance/tata-kelola.environment",
+   "to": "ext-finance/tata-kelola.dlp",
+   "text": "kebijakan DLP diterapkan pada environment"
+  },
+  {
+   "from": "ext-finance/tata-kelola.environment",
+   "to": "ext-finance/tata-kelola.alm",
+   "text": "solution dipindah antar environment"
+  },
+  {
+   "from": "ext-finance/tata-kelola.pengendalian-internal",
+   "to": "ext-finance/tata-kelola.dlp",
+   "text": "DLP adalah kontrol preventif atas aliran data"
+  },
+  {
+   "from": "ext-finance/peran-dan-alur-kerja.etl",
+   "to": "ext-finance/power-query.applied-steps",
+   "text": "langkah query menjalankan transform ETL secara berulang"
+  },
+  {
+   "from": "ext-finance/power-query.applied-steps",
+   "to": "ext-finance/power-bi.star-schema",
+   "text": "data dibersihkan sebelum dimodelkan"
+  },
+  {
+   "from": "ext-finance/power-automate.cloud-flow",
+   "to": "ext-finance/tata-kelola.dlp",
+   "text": "DLP mengatur connector yang dipakai flow"
+  },
+  {
+   "from": "ext-finance/power-apps.sumber-data",
+   "to": "ext-finance/tata-kelola.dlp",
+   "text": "DLP mengatur connector yang dipakai app"
   },
   {
    "from": "if1210/skema-sekuensial.pengulangan",
