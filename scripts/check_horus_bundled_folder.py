@@ -24,6 +24,9 @@ IMAGE_SUFFIXES = {".svg", ".png", ".jpg", ".jpeg", ".webp", ".gif"}
 KNOWLEDGE_GRAPH = "diagrams/knowledge-graph.svg"
 SLUG = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*")
 ALLOWED_CALLOUTS = {"example": "Contoh", "warning": "Miskonsepsi umum"}
+LAYER_CALLOUTS = {"note": "Penjelasan", "abstract": "Prasyarat", "tip": "Turunan"}
+LAYOUTS = ("berlapis",)
+MAX_CORE_WORDS, MAX_PROSE_WORDS, MAX_MARK_WORDS, MAX_MARKS = 40, 60, 4, 3
 SCOPE_CALLOUT = re.compile(r"Cakupan (?:UTS|UAS|Kuis|Praktikum)\b.*")
 MATH_SYMBOLS = re.compile("[∑∏∫∂√∞≤≥≠≈±×÷∈∉⊂⊆⊃⊇∪∩∀∃⇒⇔∧∨¬∅∇Α-Ωα-ω]")
 RAW_LATEX = re.compile(r"\\[A-Za-z]+")
@@ -87,8 +90,61 @@ def split_frontmatter(text):
 
 
 MODES = ("pola-ujian", "mendalam", "sekadar-tahu")
+BOLD = re.compile(r"\*\*(.+?)\*\*")
+MARK = re.compile(r"==([^=\n]+?)==")
 PROVENANCE_LABEL = re.compile(r">\s*\**\s*(?:dibuat penulis|dari materi|dari slide|dari bundel|disusun penulis|adaptasi)\b", re.I)
 PRACTICE_HEADING = re.compile(r"#{2,6}\s+(?:latihan|soal)\b", re.I)
+
+
+def prose_paragraphs(lines):
+    """Yield (first line number, text) for each plain paragraph; skips headings, callouts, tables, lists, images, and HTML."""
+    start, buffer = 0, []
+    for number, line in enumerate(lines + [""], 1):
+        text = line.strip()
+        if text and not re.match(r"#{1,6}\s|>|\||[-*+]\s|\d+[.)]\s|!\[|<", text):
+            start = start or number
+            buffer.append(text)
+            continue
+        if buffer:
+            yield start, " ".join(buffer)
+        start, buffer = 0, []
+
+
+def check_layers(lines, label, errors):
+    """Layered Material (`layout: berlapis`): a bold core sentence per H2, marks only inside it, short prose outside folds."""
+    sections, current = [], None
+    for number, line in enumerate(lines, 1):
+        if re.match(r"##\s", line):
+            current = {"line": number, "core": False, "folds": False, "prose": False}
+            sections.append(current)
+        elif current and re.match(r">\s*\[!(?:note|abstract|tip)\]-", line):
+            current["folds"] = True
+    heading_lines = [section["line"] for section in sections] + [len(lines) + 1]
+    for number, text in prose_paragraphs(lines):
+        where = f"{label}:{number}"
+        section = next((s for s, end in zip(sections, heading_lines[1:]) if s["line"] < number < end), None)
+        if section:
+            section["prose"] = True
+        core = text.startswith("**")
+        if core and section:
+            section["core"] = True
+        spans = [m.group(1) for m in BOLD.finditer(text)]
+        rest = BOLD.sub(" ", text)
+        if MARK.search(rest):
+            errors.append(f"{where}: sorotan `==...==` hanya boleh di dalam kalimat inti bold (references/layered-reading.md)")
+        if spans and not core:
+            errors.append(f"{where}: bold hanya untuk kalimat inti di awal paragraf; sisanya masuk callout lipat atau tabel")
+        for span in spans:
+            marks = MARK.findall(span)
+            if len(span.split()) > MAX_CORE_WORDS:
+                errors.append(f"{where}: kalimat inti {len(span.split())} kata, batas {MAX_CORE_WORDS}; pecah atau pindahkan ke `[!note]- Penjelasan`")
+            if len(marks) > MAX_MARKS or any(len(mark.split()) > MAX_MARK_WORDS for mark in marks):
+                errors.append(f"{where}: sorotan berlebihan (maksimal {MAX_MARKS} per kalimat inti, {MAX_MARK_WORDS} kata per sorotan)")
+        if len(rest.split()) > MAX_PROSE_WORDS:
+            errors.append(f"{where}: paragraf {len(rest.split())} kata di luar callout lipat, batas {MAX_PROSE_WORDS}; pindahkan penjelasan ke `[!note]- Penjelasan`")
+    for section in sections:
+        if (section["prose"] or section["folds"]) and not section["core"]:
+            errors.append(f"{label}:{section['line']}: H2 tanpa kalimat inti; mulai satu paragraf dengan `**...**`")
 
 
 def check_markdown(path, label, errors, kind="page"):
@@ -108,8 +164,13 @@ def check_markdown(path, label, errors, kind="page"):
         mode = re.match(r"mode:\s*[\"']?(.*?)[\"']?\s*$", line)
         if mode and kind == "material" and mode.group(1) not in MODES:
             errors.append(f"{label}: mode {mode.group(1)!r} tidak dikenal; pilih {', '.join(MODES)} (references/depth-modes.md)")
+        layout = re.match(r"layout:\s*[\"']?(.*?)[\"']?\s*$", line)
+        if layout and kind == "material" and layout.group(1) not in LAYOUTS:
+            errors.append(f"{label}: layout {layout.group(1)!r} tidak dikenal; pilih {', '.join(LAYOUTS)} (references/layered-reading.md)")
     code_free = blank_code(body)
     plain = blank_math(code_free)
+    if kind == "material" and any(re.fullmatch(r"layout:\s*[\"']?berlapis[\"']?\s*", line) for line in front):
+        check_layers(plain.split("\n"), label, errors)
     for number, (line, raw) in enumerate(zip(plain.split("\n"), code_free.split("\n")), 1):
         where = f"{label}:{number}"
         if re.match(r"#\s", line):
@@ -129,8 +190,9 @@ def check_markdown(path, label, errors, kind="page"):
         if callout:
             ckind, title = callout.group(1).lower(), callout.group(3)
             scope = kind in ("material", "laboratory") and callout.group(1) == "info" and not callout.group(2) and SCOPE_CALLOUT.fullmatch(title)
-            if not scope and (callout.group(2) or ALLOWED_CALLOUTS.get(ckind) != title or callout.group(1) != ckind):
-                errors.append(f"{where}: callout hanya `[!example] Contoh`, `[!warning] Miskonsepsi umum`, dan di materi/laboratorium `[!info] Cakupan UAS`")
+            layer = kind == "material" and callout.group(1) == ckind and callout.group(2) == "-" and LAYER_CALLOUTS.get(ckind) == title
+            if not scope and not layer and (callout.group(2) or ALLOWED_CALLOUTS.get(ckind) != title or callout.group(1) != ckind):
+                errors.append(f"{where}: callout hanya `[!example] Contoh`, `[!warning] Miskonsepsi umum`, di materi/laboratorium `[!info] Cakupan UAS`, dan di materi lipat `[!note]- Penjelasan`, `[!abstract]- Prasyarat`, `[!tip]- Turunan`")
             continue
         if MATH_SYMBOLS.search(line) or RAW_LATEX.search(line):
             errors.append(f"{where}: simbol atau perintah matematika di luar KaTeX; bungkus dengan $...$")

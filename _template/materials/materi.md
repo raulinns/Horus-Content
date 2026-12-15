@@ -1,20 +1,30 @@
 ---
 title: Nama Materi
+mode: mendalam
+layout: berlapis
 ---
 
 ## Gambaran besar
 
-[Mulai dari masalah yang dijawab materi ini, lalu sebutkan gagasan inti yang menjadi jawabannya. Tutup dengan satu kalimat yang menunjukkan apa yang dibahas pada halaman berikutnya. Ikuti urutan slide.]
+**[Satu kalimat inti: masalah yang dijawab materi ini dan ==gagasan kunci== yang menjadi jawabannya.]**
+
+> [!note]- Penjelasan
+> [Kalimat pembantu: mengapa masalah itu penting dan bagaimana subtopik berikutnya menyusun jawabannya. Ikuti urutan slide.]
 
 ## [Subtopik pertama menurut urutan slide]
 
-[Kalimat pembuka: ajukan pertanyaan atau masalah yang membuat subtopik ini perlu dipelajari.]
+**[Kalimat inti: definisi atau aturan memakai ==istilah teknis== yang lazim. Maksimal 40 kata, berdiri sendiri, dan menyebut satu hubungan.]**
 
-[Kalimat berikutnya: jawab dengan definisi atau gagasan inti memakai istilah teknis yang lazim. Cukup bahas bagian yang memberi pemahaman terbesar; rincian tambahan menyusul setelah gagasan inti dipahami.]
+> [!abstract]- Prasyarat
+> [Teori yang harus dipahami lebih dahulu, dengan tautan ke materi yang membahasnya, misalnya [nama materi](stem-materi.md). Hapus callout ini bila tidak ada.]
 
-[Kalimat penghubung: jelaskan bagaimana gagasan inti tersebut bekerja, lengkap dengan rumus atau langkah bila diperlukan.]
+> [!note]- Penjelasan
+> [Kalimat pembantu: alasan, mekanisme, asumsi, dan batas berlakunya gagasan inti. Setiap kalimat melanjutkan kalimat sebelumnya dan boleh panjang karena callout ini tertutup pada tampilan ringkas.]
 
 $$ [rumus bila ada] $$
+
+> [!tip]- Turunan
+> [Teori turunan: akibat, kasus khusus, atau varian yang diturunkan dari gagasan inti. Hapus callout ini bila tidak ada.]
 
 > [!example] Contoh
 > [Satu contoh konkret yang diambil atau diadaptasi dari slide. Tuliskan datanya, hasil perhitungannya, lalu satu kalimat tafsir.]
@@ -22,18 +32,13 @@ $$ [rumus bila ada] $$
 > [!warning] Miskonsepsi umum
 > [Kekeliruan yang sering muncul. Tuliskan keyakinan yang keliru, lalu pernyataan yang benar beserta alasannya.]
 
-[Kalimat jembatan: nyatakan keterbatasan atau pertanyaan yang mengantar ke subtopik berikutnya.]
-
 ## [Subtopik kedua menurut urutan slide]
 
-[Awali dengan kalimat yang melanjutkan akhir subtopik sebelumnya, lalu ulangi pola: masalah, gagasan inti, mekanisme, contoh dalam callout bila membantu.]
+**[Kalimat inti yang melanjutkan subtopik sebelumnya, dengan ==istilah kunci== disorot.]**
+
+> [!note]- Penjelasan
+> [Ulangi pola: kalimat inti, lalu penjelasan, prasyarat, dan turunan dalam callout lipat. Gunakan tabel, daftar, atau diagram di luar callout bila isinya paralel atau berurutan.]
 
 ### [Bagian kecil dalam subtopik, bila perlu]
 
-[Gunakan heading tingkat tiga untuk rincian di dalam satu halaman. Jangan membuat heading tingkat satu.]
-
-## Latihan dan pembahasan
-
-**1. [Jenis latihan] — [sumber: slide, adaptasi, atau buatan penulis].** [Soal.]
-
-**Jawaban.** [Jawaban yang menunjukkan langkah penyelesaian.]
+[Gunakan heading tingkat tiga untuk rincian di dalam satu halaman. Jangan membuat heading tingkat satu. Teks di luar callout lipat maksimal 60 kata per paragraf.]
