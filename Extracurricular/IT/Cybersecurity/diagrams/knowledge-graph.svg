@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 424" width="760" height="424" role="img" aria-labelledby="kg-title kg-desc">
+<title id="kg-title">Knowledge graph Cybersecurity Layer 0</title>
+<desc id="kg-desc">Materi: Dasar komputer dan sistem operasi; Dasar Jaringan untuk Keamanan; Prinsip Keamanan: Triad CIA, Kosakata Ancaman, dan Aturan Pengujian; Pemrograman dan Scripting; Keterampilan profesional dan karier. Prasyarat: Dasar komputer dan sistem operasi mendahului Dasar Jaringan untuk Keamanan; Dasar komputer dan sistem operasi mendahului Prinsip Keamanan: Triad CIA, Kosakata Ancaman, dan Aturan Pengujian; Dasar Jaringan untuk Keamanan mendahului Prinsip Keamanan: Triad CIA, Kosakata Ancaman, dan Aturan Pengujian; Dasar Jaringan untuk Keamanan mendahului Pemrograman dan Scripting; Prinsip Keamanan: Triad CIA, Kosakata Ancaman, dan Aturan Pengujian mendahului Pemrograman dan Scripting; Dasar Jaringan untuk Keamanan mendahului Keterampilan profesional dan karier; Prinsip Keamanan: Triad CIA, Kosakata Ancaman, dan Aturan Pengujian mendahului Keterampilan profesional dan karier.</desc>
+<rect x="0" y="0" width="760" height="424" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+<defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+<text x="24" y="36" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#59687d">Knowledge graph Cybersecurity Layer 0</text>
+<line x1="380.0" y1="112.0" x2="380.0" y2="156.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="380.0" y1="112.0" x2="380.0" y2="252.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="380.0" y1="208.0" x2="380.0" y2="252.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="380.0" y1="208.0" x2="267.0" y2="348.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="380.0" y1="304.0" x2="267.0" y2="348.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="380.0" y1="208.0" x2="459.0" y2="348.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="380.0" y1="304.0" x2="459.0" y2="348.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<rect x="298.0" y="60.0" width="164" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="380.0" y="82.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Dasar komputer dan</text>
+<text x="380.0" y="99.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">sistem operasi</text>
+<rect x="290.0" y="156.0" width="180" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="380.0" y="178.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Dasar Jaringan untuk</text>
+<text x="380.0" y="195.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Keamanan</text>
+<rect x="203.0" y="252.0" width="354" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="380.0" y="274.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Prinsip Keamanan: Triad</text>
+<text x="380.0" y="291.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">CIA, Kosakata Ancaman, dan Aturan Pengujian</text>
+<rect x="196.0" y="348.0" width="142" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="267.0" y="370.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Pemrograman dan</text>
+<text x="267.0" y="387.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Scripting</text>
+<rect x="354.0" y="348.0" width="210" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="459.0" y="370.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Keterampilan profesional</text>
+<text x="459.0" y="387.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">dan karier</text>
+</svg>

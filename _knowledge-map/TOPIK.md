@@ -2125,6 +2125,74 @@ Catatan Obsidian lama, belum berformat Horus.
 - **IF1210: ADT List Berkait → Pointer dan Array C**
     - Node dan Pointer Next → Pointer dan Dereferensi: node berkait disambung dengan pointer
 
+### Cybersecurity (Extracurricular)
+
+Fondasi (Layer 0) katalog sumber belajar Cybersecurity. Sumber: wiki Clouds-Against-Humanity, OSTEP, Python Tutorial.
+
+#### Topik
+
+1. **Komputer dan Sistem Operasi** ✓ (-). Konsep: Virtualisasi sumber daya; Process; User mode, kernel mode, dan system call; Timer interrupt dan context switch; Address space dan isolation; File dan file descriptor; Kernel monolitik dan microkernel; Intel ME dan AMD PSP.
+    - Virtualisasi sumber daya → Process: process adalah abstraksi OS untuk virtualisasi CPU
+    - Virtualisasi sumber daya → Address space dan isolation: address space adalah abstraksi OS untuk virtualisasi memori
+    - Process → User mode, kernel mode, dan system call: user mode membatasi apa yang boleh dilakukan process tanpa bantuan OS
+    - Process → Timer interrupt dan context switch: context switch menyimpan dan memulihkan register context sebuah process
+    - User mode, kernel mode, dan system call → Timer interrupt dan context switch: timer interrupt masuk ke kernel lewat trap dan kembali lewat return-from-trap
+    - Process → File dan file descriptor: file descriptor adalah integer pribadi per process yang merujuk open file table
+    - User mode, kernel mode, dan system call → Kernel monolitik dan microkernel: desain kernel menentukan layanan mana yang berjalan di kernel mode
+    - Address space dan isolation → Kernel monolitik dan microkernel: kernel monolitik menjalankan semua layanan dalam satu address space privileged
+    - User mode, kernel mode, dan system call → Intel ME dan AMD PSP: ME dan PSP berjalan di luar kendali kernel mode OS dan sebelum OS berjalan
+2. **Dasar Jaringan** ✓ (-). Konsep: Alamat IP publik dan privat; CIDR dan subnetting; Port, TCP dan UDP; Routing dan NAT; Firewall stateful dan default deny; Model OSI dan TCP/IP; Request HTTPS: DNS, TCP, TLS, HTTP; IP sebagai identitas yang lemah.
+    - Alamat IP publik dan privat → CIDR dan subnetting: prefix dan blok dihitung dari bit alamat IPv4 32 bit
+    - Alamat IP publik dan privat → Routing dan NAT: NAT menerjemahkan alamat privat ke alamat publik router
+    - CIDR dan subnetting → Routing dan NAT: route table memilih blok tujuan dengan prefix paling spesifik
+    - CIDR dan subnetting → Firewall stateful dan default deny: source pada aturan allow ditulis sebagai blok CIDR atau 0.0.0.0/0
+    - Port, TCP dan UDP → Firewall stateful dan default deny: aturan menyebut protokol dan port; status koneksi berasal dari handshake TCP
+    - Port, TCP dan UDP → Model OSI dan TCP/IP: lapisan transport dan network didefinisikan melalui TCP, UDP, dan IP
+    - Port, TCP dan UDP → Request HTTPS: DNS, TCP, TLS, HTTP: request HTTPS membuka koneksi TCP ke port 443 sebelum TLS
+    - Routing dan NAT → IP sebagai identitas yang lemah: NAT dan CGNAT membuat banyak orang berbagi satu alamat publik
+    - Firewall stateful dan default deny → IP sebagai identitas yang lemah: firewall origin hanya melihat peer, yaitu alamat CDN
+    - Request HTTPS: DNS, TCP, TLS, HTTP → IP sebagai identitas yang lemah: reverse proxy memecah satu request menjadi dua koneksi
+    - Model OSI dan TCP/IP → IP sebagai identitas yang lemah: header klien hanya dapat ditambah komponen lapisan 7 yang membaca HTTP
+3. **Prinsip Keamanan** ✓ (-). Konsep: Triad CIA; Trade-off antarproperti CIA; Prinsip desain keamanan dan risiko; Kontrol per properti dan celahnya; Kosakata ancaman; CVE, CVSS, dan KEV; Kepatuhan berbeda dari keamanan; Red/blue team dan izin tertulis.
+    - Triad CIA → Trade-off antarproperti CIA: trade-off adalah tarik-menarik antara confidentiality, integrity, dan availability
+    - Triad CIA → Prinsip desain keamanan dan risiko: setiap keputusan keamanan adalah trade-off antara properti CIA dan biaya
+    - Kosakata ancaman → Prinsip desain keamanan dan risiko: rumus risiko memakai threat dan vulnerability
+    - Prinsip desain keamanan dan risiko → Kontrol per properti dan celahnya: memetakan kontrol memerlukan pengertian control sebagai safeguard
+    - Triad CIA → Kontrol per properti dan celahnya: setiap kontrol dipetakan ke properti CIA yang dilindunginya
+    - Triad CIA → Kosakata ancaman: malware didefinisikan sebagai perangkat lunak yang merusak C, I, atau A
+    - Kosakata ancaman → CVE, CVSS, dan KEV: CVE mencatat vulnerability dan KEV mencatat exploitation yang sudah didefinisikan
+    - Triad CIA → CVE, CVSS, dan KEV: vektor CVSS memuat dampak pada C, I, dan A
+    - Triad CIA → Kepatuhan berbeda dari keamanan: Trust Services Criteria SOC 2 memuat security, availability, dan confidentiality
+    - Kosakata ancaman → Red/blue team dan izin tertulis: red team mengemulasikan serangan adversary yang dijelaskan dengan kosakata ini
+4. **Pemrograman dan Scripting** ✓ (-). Konsep: Shell dan perintah; Stream, pipe, dan redirect; Environment variable dan PATH; Exit code; Script aman: strict mode dan quoting; Alur kontrol, fungsi, dan modul Python; HTTP, API, dan JSON; Token, scope, dan rotasi.
+    - Shell dan perintah → Stream, pipe, dan redirect: pipe dan redirect adalah sintaks shell yang menyambung kanal antarperintah
+    - Shell dan perintah → Environment variable dan PATH: PATH menentukan program mana yang dijalankan oleh nama perintah
+    - Shell dan perintah → Exit code: exit code adalah angka yang dikembalikan setiap perintah saat selesai
+    - Exit code → Script aman: strict mode dan quoting: strict mode menghentikan script berdasarkan exit code bukan nol
+    - Stream, pipe, dan redirect → Script aman: strict mode dan quoting: pipefail mengatur status pipeline yang menyembunyikan kegagalan sisi kiri
+    - Environment variable dan PATH → Script aman: strict mode dan quoting: guard variabel kosong dan PATH absolut pada job terjadwal bertumpu pada variabel
+    - Shell dan perintah → Alur kontrol, fungsi, dan modul Python: sys.argv dan argparse membaca argumen yang diteruskan shell ke script
+    - HTTP, API, dan JSON → Token, scope, dan rotasi: token dikirim di header Authorization dan ditolak dengan kode 401 atau 403
+5. **Keterampilan Profesional** ✓ (-). Konsep: Ticket dan triage; Severity dan priority; Change request; Kontrol jalur emergency; Runbook dan on-call; Post-mortem blameless; Permintaan akses least privilege; Peran di sekitar keamanan.
+    - Ticket dan triage → Severity dan priority: severity dan priority ditetapkan pada ticket saat triage
+    - Ticket dan triage → Change request: field Reason pada change request merujuk nomor ticket
+    - Change request → Kontrol jalur emergency: kontrol memeriksa field wajib change record dan tipe emergency
+    - Runbook dan on-call → Post-mortem blameless: catatan bertimestamp selama on-call menjadi timeline post-mortem
+    - Change request → Post-mortem blameless: contoh post-mortem menelusuri penyebab ke field change record yang tidak ada
+    - Ticket dan triage → Permintaan akses least privilege: access request menyebut nomor ticket sebagai alasan kebutuhan akses
+    - Runbook dan on-call → Peran di sekitar keamanan: peran SRE dan SOC didefinisikan lewat on-call, triage, dan laporan insiden
+
+#### Hubungan antartopik
+
+- **Komputer dan Sistem Operasi → Dasar Jaringan**
+    - Process → Port, TCP dan UDP: port yang listen dimiliki oleh sebuah process
+- **Prinsip Keamanan → Keterampilan Profesional**
+    - Prinsip desain keamanan dan risiko → Permintaan akses least privilege: permintaan akses dibatasi dengan least privilege
+- **Dasar Jaringan → Pemrograman dan Scripting**
+    - Request HTTPS: DNS, TCP, TLS, HTTP → HTTP, API, dan JSON: request API dikirim sebagai request HTTP di atas TCP dan TLS
+- **Prinsip Keamanan → Pemrograman dan Scripting**
+    - Prinsip desain keamanan dan risiko → Token, scope, dan rotasi: scope token menerapkan least privilege
+
 ### Finance Automation (Extracurricular)
 
 Persiapan magang Finance Automation Intern. Material diisi pada fase produksi; sebelum itu topik merujuk berkas sumber.
@@ -2219,4 +2287,4 @@ Persiapan magang Finance Automation Intern. Material diisi pada fase produksi; s
 
 ## Ringkasan
 
-22 kuliah atau topik ekstrakurikuler, 265 topik (68 sudah punya Material Horus), 1133 konsep, 1271 relasi konsep, 402 hubungan antartopik.
+23 kuliah atau topik ekstrakurikuler, 270 topik (73 sudah punya Material Horus), 1173 konsep, 1320 relasi konsep, 406 hubungan antartopik.

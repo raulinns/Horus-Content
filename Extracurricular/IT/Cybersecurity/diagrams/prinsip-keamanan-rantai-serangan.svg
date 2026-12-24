@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 784 330" width="784" height="330" role="img" aria-labelledby="t d">
+<title id="t">Rantai serangan dan kondisi yang memudahkannya</title>
+<desc id="d">Rantai serangan empat tahap dari kiri ke kanan: foothold lewat phishing atau exploit atas vulnerability, lalu malware atau web shell dijalankan di mesin korban, lalu lateral movement menuju sasaran bernilai, lalu ransomware dijalankan atau data dicuri. Vulnerability yang belum di-patch, yaitu jeda antara patch terbit dan terpasang, memurahkan tahap foothold dan lateral movement. Lateral movement sering memakai kredensial sah dan alat jaringan bawaan sehingga tampak seperti administrasi; karena itu deteksinya mengamati tindakan di luar tugas normal pengguna.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+<rect x="1" y="1" width="782" height="328" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+<text x="24" y="40" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#59687d" letter-spacing=".04em">RANTAI SERANGAN</text>
+<rect x="24" y="56" width="178" height="80" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="113.0" y="74" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Tahap satu</text>
+<text x="113.0" y="92" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Foothold</text>
+<text x="113.0" y="110" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">lewat phishing atau</text>
+<text x="113.0" y="126" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">exploit atas vulnerability</text>
+<path d="M202 96H208" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="210" y="56" width="178" height="80" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="299.0" y="74" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Tahap dua</text>
+<text x="299.0" y="92" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Eksekusi</text>
+<text x="299.0" y="110" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">malware atau web shell</text>
+<text x="299.0" y="126" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">berjalan di mesin korban</text>
+<path d="M388 96H394" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="396" y="56" width="178" height="80" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="485.0" y="74" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Tahap tiga</text>
+<text x="485.0" y="92" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Lateral movement</text>
+<text x="485.0" y="110" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">berpindah ke sistem</text>
+<text x="485.0" y="126" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">lain menuju sasaran</text>
+<path d="M574 96H580" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="582" y="56" width="178" height="80" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="671.0" y="74" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Tahap empat</text>
+<text x="671.0" y="92" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Dampak</text>
+<text x="671.0" y="110" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">ransomware dijalankan</text>
+<text x="671.0" y="126" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">atau data dicuri</text>
+<text x="24" y="184" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#59687d" letter-spacing=".04em">YANG MEMBUAT TAHAP ITU MURAH</text>
+<rect x="24" y="200" width="364" height="64" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+<text x="206.0" y="228" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Vulnerability yang belum di-patch</text>
+<text x="206.0" y="246" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">jeda patch terbit sampai terpasang</text>
+<rect x="396" y="200" width="178" height="64" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+<text x="485.0" y="220" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Kredensial sah</text>
+<text x="485.0" y="237" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">dan alat jaringan bawaan</text>
+<text x="485.0" y="254" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">tampak seperti administrasi</text>
+<path d="M115.0 198V138" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<path d="M485.0 198V138" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<path d="M330 198V160H440V138" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<rect x="582" y="200" width="178" height="64" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="671.0" y="220" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Deteksi</text>
+<text x="671.0" y="237" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">tindakan di luar tugas</text>
+<text x="671.0" y="254" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">normal pengguna</text>
+<path d="M574 232H580" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="24" y="300" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">Garis putus-putus: kondisi yang memudahkan tahap yang ditunjuk.</text>
+</svg>

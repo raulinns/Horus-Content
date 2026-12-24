@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" width="760" height="560" role="img" aria-labelledby="t d">
+<title id="t">Menentukan jenis change request: standard, emergency, atau normal</title>
+<desc id="d">Diagram keputusan jenis change request, dari atas ke bawah. Usulan perubahan tertulis masuk ke pertanyaan pertama: apakah perubahan ada di daftar jenis pra-setuju dengan prosedur tertulis. Bila ya, perubahan itu standard change, yang disetujui sebelumnya sebagai jenis. Bila tidak, pertanyaan kedua: apakah sesuatu rusak atau diserang sekarang dan menunggu siklus normal memperburuknya. Bila ya, perubahan itu mungkin emergency change, yang disetujui on-call, tetap dicatat, dan ditinjau sesudahnya. Bila tidak, perubahan itu normal change, yang dibaca dan disetujui lebih dahulu oleh orang dengan wewenang sepadan risiko. Ketiga jenis berakhir pada pemeriksaan yang sama: rollback harus benar-benar ada, dan perubahan yang tidak dapat dibatalkan ditulis karena menaikkan risiko dan tingkat persetujuan.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+<rect x="1" y="1" width="758" height="558" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+<rect x="250" y="24" width="260" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="380.0" y="44" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Usulan perubahan tertulis</text>
+<text x="380.0" y="62" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">change request (RFC)</text>
+<rect x="170" y="104" width="420" height="56" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="380.0" y="128" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Ada di daftar jenis pra-setuju</text>
+<text x="380.0" y="146" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">dengan prosedur tertulis?</text>
+<path d="M380 72V102" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="170" y="212" width="420" height="56" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="380.0" y="236" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Sesuatu rusak atau diserang sekarang, dan</text>
+<text x="380.0" y="254" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">menunggu siklus normal memperburuknya?</text>
+<path d="M380 160V210" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="392" y="190" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">tidak</text>
+<rect x="24" y="320" width="220" height="80" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+<text x="134.0" y="348" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Standard change</text>
+<text x="134.0" y="365" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">disetujui sebelumnya sebagai</text>
+<text x="134.0" y="382" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">jenis, prosedur tertulis</text>
+<rect x="270" y="320" width="220" height="80" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+<text x="380.0" y="348" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Normal change</text>
+<text x="380.0" y="365" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">dibaca dan disetujui lebih dahulu,</text>
+<text x="380.0" y="382" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">wewenang sepadan risiko</text>
+<rect x="516" y="320" width="220" height="80" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+<text x="626.0" y="348" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Emergency change (mungkin)</text>
+<text x="626.0" y="365" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">disetujui on-call, tetap dicatat,</text>
+<text x="626.0" y="382" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">ditinjau sesudahnya</text>
+<path d="M170 132H134V318" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="140" y="124" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="#59687d">ya</text>
+<path d="M590 240H626V318" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="600" y="232" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">ya</text>
+<path d="M380 268V318" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="392" y="298" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">tidak</text>
+<rect x="130" y="456" width="500" height="64" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="380.0" y="476" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Apa pun jenisnya: pastikan rollback benar-benar ada</text>
+<text x="380.0" y="493" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">perubahan yang tak dapat dibatalkan ditulis karena menaikkan risiko</text>
+<text x="380.0" y="510" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">dan tingkat persetujuan</text>
+<path d="M134 400V430H300V454" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M380 400V454" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M626 400V430H460V454" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+</svg>

@@ -154,3 +154,113 @@ rel peran-dan-alur-kerja.etl -> power-query.applied-steps : langkah query menjal
 rel power-query.applied-steps -> power-bi.star-schema : data dibersihkan sebelum dimodelkan
 rel power-automate.cloud-flow -> tata-kelola.dlp : DLP mengatur connector yang dipakai flow
 rel power-apps.sumber-data -> tata-kelola.dlp : DLP mengatur connector yang dipakai app
+
+# BEGIN ext-cybersecurity
+course ext-cybersecurity | Cybersecurity | Extracurricular/IT/Cybersecurity | 0 | ekstra
+note Fondasi (Layer 0) katalog sumber belajar Cybersecurity. Sumber: wiki Clouds-Against-Humanity, OSTEP, Python Tutorial.
+
+topic dasar-komputer-dan-os | Komputer dan Sistem Operasi | -/unknown | materials/dasar-komputer-dan-os
+  src sources/dasar-komputer-dan-os.txt
+  concept virtualisasi | Virtualisasi sumber daya
+  concept process | Process
+  concept mode-privilege | User mode, kernel mode, dan system call
+  concept context-switch | Timer interrupt dan context switch
+  concept address-space | Address space dan isolation
+  concept file-descriptor | File dan file descriptor
+  concept desain-kernel | Kernel monolitik dan microkernel
+  concept firmware-me-psp | Intel ME dan AMD PSP
+  rel virtualisasi -> process : process adalah abstraksi OS untuk virtualisasi CPU
+  rel virtualisasi -> address-space : address space adalah abstraksi OS untuk virtualisasi memori
+  rel process -> mode-privilege : user mode membatasi apa yang boleh dilakukan process tanpa bantuan OS
+  rel process -> context-switch : context switch menyimpan dan memulihkan register context sebuah process
+  rel mode-privilege -> context-switch : timer interrupt masuk ke kernel lewat trap dan kembali lewat return-from-trap
+  rel process -> file-descriptor : file descriptor adalah integer pribadi per process yang merujuk open file table
+  rel mode-privilege -> desain-kernel : desain kernel menentukan layanan mana yang berjalan di kernel mode
+  rel address-space -> desain-kernel : kernel monolitik menjalankan semua layanan dalam satu address space privileged
+  rel mode-privilege -> firmware-me-psp : ME dan PSP berjalan di luar kendali kernel mode OS dan sebelum OS berjalan
+
+topic dasar-jaringan | Dasar Jaringan | -/unknown | materials/dasar-jaringan
+  src sources/dasar-jaringan.txt
+  concept alamat-ip | Alamat IP publik dan privat
+  concept cidr-subnet | CIDR dan subnetting
+  concept port-tcp-udp | Port, TCP dan UDP
+  concept routing-nat | Routing dan NAT
+  concept firewall-stateful | Firewall stateful dan default deny
+  concept model-osi | Model OSI dan TCP/IP
+  concept request-https | Request HTTPS: DNS, TCP, TLS, HTTP
+  concept ip-identitas-lemah | IP sebagai identitas yang lemah
+  rel alamat-ip -> cidr-subnet : prefix dan blok dihitung dari bit alamat IPv4 32 bit
+  rel alamat-ip -> routing-nat : NAT menerjemahkan alamat privat ke alamat publik router
+  rel cidr-subnet -> routing-nat : route table memilih blok tujuan dengan prefix paling spesifik
+  rel cidr-subnet -> firewall-stateful : source pada aturan allow ditulis sebagai blok CIDR atau 0.0.0.0/0
+  rel port-tcp-udp -> firewall-stateful : aturan menyebut protokol dan port; status koneksi berasal dari handshake TCP
+  rel port-tcp-udp -> model-osi : lapisan transport dan network didefinisikan melalui TCP, UDP, dan IP
+  rel port-tcp-udp -> request-https : request HTTPS membuka koneksi TCP ke port 443 sebelum TLS
+  rel routing-nat -> ip-identitas-lemah : NAT dan CGNAT membuat banyak orang berbagi satu alamat publik
+  rel firewall-stateful -> ip-identitas-lemah : firewall origin hanya melihat peer, yaitu alamat CDN
+  rel request-https -> ip-identitas-lemah : reverse proxy memecah satu request menjadi dua koneksi
+  rel model-osi -> ip-identitas-lemah : header klien hanya dapat ditambah komponen lapisan 7 yang membaca HTTP
+  rel dasar-komputer-dan-os.process -> port-tcp-udp : port yang listen dimiliki oleh sebuah process
+
+topic prinsip-keamanan | Prinsip Keamanan | -/unknown | materials/prinsip-keamanan
+  src sources/prinsip-keamanan.txt
+  concept triad-cia | Triad CIA
+  concept trade-off-cia | Trade-off antarproperti CIA
+  concept prinsip-desain | Prinsip desain keamanan dan risiko
+  concept kontrol-per-properti | Kontrol per properti dan celahnya
+  concept kosakata-ancaman | Kosakata ancaman
+  concept cve-cvss-kev | CVE, CVSS, dan KEV
+  concept kepatuhan | Kepatuhan berbeda dari keamanan
+  concept tim-dan-aturan-uji | Red/blue team dan izin tertulis
+  rel triad-cia -> trade-off-cia : trade-off adalah tarik-menarik antara confidentiality, integrity, dan availability
+  rel triad-cia -> prinsip-desain : setiap keputusan keamanan adalah trade-off antara properti CIA dan biaya
+  rel kosakata-ancaman -> prinsip-desain : rumus risiko memakai threat dan vulnerability
+  rel prinsip-desain -> kontrol-per-properti : memetakan kontrol memerlukan pengertian control sebagai safeguard
+  rel triad-cia -> kontrol-per-properti : setiap kontrol dipetakan ke properti CIA yang dilindunginya
+  rel triad-cia -> kosakata-ancaman : malware didefinisikan sebagai perangkat lunak yang merusak C, I, atau A
+  rel kosakata-ancaman -> cve-cvss-kev : CVE mencatat vulnerability dan KEV mencatat exploitation yang sudah didefinisikan
+  rel triad-cia -> cve-cvss-kev : vektor CVSS memuat dampak pada C, I, dan A
+  rel triad-cia -> kepatuhan : Trust Services Criteria SOC 2 memuat security, availability, dan confidentiality
+  rel kosakata-ancaman -> tim-dan-aturan-uji : red team mengemulasikan serangan adversary yang dijelaskan dengan kosakata ini
+
+topic pemrograman-dan-scripting | Pemrograman dan Scripting | -/unknown | materials/pemrograman-dan-scripting
+  src sources/pemrograman-dan-scripting.txt
+  concept shell-dan-perintah | Shell dan perintah
+  concept stream-pipe-redirect | Stream, pipe, dan redirect
+  concept path-dan-env | Environment variable dan PATH
+  concept exit-code | Exit code
+  concept script-aman | Script aman: strict mode dan quoting
+  concept python-dasar | Alur kontrol, fungsi, dan modul Python
+  concept http-api-json | HTTP, API, dan JSON
+  concept token-scope | Token, scope, dan rotasi
+  rel shell-dan-perintah -> stream-pipe-redirect : pipe dan redirect adalah sintaks shell yang menyambung kanal antarperintah
+  rel shell-dan-perintah -> path-dan-env : PATH menentukan program mana yang dijalankan oleh nama perintah
+  rel shell-dan-perintah -> exit-code : exit code adalah angka yang dikembalikan setiap perintah saat selesai
+  rel exit-code -> script-aman : strict mode menghentikan script berdasarkan exit code bukan nol
+  rel stream-pipe-redirect -> script-aman : pipefail mengatur status pipeline yang menyembunyikan kegagalan sisi kiri
+  rel path-dan-env -> script-aman : guard variabel kosong dan PATH absolut pada job terjadwal bertumpu pada variabel
+  rel shell-dan-perintah -> python-dasar : sys.argv dan argparse membaca argumen yang diteruskan shell ke script
+  rel http-api-json -> token-scope : token dikirim di header Authorization dan ditolak dengan kode 401 atau 403
+  rel dasar-jaringan.request-https -> http-api-json : request API dikirim sebagai request HTTP di atas TCP dan TLS
+  rel prinsip-keamanan.prinsip-desain -> token-scope : scope token menerapkan least privilege
+
+topic keterampilan-profesional | Keterampilan Profesional | -/unknown | materials/keterampilan-profesional
+  src sources/keterampilan-profesional.txt
+  concept ticket-triage | Ticket dan triage
+  concept severity-priority | Severity dan priority
+  concept change-request | Change request
+  concept kontrol-perubahan | Kontrol jalur emergency
+  concept runbook-oncall | Runbook dan on-call
+  concept post-mortem | Post-mortem blameless
+  concept permintaan-akses | Permintaan akses least privilege
+  concept peran-keamanan | Peran di sekitar keamanan
+  rel ticket-triage -> severity-priority : severity dan priority ditetapkan pada ticket saat triage
+  rel ticket-triage -> change-request : field Reason pada change request merujuk nomor ticket
+  rel change-request -> kontrol-perubahan : kontrol memeriksa field wajib change record dan tipe emergency
+  rel runbook-oncall -> post-mortem : catatan bertimestamp selama on-call menjadi timeline post-mortem
+  rel change-request -> post-mortem : contoh post-mortem menelusuri penyebab ke field change record yang tidak ada
+  rel ticket-triage -> permintaan-akses : access request menyebut nomor ticket sebagai alasan kebutuhan akses
+  rel runbook-oncall -> peran-keamanan : peran SRE dan SOC didefinisikan lewat on-call, triage, dan laporan insiden
+  rel prinsip-keamanan.prinsip-desain -> permintaan-akses : permintaan akses dibatasi dengan least privilege
+
+# END ext-cybersecurity

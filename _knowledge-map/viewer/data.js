@@ -476,6 +476,250 @@ window.KNOWLEDGE_MAP = {
    ]
   },
   {
+   "id": "ext-cybersecurity",
+   "label": "Cybersecurity",
+   "path": "Extracurricular/IT/Cybersecurity",
+   "semester": 0,
+   "domain": "ekstra",
+   "topics": [
+    {
+     "id": "dasar-komputer-dan-os",
+     "label": "Komputer dan Sistem Operasi",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/dasar-komputer-dan-os",
+     "sources": [
+      "sources/dasar-komputer-dan-os.txt"
+     ],
+     "notes": [
+      "Extracurricular/IT/Cybersecurity/materials/dasar-komputer-dan-os"
+     ],
+     "concepts": [
+      {
+       "id": "virtualisasi",
+       "label": "Virtualisasi sumber daya"
+      },
+      {
+       "id": "process",
+       "label": "Process"
+      },
+      {
+       "id": "mode-privilege",
+       "label": "User mode, kernel mode, dan system call"
+      },
+      {
+       "id": "context-switch",
+       "label": "Timer interrupt dan context switch"
+      },
+      {
+       "id": "address-space",
+       "label": "Address space dan isolation"
+      },
+      {
+       "id": "file-descriptor",
+       "label": "File dan file descriptor"
+      },
+      {
+       "id": "desain-kernel",
+       "label": "Kernel monolitik dan microkernel"
+      },
+      {
+       "id": "firmware-me-psp",
+       "label": "Intel ME dan AMD PSP"
+      }
+     ]
+    },
+    {
+     "id": "dasar-jaringan",
+     "label": "Dasar Jaringan",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/dasar-jaringan",
+     "sources": [
+      "sources/dasar-jaringan.txt"
+     ],
+     "notes": [
+      "Extracurricular/IT/Cybersecurity/materials/dasar-jaringan"
+     ],
+     "concepts": [
+      {
+       "id": "alamat-ip",
+       "label": "Alamat IP publik dan privat"
+      },
+      {
+       "id": "cidr-subnet",
+       "label": "CIDR dan subnetting"
+      },
+      {
+       "id": "port-tcp-udp",
+       "label": "Port, TCP dan UDP"
+      },
+      {
+       "id": "routing-nat",
+       "label": "Routing dan NAT"
+      },
+      {
+       "id": "firewall-stateful",
+       "label": "Firewall stateful dan default deny"
+      },
+      {
+       "id": "model-osi",
+       "label": "Model OSI dan TCP/IP"
+      },
+      {
+       "id": "request-https",
+       "label": "Request HTTPS: DNS, TCP, TLS, HTTP"
+      },
+      {
+       "id": "ip-identitas-lemah",
+       "label": "IP sebagai identitas yang lemah"
+      }
+     ]
+    },
+    {
+     "id": "prinsip-keamanan",
+     "label": "Prinsip Keamanan",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/prinsip-keamanan",
+     "sources": [
+      "sources/prinsip-keamanan.txt"
+     ],
+     "notes": [
+      "Extracurricular/IT/Cybersecurity/materials/prinsip-keamanan"
+     ],
+     "concepts": [
+      {
+       "id": "triad-cia",
+       "label": "Triad CIA"
+      },
+      {
+       "id": "trade-off-cia",
+       "label": "Trade-off antarproperti CIA"
+      },
+      {
+       "id": "prinsip-desain",
+       "label": "Prinsip desain keamanan dan risiko"
+      },
+      {
+       "id": "kontrol-per-properti",
+       "label": "Kontrol per properti dan celahnya"
+      },
+      {
+       "id": "kosakata-ancaman",
+       "label": "Kosakata ancaman"
+      },
+      {
+       "id": "cve-cvss-kev",
+       "label": "CVE, CVSS, dan KEV"
+      },
+      {
+       "id": "kepatuhan",
+       "label": "Kepatuhan berbeda dari keamanan"
+      },
+      {
+       "id": "tim-dan-aturan-uji",
+       "label": "Red/blue team dan izin tertulis"
+      }
+     ]
+    },
+    {
+     "id": "pemrograman-dan-scripting",
+     "label": "Pemrograman dan Scripting",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/pemrograman-dan-scripting",
+     "sources": [
+      "sources/pemrograman-dan-scripting.txt"
+     ],
+     "notes": [
+      "Extracurricular/IT/Cybersecurity/materials/pemrograman-dan-scripting"
+     ],
+     "concepts": [
+      {
+       "id": "shell-dan-perintah",
+       "label": "Shell dan perintah"
+      },
+      {
+       "id": "stream-pipe-redirect",
+       "label": "Stream, pipe, dan redirect"
+      },
+      {
+       "id": "path-dan-env",
+       "label": "Environment variable dan PATH"
+      },
+      {
+       "id": "exit-code",
+       "label": "Exit code"
+      },
+      {
+       "id": "script-aman",
+       "label": "Script aman: strict mode dan quoting"
+      },
+      {
+       "id": "python-dasar",
+       "label": "Alur kontrol, fungsi, dan modul Python"
+      },
+      {
+       "id": "http-api-json",
+       "label": "HTTP, API, dan JSON"
+      },
+      {
+       "id": "token-scope",
+       "label": "Token, scope, dan rotasi"
+      }
+     ]
+    },
+    {
+     "id": "keterampilan-profesional",
+     "label": "Keterampilan Profesional",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/keterampilan-profesional",
+     "sources": [
+      "sources/keterampilan-profesional.txt"
+     ],
+     "notes": [
+      "Extracurricular/IT/Cybersecurity/materials/keterampilan-profesional"
+     ],
+     "concepts": [
+      {
+       "id": "ticket-triage",
+       "label": "Ticket dan triage"
+      },
+      {
+       "id": "severity-priority",
+       "label": "Severity dan priority"
+      },
+      {
+       "id": "change-request",
+       "label": "Change request"
+      },
+      {
+       "id": "kontrol-perubahan",
+       "label": "Kontrol jalur emergency"
+      },
+      {
+       "id": "runbook-oncall",
+       "label": "Runbook dan on-call"
+      },
+      {
+       "id": "post-mortem",
+       "label": "Post-mortem blameless"
+      },
+      {
+       "id": "permintaan-akses",
+       "label": "Permintaan akses least privilege"
+      },
+      {
+       "id": "peran-keamanan",
+       "label": "Peran di sekitar keamanan"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "if1210",
    "label": "IF1210 Algoritma dan Pemrograman 1",
    "path": "Semester-2/IF1210_Algoritma-dan-Pemrograman-1",
@@ -8748,6 +8992,251 @@ window.KNOWLEDGE_MAP = {
    "from": "ext-finance/power-apps.sumber-data",
    "to": "ext-finance/tata-kelola.dlp",
    "text": "DLP mengatur connector yang dipakai app"
+  },
+  {
+   "from": "ext-cybersecurity/dasar-komputer-dan-os.virtualisasi",
+   "to": "ext-cybersecurity/dasar-komputer-dan-os.process",
+   "text": "process adalah abstraksi OS untuk virtualisasi CPU"
+  },
+  {
+   "from": "ext-cybersecurity/dasar-komputer-dan-os.virtualisasi",
+   "to": "ext-cybersecurity/dasar-komputer-dan-os.address-space",
+   "text": "address space adalah abstraksi OS untuk virtualisasi memori"
+  },
+  {
+   "from": "ext-cybersecurity/dasar-komputer-dan-os.process",
+   "to": "ext-cybersecurity/dasar-komputer-dan-os.mode-privilege",
+   "text": "user mode membatasi apa yang boleh dilakukan process tanpa bantuan OS"
+  },
+  {
+   "from": "ext-cybersecurity/dasar-komputer-dan-os.process",
+   "to": "ext-cybersecurity/dasar-komputer-dan-os.context-switch",
+   "text": "context switch menyimpan dan memulihkan register context sebuah process"
+  },
+  {
+   "from": "ext-cybersecurity/dasar-komputer-dan-os.mode-privilege",
+   "to": "ext-cybersecurity/dasar-komputer-dan-os.context-switch",
+   "text": "timer interrupt masuk ke kernel lewat trap dan kembali lewat return-from-trap"
+  },
+  {
+   "from": "ext-cybersecurity/dasar-komputer-dan-os.process",
+   "to": "ext-cybersecurity/dasar-komputer-dan-os.file-descriptor",
+   "text": "file descriptor adalah integer pribadi per process yang merujuk open file table"
+  },
+  {
+   "from": "ext-cybersecurity/dasar-komputer-dan-os.mode-privilege",
+   "to": "ext-cybersecurity/dasar-komputer-dan-os.desain-kernel",
+   "text": "desain kernel menentukan layanan mana yang berjalan di kernel mode"
+  },
+  {
+   "from": "ext-cybersecurity/dasar-komputer-dan-os.address-space",
+   "to": "ext-cybersecurity/dasar-komputer-dan-os.desain-kernel",
+   "text": "kernel monolitik menjalankan semua layanan dalam satu address space privileged"
+  },
+  {
+   "from": "ext-cybersecurity/dasar-komputer-dan-os.mode-privilege",
+   "to": "ext-cybersecurity/dasar-komputer-dan-os.firmware-me-psp",
+   "text": "ME dan PSP berjalan di luar kendali kernel mode OS dan sebelum OS berjalan"
+  },
+  {
+   "from": "ext-cybersecurity/dasar-jaringan.alamat-ip",
+   "to": "ext-cybersecurity/dasar-jaringan.cidr-subnet",
+   "text": "prefix dan blok dihitung dari bit alamat IPv4 32 bit"
+  },
+  {
+   "from": "ext-cybersecurity/dasar-jaringan.alamat-ip",
+   "to": "ext-cybersecurity/dasar-jaringan.routing-nat",
+   "text": "NAT menerjemahkan alamat privat ke alamat publik router"
+  },
+  {
+   "from": "ext-cybersecurity/dasar-jaringan.cidr-subnet",
+   "to": "ext-cybersecurity/dasar-jaringan.routing-nat",
+   "text": "route table memilih blok tujuan dengan prefix paling spesifik"
+  },
+  {
+   "from": "ext-cybersecurity/dasar-jaringan.cidr-subnet",
+   "to": "ext-cybersecurity/dasar-jaringan.firewall-stateful",
+   "text": "source pada aturan allow ditulis sebagai blok CIDR atau 0.0.0.0/0"
+  },
+  {
+   "from": "ext-cybersecurity/dasar-jaringan.port-tcp-udp",
+   "to": "ext-cybersecurity/dasar-jaringan.firewall-stateful",
+   "text": "aturan menyebut protokol dan port; status koneksi berasal dari handshake TCP"
+  },
+  {
+   "from": "ext-cybersecurity/dasar-jaringan.port-tcp-udp",
+   "to": "ext-cybersecurity/dasar-jaringan.model-osi",
+   "text": "lapisan transport dan network didefinisikan melalui TCP, UDP, dan IP"
+  },
+  {
+   "from": "ext-cybersecurity/dasar-jaringan.port-tcp-udp",
+   "to": "ext-cybersecurity/dasar-jaringan.request-https",
+   "text": "request HTTPS membuka koneksi TCP ke port 443 sebelum TLS"
+  },
+  {
+   "from": "ext-cybersecurity/dasar-jaringan.routing-nat",
+   "to": "ext-cybersecurity/dasar-jaringan.ip-identitas-lemah",
+   "text": "NAT dan CGNAT membuat banyak orang berbagi satu alamat publik"
+  },
+  {
+   "from": "ext-cybersecurity/dasar-jaringan.firewall-stateful",
+   "to": "ext-cybersecurity/dasar-jaringan.ip-identitas-lemah",
+   "text": "firewall origin hanya melihat peer, yaitu alamat CDN"
+  },
+  {
+   "from": "ext-cybersecurity/dasar-jaringan.request-https",
+   "to": "ext-cybersecurity/dasar-jaringan.ip-identitas-lemah",
+   "text": "reverse proxy memecah satu request menjadi dua koneksi"
+  },
+  {
+   "from": "ext-cybersecurity/dasar-jaringan.model-osi",
+   "to": "ext-cybersecurity/dasar-jaringan.ip-identitas-lemah",
+   "text": "header klien hanya dapat ditambah komponen lapisan 7 yang membaca HTTP"
+  },
+  {
+   "from": "ext-cybersecurity/dasar-komputer-dan-os.process",
+   "to": "ext-cybersecurity/dasar-jaringan.port-tcp-udp",
+   "text": "port yang listen dimiliki oleh sebuah process"
+  },
+  {
+   "from": "ext-cybersecurity/prinsip-keamanan.triad-cia",
+   "to": "ext-cybersecurity/prinsip-keamanan.trade-off-cia",
+   "text": "trade-off adalah tarik-menarik antara confidentiality, integrity, dan availability"
+  },
+  {
+   "from": "ext-cybersecurity/prinsip-keamanan.triad-cia",
+   "to": "ext-cybersecurity/prinsip-keamanan.prinsip-desain",
+   "text": "setiap keputusan keamanan adalah trade-off antara properti CIA dan biaya"
+  },
+  {
+   "from": "ext-cybersecurity/prinsip-keamanan.kosakata-ancaman",
+   "to": "ext-cybersecurity/prinsip-keamanan.prinsip-desain",
+   "text": "rumus risiko memakai threat dan vulnerability"
+  },
+  {
+   "from": "ext-cybersecurity/prinsip-keamanan.prinsip-desain",
+   "to": "ext-cybersecurity/prinsip-keamanan.kontrol-per-properti",
+   "text": "memetakan kontrol memerlukan pengertian control sebagai safeguard"
+  },
+  {
+   "from": "ext-cybersecurity/prinsip-keamanan.triad-cia",
+   "to": "ext-cybersecurity/prinsip-keamanan.kontrol-per-properti",
+   "text": "setiap kontrol dipetakan ke properti CIA yang dilindunginya"
+  },
+  {
+   "from": "ext-cybersecurity/prinsip-keamanan.triad-cia",
+   "to": "ext-cybersecurity/prinsip-keamanan.kosakata-ancaman",
+   "text": "malware didefinisikan sebagai perangkat lunak yang merusak C, I, atau A"
+  },
+  {
+   "from": "ext-cybersecurity/prinsip-keamanan.kosakata-ancaman",
+   "to": "ext-cybersecurity/prinsip-keamanan.cve-cvss-kev",
+   "text": "CVE mencatat vulnerability dan KEV mencatat exploitation yang sudah didefinisikan"
+  },
+  {
+   "from": "ext-cybersecurity/prinsip-keamanan.triad-cia",
+   "to": "ext-cybersecurity/prinsip-keamanan.cve-cvss-kev",
+   "text": "vektor CVSS memuat dampak pada C, I, dan A"
+  },
+  {
+   "from": "ext-cybersecurity/prinsip-keamanan.triad-cia",
+   "to": "ext-cybersecurity/prinsip-keamanan.kepatuhan",
+   "text": "Trust Services Criteria SOC 2 memuat security, availability, dan confidentiality"
+  },
+  {
+   "from": "ext-cybersecurity/prinsip-keamanan.kosakata-ancaman",
+   "to": "ext-cybersecurity/prinsip-keamanan.tim-dan-aturan-uji",
+   "text": "red team mengemulasikan serangan adversary yang dijelaskan dengan kosakata ini"
+  },
+  {
+   "from": "ext-cybersecurity/pemrograman-dan-scripting.shell-dan-perintah",
+   "to": "ext-cybersecurity/pemrograman-dan-scripting.stream-pipe-redirect",
+   "text": "pipe dan redirect adalah sintaks shell yang menyambung kanal antarperintah"
+  },
+  {
+   "from": "ext-cybersecurity/pemrograman-dan-scripting.shell-dan-perintah",
+   "to": "ext-cybersecurity/pemrograman-dan-scripting.path-dan-env",
+   "text": "PATH menentukan program mana yang dijalankan oleh nama perintah"
+  },
+  {
+   "from": "ext-cybersecurity/pemrograman-dan-scripting.shell-dan-perintah",
+   "to": "ext-cybersecurity/pemrograman-dan-scripting.exit-code",
+   "text": "exit code adalah angka yang dikembalikan setiap perintah saat selesai"
+  },
+  {
+   "from": "ext-cybersecurity/pemrograman-dan-scripting.exit-code",
+   "to": "ext-cybersecurity/pemrograman-dan-scripting.script-aman",
+   "text": "strict mode menghentikan script berdasarkan exit code bukan nol"
+  },
+  {
+   "from": "ext-cybersecurity/pemrograman-dan-scripting.stream-pipe-redirect",
+   "to": "ext-cybersecurity/pemrograman-dan-scripting.script-aman",
+   "text": "pipefail mengatur status pipeline yang menyembunyikan kegagalan sisi kiri"
+  },
+  {
+   "from": "ext-cybersecurity/pemrograman-dan-scripting.path-dan-env",
+   "to": "ext-cybersecurity/pemrograman-dan-scripting.script-aman",
+   "text": "guard variabel kosong dan PATH absolut pada job terjadwal bertumpu pada variabel"
+  },
+  {
+   "from": "ext-cybersecurity/pemrograman-dan-scripting.shell-dan-perintah",
+   "to": "ext-cybersecurity/pemrograman-dan-scripting.python-dasar",
+   "text": "sys.argv dan argparse membaca argumen yang diteruskan shell ke script"
+  },
+  {
+   "from": "ext-cybersecurity/pemrograman-dan-scripting.http-api-json",
+   "to": "ext-cybersecurity/pemrograman-dan-scripting.token-scope",
+   "text": "token dikirim di header Authorization dan ditolak dengan kode 401 atau 403"
+  },
+  {
+   "from": "ext-cybersecurity/dasar-jaringan.request-https",
+   "to": "ext-cybersecurity/pemrograman-dan-scripting.http-api-json",
+   "text": "request API dikirim sebagai request HTTP di atas TCP dan TLS"
+  },
+  {
+   "from": "ext-cybersecurity/prinsip-keamanan.prinsip-desain",
+   "to": "ext-cybersecurity/pemrograman-dan-scripting.token-scope",
+   "text": "scope token menerapkan least privilege"
+  },
+  {
+   "from": "ext-cybersecurity/keterampilan-profesional.ticket-triage",
+   "to": "ext-cybersecurity/keterampilan-profesional.severity-priority",
+   "text": "severity dan priority ditetapkan pada ticket saat triage"
+  },
+  {
+   "from": "ext-cybersecurity/keterampilan-profesional.ticket-triage",
+   "to": "ext-cybersecurity/keterampilan-profesional.change-request",
+   "text": "field Reason pada change request merujuk nomor ticket"
+  },
+  {
+   "from": "ext-cybersecurity/keterampilan-profesional.change-request",
+   "to": "ext-cybersecurity/keterampilan-profesional.kontrol-perubahan",
+   "text": "kontrol memeriksa field wajib change record dan tipe emergency"
+  },
+  {
+   "from": "ext-cybersecurity/keterampilan-profesional.runbook-oncall",
+   "to": "ext-cybersecurity/keterampilan-profesional.post-mortem",
+   "text": "catatan bertimestamp selama on-call menjadi timeline post-mortem"
+  },
+  {
+   "from": "ext-cybersecurity/keterampilan-profesional.change-request",
+   "to": "ext-cybersecurity/keterampilan-profesional.post-mortem",
+   "text": "contoh post-mortem menelusuri penyebab ke field change record yang tidak ada"
+  },
+  {
+   "from": "ext-cybersecurity/keterampilan-profesional.ticket-triage",
+   "to": "ext-cybersecurity/keterampilan-profesional.permintaan-akses",
+   "text": "access request menyebut nomor ticket sebagai alasan kebutuhan akses"
+  },
+  {
+   "from": "ext-cybersecurity/keterampilan-profesional.runbook-oncall",
+   "to": "ext-cybersecurity/keterampilan-profesional.peran-keamanan",
+   "text": "peran SRE dan SOC didefinisikan lewat on-call, triage, dan laporan insiden"
+  },
+  {
+   "from": "ext-cybersecurity/prinsip-keamanan.prinsip-desain",
+   "to": "ext-cybersecurity/keterampilan-profesional.permintaan-akses",
+   "text": "permintaan akses dibatasi dengan least privilege"
   },
   {
    "from": "if1210/skema-sekuensial.pengulangan",

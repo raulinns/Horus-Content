@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" width="760" height="470" role="img" aria-labelledby="t d">
+<title id="t">Kanal standard input, stdout, stderr, pipe, dan redirect</title>
+<desc id="d">Tiga baris. Pertama, kanal bawaan: standard input dari papan ketik masuk ke perintah, stdout dan stderr keluar ke layar. Kedua, pipe: isi app.log dibaca grep -i error, stdout grep dialirkan oleh tanda pipe menjadi input wc -l, dan wc -l mencetak jumlah baris ke layar. Ketiga, redirect: stdout perintah dikirim ke berkas dengan tanda lebih besar (mengganti isi) atau dua tanda lebih besar (menambah di akhir), sedangkan stderr dikirim ke errors.txt dengan angka 2 diikuti tanda lebih besar.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+<rect x="1" y="1" width="758" height="468" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+<text x="24" y="40" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#59687d" letter-spacing=".04em">TIGA KANAL BAWAAN</text>
+<rect x="24" y="64" width="150" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="99.0" y="93" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Papan ketik</text>
+<rect x="300" y="64" width="160" height="48" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="380.0" y="93" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">perintah</text>
+<rect x="586" y="52" width="150" height="72" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="661.0" y="93" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Layar</text>
+<path d="M174 88H298" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="236" y="80" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">standard input</text>
+<path d="M460 78H584" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="522" y="70" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">stdout</text>
+<path d="M460 100H584" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<text x="522" y="118" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">stderr</text>
+<text x="24" y="176" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#59687d" letter-spacing=".04em">PIPE: STDOUT MENJADI INPUT</text>
+<rect x="24" y="200" width="150" height="48" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+<text x="99.0" y="229" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">app.log</text>
+<rect x="210" y="200" width="170" height="48" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="295.0" y="229" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">grep -i error</text>
+<rect x="450" y="200" width="120" height="48" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="510.0" y="229" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">wc -l</text>
+<rect x="616" y="200" width="120" height="48" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="676.0" y="220" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Layar</text>
+<text x="676.0" y="238" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">jumlah baris</text>
+<path d="M174 224H208" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M380 224H448" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="414" y="216" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">|</text>
+<path d="M570 224H614" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="24" y="312" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#59687d" letter-spacing=".04em">REDIRECT: KANAL DIKIRIM KE BERKAS</text>
+<rect x="24" y="344" width="180" height="64" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="114.0" y="381" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">perintah</text>
+<rect x="536" y="324" width="200" height="40" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+<text x="636.0" y="349" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">file</text>
+<rect x="536" y="388" width="200" height="40" rx="8" fill="#e9f6f0" stroke="#205c4a" stroke-width="2"/>
+<text x="636.0" y="413" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">errors.txt</text>
+<path d="M204 362H380V344H534" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="250" y="354" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">stdout</text>
+<path d="M396 330l7 5l-7 5" fill="none" stroke="#18212f" stroke-width="2"/>
+<text x="412" y="336" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#18212f">mengganti isi</text>
+<path d="M392 354l7 5l-7 5" fill="none" stroke="#18212f" stroke-width="2"/>
+<path d="M401 354l7 5l-7 5" fill="none" stroke="#18212f" stroke-width="2"/>
+<text x="414" y="360" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#18212f">menambah di akhir</text>
+<path d="M204 392H380V408H534" fill="none" stroke="#59687d" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<text x="250" y="384" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">stderr</text>
+<text x="398" y="400" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#18212f">2</text>
+<path d="M408 390l7 5l-7 5" fill="none" stroke="#18212f" stroke-width="2"/>
+<text x="24" y="450" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#59687d">Garis putus-putus: stderr. Operator persisnya ada di tabel redirect.</text>
+</svg>

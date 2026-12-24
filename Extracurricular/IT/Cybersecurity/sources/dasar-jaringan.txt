@@ -1,0 +1,6 @@
+Sumber Materi dasar-jaringan (diunduh 2026-12-22):
+- katalog-layer0: catalog.md bagian 4 (katalog sumber belajar milik pengguna)
+- s6-networking-basics: https://github.com/ChiefGyk3D/Clouds-Against-Humanity/wiki/Networking-Basics-for-This-Project
+- s6-osi-cdn: https://github.com/ChiefGyk3D/Clouds-Against-Humanity/wiki/Behind-a-CDN-Real-Client-IPs-and-OSI-Basics
+- s6-subnets-nat: https://github.com/ChiefGyk3D/Clouds-Against-Humanity/wiki/Subnets-NAT-and-Firewalls-By-Hand
+- s6-web-request: https://github.com/ChiefGyk3D/Clouds-Against-Humanity/wiki/How-a-Web-Request-Works

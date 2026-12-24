@@ -1,0 +1,6 @@
+Sumber Materi pemrograman-dan-scripting (diunduh 2026-12-22):
+- katalog-layer0: catalog.md bagian 4 (katalog sumber belajar milik pengguna)
+- py-controlflow: https://docs.python.org/3.13/tutorial/controlflow.html
+- py-stdlib: https://docs.python.org/3.13/tutorial/stdlib.html
+- s6-apis-tokens: https://github.com/ChiefGyk3D/Clouds-Against-Humanity/wiki/APIs-and-Tokens-From-Zero
+- s6-terminal-script: https://github.com/ChiefGyk3D/Clouds-Against-Humanity/wiki/Terminal-and-Your-First-Script
