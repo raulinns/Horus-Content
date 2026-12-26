@@ -22,7 +22,15 @@ title: Peta Soal
 
 [Satu H2 per materi, urutan sama dengan `order.materials`. Latihan soal hanya ditulis di sini, tidak di berkas materi. Bila belum ada soal, tulis: Latihan belum diberikan.]
 
-### [Kelompok soal, misalnya Soal pilihan]
+### Langkah pengerjaan
+
+[Hanya bila pola ujian aktif: untuk setiap tipe soal, tulis yang diketahui, langkah bernomor, dan bentuk jawaban akhir.]
+
+### Pilihan ganda
+
+[Hapus bila tidak ada soal pilihan ganda.]
+
+### Esai
 
 [Soal ditulis ulang sebagai teks biasa di luar callout.]
 
