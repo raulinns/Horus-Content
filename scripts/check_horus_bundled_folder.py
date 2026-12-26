@@ -424,17 +424,116 @@ def check_answer_format(root, errors):
         previous = line
 
 
+QUESTION_FORMS = ("Langkah pengerjaan", "Pilihan ganda", "Esai")
+EXAM_LINE = re.compile(r"Ujian: (Kuis|UTS|UAS|Praktikum|Latihan)(?: (\d{4}/\d{4}))?(?:; Materi lain: (.+))?")
+CLOSED_ANSWER = re.compile(r">\s*\[!example\]-")
+
+
+def heading_slug(title):
+    """Approximate URL fragment of a heading: two titles with one slug cannot both be linked."""
+    return re.sub(r"\s+", "-", re.sub(r"[^\w\s-]", "", title.casefold()).strip())
+
+
+def check_question_format(body, titles, errors):
+    """`format: soal` (references/question-map.md): exam H2s, then `## Latihan <Materi>` > form H3 > question H4."""
+    def fail(number, message):
+        errors.append(f"question-map.md:{number}: {message}")
+
+    raw = body.split("\n")
+    materials, questions = [], []  # (line, name) and dicts
+    material = form = question = None
+    forms = {}  # H3 titles of the current material -> [line, question count]
+
+    def close_material():
+        for name, (number, count) in forms.items():
+            if name != QUESTION_FORMS[0] and not count:
+                fail(number, f"`### {name}` kosong; tulis H3 hanya bila ada soalnya")
+        forms.clear()
+
+    for number, line in enumerate(blank_code(body).split("\n"), 1):
+        heading = re.match(r"(#{2,4})\s+\S", line)
+        if heading:
+            level, title = len(heading.group(1)), raw[number - 1].lstrip("#").strip()
+            question = None
+            if level == 2:
+                close_material()
+                practice = re.fullmatch(r"Latihan\s+(.+)", title)
+                material, form = practice.group(1) if practice else None, None
+                if practice:
+                    materials.append((number, material))
+                elif materials:
+                    fail(number, f"H2 {title!r} harus berada sebelum `## Latihan <Materi>` yang pertama")
+            elif level == 3 and material:
+                form = title
+                if title not in QUESTION_FORMS:
+                    fail(number, f"H3 {title!r} di bawah `## Latihan` harus salah satu dari {', '.join(QUESTION_FORMS)}")
+                elif title in forms or any(QUESTION_FORMS.index(title) < QUESTION_FORMS.index(other) for other in forms):
+                    fail(number, f"H3 {title!r} ganda atau salah urutan; urutannya {', '.join(QUESTION_FORMS)}")
+                if title in QUESTION_FORMS:
+                    forms.setdefault(title, [number, 0])
+            elif level == 3 and title in QUESTION_FORMS:
+                fail(number, f"H3 {title!r} hanya di bawah `## Latihan <Materi>`; bagian ujian tidak memuat soal")
+            elif level == 4 and material and form != QUESTION_FORMS[0]:
+                if form is None:
+                    fail(number, "soal harus berada di bawah `### Pilihan ganda` atau `### Esai`")
+                elif form in forms:
+                    forms[form][1] += 1
+                question = {"line": number, "title": title, "material": material, "first": None, "answer": False}
+                questions.append(question)
+            continue
+        if question is None:
+            if CLOSED_ANSWER.match(line) or line.startswith("Ujian:"):
+                fail(number, "soal dan jawaban hanya di bawah H4 pada `### Pilihan ganda` atau `### Esai`")
+            continue
+        if line.strip() and question["first"] is None:
+            following = raw[number] if number < len(raw) else ""
+            question["first"] = raw[number - 1].strip() + (" " + following.strip() if following.strip() else "")
+        question["answer"] = question["answer"] or bool(CLOSED_ANSWER.match(line))
+    close_material()
+
+    names = [name for _, name in materials]
+    if titles and [name.casefold() for name in names] != [title.casefold() for title in titles]:
+        errors.append(f"question-map.md: H2 `Latihan <Materi>` {names} harus sama dengan judul Materi dan urutannya {titles}")
+    seen = {}
+    for item in questions:
+        number, slug = item["line"], heading_slug(item["title"])
+        if slug in seen:
+            fail(number, f"judul soal {item['title']!r} tidak unik; sama dengan baris {seen[slug]}")
+        seen.setdefault(slug, number)
+        if not item["answer"]:
+            fail(number, f"soal {item['title']!r} belum punya jawaban lipat `> [!example]- Jawaban`")
+        exam = EXAM_LINE.fullmatch(item["first"] or "")
+        if not exam:
+            fail(number, "paragraf pertama soal harus berupa baris `Ujian: <jenis> <tahun>[; Materi lain: <nama>, ...]` yang berdiri sendiri")
+            continue
+        if exam.group(1) == "Latihan" and exam.group(2):
+            fail(number, "`Ujian: Latihan` tidak memiliki tahun")
+        others = [name.strip() for name in exam.group(3).split(",")] if exam.group(3) else []
+        for name in others:
+            if name not in names:
+                fail(number, f"Materi lain {name!r} tidak sama dengan judul `## Latihan <Materi>` mana pun")
+        if item["material"] in others or len(set(others)) != len(others):
+            fail(number, "Materi lain memuat Materi soal itu sendiri atau nama ganda")
+
+
 def check_question_map(root, errors):
     """question-map.md carries one practice H2 per material, after the exam mapping."""
     path = root / "question-map.md"
     try:
         materials = json.loads((root / "folder.json").read_text())["order"]["materials"]
-        _, body = split_frontmatter(path.read_text())
+        front, body = split_frontmatter(path.read_text())
     except (OSError, ValueError, KeyError, TypeError):
         return
     if not isinstance(materials, list):
         return
     materials = [item for item in materials if item not in SUPPORT]
+    formats = [match.group(1) for match in (re.fullmatch(r"format:\s*[\"']?(.*?)[\"']?\s*", line) for line in front) if match]
+    if formats == ["soal"]:
+        titles = material_titles(root)
+        check_question_format(body, [titles[stem] for stem in materials if stem in titles], errors)
+        return
+    if formats:
+        errors.append(f"question-map.md: format {formats[0]!r} tidak dikenal; pilih `soal` (references/question-map.md)")
     if not materials:
         return
     practice = [h for h in re.findall(r"^##\s+(.+)$", blank_code(body), flags=re.M) if re.match(r"(?:Latihan|Soal)\b", h)]
