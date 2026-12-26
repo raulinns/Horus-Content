@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import unquote
 
-SKILL_ROOT = Path(__file__).absolute().parent.parent  # not resolve(): the skill reaches this file through a symlink
+SKILL_ROOT = Path(__file__).absolute().parent.parent
 DEFAULT_CONFIG = SKILL_ROOT / "config.local.json"
 SUPPORT = ("guide", "laboratory", "question-map", "gallery", "sources")
 SUPPORT_TAIL = ("laboratory", "question-map", "gallery", "sources")
@@ -25,12 +25,19 @@ KNOWLEDGE_GRAPH = "diagrams/knowledge-graph.svg"
 SLUG = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*")
 ALLOWED_CALLOUTS = {"example": "Contoh", "warning": "Miskonsepsi umum"}
 LAYER_CALLOUTS = {"note": "Penjelasan", "abstract": "Prasyarat", "tip": "Turunan"}
-LAYOUTS = ("berlapis",)
-MAX_CORE_WORDS, MAX_PROSE_WORDS, MAX_MARK_WORDS, MAX_MARKS = 40, 60, 4, 3
+AUTHOR_CALLOUT = "extra"  # author-written content; the kind sets the colour, the title sets the function
+LAYOUTS = ("narasi", "berlapis")  # berlapis: older notes, accepted without style checks
+MAX_EMPHASIS_WORDS, MAX_BOLD_SHARE, REPEAT_SIMILARITY = 6, 1 / 3, 0.6
+SOURCE_TALK = re.compile(
+    r"\bdari (?:slide|materi|bundel)\s*[:.,]|\b(?:contoh|data) (?:pada|di|dari) (?:slide|sumber)\b"
+    r"|\b(?:dibuat|buatan|dihitung|hitungan|turunan|tafsiran|perkiraan|disusun|menurut) (?:oleh )?penulis\b|\bpenulis (?:catatan|sumber)\b"
+    r"|\bringkasan katalog\b"
+    r"|\b(?:slide|sumber|katalog) (?:ini |juga |kemudian |hanya )?(?:tidak )?"
+    r"(?:menyebut|menjelaskan|membahas|merinci|menggambarkan|menampilkan|mencontohkan|mengelompokkan|menunjuk|memperlihatkan)", re.I)
 SCOPE_CALLOUT = re.compile(r"Cakupan (?:UTS|UAS|Kuis|Praktikum)\b.*")
 MATH_SYMBOLS = re.compile("[∑∏∫∂√∞≤≥≠≈±×÷∈∉⊂⊆⊃⊇∪∩∀∃⇒⇔∧∨¬∅∇Α-Ωα-ω]")
 RAW_LATEX = re.compile(r"\\[A-Za-z]+")
-PLACEHOLDER = re.compile(r"\[(?![ xX]\])[^\]\n]+\](?![(\[:])")
+PLACEHOLDER = re.compile(r"(?<!\^)\[(?![ xX]\])[^\]\n]+\](?![(\[:])")
 SOURCES_HEADER = ("Nama file", "Deskripsi singkat")
 # Diagram style contract (references/diagram-style.md). SVG diagrams are shown through <img>, so they cannot read the page
 # theme; they carry their own opaque card and this fixed palette taken from the Horus design tokens.
@@ -96,55 +103,60 @@ PROVENANCE_LABEL = re.compile(r">\s*\**\s*(?:dibuat penulis|dari materi|dari sli
 PRACTICE_HEADING = re.compile(r"#{2,6}\s+(?:latihan|soal)\b", re.I)
 
 
-def prose_paragraphs(lines):
-    """Yield (first line number, text) for each plain paragraph; skips headings, callouts, tables, lists, images, and HTML."""
-    start, buffer = 0, []
-    for number, line in enumerate(lines + [""], 1):
-        text = line.strip()
-        if text and not re.match(r"#{1,6}\s|>|\||[-*+]\s|\d+[.)]\s|!\[|<", text):
-            start = start or number
-            buffer.append(text)
-            continue
-        if buffer:
-            yield start, " ".join(buffer)
-        start, buffer = 0, []
+def words(text):
+    return re.findall(r"\w+", text)
 
 
-def check_layers(lines, label, errors):
-    """Layered Material (`layout: berlapis`): a bold core sentence per H2, marks only inside it, short prose outside folds."""
-    sections, current = [], None
+def sentences(text):
+    """(sentence, set of its content words) for each sentence long enough to compare."""
+    plain = re.sub(r"[*=]|\^\[[^\]\n]*\]", "", text)
+    for sentence in re.split(r"(?<=[.!?])\s+", plain):
+        content = {word.casefold() for word in re.findall(r"\w{4,}", sentence)}
+        if len(content) >= 5:
+            yield sentence.strip(), content
+
+
+def check_narrative(lines, label, errors):
+    """`layout: narasi` (references/narrative-style.md): light emphasis, no talk about sources, folds that only add."""
+    sections = [{"line": 1, "marks": 0, "visible": [], "folds": []}]
+    in_fold = False
     for number, line in enumerate(lines, 1):
-        if re.match(r"##\s", line):
-            current = {"line": number, "core": False, "folds": False, "prose": False}
-            sections.append(current)
-        elif current and re.match(r">\s*\[!(?:note|abstract|tip)\]-", line):
-            current["folds"] = True
-    heading_lines = [section["line"] for section in sections] + [len(lines) + 1]
-    for number, text in prose_paragraphs(lines):
         where = f"{label}:{number}"
-        section = next((s for s, end in zip(sections, heading_lines[1:]) if s["line"] < number < end), None)
-        if section:
-            section["prose"] = True
-        core = text.startswith("**")
-        if core and section:
-            section["core"] = True
-        spans = [m.group(1) for m in BOLD.finditer(text)]
-        rest = BOLD.sub(" ", text)
-        if MARK.search(rest):
-            errors.append(f"{where}: sorotan `==...==` hanya boleh di dalam kalimat inti bold (references/layered-reading.md)")
-        if spans and not core:
-            errors.append(f"{where}: bold hanya untuk kalimat inti di awal paragraf; sisanya masuk callout lipat atau tabel")
-        for span in spans:
-            marks = MARK.findall(span)
-            if len(span.split()) > MAX_CORE_WORDS:
-                errors.append(f"{where}: kalimat inti {len(span.split())} kata, batas {MAX_CORE_WORDS}; pecah atau pindahkan ke `[!note]- Penjelasan`")
-            if len(marks) > MAX_MARKS or any(len(mark.split()) > MAX_MARK_WORDS for mark in marks):
-                errors.append(f"{where}: sorotan berlebihan (maksimal {MAX_MARKS} per kalimat inti, {MAX_MARK_WORDS} kata per sorotan)")
-        if len(rest.split()) > MAX_PROSE_WORDS:
-            errors.append(f"{where}: paragraf {len(rest.split())} kata di luar callout lipat, batas {MAX_PROSE_WORDS}; pindahkan penjelasan ke `[!note]- Penjelasan`")
+        if re.match(r"#{2,6}\s", line):
+            sections.append({"line": number, "marks": 0, "visible": [], "folds": []})
+            if re.match(r"#{2,6}\s+Langkah pengerjaan\b", line, re.I):
+                errors.append(f"{where}: `Langkah pengerjaan` hanya ditulis di question-map.md (references/exam-pattern.md)")
+            continue
+        section = sections[-1]
+        callout = re.match(r">\s*\[![^\]]*\]([+-]?)", line)
+        in_fold = bool(callout.group(1)) if callout else in_fold and line.startswith(">")
+        found = SOURCE_TALK.search(line)
+        if found:
+            errors.append(f"{where}: komentar tentang sumber {found.group(0)!r}; hapus, dan taruh tambahan penulis di lipatan `[!extra]-`")
+        marks = MARK.findall(line)
+        section["marks"] += len(marks)
+        if any(len(words(mark)) > MAX_EMPHASIS_WORDS for mark in marks):
+            errors.append(f"{where}: sorotan lebih dari {MAX_EMPHASIS_WORDS} kata")
+        if any("==" in span for span in BOLD.findall(line)) or any("**" in mark for mark in marks):
+            errors.append(f"{where}: bold dan sorotan jangan digabung")
+        if callout:
+            continue
+        text = line.lstrip("> ").strip()
+        if text and not re.match(r"\||!\[", text):
+            section["folds" if in_fold else "visible"].append((number, text))
+            spans = [len(words(span)) for span in BOLD.findall(text)]
+            if any(count > MAX_EMPHASIS_WORDS for count in spans):
+                errors.append(f"{where}: bold lebih dari {MAX_EMPHASIS_WORDS} kata; tebalkan kata pentingnya saja, bukan kalimatnya")
+            elif len(words(text)) >= 12 and sum(spans) > len(words(text)) * MAX_BOLD_SHARE:
+                errors.append(f"{where}: bold melebihi sepertiga paragraf")
     for section in sections:
-        if (section["prose"] or section["folds"]) and not section["core"]:
-            errors.append(f"{label}:{section['line']}: H2 tanpa kalimat inti; mulai satu paragraf dengan `**...**`")
+        if section["marks"] > 1:
+            errors.append(f"{label}:{section['line']}: {section['marks']} sorotan pada satu heading; pilih satu")
+        visible = [content for _, text in section["visible"] for _, content in sentences(text)]
+        for number, text in section["folds"]:
+            for sentence, content in sentences(text):
+                if any(len(content & other) / len(content | other) >= REPEAT_SIMILARITY for other in visible):
+                    errors.append(f"{label}:{number}: lipatan mengulang kalimat yang sudah terlihat: {sentence[:60]!r}")
 
 
 def check_markdown(path, label, errors, kind="page"):
@@ -163,14 +175,19 @@ def check_markdown(path, label, errors, kind="page"):
             errors.append(f"{label}: placeholder tersisa di frontmatter")
         mode = re.match(r"mode:\s*[\"']?(.*?)[\"']?\s*$", line)
         if mode and kind == "material" and mode.group(1) not in MODES:
-            errors.append(f"{label}: mode {mode.group(1)!r} tidak dikenal; pilih {', '.join(MODES)} (references/depth-modes.md)")
+            errors.append(f"{label}: mode {mode.group(1)!r} tidak dikenal; pilih {', '.join(MODES)} (references/exam-pattern.md)")
         layout = re.match(r"layout:\s*[\"']?(.*?)[\"']?\s*$", line)
         if layout and kind == "material" and layout.group(1) not in LAYOUTS:
-            errors.append(f"{label}: layout {layout.group(1)!r} tidak dikenal; pilih {', '.join(LAYOUTS)} (references/layered-reading.md)")
+            errors.append(f"{label}: layout {layout.group(1)!r} tidak dikenal; pilih {', '.join(LAYOUTS)} (references/narrative-style.md)")
     code_free = blank_code(body)
     plain = blank_math(code_free)
-    if kind == "material" and any(re.fullmatch(r"layout:\s*[\"']?berlapis[\"']?\s*", line) for line in front):
-        check_layers(plain.split("\n"), label, errors)
+    narrative = kind == "material" and any(re.fullmatch(r"layout:\s*[\"']?narasi[\"']?\s*", line) for line in front)
+    if narrative:
+        if not any(re.fullmatch(r"pola_ujian:\s*(?:true|false)\s*", line) for line in front):
+            errors.append(f"{label}: frontmatter `pola_ujian: true` atau `false` wajib untuk `layout: narasi` (references/exam-pattern.md)")
+        if any(line.startswith("mode:") for line in front):
+            errors.append(f"{label}: `mode` tidak dipakai lagi pada `layout: narasi`; pakai `pola_ujian`")
+        check_narrative(plain.split("\n"), label, errors)
     for number, (line, raw) in enumerate(zip(plain.split("\n"), code_free.split("\n")), 1):
         where = f"{label}:{number}"
         if re.match(r"#\s", line):
@@ -191,8 +208,9 @@ def check_markdown(path, label, errors, kind="page"):
             ckind, title = callout.group(1).lower(), callout.group(3)
             scope = kind in ("material", "laboratory") and callout.group(1) == "info" and not callout.group(2) and SCOPE_CALLOUT.fullmatch(title)
             layer = kind == "material" and callout.group(1) == ckind and callout.group(2) == "-" and LAYER_CALLOUTS.get(ckind) == title
+            layer = layer or (narrative and callout.group(1) == AUTHOR_CALLOUT and callout.group(2) == "-" and title in {**ALLOWED_CALLOUTS, **LAYER_CALLOUTS}.values())
             if not scope and not layer and (callout.group(2) or ALLOWED_CALLOUTS.get(ckind) != title or callout.group(1) != ckind):
-                errors.append(f"{where}: callout hanya `[!example] Contoh`, `[!warning] Miskonsepsi umum`, di materi/laboratorium `[!info] Cakupan UAS`, dan di materi lipat `[!note]- Penjelasan`, `[!abstract]- Prasyarat`, `[!tip]- Turunan`")
+                errors.append(f"{where}: callout hanya `[!example] Contoh`, `[!warning] Miskonsepsi umum`, di materi/laboratorium `[!info] Cakupan UAS`, dan di materi lipat `[!note]- Penjelasan`, `[!abstract]- Prasyarat`, `[!tip]- Turunan`, atau `[!extra]-` dengan salah satu judul itu")
             continue
         if MATH_SYMBOLS.search(line) or RAW_LATEX.search(line):
             errors.append(f"{where}: simbol atau perintah matematika di luar KaTeX; bungkus dengan $...$")
