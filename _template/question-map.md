@@ -1,26 +1,23 @@
 ---
 title: Peta Soal
+format: soal
 ---
 
 ## UTS
 
-[Tuliskan cakupan dan soal hanya bila diberikan pengguna. Bila tidak ada, tulis: Cakupan dan soal belum diberikan.]
-
-| No. | Soal atau topik | Materi terkait | Sumber soal |
-| --- | --- | --- | --- |
-| [1] | [soal atau topik] | [nama materi] | [ujian dan tahun] |
+[Tuliskan cakupan, tabel pola soal, atau catatan umum hanya bila diberikan pengguna. Bila tidak ada, tulis: Cakupan belum diberikan. Bagian ujian tidak memuat soal.]
 
 ## UAS
 
-[Isi dengan aturan yang sama seperti UTS.]
+[Isi dengan aturan yang sama seperti UTS. Tabel pola soal ditulis hanya bila pola ujian aktif.]
 
-| No. | Soal atau topik | Materi terkait | Sumber soal |
+| Tipe soal | Muncul di | Dimensi variasi | Materi |
 | --- | --- | --- | --- |
-| [1] | [soal atau topik] | [nama materi] | [ujian dan tahun] |
+| [tipe soal] | [ujian dan tahun] | [hal yang berubah antarsoal] | [nama materi] |
 
-## Latihan [Nama materi pertama]
+## Latihan [Judul materi pertama]
 
-[Satu H2 per materi, urutan sama dengan `order.materials`. Latihan soal hanya ditulis di sini, tidak di berkas materi. Bila belum ada soal, tulis: Latihan belum diberikan.]
+[Satu H2 per materi, dengan judul dan urutan yang sama seperti `order.materials`. Latihan soal hanya ditulis di sini, tidak di berkas materi. Bila belum ada soal, hapus semua H3 dan tulis: Latihan belum diberikan.]
 
 ### Langkah pengerjaan
 
@@ -28,11 +25,24 @@ title: Peta Soal
 
 ### Pilihan ganda
 
-[Hapus bila tidak ada soal pilihan ganda.]
+[Hapus bila tidak ada. Isinya soal yang dijawab dengan memilih opsi atau menilai benar atau salah.]
+
+#### [Judul soal pertama, unik dan tanpa nomor]
+
+Ujian: UAS [tahun akademik, misalnya 2024/2025]
+
+[Teks soal beserta semua datanya, sebagai teks biasa di luar callout. Soal ditampilkan satu per layar, jadi jangan merujuk soal lain.]
+
+> [!example]- Jawaban
+> [Opsi yang benar dan alasannya.]
 
 ### Esai
 
-[Soal ditulis ulang sebagai teks biasa di luar callout.]
+#### [Judul soal kedua, unik dan tanpa nomor]
+
+Ujian: Latihan; Materi lain: [judul materi kedua]
+
+[Teks soal beserta semua datanya. Hapus `; Materi lain: ...` bila soal hanya memerlukan satu materi.]
 
 > [!example]- Jawaban
 > **(a)**
@@ -56,6 +66,6 @@ title: Peta Soal
 >
 > [Ulangi: rumus, substitusi, tiap langkah di barisnya sendiri.]
 
-## Latihan [Nama materi kedua]
+## Latihan [Judul materi kedua]
 
 [Ulangi satu H2 untuk setiap materi.]
