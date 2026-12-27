@@ -114,6 +114,7 @@ topic cuda | Pemrograman CUDA | UTS/inferred | -
 
 topic pengantar | Pengantar Sistem Terdistribusi | UAS/notes | UAS/materials/pengantar
   src 10-Pengantar-Sistem-Terdistribusi.pdf
+  link UAS/materials/ringkasan-konsep
   concept definisi-sisdis | Definisi Sistem Terdistribusi
   concept availability | Performance dan Availability
   concept sla | Service Level Agreement
@@ -122,6 +123,7 @@ topic pengantar | Pengantar Sistem Terdistribusi | UAS/notes | UAS/materials/pen
 
 topic model-sistem | Model Sistem Terdistribusi | UAS/notes | UAS/materials/model-sistem
   src 11-Model-Sistem-Terdistribusi.pdf
+  link UAS/materials/ringkasan-konsep
   concept model-node | Model Kegagalan Node
   concept model-komunikasi | Model Link Komunikasi
   concept model-timing | Sinkron, Asinkron, Partial Synchrony
@@ -132,6 +134,7 @@ topic model-sistem | Model Sistem Terdistribusi | UAS/notes | UAS/materials/mode
 
 topic arsitektur | Arsitektur Sistem Terdistribusi | UAS/notes | UAS/materials/arsitektur
   src 12-Arsitektur-Sistem-Terdistribusi.pdf
+  link UAS/materials/ringkasan-konsep
   concept gaya-arsitektur | Gaya Arsitektur
   concept layering-arsitektur | Centralized dan Application Layering
   concept multi-tier | Multi-Tiered Architecture
@@ -143,6 +146,7 @@ topic arsitektur | Arsitektur Sistem Terdistribusi | UAS/notes | UAS/materials/a
 topic komunikasi | Komunikasi dan RPC | UAS/notes | UAS/materials/komunikasi
   src 13-Komunikasi.pdf
   src 14-RPC-dan-Komunikasi.pdf
+  link UAS/materials/ringkasan-konsep
   concept transien-persisten | Komunikasi Transien dan Persisten
   concept sinkron-asinkron | Komunikasi Sinkron dan Asinkron
   concept message-queue | Message Queue dan Broker
@@ -154,6 +158,7 @@ topic komunikasi | Komunikasi dan RPC | UAS/notes | UAS/materials/komunikasi
 
 topic naming | Naming | UAS/notes | UAS/materials/naming
   src 15-Naming.pdf
+  link UAS/materials/ringkasan-konsep
   concept nama-alamat | Nama, Alamat, Identifier
   concept name-space | Name Space dan Context
   concept resolusi-nama | Resolusi Nama
@@ -164,6 +169,7 @@ topic naming | Naming | UAS/notes | UAS/materials/naming
 
 topic sinkronisasi-clock | Sinkronisasi Clock | UAS/notes | UAS/materials/sinkronisasi-clock
   src 16-Clock-Synchronization.pdf
+  link UAS/materials/ringkasan-konsep
   concept clock-drift | Physical Clock dan Drift
   concept cristian | Algoritma Cristian
   concept berkeley | Algoritma Berkeley
@@ -179,6 +185,7 @@ topic distributed-file-system | Distributed File System | UAS/notes | UAS/materi
   src 17-Distributed-File-Systems.pdf
   src 17b-Andrew-File-System.pdf
   src 17c-Google-File-System.pdf
+  link UAS/materials/ringkasan-konsep
   concept abstraksi-fs | Abstraksi File System
   concept file-service | Flat File dan Directory Service
   concept nfs | Network File System
@@ -191,6 +198,7 @@ topic distributed-file-system | Distributed File System | UAS/notes | UAS/materi
 
 topic fault-tolerance | Fault Tolerance dan Replikasi | UAS/notes | UAS/materials/fault-tolerance
   src 18a-Fault-Tolerant-dan-Consensus.pdf
+  link UAS/materials/ringkasan-konsep
   concept dependability | Dependability
   concept failure-model | Failure Model dan Deteksi
   concept redundansi | Redundansi dan Failure Masking
@@ -205,6 +213,7 @@ topic fault-tolerance | Fault Tolerance dan Replikasi | UAS/notes | UAS/material
 
 topic paxos | Paxos | UAS/notes | UAS/materials/paxos
   src 18c-Paxos.pdf
+  link UAS/materials/ringkasan-konsep
   concept flp | FLP Impossibility
   concept peran-paxos | Proposer, Acceptor, Learner
   concept dua-fase | Prepare/Promise dan Accept/Accepted
@@ -215,6 +224,7 @@ topic paxos | Paxos | UAS/notes | UAS/materials/paxos
 
 topic raft | Raft | UAS/notes | UAS/materials/raft
   src 18b-Raft-Consensus.pdf
+  link UAS/materials/ringkasan-konsep
   concept server-state-term | Server State dan Term
   concept leader-election | Leader Election
   concept log-replication | Log Replication AppendEntries

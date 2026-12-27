@@ -63,6 +63,95 @@ Halaman UAS 2021/2022 pada bundel berupa hasil scan dengan coretan jawaban mahas
 
 Pola yang konsisten: setiap naskah memuat paling tidak satu hitungan sinkronisasi clock (Cristian, Berkeley, NTP, atau vector clock), satu soal konsensus (Paxos atau Raft), dan sejak 2024/2025 satu studi kasus pemilihan DFS. Soal Chord dan CAN muncul di naskah lama, sedangkan CAP muncul hampir setiap tahun. Mutual exclusion dan view pada group communication pernah ditanyakan walaupun tidak dibahas slide 2026; ringkasannya ada pada materi Sinkronisasi Clock dan Fault Tolerance dan Replikasi.
 
+## Latihan Ringkasan Konsep Kilat
+
+### Ukuran quorum pada empat dan lima server
+
+Sebuah layanan konsensus memakai keputusan mayoritas. (a) Hitung ukuran quorum dan jumlah crash yang dapat ditoleransi pada 4 server dan 5 server. (b) Tunjukkan bahwa dua quorum pada 5 server selalu beririsan. (c) Mengapa sifat itu penting bagi Paxos dan Raft?
+
+> [!example]- Jawaban
+> **(a)** Quorum adalah $\lfloor n/2 \rfloor + 1$, dan toleransi crash adalah $n$ dikurangi quorum.
+>
+> Untuk 4 server, quorum $= 3$ dan toleransi $= 1$. Untuk 5 server, quorum $= 3$ dan toleransi $= 2$.
+>
+> Empat server tidak lebih tahan crash daripada tiga server, sehingga jumlah yang lazim adalah $2k+1$.
+>
+> **(b)** Dua quorum berukuran 3 memerlukan 6 tempat, sedangkan server hanya 5. Jadi irisannya paling sedikit $3 + 3 - 5 = 1$ server.
+>
+> **(c)** Pada Paxos, proposer berikutnya pasti bertemu acceptor yang sudah menerima nilai terpilih, sehingga nilai itu diadopsi.
+>
+> Pada Raft, mayoritas pemilih pasti memuat server yang menyimpan entri committed.
+>
+> Server itu menolak candidate yang lognya tertinggal, sehingga candidate tersebut tidak dapat menang.
+
+### Partition pada sistem CP dan AP
+
+Lima replika terpisah oleh network partition menjadi kelompok 3 node dan kelompok 2 node. Jelaskan nasib permintaan write di setiap kelompok, serta sifat yang dijaga dan dikorbankan, jika sistem memakai (a) Raft dan (b) mekanisme AP seperti Dynamo.
+
+> [!example]- Jawaban
+> **(a)** Mayoritas dari lima node adalah 3. Kelompok 3 node dapat memiliki leader dan meng-commit write.
+>
+> Kelompok 2 node tidak dapat meng-commit write apa pun, walaupun leader lama berada di sana, sehingga client di sisi itu tidak terlayani.
+>
+> Safety dijaga karena tidak ada dua keputusan yang bertentangan. Yang dikorbankan adalah availability, dan liveness di sisi minoritas, sampai partition pulih.
+>
+> **(b)** Kedua kelompok tetap menerima write, sehingga availability dijaga.
+>
+> Consistency dikorbankan karena data kedua sisi dapat berbeda. Setelah partition pulih, perbedaan itu harus direkonsiliasi.
+
+### Retry pada tiga operasi
+
+Client tidak menerima reply, lalu mengirim ulang permintaannya. Apakah pengiriman ulang aman untuk (a) `Read(FileId, i, n)` pada flat file service, (b) RPC `transfer(A, B, 100)`, dan (c) record append pada GFS? Jelaskan penanganannya bila tidak aman.
+
+> [!example]- Jawaban
+> **(a)** Aman. Posisi baca dikirim secara eksplisit, sehingga operasinya idempoten dan server tidak perlu menyimpan state client.
+>
+> **(b)** Tidak aman. Jika yang hilang adalah reply, transfer sudah terjadi dan pengiriman ulang memindahkan uang dua kali.
+>
+> Gunakan semantik at most once: client menyertakan ID request, lalu server menyimpan ID beserta hasilnya.
+>
+> Untuk ID yang sama, server cukup mengirim ulang hasil itu.
+>
+> **(c)** Record tidak hilang, tetapi dapat tersimpan lebih dari sekali karena jaminannya at least once.
+>
+> Aplikasi menanganinya dengan ID unik pada setiap record, sehingga pembaca dapat membuang duplikat.
+
+### Lamport clock dan vector clock pada event konkuren
+
+Tiga proses $P_1$, $P_2$, dan $P_3$ memulai semua clock dari nol. Event $a$ adalah pengiriman pesan oleh $P_1$ ke $P_2$, event $b$ adalah penerimaan pesan itu di $P_2$, dan event $c$ adalah event lokal di $P_3$. (a) Hitung Lamport clock dan vector clock ketiga event. (b) Tentukan hubungan $a$ dengan $b$ serta $b$ dengan $c$. (c) Apa yang tidak dapat disimpulkan dari Lamport clock saja?
+
+> [!example]- Jawaban
+> **(a)** Lamport clock: $C(a) = 1$, $C(b) = \max(0, 1) + 1 = 2$, dan $C(c) = 1$.
+>
+> Vector clock: $VC(a) = (1,0,0)$, $VC(b) = (1,1,0)$, dan $VC(c) = (0,0,1)$.
+>
+> **(b)** $VC(a) \le VC(b)$ dan keduanya tidak sama, sehingga $a \rightarrow b$.
+>
+> Komponen pertama $VC(b)$ lebih besar, tetapi komponen ketiga $VC(c)$ lebih besar. Tidak ada yang lebih kecil, sehingga $b \parallel c$.
+>
+> **(c)** Nilai $C(c) = 1 < C(b) = 2$ tidak berarti $c \rightarrow b$, karena keduanya konkuren.
+>
+> Lamport clock hanya menjamin arah sebaliknya: jika $x \rightarrow y$, maka $C(x) < C(y)$.
+
+### Titik kegagalan tunggal pada komponen pusat
+
+Master GFS dan central coordinator pada sistem lookup sama-sama merupakan komponen pusat. (a) Apa dua risiko umum komponen pusat? (b) Bagaimana GFS mengurangi risiko itu? (c) Bagaimana DHT seperti Chord menghindarinya, dan apa biayanya?
+
+> [!example]- Jawaban
+> **(a)** Komponen pusat menjadi single point of failure ketika mati, dan menjadi bottleneck ketika semua permintaan melewatinya.
+>
+> **(b)** Untuk kegagalan, GFS memiliki shadow master dan master yang dapat restart dalam beberapa detik.
+>
+> Untuk bottleneck, master hanya melayani metadata, client meng-cache metadata, dan data mengalir langsung ke chunkserver.
+>
+> Urutan mutasi juga didelegasikan ke primary lewat chunk lease.
+>
+> **(c)** Chord membagi key ke semua node dengan hash, sehingga tidak ada direktori pusat.
+>
+> Biayanya, lookup dapat melewati beberapa node, bukan satu permintaan ke pusat.
+>
+> Selain itu, finger table dan letak key harus diperbarui ketika node bergabung atau keluar.
+
 ## Latihan Pengantar Sistem Terdistribusi
 
 ### Fallacies yang harus dihindari

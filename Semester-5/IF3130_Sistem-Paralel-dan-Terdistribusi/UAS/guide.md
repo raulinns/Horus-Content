@@ -21,16 +21,17 @@ Soal hitungan yang sering muncul pada UAS lama adalah sinkronisasi clock (Cristi
 
 ## Outline
 
-1. Pengantar Sistem Terdistribusi: definisi, tujuan dan SLA, Two Generals dan Byzantine Generals, transparency, openness, scalability, dan fallacies.
-2. Model Sistem Terdistribusi: model node, kegagalan, komunikasi, dan timing; logical clock; safety dan liveness; FLP; CAP; consistency model.
-3. Arsitektur Sistem Terdistribusi: architecture style, client-server, multi-tier, service-based, event-driven, P2P, superpeer, dan BitTorrent.
-4. Komunikasi dan RPC: jenis komunikasi, message queuing dan broker, langkah RPC, marshaling, binding, semantik RPC, RPC asinkron, stream, serta perbandingan RPC dan messaging.
-5. Naming dan Distributed Hash Table: name, address, binding, failover, DHT, consistent hashing, CAN, dan Chord dengan finger table.
-6. Sinkronisasi Clock: drift, Cristian, Berkeley, NTP, Lamport clock, totally ordered multicast, vector clock, dan mutual exclusion.
-7. Distributed File System: file service, NFS, AFS, GFS, HDFS, MapReduce, dan perbandingan keempat DFS.
-8. Fault Tolerance dan Replikasi: istilah, model kegagalan, redundansi, primary/backup, passive dan active replication, view, dan two-phase commit.
-9. Paxos: syarat konsensus, peran, dua fase, alasan safety, dan dueling proposer.
-10. Raft: replicated state machine, state server dan term, leader election, replikasi log, leader completeness, dan aturan commit term berjalan.
+1. Ringkasan Konsep Kilat: inti setiap materi menurut prioritas, kemampuan minimum untuk ujian, dan konsep lintas materi.
+2. Pengantar Sistem Terdistribusi: definisi, tujuan dan SLA, Two Generals dan Byzantine Generals, transparency, openness, scalability, dan fallacies.
+3. Model Sistem Terdistribusi: model node, kegagalan, komunikasi, dan timing; logical clock; safety dan liveness; FLP; CAP; consistency model.
+4. Arsitektur Sistem Terdistribusi: architecture style, client-server, multi-tier, service-based, event-driven, P2P, superpeer, dan BitTorrent.
+5. Komunikasi dan RPC: jenis komunikasi, message queuing dan broker, langkah RPC, marshaling, binding, semantik RPC, RPC asinkron, stream, serta perbandingan RPC dan messaging.
+6. Naming dan Distributed Hash Table: name, address, binding, failover, DHT, consistent hashing, CAN, dan Chord dengan finger table.
+7. Sinkronisasi Clock: drift, Cristian, Berkeley, NTP, Lamport clock, totally ordered multicast, vector clock, dan mutual exclusion.
+8. Distributed File System: file service, NFS, AFS, GFS, HDFS, MapReduce, dan perbandingan keempat DFS.
+9. Fault Tolerance dan Replikasi: istilah, model kegagalan, redundansi, primary/backup, passive dan active replication, view, dan two-phase commit.
+10. Paxos: syarat konsensus, peran, dua fase, alasan safety, dan dueling proposer.
+11. Raft: replicated state machine, state server dan term, leader election, replikasi log, leader completeness, dan aturan commit term berjalan.
 
 ## Prioritas
 

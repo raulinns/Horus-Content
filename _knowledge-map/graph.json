@@ -7660,7 +7660,8 @@
       "10-Pengantar-Sistem-Terdistribusi.pdf"
      ],
      "notes": [
-      "Semester-5/IF3130_Sistem-Paralel-dan-Terdistribusi/UAS/materials/pengantar"
+      "Semester-5/IF3130_Sistem-Paralel-dan-Terdistribusi/UAS/materials/pengantar",
+      "Semester-5/IF3130_Sistem-Paralel-dan-Terdistribusi/UAS/materials/ringkasan-konsep"
      ],
      "concepts": [
       {
@@ -7687,7 +7688,8 @@
       "11-Model-Sistem-Terdistribusi.pdf"
      ],
      "notes": [
-      "Semester-5/IF3130_Sistem-Paralel-dan-Terdistribusi/UAS/materials/model-sistem"
+      "Semester-5/IF3130_Sistem-Paralel-dan-Terdistribusi/UAS/materials/model-sistem",
+      "Semester-5/IF3130_Sistem-Paralel-dan-Terdistribusi/UAS/materials/ringkasan-konsep"
      ],
      "concepts": [
       {
@@ -7718,7 +7720,8 @@
       "12-Arsitektur-Sistem-Terdistribusi.pdf"
      ],
      "notes": [
-      "Semester-5/IF3130_Sistem-Paralel-dan-Terdistribusi/UAS/materials/arsitektur"
+      "Semester-5/IF3130_Sistem-Paralel-dan-Terdistribusi/UAS/materials/arsitektur",
+      "Semester-5/IF3130_Sistem-Paralel-dan-Terdistribusi/UAS/materials/ringkasan-konsep"
      ],
      "concepts": [
       {
@@ -7750,7 +7753,8 @@
       "14-RPC-dan-Komunikasi.pdf"
      ],
      "notes": [
-      "Semester-5/IF3130_Sistem-Paralel-dan-Terdistribusi/UAS/materials/komunikasi"
+      "Semester-5/IF3130_Sistem-Paralel-dan-Terdistribusi/UAS/materials/komunikasi",
+      "Semester-5/IF3130_Sistem-Paralel-dan-Terdistribusi/UAS/materials/ringkasan-konsep"
      ],
      "concepts": [
       {
@@ -7785,7 +7789,8 @@
       "15-Naming.pdf"
      ],
      "notes": [
-      "Semester-5/IF3130_Sistem-Paralel-dan-Terdistribusi/UAS/materials/naming"
+      "Semester-5/IF3130_Sistem-Paralel-dan-Terdistribusi/UAS/materials/naming",
+      "Semester-5/IF3130_Sistem-Paralel-dan-Terdistribusi/UAS/materials/ringkasan-konsep"
      ],
      "concepts": [
       {
@@ -7816,7 +7821,8 @@
       "16-Clock-Synchronization.pdf"
      ],
      "notes": [
-      "Semester-5/IF3130_Sistem-Paralel-dan-Terdistribusi/UAS/materials/sinkronisasi-clock"
+      "Semester-5/IF3130_Sistem-Paralel-dan-Terdistribusi/UAS/materials/sinkronisasi-clock",
+      "Semester-5/IF3130_Sistem-Paralel-dan-Terdistribusi/UAS/materials/ringkasan-konsep"
      ],
      "concepts": [
       {
@@ -7857,7 +7863,8 @@
       "17c-Google-File-System.pdf"
      ],
      "notes": [
-      "Semester-5/IF3130_Sistem-Paralel-dan-Terdistribusi/UAS/materials/distributed-file-system"
+      "Semester-5/IF3130_Sistem-Paralel-dan-Terdistribusi/UAS/materials/distributed-file-system",
+      "Semester-5/IF3130_Sistem-Paralel-dan-Terdistribusi/UAS/materials/ringkasan-konsep"
      ],
      "concepts": [
       {
@@ -7892,7 +7899,8 @@
       "18a-Fault-Tolerant-dan-Consensus.pdf"
      ],
      "notes": [
-      "Semester-5/IF3130_Sistem-Paralel-dan-Terdistribusi/UAS/materials/fault-tolerance"
+      "Semester-5/IF3130_Sistem-Paralel-dan-Terdistribusi/UAS/materials/fault-tolerance",
+      "Semester-5/IF3130_Sistem-Paralel-dan-Terdistribusi/UAS/materials/ringkasan-konsep"
      ],
      "concepts": [
       {
@@ -7931,7 +7939,8 @@
       "18c-Paxos.pdf"
      ],
      "notes": [
-      "Semester-5/IF3130_Sistem-Paralel-dan-Terdistribusi/UAS/materials/paxos"
+      "Semester-5/IF3130_Sistem-Paralel-dan-Terdistribusi/UAS/materials/paxos",
+      "Semester-5/IF3130_Sistem-Paralel-dan-Terdistribusi/UAS/materials/ringkasan-konsep"
      ],
      "concepts": [
       {
@@ -7962,7 +7971,8 @@
       "18b-Raft-Consensus.pdf"
      ],
      "notes": [
-      "Semester-5/IF3130_Sistem-Paralel-dan-Terdistribusi/UAS/materials/raft"
+      "Semester-5/IF3130_Sistem-Paralel-dan-Terdistribusi/UAS/materials/raft",
+      "Semester-5/IF3130_Sistem-Paralel-dan-Terdistribusi/UAS/materials/ringkasan-konsep"
      ],
      "concepts": [
       {

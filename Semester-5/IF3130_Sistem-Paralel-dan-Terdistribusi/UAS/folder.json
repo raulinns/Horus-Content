@@ -1,8 +1,9 @@
 {
-  "version": 3,
+  "version": 4,
   "order": {
     "materials": [
       "guide",
+      "ringkasan-konsep",
       "pengantar",
       "model-sistem",
       "arsitektur",
