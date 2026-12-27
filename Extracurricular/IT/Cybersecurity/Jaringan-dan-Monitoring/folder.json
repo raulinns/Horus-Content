@@ -1,0 +1,18 @@
+{
+  "id": "cybersecurity-jaringan-dan-monitoring",
+  "name": "Jaringan dan Monitoring",
+  "version": 1,
+  "order": {
+    "materials": [
+      "guide",
+      "keamanan-jaringan",
+      "analisis-trafik",
+      "siem-dan-deteksi",
+      "laboratory",
+      "question-map",
+      "gallery",
+      "sources"
+    ],
+    "demos": []
+  }
+}
