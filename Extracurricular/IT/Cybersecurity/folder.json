@@ -1,9 +1,0 @@
-{
-  "id": "cybersecurity",
-  "name": "Cybersecurity",
-  "version": 2,
-  "order": {
-    "materials": ["guide", "dasar-komputer-dan-os", "dasar-jaringan", "prinsip-keamanan", "pemrograman-dan-scripting", "keterampilan-profesional", "laboratory", "question-map", "gallery", "sources"],
-    "demos": []
-  }
-}

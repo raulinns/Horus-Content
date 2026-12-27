@@ -1,0 +1,21 @@
+{
+  "id": "cybersecurity",
+  "name": "Fondasi",
+  "version": 3,
+  "order": {
+    "materials": [
+      "guide",
+      "dasar-komputer-dan-os",
+      "dasar-jaringan",
+      "prinsip-keamanan",
+      "pemrograman-dan-scripting",
+      "git-dan-format-data",
+      "keterampilan-profesional",
+      "laboratory",
+      "question-map",
+      "gallery",
+      "sources"
+    ],
+    "demos": []
+  }
+}

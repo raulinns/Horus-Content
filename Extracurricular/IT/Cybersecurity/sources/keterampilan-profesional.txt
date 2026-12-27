@@ -1,4 +1,0 @@
-Sumber Materi keterampilan-profesional (diunduh 2026-12-22):
-- katalog-layer0: catalog.md bagian 4 (katalog sumber belajar milik pengguna)
-- s6-careers: https://github.com/ChiefGyk3D/Clouds-Against-Humanity/wiki/Careers-Roles-and-What-to-Learn-Next
-- s6-working-company: https://github.com/ChiefGyk3D/Clouds-Against-Humanity/wiki/Working-in-a-Company-Tickets-Change-On-Call-and-Documentation

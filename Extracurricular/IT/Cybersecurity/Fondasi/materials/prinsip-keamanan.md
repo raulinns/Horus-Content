@@ -416,3 +416,16 @@ Ketiga istilah ini saling melengkapi: scope menentukan sasaran, authorization me
 
 > [!example] Contoh
 > *Dari materi.* Jaringan rumah dapat berisi perangkat milik orang lain, misalnya perangkat keluarga, tamu, atau router pemilik rumah. Karena itu, kalimat "ini jaringan saya" bukan otorisasi untuk men-scan seluruh isinya.
+
+## Prasyarat dan lanjutan
+
+### Lanjutan
+
+- [Keterampilan profesional dan karier](keterampilan-profesional.md) · Fondasi
+- [Pemrograman dan Scripting](pemrograman-dan-scripting.md) · Fondasi
+- [Kriptografi](../../Identitas-dan-Kriptografi/materials/kriptografi.md) · Identitas dan Kriptografi
+- [GRC dan Kebijakan Keamanan](../../Tata-Kelola-dan-Domain-Khusus/materials/grc-dan-kebijakan.md) · Tata Kelola dan Domain Khusus
+- [Keamanan Jaringan](../../Jaringan-dan-Monitoring/materials/keamanan-jaringan.md) · Jaringan dan Monitoring
+- [Threat Modeling dan Kerangka Serangan](../../Tata-Kelola-dan-Domain-Khusus/materials/threat-modeling.md) · Tata Kelola dan Domain Khusus
+- [Reconnaissance dan Manajemen Kerentanan](../../Ofensif-Red-Team/materials/rekon-dan-kerentanan.md) · Ofensif (Red Team)
+- [Social Engineering](../../Ofensif-Red-Team/materials/social-engineering.md) · Ofensif (Red Team)

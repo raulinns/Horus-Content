@@ -349,3 +349,9 @@ grep -v '^Rollback' records/chg-001.txt > records/chg-002.txt
 
 > [!tip]- Turunan
 > Untuk memilih arah, baca tiga lowongan untuk masing-masing dari dua peran dan tandai setiap keterampilan yang muncul. Tanyakan juga kepada orang di peran yang lebih senior apa yang akan mereka lakukan berbeda jika memulai lagi.
+
+## Prasyarat dan lanjutan
+
+### Prasyarat
+
+- [Prinsip Keamanan: Triad CIA, Kosakata Ancaman, dan Aturan Pengujian](prinsip-keamanan.md) · Fondasi

@@ -487,3 +487,16 @@ Seluruh tabel ini oleh penulis halaman sumber disebut pengetahuan umum dan ditan
 
 > [!tip]- Turunan
 > Untuk armada vPro, pertanyaan audit yang tepat mencakup apakah AMT terprovisi dan dapat dijangkau dari jaringan, versi firmware ME per model, update BIOS yang membawa perbaikan, dan siapa yang memantau advisory.
+
+## Prasyarat dan lanjutan
+
+### Lanjutan
+
+- [Dasar Jaringan untuk Keamanan](dasar-jaringan.md) · Fondasi
+- [Administrasi Linux](../../Sistem-dan-Platform/materials/administrasi-linux.md) · Sistem dan Platform
+- [Kriptografi](../../Identitas-dan-Kriptografi/materials/kriptografi.md) · Identitas dan Kriptografi
+- [Windows dan Active Directory](../../Sistem-dan-Platform/materials/windows-dan-active-directory.md) · Sistem dan Platform
+- [Hardening Sistem dan Proteksi Endpoint](../../Sistem-dan-Platform/materials/hardening-dan-endpoint.md) · Sistem dan Platform
+- [Forensik Digital](../../Pertahanan-Blue-Team/materials/forensik-digital.md) · Pertahanan (Blue Team)
+- [Analisis Malware dan Reverse Engineering](../../Ofensif-Red-Team/materials/analisis-malware.md) · Ofensif (Red Team)
+- [Exploit Development](../../Ofensif-Red-Team/materials/exploit-development.md) · Ofensif (Red Team)

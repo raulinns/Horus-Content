@@ -1258,6 +1258,8 @@ Bandingkan `curl -H "Authorization: Bearer $TOKEN" <url>` dengan `curl -H @- <ur
 >
 > Pembacaan dengan `read -rs` juga mencegah token masuk ke riwayat shell, berbeda dengan mengetik `export TOKEN=...`.
 
+## Latihan Git dan Format Data
+
 ## Latihan Keterampilan profesional dan karier
 
 ### Soal konsep

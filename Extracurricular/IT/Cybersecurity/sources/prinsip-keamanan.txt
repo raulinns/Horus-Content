@@ -1,5 +1,0 @@
-Sumber Materi prinsip-keamanan (diunduh 2026-12-22):
-- katalog-layer0: catalog.md bagian 4 (katalog sumber belajar milik pengguna)
-- s6-cia-triad: https://github.com/ChiefGyk3D/Clouds-Against-Humanity/wiki/The-CIA-Triad-Confidentiality-Integrity-Availability
-- s6-red-blue: https://github.com/ChiefGyk3D/Clouds-Against-Humanity/wiki/Red-and-Blue-Yin-and-Yang-and-Your-Lab-OS
-- s6-threats: https://github.com/ChiefGyk3D/Clouds-Against-Humanity/wiki/Threats-in-Plain-Words

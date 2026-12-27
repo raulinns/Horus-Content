@@ -874,3 +874,18 @@ Dengan token read-only, `GET /user` diharapkan menghasilkan `200` dan `PATCH` di
 
 > [!warning] Miskonsepsi umum
 > Keliru: menghapus berkas berisi token dari repositori menyelesaikan kebocoran. Benar: nilai itu tetap ada di commit lama dan dianggap sudah disalin, sehingga token harus di-revoke lebih dahulu; pembersihan hanyalah kerapian.
+
+## Prasyarat dan lanjutan
+
+### Prasyarat
+
+- [Prinsip Keamanan: Triad CIA, Kosakata Ancaman, dan Aturan Pengujian](prinsip-keamanan.md) · Fondasi
+- [Dasar Jaringan untuk Keamanan](dasar-jaringan.md) · Fondasi
+
+### Lanjutan
+
+- [Git dan Format Data](git-dan-format-data.md) · Fondasi
+- [Teknologi Web dan API](../../Web-dan-Cloud/materials/teknologi-web-dan-api.md) · Web dan Cloud
+- [Keamanan Aplikasi Web](../../Web-dan-Cloud/materials/keamanan-aplikasi-web.md) · Web dan Cloud
+- [Keamanan IoT dan ICS](../../Tata-Kelola-dan-Domain-Khusus/materials/keamanan-iot-dan-ics.md) · Tata Kelola dan Domain Khusus
+- [Analisis Malware dan Reverse Engineering](../../Ofensif-Red-Team/materials/analisis-malware.md) · Ofensif (Red Team)

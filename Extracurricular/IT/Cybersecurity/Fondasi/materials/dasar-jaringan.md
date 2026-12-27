@@ -523,3 +523,19 @@ Lapisan juga menunjukkan tempat mencari masalah. Koneksi yang ditolak ditelusuri
 > Dua istilah lapisan 2 sering ditemui. ARP memetakan alamat IP ke MAC address di jaringan lokal, sedangkan VLAN membagi satu switch menjadi beberapa jaringan terpisah.
 
 Soal terkait: bagian Latihan Dasar Jaringan untuk Keamanan pada Question Map.
+
+## Prasyarat dan lanjutan
+
+### Prasyarat
+
+- [Dasar komputer dan sistem operasi](dasar-komputer-dan-os.md) · Fondasi
+
+### Lanjutan
+
+- [Pemrograman dan Scripting](pemrograman-dan-scripting.md) · Fondasi
+- [Windows dan Active Directory](../../Sistem-dan-Platform/materials/windows-dan-active-directory.md) · Sistem dan Platform
+- [Virtualisasi dan Container](../../Sistem-dan-Platform/materials/virtualisasi-dan-container.md) · Sistem dan Platform
+- [Keamanan Jaringan](../../Jaringan-dan-Monitoring/materials/keamanan-jaringan.md) · Jaringan dan Monitoring
+- [Threat Modeling dan Kerangka Serangan](../../Tata-Kelola-dan-Domain-Khusus/materials/threat-modeling.md) · Tata Kelola dan Domain Khusus
+- [Teknologi Web dan API](../../Web-dan-Cloud/materials/teknologi-web-dan-api.md) · Web dan Cloud
+- [Analisis Trafik dan NSM](../../Jaringan-dan-Monitoring/materials/analisis-trafik.md) · Jaringan dan Monitoring

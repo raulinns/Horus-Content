@@ -1,8 +1,0 @@
-Sumber Materi dasar-komputer-dan-os (diunduh 2026-12-22):
-- katalog-layer0: catalog.md bagian 4 (katalog sumber belajar milik pengguna)
-- ostep-cpu-intro: https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf
-- ostep-cpu-mechanisms: https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf
-- ostep-file-intro: https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf
-- ostep-intro: https://pages.cs.wisc.edu/~remzi/OSTEP/intro.pdf
-- ostep-vm-intro: https://pages.cs.wisc.edu/~remzi/OSTEP/vm-intro.pdf
-- s6-firmware: https://github.com/ChiefGyk3D/Clouds-Against-Humanity/wiki/Device-Firmware-Security-Intel-ME-AMD-PSP-MINIX-and-Kernel-Design
