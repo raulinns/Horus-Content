@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 792 1529" width="792" height="1529" role="img" aria-labelledby="t d">
+<title id="t">Knowledge graph Cybersecurity per layer, folder Web dan Cloud disorot</title>
+<desc id="d">Knowledge graph seluruh Materi Cybersecurity, disusun per layer katalog dari Layer 0 sampai Layer 5; Materi folder Web dan Cloud disorot dan hanya panah yang menyentuh Materi itu digambar. Layer 0, Fondasi independen: Dasar komputer dan sistem operasi (Fondasi), Prinsip Keamanan: Triad CIA, Kosakata Ancaman, dan Aturan Pengujian (Fondasi), Dasar Jaringan untuk Keamanan (Fondasi), Keterampilan profesional dan karier (Fondasi), Pemrograman dan Scripting (Fondasi). Layer 1, Platform dan prinsip inti: Git dan Format Data (Fondasi), Administrasi Linux (Sistem dan Platform), Windows dan Active Directory (Sistem dan Platform), Kriptografi (Identitas dan Kriptografi), GRC dan Kebijakan Keamanan (Tata Kelola dan Domain Khusus). Layer 2, Blok bangunan terapan: Virtualisasi dan Container (Sistem dan Platform), Keamanan Jaringan (Jaringan dan Monitoring), Identitas dan Manajemen Akses (Identitas dan Kriptografi), Teknologi Web dan API (Web dan Cloud), Threat Modeling dan Kerangka Serangan (Tata Kelola dan Domain Khusus). Layer 3, Disiplin keamanan: Hardening Sistem dan Proteksi Endpoint (Sistem dan Platform), Analisis Trafik dan NSM (Jaringan dan Monitoring), SIEM dan Detection Engineering (Jaringan dan Monitoring), Cloud dan Infrastructure as Code (Web dan Cloud), Keamanan Aplikasi Web (Web dan Cloud), Reconnaissance dan Manajemen Kerentanan (Ofensif (Red Team)). Layer 4, Praktik spesialis: Keamanan Cloud dan DevSecOps (Web dan Cloud), Incident Response (Pertahanan (Blue Team)), Threat Intelligence dan Threat Hunting (Pertahanan (Blue Team)), Deception dan Honeypot (Pertahanan (Blue Team)), Forensik Digital (Pertahanan (Blue Team)), Penetration Testing dan Eksploitasi (Ofensif (Red Team)), Social Engineering (Ofensif (Red Team)), Privasi dan OPSEC (Tata Kelola dan Domain Khusus). Layer 5, Lanjutan dan ahli: Arsitektur Keamanan dan Keamanan Data (Identitas dan Kriptografi), Analisis Malware dan Reverse Engineering (Ofensif (Red Team)), Exploit Development (Ofensif (Red Team)), Keamanan IoT dan ICS (Tata Kelola dan Domain Khusus). Prasyarat: Dasar komputer dan sistem operasi mendahului Dasar Jaringan untuk Keamanan; Dasar komputer dan sistem operasi mendahului Administrasi Linux; Dasar komputer dan sistem operasi mendahului Kriptografi; Prinsip Keamanan: Triad CIA, Kosakata Ancaman, dan Aturan Pengujian mendahului Keterampilan profesional dan karier; Prinsip Keamanan: Triad CIA, Kosakata Ancaman, dan Aturan Pengujian mendahului Pemrograman dan Scripting; Prinsip Keamanan: Triad CIA, Kosakata Ancaman, dan Aturan Pengujian mendahului Kriptografi; Prinsip Keamanan: Triad CIA, Kosakata Ancaman, dan Aturan Pengujian mendahului GRC dan Kebijakan Keamanan; Prinsip Keamanan: Triad CIA, Kosakata Ancaman, dan Aturan Pengujian mendahului Keamanan Jaringan; Prinsip Keamanan: Triad CIA, Kosakata Ancaman, dan Aturan Pengujian mendahului Threat Modeling dan Kerangka Serangan; Dasar Jaringan untuk Keamanan mendahului Pemrograman dan Scripting; Dasar Jaringan untuk Keamanan mendahului Windows dan Active Directory; Dasar Jaringan untuk Keamanan mendahului Virtualisasi dan Container; Dasar Jaringan untuk Keamanan mendahului Keamanan Jaringan; Dasar Jaringan untuk Keamanan mendahului Threat Modeling dan Kerangka Serangan; Pemrograman dan Scripting mendahului Git dan Format Data; Pemrograman dan Scripting mendahului Teknologi Web dan API; Pemrograman dan Scripting mendahului Analisis Malware dan Reverse Engineering; Administrasi Linux mendahului Virtualisasi dan Container; Administrasi Linux mendahului Keamanan Jaringan; Administrasi Linux mendahului Identitas dan Manajemen Akses; Administrasi Linux mendahului Teknologi Web dan API; Kriptografi mendahului Identitas dan Manajemen Akses; Kriptografi mendahului Keamanan Aplikasi Web; Kriptografi mendahului Privasi dan OPSEC; GRC dan Kebijakan Keamanan mendahului Privasi dan OPSEC; GRC dan Kebijakan Keamanan mendahului Incident Response; GRC dan Kebijakan Keamanan mendahului Deception dan Honeypot; GRC dan Kebijakan Keamanan mendahului Arsitektur Keamanan dan Keamanan Data; Windows dan Active Directory mendahului Forensik Digital; Git dan Format Data mendahului Cloud dan Infrastructure as Code; Virtualisasi dan Container mendahului Cloud dan Infrastructure as Code; Virtualisasi dan Container mendahului Deception dan Honeypot; Virtualisasi dan Container mendahului Penetration Testing dan Eksploitasi; Virtualisasi dan Container mendahului Analisis Malware dan Reverse Engineering; Keamanan Jaringan mendahului Hardening Sistem dan Proteksi Endpoint; Keamanan Jaringan mendahului Analisis Trafik dan NSM; Keamanan Jaringan mendahului Cloud dan Infrastructure as Code; Keamanan Jaringan mendahului Reconnaissance dan Manajemen Kerentanan; Keamanan Jaringan mendahului Privasi dan OPSEC; Identitas dan Manajemen Akses mendahului Hardening Sistem dan Proteksi Endpoint; Identitas dan Manajemen Akses mendahului Cloud dan Infrastructure as Code; Threat Modeling dan Kerangka Serangan mendahului SIEM dan Detection Engineering; Threat Modeling dan Kerangka Serangan mendahului Keamanan Cloud dan DevSecOps; Teknologi Web dan API mendahului Keamanan Aplikasi Web; Teknologi Web dan API mendahului Reconnaissance dan Manajemen Kerentanan; Hardening Sistem dan Proteksi Endpoint mendahului Arsitektur Keamanan dan Keamanan Data; Analisis Trafik dan NSM mendahului SIEM dan Detection Engineering; SIEM dan Detection Engineering mendahului Incident Response; SIEM dan Detection Engineering mendahului Threat Intelligence dan Threat Hunting; SIEM dan Detection Engineering mendahului Deception dan Honeypot; Cloud dan Infrastructure as Code mendahului Keamanan Cloud dan DevSecOps; Keamanan Aplikasi Web mendahului Keamanan Cloud dan DevSecOps; Keamanan Aplikasi Web mendahului Penetration Testing dan Eksploitasi; Reconnaissance dan Manajemen Kerentanan mendahului Penetration Testing dan Eksploitasi; Keamanan Cloud dan DevSecOps mendahului Arsitektur Keamanan dan Keamanan Data; Incident Response mendahului Forensik Digital; Penetration Testing dan Eksploitasi mendahului Social Engineering; Penetration Testing dan Eksploitasi mendahului Keamanan IoT dan ICS; Penetration Testing dan Eksploitasi mendahului Exploit Development; Forensik Digital mendahului Analisis Malware dan Reverse Engineering; Analisis Malware dan Reverse Engineering mendahului Exploit Development.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+<rect x="1" y="1" width="790" height="1527" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+<rect x="24" y="26" width="28" height="18" rx="5" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="62" y="40" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#59687d">Materi folder Web dan Cloud; panah menunjukkan prasyarat Materi itu</text>
+<rect x="14" y="52" width="764" height="244" rx="10" fill="#f8fafc" stroke="#dce2e9"/>
+<rect x="14" y="304" width="764" height="208" rx="10" fill="#f8fafc" stroke="#dce2e9"/>
+<rect x="14" y="520" width="764" height="226" rx="10" fill="#f8fafc" stroke="#dce2e9"/>
+<rect x="14" y="754" width="764" height="226" rx="10" fill="#f8fafc" stroke="#dce2e9"/>
+<rect x="14" y="988" width="764" height="311" rx="10" fill="#f8fafc" stroke="#dce2e9"/>
+<rect x="14" y="1307" width="764" height="208" rx="10" fill="#f8fafc" stroke="#dce2e9"/>
+<path d="M138 417C138 576 138 736 138 895" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M396 286C396 411 138 536 138 661" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M654 633C654 720 138 808 138 895" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M138 502C138 633 396 764 396 895" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M396 633C396 720 138 808 138 895" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M396 417C396 498 138 580 138 661" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M138 633C138 720 138 808 138 895" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M396 736C396 833 138 929 138 1026" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M138 970C138 1000 138 996 138 1026" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M396 970C396 1023 654 1076 654 1129" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M396 970C396 1000 138 996 138 1026" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M138 1101C138 1182 138 1264 138 1345" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M138 736C138 789 654 842 654 895" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M138 736C138 789 396 842 396 895" fill="none" stroke="#59687d" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="20" y="61" width="278" height="21" rx="4" fill="#f8fafc"/>
+<text x="24" y="76" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" fill="#59687d">LAYER 0  ·  FONDASI INDEPENDEN</text>
+<rect x="20" y="313" width="341" height="21" rx="4" fill="#f8fafc"/>
+<text x="24" y="328" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" fill="#59687d">LAYER 1  ·  PLATFORM DAN PRINSIP INTI</text>
+<rect x="20" y="529" width="305" height="21" rx="4" fill="#f8fafc"/>
+<text x="24" y="544" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" fill="#59687d">LAYER 2  ·  BLOK BANGUNAN TERAPAN</text>
+<rect x="20" y="763" width="269" height="21" rx="4" fill="#f8fafc"/>
+<text x="24" y="778" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" fill="#59687d">LAYER 3  ·  DISIPLIN KEAMANAN</text>
+<rect x="20" y="997" width="269" height="21" rx="4" fill="#f8fafc"/>
+<text x="24" y="1012" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" fill="#59687d">LAYER 4  ·  PRAKTIK SPESIALIS</text>
+<rect x="20" y="1316" width="269" height="21" rx="4" fill="#f8fafc"/>
+<text x="24" y="1331" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em" fill="#59687d">LAYER 5  ·  LANJUTAN DAN AHLI</text>
+<rect x="24" y="90" width="228" height="93" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="138" y="124" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Dasar komputer dan sistem</text>
+<text x="138" y="142" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">operasi</text>
+<text x="138" y="159" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Fondasi</text>
+<rect x="282" y="90" width="228" height="93" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="396" y="115" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Prinsip Keamanan: Triad</text>
+<text x="396" y="133" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">CIA, Kosakata Ancaman, dan</text>
+<text x="396" y="151" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Aturan Pengujian</text>
+<text x="396" y="168" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Fondasi</text>
+<rect x="540" y="90" width="228" height="93" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="654" y="124" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Dasar Jaringan untuk</text>
+<text x="654" y="142" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Keamanan</text>
+<text x="654" y="159" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Fondasi</text>
+<rect x="24" y="211" width="228" height="75" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="138" y="236" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Keterampilan profesional</text>
+<text x="138" y="254" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">dan karier</text>
+<text x="138" y="271" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Fondasi</text>
+<rect x="282" y="211" width="228" height="75" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="396" y="245" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Pemrograman dan Scripting</text>
+<text x="396" y="262" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Fondasi</text>
+<rect x="24" y="342" width="228" height="75" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="138" y="376" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Git dan Format Data</text>
+<text x="138" y="393" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Fondasi</text>
+<rect x="282" y="342" width="228" height="75" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="396" y="376" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Administrasi Linux</text>
+<text x="396" y="393" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Sistem dan Platform</text>
+<rect x="540" y="342" width="228" height="75" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="654" y="367" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Windows dan Active</text>
+<text x="654" y="385" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Directory</text>
+<text x="654" y="402" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Sistem dan Platform</text>
+<rect x="24" y="445" width="228" height="57" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="138" y="470" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Kriptografi</text>
+<text x="138" y="487" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Identitas dan Kriptografi</text>
+<rect x="282" y="445" width="228" height="57" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="396" y="470" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">GRC dan Kebijakan Keamanan</text>
+<text x="396" y="487" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Tata Kelola dan Domain Khusus</text>
+<rect x="24" y="558" width="228" height="75" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="138" y="592" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Virtualisasi dan Container</text>
+<text x="138" y="609" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Sistem dan Platform</text>
+<rect x="282" y="558" width="228" height="75" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="396" y="592" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Keamanan Jaringan</text>
+<text x="396" y="609" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Jaringan dan Monitoring</text>
+<rect x="540" y="558" width="228" height="75" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="654" y="583" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Identitas dan Manajemen</text>
+<text x="654" y="601" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Akses</text>
+<text x="654" y="618" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Identitas dan Kriptografi</text>
+<rect x="24" y="661" width="228" height="75" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="138" y="695" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Teknologi Web dan API</text>
+<text x="138" y="712" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Web dan Cloud</text>
+<rect x="282" y="661" width="228" height="75" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="396" y="686" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Threat Modeling dan</text>
+<text x="396" y="704" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Kerangka Serangan</text>
+<text x="396" y="721" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Tata Kelola dan Domain Khusus</text>
+<rect x="24" y="792" width="228" height="75" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="138" y="817" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Hardening Sistem dan</text>
+<text x="138" y="835" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Proteksi Endpoint</text>
+<text x="138" y="852" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Sistem dan Platform</text>
+<rect x="282" y="792" width="228" height="75" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="396" y="826" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Analisis Trafik dan NSM</text>
+<text x="396" y="843" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Jaringan dan Monitoring</text>
+<rect x="540" y="792" width="228" height="75" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="654" y="817" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">SIEM dan Detection</text>
+<text x="654" y="835" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Engineering</text>
+<text x="654" y="852" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Jaringan dan Monitoring</text>
+<rect x="24" y="895" width="228" height="75" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="138" y="920" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Cloud dan Infrastructure as</text>
+<text x="138" y="938" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Code</text>
+<text x="138" y="955" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Web dan Cloud</text>
+<rect x="282" y="895" width="228" height="75" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="396" y="929" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Keamanan Aplikasi Web</text>
+<text x="396" y="946" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Web dan Cloud</text>
+<rect x="540" y="895" width="228" height="75" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="654" y="920" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Reconnaissance dan</text>
+<text x="654" y="938" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Manajemen Kerentanan</text>
+<text x="654" y="955" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Ofensif (Red Team)</text>
+<rect x="24" y="1026" width="228" height="75" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="2"/>
+<text x="138" y="1051" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">Keamanan Cloud dan</text>
+<text x="138" y="1069" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#18212f">DevSecOps</text>
+<text x="138" y="1086" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Web dan Cloud</text>
+<rect x="282" y="1026" width="228" height="75" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="396" y="1060" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Incident Response</text>
+<text x="396" y="1077" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Pertahanan (Blue Team)</text>
+<rect x="540" y="1026" width="228" height="75" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="654" y="1051" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Threat Intelligence dan</text>
+<text x="654" y="1069" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Threat Hunting</text>
+<text x="654" y="1086" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Pertahanan (Blue Team)</text>
+<rect x="24" y="1129" width="228" height="75" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="138" y="1163" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Deception dan Honeypot</text>
+<text x="138" y="1180" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Pertahanan (Blue Team)</text>
+<rect x="282" y="1129" width="228" height="75" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="396" y="1163" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Forensik Digital</text>
+<text x="396" y="1180" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Pertahanan (Blue Team)</text>
+<rect x="540" y="1129" width="228" height="75" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="654" y="1154" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Penetration Testing dan</text>
+<text x="654" y="1172" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Eksploitasi</text>
+<text x="654" y="1189" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Ofensif (Red Team)</text>
+<rect x="24" y="1232" width="228" height="57" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="138" y="1257" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Social Engineering</text>
+<text x="138" y="1274" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Ofensif (Red Team)</text>
+<rect x="282" y="1232" width="228" height="57" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="396" y="1257" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Privasi dan OPSEC</text>
+<text x="396" y="1274" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Tata Kelola dan Domain Khusus</text>
+<rect x="24" y="1345" width="228" height="75" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="138" y="1370" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Arsitektur Keamanan dan</text>
+<text x="138" y="1388" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Keamanan Data</text>
+<text x="138" y="1405" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Identitas dan Kriptografi</text>
+<rect x="282" y="1345" width="228" height="75" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="396" y="1370" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Analisis Malware dan</text>
+<text x="396" y="1388" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Reverse Engineering</text>
+<text x="396" y="1405" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Ofensif (Red Team)</text>
+<rect x="540" y="1345" width="228" height="75" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="654" y="1379" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Exploit Development</text>
+<text x="654" y="1396" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Ofensif (Red Team)</text>
+<rect x="24" y="1448" width="228" height="57" rx="8" fill="#f8fafc" stroke="#bcc7d4" stroke-width="1.5"/>
+<text x="138" y="1473" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Keamanan IoT dan ICS</text>
+<text x="138" y="1490" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#59687d">Tata Kelola dan Domain Khusus</text>
+</svg>

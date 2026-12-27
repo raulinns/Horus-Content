@@ -1,0 +1,19 @@
+{
+  "id": "cybersecurity-web-dan-cloud",
+  "name": "Web dan Cloud",
+  "version": 1,
+  "order": {
+    "materials": [
+      "guide",
+      "teknologi-web-dan-api",
+      "cloud-dan-iac",
+      "keamanan-aplikasi-web",
+      "keamanan-cloud",
+      "laboratory",
+      "question-map",
+      "gallery",
+      "sources"
+    ],
+    "demos": []
+  }
+}
