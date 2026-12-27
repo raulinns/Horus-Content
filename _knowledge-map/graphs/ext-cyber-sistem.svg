@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" width="760" height="520" role="img" aria-labelledby="kg-title kg-desc">
+<title id="kg-title">Knowledge map Cybersecurity: Sistem dan Platform</title>
+<desc id="kg-desc">Materi: Cybersecurity: Fondasi: Dasar Jaringan; Cybersecurity: Fondasi: Komputer dan Sistem Operasi; Cybersecurity: Identitas dan Kriptografi: Identitas dan Manajemen Akses; Cybersecurity: Jaringan dan Monitoring: Keamanan Jaringan; Administrasi Linux; Windows dan Active Directory; Virtualisasi dan Container; Hardening dan Endpoint. Prasyarat: Cybersecurity: Fondasi: Dasar Jaringan mendahului Virtualisasi dan Container; Cybersecurity: Fondasi: Dasar Jaringan mendahului Windows dan Active Directory; Cybersecurity: Fondasi: Komputer dan Sistem Operasi mendahului Administrasi Linux; Cybersecurity: Identitas dan Kriptografi: Identitas dan Manajemen Akses mendahului Hardening dan Endpoint; Cybersecurity: Jaringan dan Monitoring: Keamanan Jaringan mendahului Hardening dan Endpoint; Administrasi Linux mendahului Virtualisasi dan Container.</desc>
+<rect x="0" y="0" width="760" height="520" rx="12" fill="#ffffff" stroke="#dce2e9"/>
+<defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#59687d"/></marker></defs>
+<text x="24" y="36" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#59687d">Knowledge map Cybersecurity: Sistem dan Platform</text>
+<line x1="255.5" y1="112.0" x2="380.0" y2="252.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="255.5" y1="112.0" x2="290.0" y2="156.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="489.0" y1="112.0" x2="470.0" y2="156.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="233.0" y1="400.0" x2="380.0" y2="444.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="576.5" y1="400.0" x2="380.0" y2="444.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<line x1="470.0" y1="208.0" x2="380.0" y2="252.0" stroke="#59687d" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<rect x="154.5" y="60.0" width="202" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="255.5" y="82.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Cybersecurity: Fondasi:</text>
+<text x="255.5" y="99.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Dasar Jaringan</text>
+<rect x="372.5" y="60.0" width="233" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="489.0" y="82.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Cybersecurity: Fondasi:</text>
+<text x="489.0" y="99.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Komputer dan Sistem Operasi</text>
+<rect x="44.5" y="348.0" width="377" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="233.0" y="370.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Cybersecurity: Identitas</text>
+<text x="233.0" y="387.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">dan Kriptografi: Identitas dan Manajemen Akses</text>
+<rect x="437.5" y="348.0" width="278" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="576.5" y="370.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Cybersecurity: Jaringan</text>
+<text x="576.5" y="387.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">dan Monitoring: Keamanan Jaringan</text>
+<rect x="388.0" y="156.0" width="164" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="470.0" y="187.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Administrasi Linux</text>
+<rect x="208.0" y="156.0" width="164" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="290.0" y="178.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Windows dan Active</text>
+<text x="290.0" y="195.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Directory</text>
+<rect x="305.5" y="252.0" width="149" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="380.0" y="274.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Virtualisasi dan</text>
+<text x="380.0" y="291.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Container</text>
+<rect x="282.5" y="444.0" width="195" height="52" rx="8" fill="#e9f1fc" stroke="#1d5c9b" stroke-width="1.5"/>
+<text x="380.0" y="475.0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#18212f">Hardening dan Endpoint</text>
+</svg>

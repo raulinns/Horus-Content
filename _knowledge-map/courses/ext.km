@@ -155,12 +155,13 @@ rel power-query.applied-steps -> power-bi.star-schema : data dibersihkan sebelum
 rel power-automate.cloud-flow -> tata-kelola.dlp : DLP mengatur connector yang dipakai flow
 rel power-apps.sumber-data -> tata-kelola.dlp : DLP mengatur connector yang dipakai app
 
-# BEGIN ext-cybersecurity
-course ext-cybersecurity | Cybersecurity | Extracurricular/IT/Cybersecurity | 0 | ekstra
-note Fondasi (Layer 0) katalog sumber belajar Cybersecurity. Sumber: wiki Clouds-Against-Humanity, OSTEP, Python Tutorial.
+# BEGIN ext-cyber
+# Cybersecurity: satu course per domain folder; relasi lintas domain ada di map.km (blok ext-cyber).
+
+course ext-cyber-fondasi | Cybersecurity: Fondasi | Extracurricular/IT/Cybersecurity/Fondasi | 0 | ekstra
+note Domain Fondasi dari katalog sumber belajar Cybersecurity (T01 sampai T04, T08, T33). Sumber nyata per Materi tercantum di halaman Sumber.
 
 topic dasar-komputer-dan-os | Komputer dan Sistem Operasi | -/unknown | materials/dasar-komputer-dan-os
-  src sources/dasar-komputer-dan-os.txt
   concept virtualisasi | Virtualisasi sumber daya
   concept process | Process
   concept mode-privilege | User mode, kernel mode, dan system call
@@ -180,7 +181,6 @@ topic dasar-komputer-dan-os | Komputer dan Sistem Operasi | -/unknown | material
   rel mode-privilege -> firmware-me-psp : ME dan PSP berjalan di luar kendali kernel mode OS dan sebelum OS berjalan
 
 topic dasar-jaringan | Dasar Jaringan | -/unknown | materials/dasar-jaringan
-  src sources/dasar-jaringan.txt
   concept alamat-ip | Alamat IP publik dan privat
   concept cidr-subnet | CIDR dan subnetting
   concept port-tcp-udp | Port, TCP dan UDP
@@ -203,7 +203,6 @@ topic dasar-jaringan | Dasar Jaringan | -/unknown | materials/dasar-jaringan
   rel dasar-komputer-dan-os.process -> port-tcp-udp : port yang listen dimiliki oleh sebuah process
 
 topic prinsip-keamanan | Prinsip Keamanan | -/unknown | materials/prinsip-keamanan
-  src sources/prinsip-keamanan.txt
   concept triad-cia | Triad CIA
   concept trade-off-cia | Trade-off antarproperti CIA
   concept prinsip-desain | Prinsip desain keamanan dan risiko
@@ -224,7 +223,6 @@ topic prinsip-keamanan | Prinsip Keamanan | -/unknown | materials/prinsip-keaman
   rel kosakata-ancaman -> tim-dan-aturan-uji : red team mengemulasikan serangan adversary yang dijelaskan dengan kosakata ini
 
 topic pemrograman-dan-scripting | Pemrograman dan Scripting | -/unknown | materials/pemrograman-dan-scripting
-  src sources/pemrograman-dan-scripting.txt
   concept shell-dan-perintah | Shell dan perintah
   concept stream-pipe-redirect | Stream, pipe, dan redirect
   concept path-dan-env | Environment variable dan PATH
@@ -245,7 +243,6 @@ topic pemrograman-dan-scripting | Pemrograman dan Scripting | -/unknown | materi
   rel prinsip-keamanan.prinsip-desain -> token-scope : scope token menerapkan least privilege
 
 topic keterampilan-profesional | Keterampilan Profesional | -/unknown | materials/keterampilan-profesional
-  src sources/keterampilan-profesional.txt
   concept ticket-triage | Ticket dan triage
   concept severity-priority | Severity dan priority
   concept change-request | Change request
@@ -263,4 +260,487 @@ topic keterampilan-profesional | Keterampilan Profesional | -/unknown | material
   rel runbook-oncall -> peran-keamanan : peran SRE dan SOC didefinisikan lewat on-call, triage, dan laporan insiden
   rel prinsip-keamanan.prinsip-desain -> permintaan-akses : permintaan akses dibatasi dengan least privilege
 
-# END ext-cybersecurity
+topic git-dan-format-data | Git dan Format Data | -/unknown | materials/git-dan-format-data
+  concept git-dasar | Commit, branch, dan merge
+  concept pull-request | GitHub dan pull request
+  concept code-review | Code review
+  concept ci-check | CI check
+  concept format-data | JSON, YAML, dan HCL
+  concept docs-as-code | Documentation as code
+  rel git-dasar -> pull-request : pull request mengusulkan penggabungan sebuah branch
+  rel pull-request -> code-review : code review berlangsung pada pull request
+  rel pull-request -> ci-check : CI menjalankan pemeriksaan otomatis pada setiap pull request
+  rel format-data -> ci-check : konfigurasi pipeline CI ditulis dalam YAML
+  rel git-dasar -> docs-as-code : dokumentasi dilacak sebagai commit seperti kode
+  rel pemrograman-dan-scripting.shell-dan-perintah -> git-dasar : perintah Git dijalankan di shell
+
+course ext-cyber-sistem | Cybersecurity: Sistem dan Platform | Extracurricular/IT/Cybersecurity/Sistem-dan-Platform | 0 | ekstra
+note Kerangka dari katalog sumber belajar Cybersecurity (T05, T06, T12, T15); isi Materi belum ditulis.
+
+topic administrasi-linux | Administrasi Linux | -/unknown | materials/administrasi-linux
+  concept fhs | Hierarki file system
+  concept permission-suid | Permission dan SUID
+  concept user-group-sudo | User, group, dan sudo
+  concept package-manager | Package manager
+  concept service-systemd | Process dan service systemd
+  concept cron-timer | Cron dan timer
+  concept log-linux | journald dan /var/log
+  concept ssh | SSH dan perintah jaringan
+  rel fhs -> permission-suid : permission melekat pada berkas dan direktori dalam hierarki
+  rel user-group-sudo -> permission-suid : permission ditetapkan untuk owner, group, dan others
+  rel user-group-sudo -> package-manager : memasang paket memerlukan hak root lewat sudo
+  rel service-systemd -> cron-timer : systemd timer menjalankan unit service secara terjadwal
+  rel service-systemd -> log-linux : journald mengumpulkan log dari unit systemd
+  rel user-group-sudo -> ssh : login SSH masuk sebagai user tertentu
+
+topic windows-dan-active-directory | Windows dan Active Directory | -/unknown | materials/windows-dan-active-directory
+  concept arsitektur-windows | Arsitektur Windows
+  concept registry | Registry
+  concept service-windows | Service Windows
+  concept event-log | Event log
+  concept powershell | PowerShell
+  concept active-directory | Domain, OU, dan Group Policy
+  concept kerberos-ntlm | Kerberos dan NTLM
+  concept macos | Model keamanan macOS
+  rel arsitektur-windows -> registry : registry menyimpan konfigurasi sistem dan aplikasi Windows
+  rel registry -> service-windows : konfigurasi service tersimpan di registry
+  rel service-windows -> event-log : event log mencatat kejadian sistem, termasuk service
+  rel arsitektur-windows -> powershell : PowerShell mengelola komponen Windows lewat cmdlet
+  rel registry -> active-directory : Group Policy menerapkan pengaturan ke registry mesin
+  rel active-directory -> kerberos-ntlm : domain controller mengautentikasi user domain dengan Kerberos atau NTLM
+
+topic virtualisasi-dan-container | Virtualisasi dan Container | -/unknown | materials/virtualisasi-dan-container
+  concept hypervisor | Hypervisor tipe 1 dan tipe 2
+  concept vm-snapshot | VM, snapshot, dan jaringan lab
+  concept container-docker | Container dan Docker
+  concept image-registry | Image dan registry
+  concept podman | Podman
+  concept kubernetes | Dasar Kubernetes
+  concept home-lab | Home lab keamanan
+  rel hypervisor -> vm-snapshot : VM dijalankan dan di-snapshot oleh hypervisor
+  rel image-registry -> container-docker : container dijalankan dari image yang ditarik dari registry
+  rel container-docker -> podman : Podman menjalankan container tanpa daemon
+  rel container-docker -> kubernetes : Kubernetes mengorkestrasi container di banyak node
+  rel vm-snapshot -> home-lab : home lab dibangun dari VM dalam jaringan terisolasi
+  rel administrasi-linux.service-systemd -> container-docker : Docker berjalan sebagai daemon systemd di host Linux
+
+topic hardening-dan-endpoint | Hardening dan Endpoint | -/unknown | materials/hardening-dan-endpoint
+  concept secure-baseline | Secure baseline dan CIS Benchmarks
+  concept patch-management | Patch management
+  concept minimasi-service | Minimasi service
+  concept host-firewall | Host firewall
+  concept edr-hids | Antivirus, EDR, dan HIDS
+  concept allowlisting | Application allowlisting
+  concept fim | File integrity monitoring
+  concept mdm | Mobile device management
+  rel secure-baseline -> minimasi-service : baseline menetapkan service yang boleh berjalan
+  rel secure-baseline -> host-firewall : baseline menetapkan aturan host firewall
+  rel secure-baseline -> allowlisting : allowlist menetapkan aplikasi yang termasuk baseline
+  rel secure-baseline -> fim : FIM membandingkan berkas dengan baseline yang disetujui
+  rel secure-baseline -> mdm : MDM menerapkan baseline ke perangkat mobile
+  rel administrasi-linux.package-manager -> patch-management : patch Linux dipasang lewat package manager
+
+course ext-cyber-jaringan | Cybersecurity: Jaringan dan Monitoring | Extracurricular/IT/Cybersecurity/Jaringan-dan-Monitoring | 0 | ekstra
+note Kerangka dari katalog sumber belajar Cybersecurity (T11, T16, T17); isi Materi belum ditulis.
+
+topic keamanan-jaringan | Keamanan Jaringan | -/unknown | materials/keamanan-jaringan
+  concept firewall | Jenis firewall
+  concept segmentasi-dmz | Segmentasi dan DMZ
+  concept vpn | VPN
+  concept ids-ips | IDS dan IPS
+  concept nac | Network access control
+  concept wireless | Keamanan wireless
+  concept rate-limiting | Rate limiting
+  concept serangan-jaringan | ARP spoofing, MITM, dan DoS
+  rel firewall -> segmentasi-dmz : DMZ dipisahkan dari jaringan internal oleh aturan firewall
+  rel segmentasi-dmz -> nac : NAC menempatkan perangkat ke segmen sesuai identitasnya
+  rel serangan-jaringan -> ids-ips : IDS mengenali pola serangan jaringan yang sudah dikenal
+  rel serangan-jaringan -> rate-limiting : rate limiting membatasi dampak DoS
+  rel serangan-jaringan -> wireless : enkripsi wireless menahan penyadapan MITM
+
+topic analisis-trafik | Analisis Trafik dan NSM | -/unknown | materials/analisis-trafik
+  concept packet-capture | Packet capture
+  concept wireshark | Filter Wireshark dan follow stream
+  concept tcpdump | tcpdump
+  concept zeek | Log Zeek
+  concept netflow | NetFlow
+  concept suricata | Alert Suricata
+  concept deteksi-pola | Scan, beacon, dan exfiltration
+  concept deteksi-anonimitas | Trafik Tor, I2P, dan VPN
+  rel packet-capture -> wireshark : Wireshark membaca hasil packet capture
+  rel packet-capture -> tcpdump : tcpdump merekam packet capture dari antarmuka
+  rel packet-capture -> zeek : Zeek mengubah packet capture menjadi log koneksi
+  rel packet-capture -> suricata : Suricata memeriksa paket terhadap rule
+  rel zeek -> deteksi-pola : beacon dan exfiltration dikenali dari log koneksi
+  rel netflow -> deteksi-pola : volume flow menunjukkan exfiltration
+  rel zeek -> deteksi-anonimitas : trafik Tor dikenali dari metadata koneksi di log
+  rel keamanan-jaringan.ids-ips -> suricata : Suricata adalah IDS dan IPS berbasis rule
+  rel keamanan-jaringan.vpn -> deteksi-anonimitas : deteksi VPN mengenali pola tunnel VPN
+
+topic siem-dan-deteksi | SIEM dan Detection Engineering | -/unknown | materials/siem-dan-deteksi
+  concept sumber-log | Sumber log
+  concept log-pipeline | Log pipeline
+  concept siem | SIEM
+  concept correlation-rule | Correlation rule
+  concept sigma | Sigma
+  concept alert-triage | Alert triage
+  concept tuning-fp | Tuning false positive
+  concept mini-soc | Mini SOC dan dashboard
+  rel sumber-log -> log-pipeline : pipeline mengumpulkan dan menormalkan log dari sumbernya
+  rel log-pipeline -> siem : SIEM menerima log hasil pipeline
+  rel siem -> correlation-rule : correlation rule dijalankan atas data di SIEM
+  rel correlation-rule -> sigma : Sigma menulis rule deteksi dalam format netral
+  rel correlation-rule -> alert-triage : alert lahir dari rule yang terpenuhi
+  rel alert-triage -> tuning-fp : tuning memakai hasil triage atas alert yang salah
+  rel siem -> mini-soc : mini SOC dibangun di atas satu SIEM
+  rel analisis-trafik.zeek -> sumber-log : log Zeek menjadi sumber log jaringan
+
+course ext-cyber-identitas | Cybersecurity: Identitas dan Kriptografi | Extracurricular/IT/Cybersecurity/Identitas-dan-Kriptografi | 0 | ekstra
+note Kerangka dari katalog sumber belajar Cybersecurity (T07, T10, T32); isi Materi belum ditulis.
+
+topic kriptografi | Kriptografi | -/unknown | materials/kriptografi
+  concept enkripsi | Enkripsi simetris dan asimetris
+  concept hash-salt | Hashing dan salting
+  concept digital-signature | Digital signature
+  concept pki | PKI dan certificate
+  concept tls | TLS
+  concept key-management | Key management
+  concept disk-encryption | Disk encryption
+  concept password-storage | Penyimpanan password
+  rel enkripsi -> digital-signature : signature memakai private key dari pasangan asimetris
+  rel hash-salt -> digital-signature : yang ditandatangani adalah hash dari pesan
+  rel digital-signature -> pki : CA menandatangani certificate dengan digital signature
+  rel pki -> tls : server TLS membuktikan identitasnya dengan certificate
+  rel enkripsi -> tls : TLS mengenkripsi data dengan kunci simetris hasil handshake
+  rel enkripsi -> key-management : key management mengelola kunci enkripsi sepanjang umurnya
+  rel enkripsi -> disk-encryption : disk encryption memakai enkripsi simetris pada seluruh volume
+  rel hash-salt -> password-storage : password disimpan sebagai hash bersalt
+
+topic identitas-dan-akses | Identitas dan Manajemen Akses | -/unknown | materials/identitas-dan-akses
+  concept mfa | Faktor autentikasi dan MFA
+  concept password-passkey | Password manager dan passkey
+  concept hardware-key | Hardware key FIDO2
+  concept sso | SSO, SAML, dan OIDC/OAuth
+  concept rbac | Otorisasi RBAC
+  concept pam | Privileged access management
+  concept secrets-manager | Secrets manager
+  concept zero-trust | Zero trust dan ZTNA
+  rel mfa -> hardware-key : hardware key adalah faktor possession dalam MFA
+  rel mfa -> password-passkey : password adalah faktor knowledge yang dapat diganti passkey
+  rel mfa -> sso : identity provider SSO menerapkan MFA sekali untuk banyak aplikasi
+  rel rbac -> pam : PAM membatasi role berhak tinggi
+  rel sso -> zero-trust : zero trust memverifikasi identitas dari IdP pada setiap akses
+  rel rbac -> zero-trust : zero trust memberi akses minimum per permintaan
+  rel kriptografi.key-management -> secrets-manager : secrets manager menyimpan kunci dan token terenkripsi
+  rel kriptografi.digital-signature -> sso : assertion SAML dan token OIDC ditandatangani
+  rel kriptografi.enkripsi -> password-passkey : passkey memakai pasangan kunci asimetris
+
+topic arsitektur-keamanan | Arsitektur Keamanan | -/unknown | materials/arsitektur-keamanan
+  concept prinsip-arsitektur | Prinsip arsitektur keamanan
+  concept reference-architecture | Reference architecture
+  concept zta | Zero trust architecture
+  concept klasifikasi-data | Klasifikasi data
+  concept enkripsi-data | Enkripsi at rest dan in transit
+  concept kms-skala | Key management skala besar
+  concept jaringan-enterprise | Jaringan enterprise
+  concept resiliensi | Desain resiliensi
+  rel prinsip-arsitektur -> reference-architecture : reference architecture menerapkan prinsip pada pola baku
+  rel prinsip-arsitektur -> zta : ZTA menerapkan prinsip tanpa kepercayaan implisit
+  rel prinsip-arsitektur -> resiliensi : resiliensi menerapkan prinsip availability pada desain
+  rel klasifikasi-data -> enkripsi-data : tingkat klasifikasi menentukan data yang wajib dienkripsi
+  rel enkripsi-data -> kms-skala : enkripsi di banyak sistem memerlukan KMS terpusat
+  rel jaringan-enterprise -> zta : ZTA mengatur akses antarsegmen jaringan enterprise
+  rel identitas-dan-akses.zero-trust -> zta : ZTA memperluas zero trust ke seluruh arsitektur
+  rel kriptografi.key-management -> kms-skala : KMS menerapkan key management untuk banyak sistem
+
+course ext-cyber-web-cloud | Cybersecurity: Web dan Cloud | Extracurricular/IT/Cybersecurity/Web-dan-Cloud | 0 | ekstra
+note Kerangka dari katalog sumber belajar Cybersecurity (T13, T18, T20, T24); isi Materi belum ditulis.
+
+topic teknologi-web-dan-api | Teknologi Web dan API | -/unknown | materials/teknologi-web-dan-api
+  concept http | HTTP request dan response
+  concept cookie-session | Cookie dan session
+  concept html-js | HTML dan JavaScript
+  concept web-server | Web server LAMP dan LEMP
+  concept cdn-proxy | CDN dan reverse proxy
+  concept rest-api | REST API dan token
+  concept dns-hosting | DNS hosting
+  rel http -> cookie-session : cookie dikirim lewat header HTTP
+  rel http -> html-js : browser menerima HTML dan JavaScript dalam response HTTP
+  rel http -> web-server : web server melayani request HTTP
+  rel http -> rest-api : REST API memakai method dan status code HTTP
+  rel http -> cdn-proxy : reverse proxy meneruskan request HTTP ke origin
+  rel dns-hosting -> cdn-proxy : CDN dipasang dengan mengarahkan record DNS ke edge-nya
+
+topic cloud-dan-iac | Cloud dan IaC | -/unknown | materials/cloud-dan-iac
+  concept model-layanan | IaaS, PaaS, dan SaaS
+  concept region-vpc | Region dan VPC
+  concept security-group | Cloud firewall dan security group
+  concept object-storage | Object storage
+  concept billing | Billing dan kendali biaya
+  concept terraform | Terraform: plan, apply, state, drift
+  concept ansible | Ansible
+  concept environment-promotion | Environment dan promotion
+  rel model-layanan -> region-vpc : VPC adalah jaringan virtual pada layanan IaaS
+  rel region-vpc -> security-group : security group memfilter trafik di dalam VPC
+  rel model-layanan -> object-storage : object storage adalah layanan penyimpanan terkelola
+  rel model-layanan -> billing : biaya dihitung per layanan yang dipakai
+  rel region-vpc -> terraform : Terraform mendeklarasikan sumber daya seperti VPC
+  rel terraform -> environment-promotion : promotion menerapkan kode IaC yang sama ke environment berikutnya
+
+topic keamanan-aplikasi-web | Keamanan Aplikasi Web | -/unknown | materials/keamanan-aplikasi-web
+  concept owasp-top10 | OWASP Top 10
+  concept injection | Injection dan SQLi
+  concept xss | XSS
+  concept access-control | Broken access control dan IDOR
+  concept ssrf | SSRF
+  concept burp-zap | Burp Suite dan ZAP
+  concept secure-coding | Secure coding
+  concept sast-dast-sca | SAST, DAST, dan SCA
+  rel owasp-top10 -> injection : injection adalah salah satu kategori OWASP Top 10
+  rel owasp-top10 -> xss : XSS adalah salah satu kategori OWASP Top 10
+  rel owasp-top10 -> access-control : broken access control adalah kategori OWASP Top 10
+  rel owasp-top10 -> ssrf : SSRF adalah salah satu kategori OWASP Top 10
+  rel owasp-top10 -> sast-dast-sca : SAST dan DAST mencari kelemahan kategori OWASP
+  rel injection -> secure-coding : secure coding mencegah injection dengan query berparameter
+  rel teknologi-web-dan-api.http -> burp-zap : Burp dan ZAP mencegat request HTTP
+  rel teknologi-web-dan-api.html-js -> xss : XSS menyisipkan JavaScript ke halaman
+  rel teknologi-web-dan-api.cookie-session -> access-control : IDOR membuka objek user lain walau session sah
+  rel teknologi-web-dan-api.http -> ssrf : SSRF membuat server mengirim request HTTP ke tujuan penyerang
+
+topic keamanan-cloud | Keamanan Cloud dan DevSecOps | -/unknown | materials/keamanan-cloud
+  concept cloud-iam | Miskonfigurasi cloud IAM
+  concept paparan-storage | Paparan object storage
+  concept cloud-logging | Cloud logging
+  concept cspm | CSPM
+  concept keamanan-container | Keamanan container dan Kubernetes
+  concept iac-scanning | IaC scanning
+  concept pipeline-cicd | Keamanan pipeline CI/CD
+  concept secret-pipeline | Secret di pipeline
+  rel cloud-iam -> paparan-storage : storage terpapar ketika policy IAM-nya terlalu longgar
+  rel cloud-iam -> cspm : CSPM memeriksa konfigurasi IAM terhadap aturan
+  rel paparan-storage -> cspm : CSPM mendeteksi bucket publik
+  rel cloud-iam -> cloud-logging : CloudTrail mencatat panggilan API oleh identitas IAM
+  rel pipeline-cicd -> secret-pipeline : secret disuntikkan ke job pipeline
+  rel pipeline-cicd -> iac-scanning : IaC scanning berjalan sebagai tahap pipeline
+  rel cloud-dan-iac.object-storage -> paparan-storage : paparan terjadi pada object storage yang publik
+  rel cloud-dan-iac.terraform -> iac-scanning : IaC scanning memeriksa kode Terraform sebelum apply
+  rel cloud-dan-iac.model-layanan -> cloud-iam : IAM mengatur akses ke setiap layanan cloud
+  rel keamanan-aplikasi-web.sast-dast-sca -> pipeline-cicd : pipeline menjalankan SAST dan SCA pada setiap perubahan
+
+course ext-cyber-pertahanan | Cybersecurity: Pertahanan (Blue Team) | Extracurricular/IT/Cybersecurity/Pertahanan-Blue-Team | 0 | ekstra
+note Kerangka dari katalog sumber belajar Cybersecurity (T21, T22, T25, T26); isi Materi belum ditulis.
+
+topic incident-response | Incident Response | -/unknown | materials/incident-response
+  concept siklus-ir | Siklus IR NIST
+  concept playbook | Playbook
+  concept triage-insiden | Triage insiden
+  concept bukti | Penanganan bukti
+  concept komunikasi-ir | Komunikasi insiden
+  concept severity | Severity level
+  concept post-incident | Post-incident review
+  concept soar | Dasar SOAR
+  rel siklus-ir -> playbook : playbook merinci langkah per fase siklus
+  rel siklus-ir -> triage-insiden : triage berada di fase detection dan analysis
+  rel severity -> triage-insiden : triage menetapkan severity level insiden
+  rel triage-insiden -> bukti : bukti diamankan setelah insiden dikonfirmasi
+  rel severity -> komunikasi-ir : severity menentukan pihak yang diberi tahu
+  rel siklus-ir -> post-incident : review adalah fase lessons learned
+  rel playbook -> soar : SOAR mengotomasi langkah playbook
+
+topic forensik-digital | Forensik Digital | -/unknown | materials/forensik-digital
+  concept proses-forensik | Proses forensik
+  concept disk-imaging | Disk imaging
+  concept artefak-fs | Artefak file system
+  concept timeline | Timeline analysis
+  concept memory-forensics | Memory forensics
+  concept disk-forensics | Autopsy dan The Sleuth Kit
+  concept forensik-jaringan | Forensik jaringan dan log
+  concept artefak-windows | Artefak Windows
+  rel proses-forensik -> disk-imaging : imaging adalah tahap akuisisi dalam proses
+  rel disk-imaging -> disk-forensics : Autopsy menganalisis image disk, bukan disk asli
+  rel artefak-fs -> timeline : timeline disusun dari timestamp artefak
+  rel artefak-fs -> disk-forensics : The Sleuth Kit membaca struktur file system
+  rel proses-forensik -> memory-forensics : memory diakuisisi lebih dulu karena paling volatil
+  rel proses-forensik -> forensik-jaringan : log dan capture diperlakukan sebagai bukti
+  rel artefak-windows -> timeline : prefetch dan event log memberi waktu eksekusi
+  rel incident-response.bukti -> proses-forensik : proses forensik melanjutkan penanganan bukti insiden
+
+topic threat-intelligence | Threat Intelligence | -/unknown | materials/threat-intelligence
+  concept siklus-intel | Siklus intelligence
+  concept tingkat-intel | Strategis, operasional, dan taktis
+  concept ioc-ttp | IOC dan TTP
+  concept pyramid-pain | Pyramid of Pain
+  concept attack-mapping | Pemetaan ATT&CK
+  concept hunting | Hunting berbasis hipotesis
+  concept kampanye-apt | Analisis kampanye APT
+  concept feed-sharing | STIX/TAXII dan MISP
+  rel siklus-intel -> tingkat-intel : setiap tingkat intelligence melewati siklus yang sama
+  rel ioc-ttp -> pyramid-pain : piramida mengurutkan IOC dan TTP menurut biaya penyerang
+  rel ioc-ttp -> attack-mapping : TTP dipetakan ke teknik ATT&CK
+  rel attack-mapping -> hunting : hipotesis hunting dirumuskan dari teknik ATT&CK
+  rel attack-mapping -> kampanye-apt : kampanye APT diringkas sebagai rangkaian teknik
+  rel ioc-ttp -> feed-sharing : feed membagikan IOC dalam format STIX
+
+topic deception-dan-honeypot | Deception dan Honeypot | -/unknown | materials/deception-dan-honeypot
+  concept tujuan-deception | Tujuan deception
+  concept batas-hukum | Batas hukum dan keselamatan
+  concept canary-token | Canary token dan honeyfile
+  concept honeynet | Honeynet
+  concept tpot-cowrie | T-Pot dan Cowrie
+  concept alert-siem | Alert deception ke SIEM
+  concept log-penyerang | Membaca log penyerang
+  rel tujuan-deception -> canary-token : canary token memicu alert ketika disentuh
+  rel tujuan-deception -> honeynet : honeynet memancing penyerang ke jaringan palsu
+  rel batas-hukum -> honeynet : honeynet hanya dijalankan dalam batas hukum dan keselamatan
+  rel honeynet -> tpot-cowrie : T-Pot menjalankan kumpulan honeypot dalam satu honeynet
+  rel canary-token -> alert-siem : sentuhan token dikirim sebagai alert
+  rel tpot-cowrie -> log-penyerang : Cowrie merekam perintah penyerang
+
+course ext-cyber-ofensif | Cybersecurity: Ofensif (Red Team) | Extracurricular/IT/Cybersecurity/Ofensif-Red-Team | 0 | ekstra
+note Kerangka dari katalog sumber belajar Cybersecurity (T19, T23, T27, T28, T29); isi Materi belum ditulis.
+
+topic rekon-dan-kerentanan | Recon dan Manajemen Kerentanan | -/unknown | materials/rekon-dan-kerentanan
+  concept osint | OSINT
+  concept recon | Recon pasif dan aktif
+  concept nmap | Scanning dengan Nmap
+  concept enumerasi | Enumerasi service dan versi
+  concept vuln-scanner | Vulnerability scanner
+  concept prioritisasi | Prioritisasi KEV dan EPSS
+  concept remediasi | Remediasi dan verifikasi
+  concept siklus-vm | Siklus manajemen kerentanan
+  rel osint -> recon : OSINT adalah bentuk recon pasif
+  rel recon -> nmap : Nmap adalah alat recon aktif
+  rel nmap -> enumerasi : enumerasi versi berjalan pada port yang terbuka
+  rel enumerasi -> vuln-scanner : scanner mencocokkan versi service dengan CVE
+  rel vuln-scanner -> prioritisasi : temuan scanner diurutkan menurut KEV dan EPSS
+  rel prioritisasi -> remediasi : remediasi dikerjakan menurut urutan prioritas
+  rel remediasi -> siklus-vm : siklus mengulang scan, prioritas, dan remediasi
+
+topic penetration-testing | Penetration Testing | -/unknown | materials/penetration-testing
+  concept metodologi | PTES dan OWASP WSTG
+  concept scoping-roe | Scoping dan rules of engagement
+  concept metasploit | Eksploitasi dengan Metasploit
+  concept password-attack | Password attack
+  concept privesc | Privilege escalation
+  concept serangan-ad | Serangan Active Directory
+  concept post-exploitation | Post-exploitation dan pivoting
+  concept c2 | Dasar C2
+  rel metodologi -> scoping-roe : scoping adalah tahap pertama metodologi
+  rel scoping-roe -> metasploit : eksploitasi hanya pada target dalam scope
+  rel metasploit -> privesc : privilege escalation dimulai dari foothold hasil eksploitasi
+  rel privesc -> post-exploitation : post-exploitation memakai hak yang sudah dinaikkan
+  rel post-exploitation -> c2 : C2 menjaga kendali selama post-exploitation
+  rel password-attack -> serangan-ad : serangan AD memakai hash dan password yang dicuri
+  rel rekon-dan-kerentanan.enumerasi -> metasploit : modul exploit dipilih dari versi service
+
+topic analisis-malware | Analisis Malware | -/unknown | materials/analisis-malware
+  concept lab-aman | Lab analisis yang aman
+  concept static-analysis | Static analysis dan YARA
+  concept dynamic-analysis | Dynamic analysis
+  concept assembly | Assembly x86 dan x64
+  concept disassembler | Disassembler dan debugger
+  concept unpacking | Unpacking dan obfuscation
+  concept laporan-malware | Laporan analisis
+  rel lab-aman -> dynamic-analysis : sampel hanya dijalankan di lab terisolasi
+  rel assembly -> disassembler : disassembler menampilkan kode sebagai assembly
+  rel static-analysis -> unpacking : packing dikenali dari hasil static analysis
+  rel disassembler -> unpacking : unpacking dilacak instruksi demi instruksi di debugger
+  rel static-analysis -> laporan-malware : laporan memuat temuan static analysis
+  rel dynamic-analysis -> laporan-malware : laporan memuat perilaku dari dynamic analysis
+
+topic exploit-development | Exploit Development | -/unknown | materials/exploit-development
+  concept memory-corruption | Stack dan heap overflow
+  concept shellcode | Shellcode
+  concept mitigasi | DEP/NX, ASLR, canary, dan CFI
+  concept rop | Bypass dengan ROP
+  concept format-string | Format string bug
+  concept uaf | Use-after-free
+  concept fuzzing | Fuzzing
+  concept kernel-exploit | Kernel exploitation
+  rel memory-corruption -> shellcode : overflow mengalihkan eksekusi ke shellcode
+  rel memory-corruption -> mitigasi : mitigasi dirancang melawan overflow
+  rel mitigasi -> rop : ROP melewati DEP dengan memakai ulang kode yang ada
+  rel memory-corruption -> format-string : format string bug membaca dan menulis memory stack
+  rel memory-corruption -> uaf : UAF adalah memory corruption pada heap
+  rel memory-corruption -> fuzzing : fuzzing mencari input yang memicu memory corruption
+  rel mitigasi -> kernel-exploit : kernel exploitation harus melewati mitigasi kernel
+  rel analisis-malware.disassembler -> rop : gadget ROP dicari dengan disassembler
+  rel penetration-testing.metasploit -> shellcode : payload Metasploit adalah shellcode siap pakai
+
+topic social-engineering | Social Engineering | -/unknown | materials/social-engineering
+  concept phishing | Phishing, vishing, dan smishing
+  concept pretexting | Pretexting
+  concept keamanan-fisik | Pengujian keamanan fisik
+  concept simulasi-phishing | Simulasi phishing
+  concept email-auth | SPF, DKIM, dan DMARC
+  concept awareness | Security awareness
+  rel pretexting -> phishing : phishing memakai pretext agar pesan dipercaya
+  rel pretexting -> keamanan-fisik : pengujian fisik masuk dengan pretext
+  rel phishing -> simulasi-phishing : simulasi meniru pola phishing nyata
+  rel phishing -> email-auth : DMARC menolak email yang memalsukan domain pengirim
+  rel simulasi-phishing -> awareness : hasil simulasi mengarahkan program awareness
+  rel penetration-testing.scoping-roe -> simulasi-phishing : simulasi berjalan dalam scope tertulis
+  rel penetration-testing.scoping-roe -> keamanan-fisik : pengujian fisik memerlukan izin tertulis
+
+course ext-cyber-tata-kelola | Cybersecurity: Tata Kelola dan Domain Khusus | Extracurricular/IT/Cybersecurity/Tata-Kelola-dan-Domain-Khusus | 0 | ekstra
+note Kerangka dari katalog sumber belajar Cybersecurity (T09, T14, T30, T31); isi Materi belum ditulis.
+
+topic grc-dan-kebijakan | GRC dan Kebijakan Keamanan | -/unknown | materials/grc-dan-kebijakan
+  concept grc | Governance, risk, dan compliance
+  concept kebijakan | Policy, standard, dan procedure
+  concept framework | NIST CSF, ISO 27001, dan CIS Controls
+  concept hukum-privasi | Hukum privasi
+  concept risk-assessment | Risk assessment
+  concept bcp-drp | BCP, DRP, RTO, dan RPO
+  concept backup | Backup 3-2-1
+  concept retensi-dlp | Retensi data dan DLP
+  rel grc -> kebijakan : kebijakan adalah alat governance
+  rel grc -> framework : framework menjadi acuan compliance
+  rel grc -> risk-assessment : risk assessment adalah inti manajemen risiko
+  rel risk-assessment -> bcp-drp : RTO dan RPO ditetapkan dari dampak risiko
+  rel bcp-drp -> backup : backup memenuhi target RPO
+  rel hukum-privasi -> retensi-dlp : masa retensi data ditetapkan oleh hukum
+  rel kebijakan -> retensi-dlp : DLP menegakkan kebijakan penanganan data
+
+topic threat-modeling | Threat Modeling | -/unknown | materials/threat-modeling
+  concept proses-tm | Aset, entry point, dan trust boundary
+  concept stride | STRIDE
+  concept attack-tree | Attack tree
+  concept mitre-attack | MITRE ATT&CK dan ATLAS
+  concept kill-chain | Cyber Kill Chain
+  concept threat-dragon | Threat Dragon
+  concept blast-radius | Assume breach dan blast radius
+  rel proses-tm -> stride : STRIDE mengklasifikasi ancaman pada tiap elemen model
+  rel proses-tm -> attack-tree : akar attack tree adalah aset yang diserang
+  rel proses-tm -> threat-dragon : Threat Dragon menggambar model dengan trust boundary
+  rel kill-chain -> mitre-attack : tactic ATT&CK merinci tahap kill chain
+  rel proses-tm -> blast-radius : blast radius diukur dari aset yang terjangkau melewati trust boundary
+
+topic privasi-dan-opsec | Privasi dan OPSEC | -/unknown | materials/privasi-dan-opsec
+  concept privasi-anonimitas | Privasi, keamanan, dan anonimitas
+  concept vpn-privasi | Cara kerja VPN untuk privasi
+  concept tor-i2p | Internal Tor dan I2P
+  concept whonix-qubes | Whonix dan Qubes
+  concept opsec | OPSEC
+  concept blockchain | Blockchain, Bitcoin, dan Monero
+  concept wallet | Wallet dan penyimpanan kunci
+  concept hsm | HSM
+  rel privasi-anonimitas -> opsec : OPSEC menjaga anonimitas dari kebocoran perilaku
+  rel privasi-anonimitas -> tor-i2p : Tor memberi anonimitas, bukan sekadar privasi
+  rel privasi-anonimitas -> vpn-privasi : VPN memindahkan kepercayaan dari ISP ke penyedia VPN
+  rel tor-i2p -> whonix-qubes : Whonix memaksa semua trafik lewat Tor
+  rel blockchain -> wallet : wallet menyimpan private key untuk alamat blockchain
+  rel grc-dan-kebijakan.hukum-privasi -> privasi-anonimitas : privasi dirumuskan sebagai hak dalam hukum privasi
+
+topic keamanan-iot-dan-ics | Keamanan IoT dan ICS | -/unknown | materials/keamanan-iot-dan-ics
+  concept firmware-iot | Analisis firmware IoT
+  concept protokol-embedded | MQTT, BLE, dan Zigbee
+  concept mobile-masvs | Aplikasi mobile dan OWASP MASVS
+  concept protokol-ics | Modbus dan DNP3
+  concept purdue | Purdue model
+  concept safety-security | Safety dan security
+  rel protokol-ics -> purdue : Purdue model menempatkan protokol ICS per level
+  rel purdue -> safety-security : segmentasi Purdue melindungi sistem safety
+  rel firmware-iot -> protokol-embedded : protokol embedded dibaca dari firmware perangkat
+
+# END ext-cyber

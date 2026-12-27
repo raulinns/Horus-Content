@@ -2125,9 +2125,9 @@ Catatan Obsidian lama, belum berformat Horus.
 - **IF1210: ADT List Berkait → Pointer dan Array C**
     - Node dan Pointer Next → Pointer dan Dereferensi: node berkait disambung dengan pointer
 
-### Cybersecurity (Extracurricular)
+### Cybersecurity: Fondasi (Extracurricular)
 
-Fondasi (Layer 0) katalog sumber belajar Cybersecurity. Sumber: wiki Clouds-Against-Humanity, OSTEP, Python Tutorial.
+Domain Fondasi dari katalog sumber belajar Cybersecurity (T01 sampai T04, T08, T33). Sumber nyata per Materi tercantum di halaman Sumber.
 
 #### Topik
 
@@ -2181,17 +2181,460 @@ Fondasi (Layer 0) katalog sumber belajar Cybersecurity. Sumber: wiki Clouds-Agai
     - Change request → Post-mortem blameless: contoh post-mortem menelusuri penyebab ke field change record yang tidak ada
     - Ticket dan triage → Permintaan akses least privilege: access request menyebut nomor ticket sebagai alasan kebutuhan akses
     - Runbook dan on-call → Peran di sekitar keamanan: peran SRE dan SOC didefinisikan lewat on-call, triage, dan laporan insiden
+6. **Git dan Format Data** ✓ (-). Konsep: Commit, branch, dan merge; GitHub dan pull request; Code review; CI check; JSON, YAML, dan HCL; Documentation as code.
+    - Commit, branch, dan merge → GitHub dan pull request: pull request mengusulkan penggabungan sebuah branch
+    - GitHub dan pull request → Code review: code review berlangsung pada pull request
+    - GitHub dan pull request → CI check: CI menjalankan pemeriksaan otomatis pada setiap pull request
+    - JSON, YAML, dan HCL → CI check: konfigurasi pipeline CI ditulis dalam YAML
+    - Commit, branch, dan merge → Documentation as code: dokumentasi dilacak sebagai commit seperti kode
 
 #### Hubungan antartopik
 
 - **Komputer dan Sistem Operasi → Dasar Jaringan**
     - Process → Port, TCP dan UDP: port yang listen dimiliki oleh sebuah process
+- **Pemrograman dan Scripting → Git dan Format Data**
+    - Shell dan perintah → Commit, branch, dan merge: perintah Git dijalankan di shell
 - **Prinsip Keamanan → Keterampilan Profesional**
     - Prinsip desain keamanan dan risiko → Permintaan akses least privilege: permintaan akses dibatasi dengan least privilege
 - **Dasar Jaringan → Pemrograman dan Scripting**
     - Request HTTPS: DNS, TCP, TLS, HTTP → HTTP, API, dan JSON: request API dikirim sebagai request HTTP di atas TCP dan TLS
 - **Prinsip Keamanan → Pemrograman dan Scripting**
     - Prinsip desain keamanan dan risiko → Token, scope, dan rotasi: scope token menerapkan least privilege
+
+### Cybersecurity: Identitas dan Kriptografi (Extracurricular)
+
+Kerangka dari katalog sumber belajar Cybersecurity (T07, T10, T32); isi Materi belum ditulis.
+
+#### Topik
+
+1. **Kriptografi** ✓ (-). Konsep: Enkripsi simetris dan asimetris; Hashing dan salting; Digital signature; PKI dan certificate; TLS; Key management; Disk encryption; Penyimpanan password.
+    - Enkripsi simetris dan asimetris → Digital signature: signature memakai private key dari pasangan asimetris
+    - Hashing dan salting → Digital signature: yang ditandatangani adalah hash dari pesan
+    - Digital signature → PKI dan certificate: CA menandatangani certificate dengan digital signature
+    - PKI dan certificate → TLS: server TLS membuktikan identitasnya dengan certificate
+    - Enkripsi simetris dan asimetris → TLS: TLS mengenkripsi data dengan kunci simetris hasil handshake
+    - Enkripsi simetris dan asimetris → Key management: key management mengelola kunci enkripsi sepanjang umurnya
+    - Enkripsi simetris dan asimetris → Disk encryption: disk encryption memakai enkripsi simetris pada seluruh volume
+    - Hashing dan salting → Penyimpanan password: password disimpan sebagai hash bersalt
+2. **Identitas dan Manajemen Akses** ✓ (-). Konsep: Faktor autentikasi dan MFA; Password manager dan passkey; Hardware key FIDO2; SSO, SAML, dan OIDC/OAuth; Otorisasi RBAC; Privileged access management; Secrets manager; Zero trust dan ZTNA.
+    - Faktor autentikasi dan MFA → Hardware key FIDO2: hardware key adalah faktor possession dalam MFA
+    - Faktor autentikasi dan MFA → Password manager dan passkey: password adalah faktor knowledge yang dapat diganti passkey
+    - Faktor autentikasi dan MFA → SSO, SAML, dan OIDC/OAuth: identity provider SSO menerapkan MFA sekali untuk banyak aplikasi
+    - Otorisasi RBAC → Privileged access management: PAM membatasi role berhak tinggi
+    - SSO, SAML, dan OIDC/OAuth → Zero trust dan ZTNA: zero trust memverifikasi identitas dari IdP pada setiap akses
+    - Otorisasi RBAC → Zero trust dan ZTNA: zero trust memberi akses minimum per permintaan
+3. **Arsitektur Keamanan** ✓ (-). Konsep: Prinsip arsitektur keamanan; Reference architecture; Zero trust architecture; Klasifikasi data; Enkripsi at rest dan in transit; Key management skala besar; Jaringan enterprise; Desain resiliensi.
+    - Prinsip arsitektur keamanan → Reference architecture: reference architecture menerapkan prinsip pada pola baku
+    - Prinsip arsitektur keamanan → Zero trust architecture: ZTA menerapkan prinsip tanpa kepercayaan implisit
+    - Prinsip arsitektur keamanan → Desain resiliensi: resiliensi menerapkan prinsip availability pada desain
+    - Klasifikasi data → Enkripsi at rest dan in transit: tingkat klasifikasi menentukan data yang wajib dienkripsi
+    - Enkripsi at rest dan in transit → Key management skala besar: enkripsi di banyak sistem memerlukan KMS terpusat
+    - Jaringan enterprise → Zero trust architecture: ZTA mengatur akses antarsegmen jaringan enterprise
+
+#### Hubungan antartopik
+
+- **Identitas dan Manajemen Akses → Arsitektur Keamanan**
+    - Zero trust dan ZTNA → Zero trust architecture: ZTA memperluas zero trust ke seluruh arsitektur
+- **Kriptografi → Arsitektur Keamanan**
+    - Key management → Key management skala besar: KMS menerapkan key management untuk banyak sistem
+- **Cybersecurity: Jaringan dan Monitoring: Keamanan Jaringan → Arsitektur Keamanan**
+    - Segmentasi dan DMZ → Jaringan enterprise: jaringan enterprise disusun dari segmen dan DMZ
+- **Cybersecurity: Sistem dan Platform: Hardening dan Endpoint → Arsitektur Keamanan**
+    - Secure baseline dan CIS Benchmarks → Reference architecture: reference architecture memuat baseline endpoint
+- **Cybersecurity: Tata Kelola dan Domain Khusus: GRC dan Kebijakan Keamanan → Arsitektur Keamanan**
+    - Risk assessment → Prinsip arsitektur keamanan: prinsip arsitektur diturunkan dari hasil risk assessment
+- **Cybersecurity: Web dan Cloud: Keamanan Cloud dan DevSecOps → Arsitektur Keamanan**
+    - Miskonfigurasi cloud IAM → Reference architecture: reference architecture cloud memuat desain IAM
+- **Kriptografi → Identitas dan Manajemen Akses**
+    - Key management → Secrets manager: secrets manager menyimpan kunci dan token terenkripsi
+    - Digital signature → SSO, SAML, dan OIDC/OAuth: assertion SAML dan token OIDC ditandatangani
+    - Enkripsi simetris dan asimetris → Password manager dan passkey: passkey memakai pasangan kunci asimetris
+- **Cybersecurity: Sistem dan Platform: Administrasi Linux → Identitas dan Manajemen Akses**
+    - User, group, dan sudo → Privileged access management: sudo adalah bentuk dasar akses berhak tinggi
+- **Cybersecurity: Fondasi: Komputer dan Sistem Operasi → Kriptografi**
+    - File dan file descriptor → Disk encryption: disk encryption melindungi berkas di bawah lapisan file system
+- **Cybersecurity: Fondasi: Prinsip Keamanan → Kriptografi**
+    - Triad CIA → Enkripsi simetris dan asimetris: enkripsi melindungi confidentiality
+
+### Cybersecurity: Jaringan dan Monitoring (Extracurricular)
+
+Kerangka dari katalog sumber belajar Cybersecurity (T11, T16, T17); isi Materi belum ditulis.
+
+#### Topik
+
+1. **Keamanan Jaringan** ✓ (-). Konsep: Jenis firewall; Segmentasi dan DMZ; VPN; IDS dan IPS; Network access control; Keamanan wireless; Rate limiting; ARP spoofing, MITM, dan DoS.
+    - Jenis firewall → Segmentasi dan DMZ: DMZ dipisahkan dari jaringan internal oleh aturan firewall
+    - Segmentasi dan DMZ → Network access control: NAC menempatkan perangkat ke segmen sesuai identitasnya
+    - ARP spoofing, MITM, dan DoS → IDS dan IPS: IDS mengenali pola serangan jaringan yang sudah dikenal
+    - ARP spoofing, MITM, dan DoS → Rate limiting: rate limiting membatasi dampak DoS
+    - ARP spoofing, MITM, dan DoS → Keamanan wireless: enkripsi wireless menahan penyadapan MITM
+2. **Analisis Trafik dan NSM** ✓ (-). Konsep: Packet capture; Filter Wireshark dan follow stream; tcpdump; Log Zeek; NetFlow; Alert Suricata; Scan, beacon, dan exfiltration; Trafik Tor, I2P, dan VPN.
+    - Packet capture → Filter Wireshark dan follow stream: Wireshark membaca hasil packet capture
+    - Packet capture → tcpdump: tcpdump merekam packet capture dari antarmuka
+    - Packet capture → Log Zeek: Zeek mengubah packet capture menjadi log koneksi
+    - Packet capture → Alert Suricata: Suricata memeriksa paket terhadap rule
+    - Log Zeek → Scan, beacon, dan exfiltration: beacon dan exfiltration dikenali dari log koneksi
+    - NetFlow → Scan, beacon, dan exfiltration: volume flow menunjukkan exfiltration
+    - Log Zeek → Trafik Tor, I2P, dan VPN: trafik Tor dikenali dari metadata koneksi di log
+3. **SIEM dan Detection Engineering** ✓ (-). Konsep: Sumber log; Log pipeline; SIEM; Correlation rule; Sigma; Alert triage; Tuning false positive; Mini SOC dan dashboard.
+    - Sumber log → Log pipeline: pipeline mengumpulkan dan menormalkan log dari sumbernya
+    - Log pipeline → SIEM: SIEM menerima log hasil pipeline
+    - SIEM → Correlation rule: correlation rule dijalankan atas data di SIEM
+    - Correlation rule → Sigma: Sigma menulis rule deteksi dalam format netral
+    - Correlation rule → Alert triage: alert lahir dari rule yang terpenuhi
+    - Alert triage → Tuning false positive: tuning memakai hasil triage atas alert yang salah
+    - SIEM → Mini SOC dan dashboard: mini SOC dibangun di atas satu SIEM
+
+#### Hubungan antartopik
+
+- **Cybersecurity: Fondasi: Dasar Jaringan → Analisis Trafik dan NSM**
+    - Port, TCP dan UDP → Packet capture: paket dibaca menurut header IP, TCP, dan UDP
+- **Keamanan Jaringan → Analisis Trafik dan NSM**
+    - IDS dan IPS → Alert Suricata: Suricata adalah IDS dan IPS berbasis rule
+    - VPN → Trafik Tor, I2P, dan VPN: deteksi VPN mengenali pola tunnel VPN
+- **Cybersecurity: Fondasi: Dasar Jaringan → Keamanan Jaringan**
+    - Firewall stateful dan default deny → Jenis firewall: jenis firewall memperluas firewall stateful dan default deny
+    - Routing dan NAT → VPN: VPN membungkus paket dan merutekannya lewat tunnel
+    - Model OSI dan TCP/IP → ARP spoofing, MITM, dan DoS: ARP spoofing menyerang lapisan 2 dan DoS lapisan 3 sampai 7
+- **Cybersecurity: Fondasi: Prinsip Keamanan → Keamanan Jaringan**
+    - Prinsip desain keamanan dan risiko → Segmentasi dan DMZ: segmentasi menerapkan defense in depth
+- **Cybersecurity: Sistem dan Platform: Administrasi Linux → Keamanan Jaringan**
+    - SSH dan perintah jaringan → Rate limiting: rate limiting melindungi login SSH dari brute force
+- **Analisis Trafik dan NSM → SIEM dan Detection Engineering**
+    - Log Zeek → Sumber log: log Zeek menjadi sumber log jaringan
+- **Cybersecurity: Sistem dan Platform: Administrasi Linux → SIEM dan Detection Engineering**
+    - journald dan /var/log → Sumber log: journald dan /var/log menjadi sumber log OS
+- **Cybersecurity: Tata Kelola dan Domain Khusus: Threat Modeling → SIEM dan Detection Engineering**
+    - MITRE ATT&CK dan ATLAS → Correlation rule: rule deteksi dipetakan ke teknik MITRE ATT&CK
+
+### Cybersecurity: Ofensif (Red Team) (Extracurricular)
+
+Kerangka dari katalog sumber belajar Cybersecurity (T19, T23, T27, T28, T29); isi Materi belum ditulis.
+
+#### Topik
+
+1. **Recon dan Manajemen Kerentanan** ✓ (-). Konsep: OSINT; Recon pasif dan aktif; Scanning dengan Nmap; Enumerasi service dan versi; Vulnerability scanner; Prioritisasi KEV dan EPSS; Remediasi dan verifikasi; Siklus manajemen kerentanan.
+    - OSINT → Recon pasif dan aktif: OSINT adalah bentuk recon pasif
+    - Recon pasif dan aktif → Scanning dengan Nmap: Nmap adalah alat recon aktif
+    - Scanning dengan Nmap → Enumerasi service dan versi: enumerasi versi berjalan pada port yang terbuka
+    - Enumerasi service dan versi → Vulnerability scanner: scanner mencocokkan versi service dengan CVE
+    - Vulnerability scanner → Prioritisasi KEV dan EPSS: temuan scanner diurutkan menurut KEV dan EPSS
+    - Prioritisasi KEV dan EPSS → Remediasi dan verifikasi: remediasi dikerjakan menurut urutan prioritas
+    - Remediasi dan verifikasi → Siklus manajemen kerentanan: siklus mengulang scan, prioritas, dan remediasi
+2. **Penetration Testing** ✓ (-). Konsep: PTES dan OWASP WSTG; Scoping dan rules of engagement; Eksploitasi dengan Metasploit; Password attack; Privilege escalation; Serangan Active Directory; Post-exploitation dan pivoting; Dasar C2.
+    - PTES dan OWASP WSTG → Scoping dan rules of engagement: scoping adalah tahap pertama metodologi
+    - Scoping dan rules of engagement → Eksploitasi dengan Metasploit: eksploitasi hanya pada target dalam scope
+    - Eksploitasi dengan Metasploit → Privilege escalation: privilege escalation dimulai dari foothold hasil eksploitasi
+    - Privilege escalation → Post-exploitation dan pivoting: post-exploitation memakai hak yang sudah dinaikkan
+    - Post-exploitation dan pivoting → Dasar C2: C2 menjaga kendali selama post-exploitation
+    - Password attack → Serangan Active Directory: serangan AD memakai hash dan password yang dicuri
+3. **Analisis Malware** ✓ (-). Konsep: Lab analisis yang aman; Static analysis dan YARA; Dynamic analysis; Assembly x86 dan x64; Disassembler dan debugger; Unpacking dan obfuscation; Laporan analisis.
+    - Lab analisis yang aman → Dynamic analysis: sampel hanya dijalankan di lab terisolasi
+    - Assembly x86 dan x64 → Disassembler dan debugger: disassembler menampilkan kode sebagai assembly
+    - Static analysis dan YARA → Unpacking dan obfuscation: packing dikenali dari hasil static analysis
+    - Disassembler dan debugger → Unpacking dan obfuscation: unpacking dilacak instruksi demi instruksi di debugger
+    - Static analysis dan YARA → Laporan analisis: laporan memuat temuan static analysis
+    - Dynamic analysis → Laporan analisis: laporan memuat perilaku dari dynamic analysis
+4. **Exploit Development** ✓ (-). Konsep: Stack dan heap overflow; Shellcode; DEP/NX, ASLR, canary, dan CFI; Bypass dengan ROP; Format string bug; Use-after-free; Fuzzing; Kernel exploitation.
+    - Stack dan heap overflow → Shellcode: overflow mengalihkan eksekusi ke shellcode
+    - Stack dan heap overflow → DEP/NX, ASLR, canary, dan CFI: mitigasi dirancang melawan overflow
+    - DEP/NX, ASLR, canary, dan CFI → Bypass dengan ROP: ROP melewati DEP dengan memakai ulang kode yang ada
+    - Stack dan heap overflow → Format string bug: format string bug membaca dan menulis memory stack
+    - Stack dan heap overflow → Use-after-free: UAF adalah memory corruption pada heap
+    - Stack dan heap overflow → Fuzzing: fuzzing mencari input yang memicu memory corruption
+    - DEP/NX, ASLR, canary, dan CFI → Kernel exploitation: kernel exploitation harus melewati mitigasi kernel
+5. **Social Engineering** ✓ (-). Konsep: Phishing, vishing, dan smishing; Pretexting; Pengujian keamanan fisik; Simulasi phishing; SPF, DKIM, dan DMARC; Security awareness.
+    - Pretexting → Phishing, vishing, dan smishing: phishing memakai pretext agar pesan dipercaya
+    - Pretexting → Pengujian keamanan fisik: pengujian fisik masuk dengan pretext
+    - Phishing, vishing, dan smishing → Simulasi phishing: simulasi meniru pola phishing nyata
+    - Phishing, vishing, dan smishing → SPF, DKIM, dan DMARC: DMARC menolak email yang memalsukan domain pengirim
+    - Simulasi phishing → Security awareness: hasil simulasi mengarahkan program awareness
+
+#### Hubungan antartopik
+
+- **Cybersecurity: Fondasi: Komputer dan Sistem Operasi → Analisis Malware**
+    - Process → Assembly x86 dan x64: program yang dijalankan process adalah urutan instruksi mesin
+- **Cybersecurity: Fondasi: Pemrograman dan Scripting → Analisis Malware**
+    - Alur kontrol, fungsi, dan modul Python → Static analysis dan YARA: ekstraksi strings dan rule YARA diotomasi dengan script
+- **Cybersecurity: Pertahanan (Blue Team): Forensik Digital → Analisis Malware**
+    - Memory forensics → Dynamic analysis: perilaku malware di memory dibaca dengan teknik forensik
+- **Cybersecurity: Sistem dan Platform: Virtualisasi dan Container → Analisis Malware**
+    - VM, snapshot, dan jaringan lab → Lab analisis yang aman: lab dibangun dari VM dengan snapshot bersih
+- **Cybersecurity: Fondasi: Komputer dan Sistem Operasi → Exploit Development**
+    - Address space dan isolation → Stack dan heap overflow: stack dan heap adalah wilayah address space
+    - User mode, kernel mode, dan system call → Kernel exploitation: kernel exploit menaikkan hak ke kernel mode
+- **Analisis Malware → Exploit Development**
+    - Disassembler dan debugger → Bypass dengan ROP: gadget ROP dicari dengan disassembler
+- **Penetration Testing → Exploit Development**
+    - Eksploitasi dengan Metasploit → Shellcode: payload Metasploit adalah shellcode siap pakai
+- **Recon dan Manajemen Kerentanan → Penetration Testing**
+    - Enumerasi service dan versi → Eksploitasi dengan Metasploit: modul exploit dipilih dari versi service
+- **Cybersecurity: Sistem dan Platform: Virtualisasi dan Container → Penetration Testing**
+    - Home lab keamanan → Eksploitasi dengan Metasploit: eksploitasi dilatih di lab terisolasi
+- **Cybersecurity: Web dan Cloud: Keamanan Aplikasi Web → Penetration Testing**
+    - OWASP Top 10 → PTES dan OWASP WSTG: OWASP WSTG menguji kategori kelemahan web
+- **Cybersecurity: Fondasi: Prinsip Keamanan → Recon dan Manajemen Kerentanan**
+    - CVE, CVSS, dan KEV → Prioritisasi KEV dan EPSS: prioritas memakai skor CVSS dan status KEV
+- **Cybersecurity: Jaringan dan Monitoring: Keamanan Jaringan → Recon dan Manajemen Kerentanan**
+    - Jenis firewall → Scanning dengan Nmap: hasil scan dibaca menurut respons firewall
+- **Cybersecurity: Sistem dan Platform: Administrasi Linux → Recon dan Manajemen Kerentanan**
+    - Package manager → Remediasi dan verifikasi: patch Linux dipasang lewat package manager
+- **Cybersecurity: Web dan Cloud: Teknologi Web dan API → Recon dan Manajemen Kerentanan**
+    - Web server LAMP dan LEMP → Vulnerability scanner: Nikto memindai konfigurasi web server
+- **Cybersecurity: Fondasi: Prinsip Keamanan → Social Engineering**
+    - Kosakata ancaman → Phishing, vishing, dan smishing: phishing adalah vektor ancaman terhadap manusia
+- **Penetration Testing → Social Engineering**
+    - Scoping dan rules of engagement → Simulasi phishing: simulasi berjalan dalam scope tertulis
+    - Scoping dan rules of engagement → Pengujian keamanan fisik: pengujian fisik memerlukan izin tertulis
+
+### Cybersecurity: Pertahanan (Blue Team) (Extracurricular)
+
+Kerangka dari katalog sumber belajar Cybersecurity (T21, T22, T25, T26); isi Materi belum ditulis.
+
+#### Topik
+
+1. **Incident Response** ✓ (-). Konsep: Siklus IR NIST; Playbook; Triage insiden; Penanganan bukti; Komunikasi insiden; Severity level; Post-incident review; Dasar SOAR.
+    - Siklus IR NIST → Playbook: playbook merinci langkah per fase siklus
+    - Siklus IR NIST → Triage insiden: triage berada di fase detection dan analysis
+    - Severity level → Triage insiden: triage menetapkan severity level insiden
+    - Triage insiden → Penanganan bukti: bukti diamankan setelah insiden dikonfirmasi
+    - Severity level → Komunikasi insiden: severity menentukan pihak yang diberi tahu
+    - Siklus IR NIST → Post-incident review: review adalah fase lessons learned
+    - Playbook → Dasar SOAR: SOAR mengotomasi langkah playbook
+2. **Forensik Digital** ✓ (-). Konsep: Proses forensik; Disk imaging; Artefak file system; Timeline analysis; Memory forensics; Autopsy dan The Sleuth Kit; Forensik jaringan dan log; Artefak Windows.
+    - Proses forensik → Disk imaging: imaging adalah tahap akuisisi dalam proses
+    - Disk imaging → Autopsy dan The Sleuth Kit: Autopsy menganalisis image disk, bukan disk asli
+    - Artefak file system → Timeline analysis: timeline disusun dari timestamp artefak
+    - Artefak file system → Autopsy dan The Sleuth Kit: The Sleuth Kit membaca struktur file system
+    - Proses forensik → Memory forensics: memory diakuisisi lebih dulu karena paling volatil
+    - Proses forensik → Forensik jaringan dan log: log dan capture diperlakukan sebagai bukti
+    - Artefak Windows → Timeline analysis: prefetch dan event log memberi waktu eksekusi
+3. **Threat Intelligence** ✓ (-). Konsep: Siklus intelligence; Strategis, operasional, dan taktis; IOC dan TTP; Pyramid of Pain; Pemetaan ATT&CK; Hunting berbasis hipotesis; Analisis kampanye APT; STIX/TAXII dan MISP.
+    - Siklus intelligence → Strategis, operasional, dan taktis: setiap tingkat intelligence melewati siklus yang sama
+    - IOC dan TTP → Pyramid of Pain: piramida mengurutkan IOC dan TTP menurut biaya penyerang
+    - IOC dan TTP → Pemetaan ATT&CK: TTP dipetakan ke teknik ATT&CK
+    - Pemetaan ATT&CK → Hunting berbasis hipotesis: hipotesis hunting dirumuskan dari teknik ATT&CK
+    - Pemetaan ATT&CK → Analisis kampanye APT: kampanye APT diringkas sebagai rangkaian teknik
+    - IOC dan TTP → STIX/TAXII dan MISP: feed membagikan IOC dalam format STIX
+4. **Deception dan Honeypot** ✓ (-). Konsep: Tujuan deception; Batas hukum dan keselamatan; Canary token dan honeyfile; Honeynet; T-Pot dan Cowrie; Alert deception ke SIEM; Membaca log penyerang.
+    - Tujuan deception → Canary token dan honeyfile: canary token memicu alert ketika disentuh
+    - Tujuan deception → Honeynet: honeynet memancing penyerang ke jaringan palsu
+    - Batas hukum dan keselamatan → Honeynet: honeynet hanya dijalankan dalam batas hukum dan keselamatan
+    - Honeynet → T-Pot dan Cowrie: T-Pot menjalankan kumpulan honeypot dalam satu honeynet
+    - Canary token dan honeyfile → Alert deception ke SIEM: sentuhan token dikirim sebagai alert
+    - T-Pot dan Cowrie → Membaca log penyerang: Cowrie merekam perintah penyerang
+
+#### Hubungan antartopik
+
+- **Cybersecurity: Jaringan dan Monitoring: SIEM dan Detection Engineering → Deception dan Honeypot**
+    - SIEM → Alert deception ke SIEM: alert deception masuk ke SIEM
+- **Cybersecurity: Sistem dan Platform: Virtualisasi dan Container → Deception dan Honeypot**
+    - Container dan Docker → T-Pot dan Cowrie: T-Pot menjalankan honeypot sebagai container
+- **Cybersecurity: Tata Kelola dan Domain Khusus: GRC dan Kebijakan Keamanan → Deception dan Honeypot**
+    - Hukum privasi → Batas hukum dan keselamatan: data penyerang tetap tunduk pada hukum privasi
+- **Cybersecurity: Fondasi: Komputer dan Sistem Operasi → Forensik Digital**
+    - Address space dan isolation → Memory forensics: memory forensics membaca address space process
+    - File dan file descriptor → Artefak file system: artefak file system tercatat untuk berkas dan direktori
+- **Incident Response → Forensik Digital**
+    - Penanganan bukti → Proses forensik: proses forensik melanjutkan penanganan bukti insiden
+- **Cybersecurity: Sistem dan Platform: Windows dan Active Directory → Forensik Digital**
+    - Registry → Artefak Windows: registry adalah sumber artefak Windows
+- **Cybersecurity: Jaringan dan Monitoring: Analisis Trafik dan NSM → Incident Response**
+    - Scan, beacon, dan exfiltration → Triage insiden: indikator exfiltration memicu triage insiden
+- **Cybersecurity: Jaringan dan Monitoring: SIEM dan Detection Engineering → Incident Response**
+    - Alert triage → Triage insiden: alert yang lolos triage menjadi kandidat insiden
+- **Cybersecurity: Tata Kelola dan Domain Khusus: GRC dan Kebijakan Keamanan → Incident Response**
+    - Hukum privasi → Komunikasi insiden: hukum privasi mewajibkan notifikasi kebocoran data
+- **Cybersecurity: Jaringan dan Monitoring: SIEM dan Detection Engineering → Threat Intelligence**
+    - SIEM → Hunting berbasis hipotesis: hunting dijalankan sebagai kueri atas data SIEM
+- **Cybersecurity: Tata Kelola dan Domain Khusus: Threat Modeling → Threat Intelligence**
+    - MITRE ATT&CK dan ATLAS → Pemetaan ATT&CK: pemetaan memakai matriks MITRE ATT&CK
+
+### Cybersecurity: Sistem dan Platform (Extracurricular)
+
+Kerangka dari katalog sumber belajar Cybersecurity (T05, T06, T12, T15); isi Materi belum ditulis.
+
+#### Topik
+
+1. **Administrasi Linux** ✓ (-). Konsep: Hierarki file system; Permission dan SUID; User, group, dan sudo; Package manager; Process dan service systemd; Cron dan timer; journald dan /var/log; SSH dan perintah jaringan.
+    - Hierarki file system → Permission dan SUID: permission melekat pada berkas dan direktori dalam hierarki
+    - User, group, dan sudo → Permission dan SUID: permission ditetapkan untuk owner, group, dan others
+    - User, group, dan sudo → Package manager: memasang paket memerlukan hak root lewat sudo
+    - Process dan service systemd → Cron dan timer: systemd timer menjalankan unit service secara terjadwal
+    - Process dan service systemd → journald dan /var/log: journald mengumpulkan log dari unit systemd
+    - User, group, dan sudo → SSH dan perintah jaringan: login SSH masuk sebagai user tertentu
+2. **Windows dan Active Directory** ✓ (-). Konsep: Arsitektur Windows; Registry; Service Windows; Event log; PowerShell; Domain, OU, dan Group Policy; Kerberos dan NTLM; Model keamanan macOS.
+    - Arsitektur Windows → Registry: registry menyimpan konfigurasi sistem dan aplikasi Windows
+    - Registry → Service Windows: konfigurasi service tersimpan di registry
+    - Service Windows → Event log: event log mencatat kejadian sistem, termasuk service
+    - Arsitektur Windows → PowerShell: PowerShell mengelola komponen Windows lewat cmdlet
+    - Registry → Domain, OU, dan Group Policy: Group Policy menerapkan pengaturan ke registry mesin
+    - Domain, OU, dan Group Policy → Kerberos dan NTLM: domain controller mengautentikasi user domain dengan Kerberos atau NTLM
+3. **Virtualisasi dan Container** ✓ (-). Konsep: Hypervisor tipe 1 dan tipe 2; VM, snapshot, dan jaringan lab; Container dan Docker; Image dan registry; Podman; Dasar Kubernetes; Home lab keamanan.
+    - Hypervisor tipe 1 dan tipe 2 → VM, snapshot, dan jaringan lab: VM dijalankan dan di-snapshot oleh hypervisor
+    - Image dan registry → Container dan Docker: container dijalankan dari image yang ditarik dari registry
+    - Container dan Docker → Podman: Podman menjalankan container tanpa daemon
+    - Container dan Docker → Dasar Kubernetes: Kubernetes mengorkestrasi container di banyak node
+    - VM, snapshot, dan jaringan lab → Home lab keamanan: home lab dibangun dari VM dalam jaringan terisolasi
+4. **Hardening dan Endpoint** ✓ (-). Konsep: Secure baseline dan CIS Benchmarks; Patch management; Minimasi service; Host firewall; Antivirus, EDR, dan HIDS; Application allowlisting; File integrity monitoring; Mobile device management.
+    - Secure baseline dan CIS Benchmarks → Minimasi service: baseline menetapkan service yang boleh berjalan
+    - Secure baseline dan CIS Benchmarks → Host firewall: baseline menetapkan aturan host firewall
+    - Secure baseline dan CIS Benchmarks → Application allowlisting: allowlist menetapkan aplikasi yang termasuk baseline
+    - Secure baseline dan CIS Benchmarks → File integrity monitoring: FIM membandingkan berkas dengan baseline yang disetujui
+    - Secure baseline dan CIS Benchmarks → Mobile device management: MDM menerapkan baseline ke perangkat mobile
+
+#### Hubungan antartopik
+
+- **Cybersecurity: Fondasi: Komputer dan Sistem Operasi → Administrasi Linux**
+    - Process → Process dan service systemd: service adalah process yang dijalankan systemd di latar
+    - File dan file descriptor → Hierarki file system: hierarki menata berkas dan direktori yang dibuka process
+- **Cybersecurity: Fondasi: Komputer dan Sistem Operasi → Hardening dan Endpoint**
+    - Process → Antivirus, EDR, dan HIDS: EDR memantau perilaku process di endpoint
+- **Cybersecurity: Identitas dan Kriptografi: Identitas dan Manajemen Akses → Hardening dan Endpoint**
+    - Otorisasi RBAC → Secure baseline dan CIS Benchmarks: baseline membatasi akun dan hak akses lokal
+- **Cybersecurity: Jaringan dan Monitoring: Keamanan Jaringan → Hardening dan Endpoint**
+    - Jenis firewall → Host firewall: host firewall menerapkan aturan firewall pada satu mesin
+- **Administrasi Linux → Hardening dan Endpoint**
+    - Package manager → Patch management: patch Linux dipasang lewat package manager
+- **Cybersecurity: Fondasi: Dasar Jaringan → Virtualisasi dan Container**
+    - CIDR dan subnetting → VM, snapshot, dan jaringan lab: jaringan lab terisolasi memakai subnet privat tersendiri
+- **Administrasi Linux → Virtualisasi dan Container**
+    - Process dan service systemd → Container dan Docker: Docker berjalan sebagai daemon systemd di host Linux
+- **Cybersecurity: Fondasi: Dasar Jaringan → Windows dan Active Directory**
+    - Port, TCP dan UDP → Kerberos dan NTLM: Kerberos berjalan di atas TCP dan UDP port 88
+- **Cybersecurity: Fondasi: Komputer dan Sistem Operasi → Windows dan Active Directory**
+    - Process → Arsitektur Windows: Windows menjalankan program sebagai process di user mode
+    - User mode, kernel mode, dan system call → Model keamanan macOS: model keamanan macOS membatasi process di atas kernel
+
+### Cybersecurity: Tata Kelola dan Domain Khusus (Extracurricular)
+
+Kerangka dari katalog sumber belajar Cybersecurity (T09, T14, T30, T31); isi Materi belum ditulis.
+
+#### Topik
+
+1. **GRC dan Kebijakan Keamanan** ✓ (-). Konsep: Governance, risk, dan compliance; Policy, standard, dan procedure; NIST CSF, ISO 27001, dan CIS Controls; Hukum privasi; Risk assessment; BCP, DRP, RTO, dan RPO; Backup 3-2-1; Retensi data dan DLP.
+    - Governance, risk, dan compliance → Policy, standard, dan procedure: kebijakan adalah alat governance
+    - Governance, risk, dan compliance → NIST CSF, ISO 27001, dan CIS Controls: framework menjadi acuan compliance
+    - Governance, risk, dan compliance → Risk assessment: risk assessment adalah inti manajemen risiko
+    - Risk assessment → BCP, DRP, RTO, dan RPO: RTO dan RPO ditetapkan dari dampak risiko
+    - BCP, DRP, RTO, dan RPO → Backup 3-2-1: backup memenuhi target RPO
+    - Hukum privasi → Retensi data dan DLP: masa retensi data ditetapkan oleh hukum
+    - Policy, standard, dan procedure → Retensi data dan DLP: DLP menegakkan kebijakan penanganan data
+2. **Threat Modeling** ✓ (-). Konsep: Aset, entry point, dan trust boundary; STRIDE; Attack tree; MITRE ATT&CK dan ATLAS; Cyber Kill Chain; Threat Dragon; Assume breach dan blast radius.
+    - Aset, entry point, dan trust boundary → STRIDE: STRIDE mengklasifikasi ancaman pada tiap elemen model
+    - Aset, entry point, dan trust boundary → Attack tree: akar attack tree adalah aset yang diserang
+    - Aset, entry point, dan trust boundary → Threat Dragon: Threat Dragon menggambar model dengan trust boundary
+    - Cyber Kill Chain → MITRE ATT&CK dan ATLAS: tactic ATT&CK merinci tahap kill chain
+    - Aset, entry point, dan trust boundary → Assume breach dan blast radius: blast radius diukur dari aset yang terjangkau melewati trust boundary
+3. **Privasi dan OPSEC** ✓ (-). Konsep: Privasi, keamanan, dan anonimitas; Cara kerja VPN untuk privasi; Internal Tor dan I2P; Whonix dan Qubes; OPSEC; Blockchain, Bitcoin, dan Monero; Wallet dan penyimpanan kunci; HSM.
+    - Privasi, keamanan, dan anonimitas → OPSEC: OPSEC menjaga anonimitas dari kebocoran perilaku
+    - Privasi, keamanan, dan anonimitas → Internal Tor dan I2P: Tor memberi anonimitas, bukan sekadar privasi
+    - Privasi, keamanan, dan anonimitas → Cara kerja VPN untuk privasi: VPN memindahkan kepercayaan dari ISP ke penyedia VPN
+    - Internal Tor dan I2P → Whonix dan Qubes: Whonix memaksa semua trafik lewat Tor
+    - Blockchain, Bitcoin, dan Monero → Wallet dan penyimpanan kunci: wallet menyimpan private key untuk alamat blockchain
+4. **Keamanan IoT dan ICS** ✓ (-). Konsep: Analisis firmware IoT; MQTT, BLE, dan Zigbee; Aplikasi mobile dan OWASP MASVS; Modbus dan DNP3; Purdue model; Safety dan security.
+    - Modbus dan DNP3 → Purdue model: Purdue model menempatkan protokol ICS per level
+    - Purdue model → Safety dan security: segmentasi Purdue melindungi sistem safety
+    - Analisis firmware IoT → MQTT, BLE, dan Zigbee: protokol embedded dibaca dari firmware perangkat
+
+#### Hubungan antartopik
+
+- **Cybersecurity: Fondasi: Prinsip Keamanan → GRC dan Kebijakan Keamanan**
+    - Prinsip desain keamanan dan risiko → Risk assessment: risk assessment memakai rumus risiko threat dan vulnerability
+    - Kepatuhan berbeda dari keamanan → Governance, risk, dan compliance: GRC menempatkan kepatuhan sebagai satu pilarnya
+- **Cybersecurity: Fondasi: Pemrograman dan Scripting → Keamanan IoT dan ICS**
+    - Shell dan perintah → Analisis firmware IoT: firmware diekstrak dan diperiksa dengan perintah shell
+- **Cybersecurity: Jaringan dan Monitoring: Keamanan Jaringan → Keamanan IoT dan ICS**
+    - Keamanan wireless → MQTT, BLE, dan Zigbee: BLE dan Zigbee adalah protokol wireless
+    - Segmentasi dan DMZ → Purdue model: Purdue model menerapkan segmentasi antarlevel
+- **Cybersecurity: Ofensif (Red Team): Penetration Testing → Keamanan IoT dan ICS**
+    - PTES dan OWASP WSTG → Aplikasi mobile dan OWASP MASVS: MASVS menjadi acuan pengujian aplikasi mobile
+- **Cybersecurity: Identitas dan Kriptografi: Kriptografi → Privasi dan OPSEC**
+    - Enkripsi simetris dan asimetris → Internal Tor dan I2P: Tor membungkus paket dalam beberapa lapis enkripsi
+    - Digital signature → Blockchain, Bitcoin, dan Monero: transaksi blockchain ditandatangani dengan private key
+    - Key management → HSM: HSM menyimpan dan memakai kunci di perangkat keras
+- **Cybersecurity: Jaringan dan Monitoring: Keamanan Jaringan → Privasi dan OPSEC**
+    - VPN → Cara kerja VPN untuk privasi: VPN privasi memakai tunnel VPN yang sama
+- **GRC dan Kebijakan Keamanan → Privasi dan OPSEC**
+    - Hukum privasi → Privasi, keamanan, dan anonimitas: privasi dirumuskan sebagai hak dalam hukum privasi
+- **Cybersecurity: Fondasi: Dasar Jaringan → Threat Modeling**
+    - Firewall stateful dan default deny → Aset, entry point, dan trust boundary: trust boundary jaringan ditandai oleh firewall
+- **Cybersecurity: Fondasi: Prinsip Keamanan → Threat Modeling**
+    - Triad CIA → STRIDE: setiap kategori STRIDE melanggar satu properti keamanan
+    - Kosakata ancaman → Cyber Kill Chain: kill chain menyusun tahap serangan adversary
+
+### Cybersecurity: Web dan Cloud (Extracurricular)
+
+Kerangka dari katalog sumber belajar Cybersecurity (T13, T18, T20, T24); isi Materi belum ditulis.
+
+#### Topik
+
+1. **Teknologi Web dan API** ✓ (-). Konsep: HTTP request dan response; Cookie dan session; HTML dan JavaScript; Web server LAMP dan LEMP; CDN dan reverse proxy; REST API dan token; DNS hosting.
+    - HTTP request dan response → Cookie dan session: cookie dikirim lewat header HTTP
+    - HTTP request dan response → HTML dan JavaScript: browser menerima HTML dan JavaScript dalam response HTTP
+    - HTTP request dan response → Web server LAMP dan LEMP: web server melayani request HTTP
+    - HTTP request dan response → REST API dan token: REST API memakai method dan status code HTTP
+    - HTTP request dan response → CDN dan reverse proxy: reverse proxy meneruskan request HTTP ke origin
+    - DNS hosting → CDN dan reverse proxy: CDN dipasang dengan mengarahkan record DNS ke edge-nya
+2. **Cloud dan IaC** ✓ (-). Konsep: IaaS, PaaS, dan SaaS; Region dan VPC; Cloud firewall dan security group; Object storage; Billing dan kendali biaya; Terraform: plan, apply, state, drift; Ansible; Environment dan promotion.
+    - IaaS, PaaS, dan SaaS → Region dan VPC: VPC adalah jaringan virtual pada layanan IaaS
+    - Region dan VPC → Cloud firewall dan security group: security group memfilter trafik di dalam VPC
+    - IaaS, PaaS, dan SaaS → Object storage: object storage adalah layanan penyimpanan terkelola
+    - IaaS, PaaS, dan SaaS → Billing dan kendali biaya: biaya dihitung per layanan yang dipakai
+    - Region dan VPC → Terraform: plan, apply, state, drift: Terraform mendeklarasikan sumber daya seperti VPC
+    - Terraform: plan, apply, state, drift → Environment dan promotion: promotion menerapkan kode IaC yang sama ke environment berikutnya
+3. **Keamanan Aplikasi Web** ✓ (-). Konsep: OWASP Top 10; Injection dan SQLi; XSS; Broken access control dan IDOR; SSRF; Burp Suite dan ZAP; Secure coding; SAST, DAST, dan SCA.
+    - OWASP Top 10 → Injection dan SQLi: injection adalah salah satu kategori OWASP Top 10
+    - OWASP Top 10 → XSS: XSS adalah salah satu kategori OWASP Top 10
+    - OWASP Top 10 → Broken access control dan IDOR: broken access control adalah kategori OWASP Top 10
+    - OWASP Top 10 → SSRF: SSRF adalah salah satu kategori OWASP Top 10
+    - OWASP Top 10 → SAST, DAST, dan SCA: SAST dan DAST mencari kelemahan kategori OWASP
+    - Injection dan SQLi → Secure coding: secure coding mencegah injection dengan query berparameter
+4. **Keamanan Cloud dan DevSecOps** ✓ (-). Konsep: Miskonfigurasi cloud IAM; Paparan object storage; Cloud logging; CSPM; Keamanan container dan Kubernetes; IaC scanning; Keamanan pipeline CI/CD; Secret di pipeline.
+    - Miskonfigurasi cloud IAM → Paparan object storage: storage terpapar ketika policy IAM-nya terlalu longgar
+    - Miskonfigurasi cloud IAM → CSPM: CSPM memeriksa konfigurasi IAM terhadap aturan
+    - Paparan object storage → CSPM: CSPM mendeteksi bucket publik
+    - Miskonfigurasi cloud IAM → Cloud logging: CloudTrail mencatat panggilan API oleh identitas IAM
+    - Keamanan pipeline CI/CD → Secret di pipeline: secret disuntikkan ke job pipeline
+    - Keamanan pipeline CI/CD → IaC scanning: IaC scanning berjalan sebagai tahap pipeline
+
+#### Hubungan antartopik
+
+- **Cybersecurity: Fondasi: Git dan Format Data → Cloud dan IaC**
+    - JSON, YAML, dan HCL → Terraform: plan, apply, state, drift: konfigurasi Terraform ditulis dalam HCL
+    - JSON, YAML, dan HCL → Ansible: playbook Ansible ditulis dalam YAML
+- **Cybersecurity: Identitas dan Kriptografi: Identitas dan Manajemen Akses → Cloud dan IaC**
+    - Otorisasi RBAC → IaaS, PaaS, dan SaaS: akses ke layanan cloud diatur dengan role IAM
+- **Cybersecurity: Jaringan dan Monitoring: Keamanan Jaringan → Cloud dan IaC**
+    - Jenis firewall → Cloud firewall dan security group: security group adalah firewall stateful di cloud
+- **Cybersecurity: Sistem dan Platform: Virtualisasi dan Container → Cloud dan IaC**
+    - VM, snapshot, dan jaringan lab → IaaS, PaaS, dan SaaS: IaaS menyewakan VM yang dijalankan hypervisor penyedia
+- **Cybersecurity: Fondasi: Pemrograman dan Scripting → Keamanan Aplikasi Web**
+    - Script aman: strict mode dan quoting → Injection dan SQLi: injection lahir dari input yang disisipkan tanpa quoting
+- **Cybersecurity: Identitas dan Kriptografi: Kriptografi → Keamanan Aplikasi Web**
+    - Penyimpanan password → Secure coding: secure coding menyimpan password sebagai hash bersalt
+- **Teknologi Web dan API → Keamanan Aplikasi Web**
+    - HTTP request dan response → Burp Suite dan ZAP: Burp dan ZAP mencegat request HTTP
+    - HTML dan JavaScript → XSS: XSS menyisipkan JavaScript ke halaman
+    - Cookie dan session → Broken access control dan IDOR: IDOR membuka objek user lain walau session sah
+    - HTTP request dan response → SSRF: SSRF membuat server mengirim request HTTP ke tujuan penyerang
+- **Cybersecurity: Sistem dan Platform: Virtualisasi dan Container → Keamanan Cloud dan DevSecOps**
+    - Dasar Kubernetes → Keamanan container dan Kubernetes: keamanan Kubernetes mengatur workload container
+- **Cybersecurity: Tata Kelola dan Domain Khusus: Threat Modeling → Keamanan Cloud dan DevSecOps**
+    - Assume breach dan blast radius → Miskonfigurasi cloud IAM: blast radius identitas cloud ditentukan oleh luas izin IAM
+- **Cloud dan IaC → Keamanan Cloud dan DevSecOps**
+    - Object storage → Paparan object storage: paparan terjadi pada object storage yang publik
+    - Terraform: plan, apply, state, drift → IaC scanning: IaC scanning memeriksa kode Terraform sebelum apply
+    - IaaS, PaaS, dan SaaS → Miskonfigurasi cloud IAM: IAM mengatur akses ke setiap layanan cloud
+- **Keamanan Aplikasi Web → Keamanan Cloud dan DevSecOps**
+    - SAST, DAST, dan SCA → Keamanan pipeline CI/CD: pipeline menjalankan SAST dan SCA pada setiap perubahan
+- **Cybersecurity: Fondasi: Dasar Jaringan → Teknologi Web dan API**
+    - Request HTTPS: DNS, TCP, TLS, HTTP → HTTP request dan response: request HTTP berjalan setelah DNS, TCP, dan TLS
+    - Request HTTPS: DNS, TCP, TLS, HTTP → DNS hosting: DNS hosting menyimpan record yang dibaca resolver
+- **Cybersecurity: Fondasi: Pemrograman dan Scripting → Teknologi Web dan API**
+    - HTTP, API, dan JSON → REST API dan token: REST API mengembalikan data JSON lewat HTTP
+- **Cybersecurity: Sistem dan Platform: Administrasi Linux → Teknologi Web dan API**
+    - Process dan service systemd → Web server LAMP dan LEMP: web server berjalan sebagai service Linux
 
 ### Finance Automation (Extracurricular)
 
@@ -2287,4 +2730,4 @@ Persiapan magang Finance Automation Intern. Material diisi pada fase produksi; s
 
 ## Ringkasan
 
-23 kuliah atau topik ekstrakurikuler, 270 topik (73 sudah punya Material Horus), 1173 konsep, 1320 relasi konsep, 406 hubungan antartopik.
+30 kuliah atau topik ekstrakurikuler, 298 topik (101 sudah punya Material Horus), 1386 konsep, 1587 relasi konsep, 484 hubungan antartopik.

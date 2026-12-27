@@ -476,9 +476,9 @@
    ]
   },
   {
-   "id": "ext-cybersecurity",
-   "label": "Cybersecurity",
-   "path": "Extracurricular/IT/Cybersecurity",
+   "id": "ext-cyber-fondasi",
+   "label": "Cybersecurity: Fondasi",
+   "path": "Extracurricular/IT/Cybersecurity/Fondasi",
    "semester": 0,
    "domain": "ekstra",
    "topics": [
@@ -488,11 +488,9 @@
      "phase": null,
      "phase_source": "unknown",
      "material": "materials/dasar-komputer-dan-os",
-     "sources": [
-      "sources/dasar-komputer-dan-os.txt"
-     ],
+     "sources": [],
      "notes": [
-      "Extracurricular/IT/Cybersecurity/materials/dasar-komputer-dan-os"
+      "Extracurricular/IT/Cybersecurity/Fondasi/materials/dasar-komputer-dan-os"
      ],
      "concepts": [
       {
@@ -535,11 +533,9 @@
      "phase": null,
      "phase_source": "unknown",
      "material": "materials/dasar-jaringan",
-     "sources": [
-      "sources/dasar-jaringan.txt"
-     ],
+     "sources": [],
      "notes": [
-      "Extracurricular/IT/Cybersecurity/materials/dasar-jaringan"
+      "Extracurricular/IT/Cybersecurity/Fondasi/materials/dasar-jaringan"
      ],
      "concepts": [
       {
@@ -582,11 +578,9 @@
      "phase": null,
      "phase_source": "unknown",
      "material": "materials/prinsip-keamanan",
-     "sources": [
-      "sources/prinsip-keamanan.txt"
-     ],
+     "sources": [],
      "notes": [
-      "Extracurricular/IT/Cybersecurity/materials/prinsip-keamanan"
+      "Extracurricular/IT/Cybersecurity/Fondasi/materials/prinsip-keamanan"
      ],
      "concepts": [
       {
@@ -629,11 +623,9 @@
      "phase": null,
      "phase_source": "unknown",
      "material": "materials/pemrograman-dan-scripting",
-     "sources": [
-      "sources/pemrograman-dan-scripting.txt"
-     ],
+     "sources": [],
      "notes": [
-      "Extracurricular/IT/Cybersecurity/materials/pemrograman-dan-scripting"
+      "Extracurricular/IT/Cybersecurity/Fondasi/materials/pemrograman-dan-scripting"
      ],
      "concepts": [
       {
@@ -676,11 +668,9 @@
      "phase": null,
      "phase_source": "unknown",
      "material": "materials/keterampilan-profesional",
-     "sources": [
-      "sources/keterampilan-profesional.txt"
-     ],
+     "sources": [],
      "notes": [
-      "Extracurricular/IT/Cybersecurity/materials/keterampilan-profesional"
+      "Extracurricular/IT/Cybersecurity/Fondasi/materials/keterampilan-profesional"
      ],
      "concepts": [
       {
@@ -714,6 +704,1285 @@
       {
        "id": "peran-keamanan",
        "label": "Peran di sekitar keamanan"
+      }
+     ]
+    },
+    {
+     "id": "git-dan-format-data",
+     "label": "Git dan Format Data",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/git-dan-format-data",
+     "sources": [],
+     "notes": [
+      "Extracurricular/IT/Cybersecurity/Fondasi/materials/git-dan-format-data"
+     ],
+     "concepts": [
+      {
+       "id": "git-dasar",
+       "label": "Commit, branch, dan merge"
+      },
+      {
+       "id": "pull-request",
+       "label": "GitHub dan pull request"
+      },
+      {
+       "id": "code-review",
+       "label": "Code review"
+      },
+      {
+       "id": "ci-check",
+       "label": "CI check"
+      },
+      {
+       "id": "format-data",
+       "label": "JSON, YAML, dan HCL"
+      },
+      {
+       "id": "docs-as-code",
+       "label": "Documentation as code"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ext-cyber-sistem",
+   "label": "Cybersecurity: Sistem dan Platform",
+   "path": "Extracurricular/IT/Cybersecurity/Sistem-dan-Platform",
+   "semester": 0,
+   "domain": "ekstra",
+   "topics": [
+    {
+     "id": "administrasi-linux",
+     "label": "Administrasi Linux",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/administrasi-linux",
+     "sources": [],
+     "notes": [
+      "Extracurricular/IT/Cybersecurity/Sistem-dan-Platform/materials/administrasi-linux"
+     ],
+     "concepts": [
+      {
+       "id": "fhs",
+       "label": "Hierarki file system"
+      },
+      {
+       "id": "permission-suid",
+       "label": "Permission dan SUID"
+      },
+      {
+       "id": "user-group-sudo",
+       "label": "User, group, dan sudo"
+      },
+      {
+       "id": "package-manager",
+       "label": "Package manager"
+      },
+      {
+       "id": "service-systemd",
+       "label": "Process dan service systemd"
+      },
+      {
+       "id": "cron-timer",
+       "label": "Cron dan timer"
+      },
+      {
+       "id": "log-linux",
+       "label": "journald dan /var/log"
+      },
+      {
+       "id": "ssh",
+       "label": "SSH dan perintah jaringan"
+      }
+     ]
+    },
+    {
+     "id": "windows-dan-active-directory",
+     "label": "Windows dan Active Directory",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/windows-dan-active-directory",
+     "sources": [],
+     "notes": [
+      "Extracurricular/IT/Cybersecurity/Sistem-dan-Platform/materials/windows-dan-active-directory"
+     ],
+     "concepts": [
+      {
+       "id": "arsitektur-windows",
+       "label": "Arsitektur Windows"
+      },
+      {
+       "id": "registry",
+       "label": "Registry"
+      },
+      {
+       "id": "service-windows",
+       "label": "Service Windows"
+      },
+      {
+       "id": "event-log",
+       "label": "Event log"
+      },
+      {
+       "id": "powershell",
+       "label": "PowerShell"
+      },
+      {
+       "id": "active-directory",
+       "label": "Domain, OU, dan Group Policy"
+      },
+      {
+       "id": "kerberos-ntlm",
+       "label": "Kerberos dan NTLM"
+      },
+      {
+       "id": "macos",
+       "label": "Model keamanan macOS"
+      }
+     ]
+    },
+    {
+     "id": "virtualisasi-dan-container",
+     "label": "Virtualisasi dan Container",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/virtualisasi-dan-container",
+     "sources": [],
+     "notes": [
+      "Extracurricular/IT/Cybersecurity/Sistem-dan-Platform/materials/virtualisasi-dan-container"
+     ],
+     "concepts": [
+      {
+       "id": "hypervisor",
+       "label": "Hypervisor tipe 1 dan tipe 2"
+      },
+      {
+       "id": "vm-snapshot",
+       "label": "VM, snapshot, dan jaringan lab"
+      },
+      {
+       "id": "container-docker",
+       "label": "Container dan Docker"
+      },
+      {
+       "id": "image-registry",
+       "label": "Image dan registry"
+      },
+      {
+       "id": "podman",
+       "label": "Podman"
+      },
+      {
+       "id": "kubernetes",
+       "label": "Dasar Kubernetes"
+      },
+      {
+       "id": "home-lab",
+       "label": "Home lab keamanan"
+      }
+     ]
+    },
+    {
+     "id": "hardening-dan-endpoint",
+     "label": "Hardening dan Endpoint",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/hardening-dan-endpoint",
+     "sources": [],
+     "notes": [
+      "Extracurricular/IT/Cybersecurity/Sistem-dan-Platform/materials/hardening-dan-endpoint"
+     ],
+     "concepts": [
+      {
+       "id": "secure-baseline",
+       "label": "Secure baseline dan CIS Benchmarks"
+      },
+      {
+       "id": "patch-management",
+       "label": "Patch management"
+      },
+      {
+       "id": "minimasi-service",
+       "label": "Minimasi service"
+      },
+      {
+       "id": "host-firewall",
+       "label": "Host firewall"
+      },
+      {
+       "id": "edr-hids",
+       "label": "Antivirus, EDR, dan HIDS"
+      },
+      {
+       "id": "allowlisting",
+       "label": "Application allowlisting"
+      },
+      {
+       "id": "fim",
+       "label": "File integrity monitoring"
+      },
+      {
+       "id": "mdm",
+       "label": "Mobile device management"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ext-cyber-jaringan",
+   "label": "Cybersecurity: Jaringan dan Monitoring",
+   "path": "Extracurricular/IT/Cybersecurity/Jaringan-dan-Monitoring",
+   "semester": 0,
+   "domain": "ekstra",
+   "topics": [
+    {
+     "id": "keamanan-jaringan",
+     "label": "Keamanan Jaringan",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/keamanan-jaringan",
+     "sources": [],
+     "notes": [
+      "Extracurricular/IT/Cybersecurity/Jaringan-dan-Monitoring/materials/keamanan-jaringan"
+     ],
+     "concepts": [
+      {
+       "id": "firewall",
+       "label": "Jenis firewall"
+      },
+      {
+       "id": "segmentasi-dmz",
+       "label": "Segmentasi dan DMZ"
+      },
+      {
+       "id": "vpn",
+       "label": "VPN"
+      },
+      {
+       "id": "ids-ips",
+       "label": "IDS dan IPS"
+      },
+      {
+       "id": "nac",
+       "label": "Network access control"
+      },
+      {
+       "id": "wireless",
+       "label": "Keamanan wireless"
+      },
+      {
+       "id": "rate-limiting",
+       "label": "Rate limiting"
+      },
+      {
+       "id": "serangan-jaringan",
+       "label": "ARP spoofing, MITM, dan DoS"
+      }
+     ]
+    },
+    {
+     "id": "analisis-trafik",
+     "label": "Analisis Trafik dan NSM",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/analisis-trafik",
+     "sources": [],
+     "notes": [
+      "Extracurricular/IT/Cybersecurity/Jaringan-dan-Monitoring/materials/analisis-trafik"
+     ],
+     "concepts": [
+      {
+       "id": "packet-capture",
+       "label": "Packet capture"
+      },
+      {
+       "id": "wireshark",
+       "label": "Filter Wireshark dan follow stream"
+      },
+      {
+       "id": "tcpdump",
+       "label": "tcpdump"
+      },
+      {
+       "id": "zeek",
+       "label": "Log Zeek"
+      },
+      {
+       "id": "netflow",
+       "label": "NetFlow"
+      },
+      {
+       "id": "suricata",
+       "label": "Alert Suricata"
+      },
+      {
+       "id": "deteksi-pola",
+       "label": "Scan, beacon, dan exfiltration"
+      },
+      {
+       "id": "deteksi-anonimitas",
+       "label": "Trafik Tor, I2P, dan VPN"
+      }
+     ]
+    },
+    {
+     "id": "siem-dan-deteksi",
+     "label": "SIEM dan Detection Engineering",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/siem-dan-deteksi",
+     "sources": [],
+     "notes": [
+      "Extracurricular/IT/Cybersecurity/Jaringan-dan-Monitoring/materials/siem-dan-deteksi"
+     ],
+     "concepts": [
+      {
+       "id": "sumber-log",
+       "label": "Sumber log"
+      },
+      {
+       "id": "log-pipeline",
+       "label": "Log pipeline"
+      },
+      {
+       "id": "siem",
+       "label": "SIEM"
+      },
+      {
+       "id": "correlation-rule",
+       "label": "Correlation rule"
+      },
+      {
+       "id": "sigma",
+       "label": "Sigma"
+      },
+      {
+       "id": "alert-triage",
+       "label": "Alert triage"
+      },
+      {
+       "id": "tuning-fp",
+       "label": "Tuning false positive"
+      },
+      {
+       "id": "mini-soc",
+       "label": "Mini SOC dan dashboard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ext-cyber-identitas",
+   "label": "Cybersecurity: Identitas dan Kriptografi",
+   "path": "Extracurricular/IT/Cybersecurity/Identitas-dan-Kriptografi",
+   "semester": 0,
+   "domain": "ekstra",
+   "topics": [
+    {
+     "id": "kriptografi",
+     "label": "Kriptografi",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/kriptografi",
+     "sources": [],
+     "notes": [
+      "Extracurricular/IT/Cybersecurity/Identitas-dan-Kriptografi/materials/kriptografi"
+     ],
+     "concepts": [
+      {
+       "id": "enkripsi",
+       "label": "Enkripsi simetris dan asimetris"
+      },
+      {
+       "id": "hash-salt",
+       "label": "Hashing dan salting"
+      },
+      {
+       "id": "digital-signature",
+       "label": "Digital signature"
+      },
+      {
+       "id": "pki",
+       "label": "PKI dan certificate"
+      },
+      {
+       "id": "tls",
+       "label": "TLS"
+      },
+      {
+       "id": "key-management",
+       "label": "Key management"
+      },
+      {
+       "id": "disk-encryption",
+       "label": "Disk encryption"
+      },
+      {
+       "id": "password-storage",
+       "label": "Penyimpanan password"
+      }
+     ]
+    },
+    {
+     "id": "identitas-dan-akses",
+     "label": "Identitas dan Manajemen Akses",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/identitas-dan-akses",
+     "sources": [],
+     "notes": [
+      "Extracurricular/IT/Cybersecurity/Identitas-dan-Kriptografi/materials/identitas-dan-akses"
+     ],
+     "concepts": [
+      {
+       "id": "mfa",
+       "label": "Faktor autentikasi dan MFA"
+      },
+      {
+       "id": "password-passkey",
+       "label": "Password manager dan passkey"
+      },
+      {
+       "id": "hardware-key",
+       "label": "Hardware key FIDO2"
+      },
+      {
+       "id": "sso",
+       "label": "SSO, SAML, dan OIDC/OAuth"
+      },
+      {
+       "id": "rbac",
+       "label": "Otorisasi RBAC"
+      },
+      {
+       "id": "pam",
+       "label": "Privileged access management"
+      },
+      {
+       "id": "secrets-manager",
+       "label": "Secrets manager"
+      },
+      {
+       "id": "zero-trust",
+       "label": "Zero trust dan ZTNA"
+      }
+     ]
+    },
+    {
+     "id": "arsitektur-keamanan",
+     "label": "Arsitektur Keamanan",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/arsitektur-keamanan",
+     "sources": [],
+     "notes": [
+      "Extracurricular/IT/Cybersecurity/Identitas-dan-Kriptografi/materials/arsitektur-keamanan"
+     ],
+     "concepts": [
+      {
+       "id": "prinsip-arsitektur",
+       "label": "Prinsip arsitektur keamanan"
+      },
+      {
+       "id": "reference-architecture",
+       "label": "Reference architecture"
+      },
+      {
+       "id": "zta",
+       "label": "Zero trust architecture"
+      },
+      {
+       "id": "klasifikasi-data",
+       "label": "Klasifikasi data"
+      },
+      {
+       "id": "enkripsi-data",
+       "label": "Enkripsi at rest dan in transit"
+      },
+      {
+       "id": "kms-skala",
+       "label": "Key management skala besar"
+      },
+      {
+       "id": "jaringan-enterprise",
+       "label": "Jaringan enterprise"
+      },
+      {
+       "id": "resiliensi",
+       "label": "Desain resiliensi"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ext-cyber-web-cloud",
+   "label": "Cybersecurity: Web dan Cloud",
+   "path": "Extracurricular/IT/Cybersecurity/Web-dan-Cloud",
+   "semester": 0,
+   "domain": "ekstra",
+   "topics": [
+    {
+     "id": "teknologi-web-dan-api",
+     "label": "Teknologi Web dan API",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/teknologi-web-dan-api",
+     "sources": [],
+     "notes": [
+      "Extracurricular/IT/Cybersecurity/Web-dan-Cloud/materials/teknologi-web-dan-api"
+     ],
+     "concepts": [
+      {
+       "id": "http",
+       "label": "HTTP request dan response"
+      },
+      {
+       "id": "cookie-session",
+       "label": "Cookie dan session"
+      },
+      {
+       "id": "html-js",
+       "label": "HTML dan JavaScript"
+      },
+      {
+       "id": "web-server",
+       "label": "Web server LAMP dan LEMP"
+      },
+      {
+       "id": "cdn-proxy",
+       "label": "CDN dan reverse proxy"
+      },
+      {
+       "id": "rest-api",
+       "label": "REST API dan token"
+      },
+      {
+       "id": "dns-hosting",
+       "label": "DNS hosting"
+      }
+     ]
+    },
+    {
+     "id": "cloud-dan-iac",
+     "label": "Cloud dan IaC",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/cloud-dan-iac",
+     "sources": [],
+     "notes": [
+      "Extracurricular/IT/Cybersecurity/Web-dan-Cloud/materials/cloud-dan-iac"
+     ],
+     "concepts": [
+      {
+       "id": "model-layanan",
+       "label": "IaaS, PaaS, dan SaaS"
+      },
+      {
+       "id": "region-vpc",
+       "label": "Region dan VPC"
+      },
+      {
+       "id": "security-group",
+       "label": "Cloud firewall dan security group"
+      },
+      {
+       "id": "object-storage",
+       "label": "Object storage"
+      },
+      {
+       "id": "billing",
+       "label": "Billing dan kendali biaya"
+      },
+      {
+       "id": "terraform",
+       "label": "Terraform: plan, apply, state, drift"
+      },
+      {
+       "id": "ansible",
+       "label": "Ansible"
+      },
+      {
+       "id": "environment-promotion",
+       "label": "Environment dan promotion"
+      }
+     ]
+    },
+    {
+     "id": "keamanan-aplikasi-web",
+     "label": "Keamanan Aplikasi Web",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/keamanan-aplikasi-web",
+     "sources": [],
+     "notes": [
+      "Extracurricular/IT/Cybersecurity/Web-dan-Cloud/materials/keamanan-aplikasi-web"
+     ],
+     "concepts": [
+      {
+       "id": "owasp-top10",
+       "label": "OWASP Top 10"
+      },
+      {
+       "id": "injection",
+       "label": "Injection dan SQLi"
+      },
+      {
+       "id": "xss",
+       "label": "XSS"
+      },
+      {
+       "id": "access-control",
+       "label": "Broken access control dan IDOR"
+      },
+      {
+       "id": "ssrf",
+       "label": "SSRF"
+      },
+      {
+       "id": "burp-zap",
+       "label": "Burp Suite dan ZAP"
+      },
+      {
+       "id": "secure-coding",
+       "label": "Secure coding"
+      },
+      {
+       "id": "sast-dast-sca",
+       "label": "SAST, DAST, dan SCA"
+      }
+     ]
+    },
+    {
+     "id": "keamanan-cloud",
+     "label": "Keamanan Cloud dan DevSecOps",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/keamanan-cloud",
+     "sources": [],
+     "notes": [
+      "Extracurricular/IT/Cybersecurity/Web-dan-Cloud/materials/keamanan-cloud"
+     ],
+     "concepts": [
+      {
+       "id": "cloud-iam",
+       "label": "Miskonfigurasi cloud IAM"
+      },
+      {
+       "id": "paparan-storage",
+       "label": "Paparan object storage"
+      },
+      {
+       "id": "cloud-logging",
+       "label": "Cloud logging"
+      },
+      {
+       "id": "cspm",
+       "label": "CSPM"
+      },
+      {
+       "id": "keamanan-container",
+       "label": "Keamanan container dan Kubernetes"
+      },
+      {
+       "id": "iac-scanning",
+       "label": "IaC scanning"
+      },
+      {
+       "id": "pipeline-cicd",
+       "label": "Keamanan pipeline CI/CD"
+      },
+      {
+       "id": "secret-pipeline",
+       "label": "Secret di pipeline"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ext-cyber-pertahanan",
+   "label": "Cybersecurity: Pertahanan (Blue Team)",
+   "path": "Extracurricular/IT/Cybersecurity/Pertahanan-Blue-Team",
+   "semester": 0,
+   "domain": "ekstra",
+   "topics": [
+    {
+     "id": "incident-response",
+     "label": "Incident Response",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/incident-response",
+     "sources": [],
+     "notes": [
+      "Extracurricular/IT/Cybersecurity/Pertahanan-Blue-Team/materials/incident-response"
+     ],
+     "concepts": [
+      {
+       "id": "siklus-ir",
+       "label": "Siklus IR NIST"
+      },
+      {
+       "id": "playbook",
+       "label": "Playbook"
+      },
+      {
+       "id": "triage-insiden",
+       "label": "Triage insiden"
+      },
+      {
+       "id": "bukti",
+       "label": "Penanganan bukti"
+      },
+      {
+       "id": "komunikasi-ir",
+       "label": "Komunikasi insiden"
+      },
+      {
+       "id": "severity",
+       "label": "Severity level"
+      },
+      {
+       "id": "post-incident",
+       "label": "Post-incident review"
+      },
+      {
+       "id": "soar",
+       "label": "Dasar SOAR"
+      }
+     ]
+    },
+    {
+     "id": "forensik-digital",
+     "label": "Forensik Digital",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/forensik-digital",
+     "sources": [],
+     "notes": [
+      "Extracurricular/IT/Cybersecurity/Pertahanan-Blue-Team/materials/forensik-digital"
+     ],
+     "concepts": [
+      {
+       "id": "proses-forensik",
+       "label": "Proses forensik"
+      },
+      {
+       "id": "disk-imaging",
+       "label": "Disk imaging"
+      },
+      {
+       "id": "artefak-fs",
+       "label": "Artefak file system"
+      },
+      {
+       "id": "timeline",
+       "label": "Timeline analysis"
+      },
+      {
+       "id": "memory-forensics",
+       "label": "Memory forensics"
+      },
+      {
+       "id": "disk-forensics",
+       "label": "Autopsy dan The Sleuth Kit"
+      },
+      {
+       "id": "forensik-jaringan",
+       "label": "Forensik jaringan dan log"
+      },
+      {
+       "id": "artefak-windows",
+       "label": "Artefak Windows"
+      }
+     ]
+    },
+    {
+     "id": "threat-intelligence",
+     "label": "Threat Intelligence",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/threat-intelligence",
+     "sources": [],
+     "notes": [
+      "Extracurricular/IT/Cybersecurity/Pertahanan-Blue-Team/materials/threat-intelligence"
+     ],
+     "concepts": [
+      {
+       "id": "siklus-intel",
+       "label": "Siklus intelligence"
+      },
+      {
+       "id": "tingkat-intel",
+       "label": "Strategis, operasional, dan taktis"
+      },
+      {
+       "id": "ioc-ttp",
+       "label": "IOC dan TTP"
+      },
+      {
+       "id": "pyramid-pain",
+       "label": "Pyramid of Pain"
+      },
+      {
+       "id": "attack-mapping",
+       "label": "Pemetaan ATT&CK"
+      },
+      {
+       "id": "hunting",
+       "label": "Hunting berbasis hipotesis"
+      },
+      {
+       "id": "kampanye-apt",
+       "label": "Analisis kampanye APT"
+      },
+      {
+       "id": "feed-sharing",
+       "label": "STIX/TAXII dan MISP"
+      }
+     ]
+    },
+    {
+     "id": "deception-dan-honeypot",
+     "label": "Deception dan Honeypot",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/deception-dan-honeypot",
+     "sources": [],
+     "notes": [
+      "Extracurricular/IT/Cybersecurity/Pertahanan-Blue-Team/materials/deception-dan-honeypot"
+     ],
+     "concepts": [
+      {
+       "id": "tujuan-deception",
+       "label": "Tujuan deception"
+      },
+      {
+       "id": "batas-hukum",
+       "label": "Batas hukum dan keselamatan"
+      },
+      {
+       "id": "canary-token",
+       "label": "Canary token dan honeyfile"
+      },
+      {
+       "id": "honeynet",
+       "label": "Honeynet"
+      },
+      {
+       "id": "tpot-cowrie",
+       "label": "T-Pot dan Cowrie"
+      },
+      {
+       "id": "alert-siem",
+       "label": "Alert deception ke SIEM"
+      },
+      {
+       "id": "log-penyerang",
+       "label": "Membaca log penyerang"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ext-cyber-ofensif",
+   "label": "Cybersecurity: Ofensif (Red Team)",
+   "path": "Extracurricular/IT/Cybersecurity/Ofensif-Red-Team",
+   "semester": 0,
+   "domain": "ekstra",
+   "topics": [
+    {
+     "id": "rekon-dan-kerentanan",
+     "label": "Recon dan Manajemen Kerentanan",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/rekon-dan-kerentanan",
+     "sources": [],
+     "notes": [
+      "Extracurricular/IT/Cybersecurity/Ofensif-Red-Team/materials/rekon-dan-kerentanan"
+     ],
+     "concepts": [
+      {
+       "id": "osint",
+       "label": "OSINT"
+      },
+      {
+       "id": "recon",
+       "label": "Recon pasif dan aktif"
+      },
+      {
+       "id": "nmap",
+       "label": "Scanning dengan Nmap"
+      },
+      {
+       "id": "enumerasi",
+       "label": "Enumerasi service dan versi"
+      },
+      {
+       "id": "vuln-scanner",
+       "label": "Vulnerability scanner"
+      },
+      {
+       "id": "prioritisasi",
+       "label": "Prioritisasi KEV dan EPSS"
+      },
+      {
+       "id": "remediasi",
+       "label": "Remediasi dan verifikasi"
+      },
+      {
+       "id": "siklus-vm",
+       "label": "Siklus manajemen kerentanan"
+      }
+     ]
+    },
+    {
+     "id": "penetration-testing",
+     "label": "Penetration Testing",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/penetration-testing",
+     "sources": [],
+     "notes": [
+      "Extracurricular/IT/Cybersecurity/Ofensif-Red-Team/materials/penetration-testing"
+     ],
+     "concepts": [
+      {
+       "id": "metodologi",
+       "label": "PTES dan OWASP WSTG"
+      },
+      {
+       "id": "scoping-roe",
+       "label": "Scoping dan rules of engagement"
+      },
+      {
+       "id": "metasploit",
+       "label": "Eksploitasi dengan Metasploit"
+      },
+      {
+       "id": "password-attack",
+       "label": "Password attack"
+      },
+      {
+       "id": "privesc",
+       "label": "Privilege escalation"
+      },
+      {
+       "id": "serangan-ad",
+       "label": "Serangan Active Directory"
+      },
+      {
+       "id": "post-exploitation",
+       "label": "Post-exploitation dan pivoting"
+      },
+      {
+       "id": "c2",
+       "label": "Dasar C2"
+      }
+     ]
+    },
+    {
+     "id": "analisis-malware",
+     "label": "Analisis Malware",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/analisis-malware",
+     "sources": [],
+     "notes": [
+      "Extracurricular/IT/Cybersecurity/Ofensif-Red-Team/materials/analisis-malware"
+     ],
+     "concepts": [
+      {
+       "id": "lab-aman",
+       "label": "Lab analisis yang aman"
+      },
+      {
+       "id": "static-analysis",
+       "label": "Static analysis dan YARA"
+      },
+      {
+       "id": "dynamic-analysis",
+       "label": "Dynamic analysis"
+      },
+      {
+       "id": "assembly",
+       "label": "Assembly x86 dan x64"
+      },
+      {
+       "id": "disassembler",
+       "label": "Disassembler dan debugger"
+      },
+      {
+       "id": "unpacking",
+       "label": "Unpacking dan obfuscation"
+      },
+      {
+       "id": "laporan-malware",
+       "label": "Laporan analisis"
+      }
+     ]
+    },
+    {
+     "id": "exploit-development",
+     "label": "Exploit Development",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/exploit-development",
+     "sources": [],
+     "notes": [
+      "Extracurricular/IT/Cybersecurity/Ofensif-Red-Team/materials/exploit-development"
+     ],
+     "concepts": [
+      {
+       "id": "memory-corruption",
+       "label": "Stack dan heap overflow"
+      },
+      {
+       "id": "shellcode",
+       "label": "Shellcode"
+      },
+      {
+       "id": "mitigasi",
+       "label": "DEP/NX, ASLR, canary, dan CFI"
+      },
+      {
+       "id": "rop",
+       "label": "Bypass dengan ROP"
+      },
+      {
+       "id": "format-string",
+       "label": "Format string bug"
+      },
+      {
+       "id": "uaf",
+       "label": "Use-after-free"
+      },
+      {
+       "id": "fuzzing",
+       "label": "Fuzzing"
+      },
+      {
+       "id": "kernel-exploit",
+       "label": "Kernel exploitation"
+      }
+     ]
+    },
+    {
+     "id": "social-engineering",
+     "label": "Social Engineering",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/social-engineering",
+     "sources": [],
+     "notes": [
+      "Extracurricular/IT/Cybersecurity/Ofensif-Red-Team/materials/social-engineering"
+     ],
+     "concepts": [
+      {
+       "id": "phishing",
+       "label": "Phishing, vishing, dan smishing"
+      },
+      {
+       "id": "pretexting",
+       "label": "Pretexting"
+      },
+      {
+       "id": "keamanan-fisik",
+       "label": "Pengujian keamanan fisik"
+      },
+      {
+       "id": "simulasi-phishing",
+       "label": "Simulasi phishing"
+      },
+      {
+       "id": "email-auth",
+       "label": "SPF, DKIM, dan DMARC"
+      },
+      {
+       "id": "awareness",
+       "label": "Security awareness"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ext-cyber-tata-kelola",
+   "label": "Cybersecurity: Tata Kelola dan Domain Khusus",
+   "path": "Extracurricular/IT/Cybersecurity/Tata-Kelola-dan-Domain-Khusus",
+   "semester": 0,
+   "domain": "ekstra",
+   "topics": [
+    {
+     "id": "grc-dan-kebijakan",
+     "label": "GRC dan Kebijakan Keamanan",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/grc-dan-kebijakan",
+     "sources": [],
+     "notes": [
+      "Extracurricular/IT/Cybersecurity/Tata-Kelola-dan-Domain-Khusus/materials/grc-dan-kebijakan"
+     ],
+     "concepts": [
+      {
+       "id": "grc",
+       "label": "Governance, risk, dan compliance"
+      },
+      {
+       "id": "kebijakan",
+       "label": "Policy, standard, dan procedure"
+      },
+      {
+       "id": "framework",
+       "label": "NIST CSF, ISO 27001, dan CIS Controls"
+      },
+      {
+       "id": "hukum-privasi",
+       "label": "Hukum privasi"
+      },
+      {
+       "id": "risk-assessment",
+       "label": "Risk assessment"
+      },
+      {
+       "id": "bcp-drp",
+       "label": "BCP, DRP, RTO, dan RPO"
+      },
+      {
+       "id": "backup",
+       "label": "Backup 3-2-1"
+      },
+      {
+       "id": "retensi-dlp",
+       "label": "Retensi data dan DLP"
+      }
+     ]
+    },
+    {
+     "id": "threat-modeling",
+     "label": "Threat Modeling",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/threat-modeling",
+     "sources": [],
+     "notes": [
+      "Extracurricular/IT/Cybersecurity/Tata-Kelola-dan-Domain-Khusus/materials/threat-modeling"
+     ],
+     "concepts": [
+      {
+       "id": "proses-tm",
+       "label": "Aset, entry point, dan trust boundary"
+      },
+      {
+       "id": "stride",
+       "label": "STRIDE"
+      },
+      {
+       "id": "attack-tree",
+       "label": "Attack tree"
+      },
+      {
+       "id": "mitre-attack",
+       "label": "MITRE ATT&CK dan ATLAS"
+      },
+      {
+       "id": "kill-chain",
+       "label": "Cyber Kill Chain"
+      },
+      {
+       "id": "threat-dragon",
+       "label": "Threat Dragon"
+      },
+      {
+       "id": "blast-radius",
+       "label": "Assume breach dan blast radius"
+      }
+     ]
+    },
+    {
+     "id": "privasi-dan-opsec",
+     "label": "Privasi dan OPSEC",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/privasi-dan-opsec",
+     "sources": [],
+     "notes": [
+      "Extracurricular/IT/Cybersecurity/Tata-Kelola-dan-Domain-Khusus/materials/privasi-dan-opsec"
+     ],
+     "concepts": [
+      {
+       "id": "privasi-anonimitas",
+       "label": "Privasi, keamanan, dan anonimitas"
+      },
+      {
+       "id": "vpn-privasi",
+       "label": "Cara kerja VPN untuk privasi"
+      },
+      {
+       "id": "tor-i2p",
+       "label": "Internal Tor dan I2P"
+      },
+      {
+       "id": "whonix-qubes",
+       "label": "Whonix dan Qubes"
+      },
+      {
+       "id": "opsec",
+       "label": "OPSEC"
+      },
+      {
+       "id": "blockchain",
+       "label": "Blockchain, Bitcoin, dan Monero"
+      },
+      {
+       "id": "wallet",
+       "label": "Wallet dan penyimpanan kunci"
+      },
+      {
+       "id": "hsm",
+       "label": "HSM"
+      }
+     ]
+    },
+    {
+     "id": "keamanan-iot-dan-ics",
+     "label": "Keamanan IoT dan ICS",
+     "phase": null,
+     "phase_source": "unknown",
+     "material": "materials/keamanan-iot-dan-ics",
+     "sources": [],
+     "notes": [
+      "Extracurricular/IT/Cybersecurity/Tata-Kelola-dan-Domain-Khusus/materials/keamanan-iot-dan-ics"
+     ],
+     "concepts": [
+      {
+       "id": "firmware-iot",
+       "label": "Analisis firmware IoT"
+      },
+      {
+       "id": "protokol-embedded",
+       "label": "MQTT, BLE, dan Zigbee"
+      },
+      {
+       "id": "mobile-masvs",
+       "label": "Aplikasi mobile dan OWASP MASVS"
+      },
+      {
+       "id": "protokol-ics",
+       "label": "Modbus dan DNP3"
+      },
+      {
+       "id": "purdue",
+       "label": "Purdue model"
+      },
+      {
+       "id": "safety-security",
+       "label": "Safety dan security"
       }
      ]
     }
@@ -8994,249 +10263,1214 @@
    "text": "DLP mengatur connector yang dipakai app"
   },
   {
-   "from": "ext-cybersecurity/dasar-komputer-dan-os.virtualisasi",
-   "to": "ext-cybersecurity/dasar-komputer-dan-os.process",
+   "from": "ext-cyber-fondasi/dasar-komputer-dan-os.virtualisasi",
+   "to": "ext-cyber-fondasi/dasar-komputer-dan-os.process",
    "text": "process adalah abstraksi OS untuk virtualisasi CPU"
   },
   {
-   "from": "ext-cybersecurity/dasar-komputer-dan-os.virtualisasi",
-   "to": "ext-cybersecurity/dasar-komputer-dan-os.address-space",
+   "from": "ext-cyber-fondasi/dasar-komputer-dan-os.virtualisasi",
+   "to": "ext-cyber-fondasi/dasar-komputer-dan-os.address-space",
    "text": "address space adalah abstraksi OS untuk virtualisasi memori"
   },
   {
-   "from": "ext-cybersecurity/dasar-komputer-dan-os.process",
-   "to": "ext-cybersecurity/dasar-komputer-dan-os.mode-privilege",
+   "from": "ext-cyber-fondasi/dasar-komputer-dan-os.process",
+   "to": "ext-cyber-fondasi/dasar-komputer-dan-os.mode-privilege",
    "text": "user mode membatasi apa yang boleh dilakukan process tanpa bantuan OS"
   },
   {
-   "from": "ext-cybersecurity/dasar-komputer-dan-os.process",
-   "to": "ext-cybersecurity/dasar-komputer-dan-os.context-switch",
+   "from": "ext-cyber-fondasi/dasar-komputer-dan-os.process",
+   "to": "ext-cyber-fondasi/dasar-komputer-dan-os.context-switch",
    "text": "context switch menyimpan dan memulihkan register context sebuah process"
   },
   {
-   "from": "ext-cybersecurity/dasar-komputer-dan-os.mode-privilege",
-   "to": "ext-cybersecurity/dasar-komputer-dan-os.context-switch",
+   "from": "ext-cyber-fondasi/dasar-komputer-dan-os.mode-privilege",
+   "to": "ext-cyber-fondasi/dasar-komputer-dan-os.context-switch",
    "text": "timer interrupt masuk ke kernel lewat trap dan kembali lewat return-from-trap"
   },
   {
-   "from": "ext-cybersecurity/dasar-komputer-dan-os.process",
-   "to": "ext-cybersecurity/dasar-komputer-dan-os.file-descriptor",
+   "from": "ext-cyber-fondasi/dasar-komputer-dan-os.process",
+   "to": "ext-cyber-fondasi/dasar-komputer-dan-os.file-descriptor",
    "text": "file descriptor adalah integer pribadi per process yang merujuk open file table"
   },
   {
-   "from": "ext-cybersecurity/dasar-komputer-dan-os.mode-privilege",
-   "to": "ext-cybersecurity/dasar-komputer-dan-os.desain-kernel",
+   "from": "ext-cyber-fondasi/dasar-komputer-dan-os.mode-privilege",
+   "to": "ext-cyber-fondasi/dasar-komputer-dan-os.desain-kernel",
    "text": "desain kernel menentukan layanan mana yang berjalan di kernel mode"
   },
   {
-   "from": "ext-cybersecurity/dasar-komputer-dan-os.address-space",
-   "to": "ext-cybersecurity/dasar-komputer-dan-os.desain-kernel",
+   "from": "ext-cyber-fondasi/dasar-komputer-dan-os.address-space",
+   "to": "ext-cyber-fondasi/dasar-komputer-dan-os.desain-kernel",
    "text": "kernel monolitik menjalankan semua layanan dalam satu address space privileged"
   },
   {
-   "from": "ext-cybersecurity/dasar-komputer-dan-os.mode-privilege",
-   "to": "ext-cybersecurity/dasar-komputer-dan-os.firmware-me-psp",
+   "from": "ext-cyber-fondasi/dasar-komputer-dan-os.mode-privilege",
+   "to": "ext-cyber-fondasi/dasar-komputer-dan-os.firmware-me-psp",
    "text": "ME dan PSP berjalan di luar kendali kernel mode OS dan sebelum OS berjalan"
   },
   {
-   "from": "ext-cybersecurity/dasar-jaringan.alamat-ip",
-   "to": "ext-cybersecurity/dasar-jaringan.cidr-subnet",
+   "from": "ext-cyber-fondasi/dasar-jaringan.alamat-ip",
+   "to": "ext-cyber-fondasi/dasar-jaringan.cidr-subnet",
    "text": "prefix dan blok dihitung dari bit alamat IPv4 32 bit"
   },
   {
-   "from": "ext-cybersecurity/dasar-jaringan.alamat-ip",
-   "to": "ext-cybersecurity/dasar-jaringan.routing-nat",
+   "from": "ext-cyber-fondasi/dasar-jaringan.alamat-ip",
+   "to": "ext-cyber-fondasi/dasar-jaringan.routing-nat",
    "text": "NAT menerjemahkan alamat privat ke alamat publik router"
   },
   {
-   "from": "ext-cybersecurity/dasar-jaringan.cidr-subnet",
-   "to": "ext-cybersecurity/dasar-jaringan.routing-nat",
+   "from": "ext-cyber-fondasi/dasar-jaringan.cidr-subnet",
+   "to": "ext-cyber-fondasi/dasar-jaringan.routing-nat",
    "text": "route table memilih blok tujuan dengan prefix paling spesifik"
   },
   {
-   "from": "ext-cybersecurity/dasar-jaringan.cidr-subnet",
-   "to": "ext-cybersecurity/dasar-jaringan.firewall-stateful",
+   "from": "ext-cyber-fondasi/dasar-jaringan.cidr-subnet",
+   "to": "ext-cyber-fondasi/dasar-jaringan.firewall-stateful",
    "text": "source pada aturan allow ditulis sebagai blok CIDR atau 0.0.0.0/0"
   },
   {
-   "from": "ext-cybersecurity/dasar-jaringan.port-tcp-udp",
-   "to": "ext-cybersecurity/dasar-jaringan.firewall-stateful",
+   "from": "ext-cyber-fondasi/dasar-jaringan.port-tcp-udp",
+   "to": "ext-cyber-fondasi/dasar-jaringan.firewall-stateful",
    "text": "aturan menyebut protokol dan port; status koneksi berasal dari handshake TCP"
   },
   {
-   "from": "ext-cybersecurity/dasar-jaringan.port-tcp-udp",
-   "to": "ext-cybersecurity/dasar-jaringan.model-osi",
+   "from": "ext-cyber-fondasi/dasar-jaringan.port-tcp-udp",
+   "to": "ext-cyber-fondasi/dasar-jaringan.model-osi",
    "text": "lapisan transport dan network didefinisikan melalui TCP, UDP, dan IP"
   },
   {
-   "from": "ext-cybersecurity/dasar-jaringan.port-tcp-udp",
-   "to": "ext-cybersecurity/dasar-jaringan.request-https",
+   "from": "ext-cyber-fondasi/dasar-jaringan.port-tcp-udp",
+   "to": "ext-cyber-fondasi/dasar-jaringan.request-https",
    "text": "request HTTPS membuka koneksi TCP ke port 443 sebelum TLS"
   },
   {
-   "from": "ext-cybersecurity/dasar-jaringan.routing-nat",
-   "to": "ext-cybersecurity/dasar-jaringan.ip-identitas-lemah",
+   "from": "ext-cyber-fondasi/dasar-jaringan.routing-nat",
+   "to": "ext-cyber-fondasi/dasar-jaringan.ip-identitas-lemah",
    "text": "NAT dan CGNAT membuat banyak orang berbagi satu alamat publik"
   },
   {
-   "from": "ext-cybersecurity/dasar-jaringan.firewall-stateful",
-   "to": "ext-cybersecurity/dasar-jaringan.ip-identitas-lemah",
+   "from": "ext-cyber-fondasi/dasar-jaringan.firewall-stateful",
+   "to": "ext-cyber-fondasi/dasar-jaringan.ip-identitas-lemah",
    "text": "firewall origin hanya melihat peer, yaitu alamat CDN"
   },
   {
-   "from": "ext-cybersecurity/dasar-jaringan.request-https",
-   "to": "ext-cybersecurity/dasar-jaringan.ip-identitas-lemah",
+   "from": "ext-cyber-fondasi/dasar-jaringan.request-https",
+   "to": "ext-cyber-fondasi/dasar-jaringan.ip-identitas-lemah",
    "text": "reverse proxy memecah satu request menjadi dua koneksi"
   },
   {
-   "from": "ext-cybersecurity/dasar-jaringan.model-osi",
-   "to": "ext-cybersecurity/dasar-jaringan.ip-identitas-lemah",
+   "from": "ext-cyber-fondasi/dasar-jaringan.model-osi",
+   "to": "ext-cyber-fondasi/dasar-jaringan.ip-identitas-lemah",
    "text": "header klien hanya dapat ditambah komponen lapisan 7 yang membaca HTTP"
   },
   {
-   "from": "ext-cybersecurity/dasar-komputer-dan-os.process",
-   "to": "ext-cybersecurity/dasar-jaringan.port-tcp-udp",
+   "from": "ext-cyber-fondasi/dasar-komputer-dan-os.process",
+   "to": "ext-cyber-fondasi/dasar-jaringan.port-tcp-udp",
    "text": "port yang listen dimiliki oleh sebuah process"
   },
   {
-   "from": "ext-cybersecurity/prinsip-keamanan.triad-cia",
-   "to": "ext-cybersecurity/prinsip-keamanan.trade-off-cia",
+   "from": "ext-cyber-fondasi/prinsip-keamanan.triad-cia",
+   "to": "ext-cyber-fondasi/prinsip-keamanan.trade-off-cia",
    "text": "trade-off adalah tarik-menarik antara confidentiality, integrity, dan availability"
   },
   {
-   "from": "ext-cybersecurity/prinsip-keamanan.triad-cia",
-   "to": "ext-cybersecurity/prinsip-keamanan.prinsip-desain",
+   "from": "ext-cyber-fondasi/prinsip-keamanan.triad-cia",
+   "to": "ext-cyber-fondasi/prinsip-keamanan.prinsip-desain",
    "text": "setiap keputusan keamanan adalah trade-off antara properti CIA dan biaya"
   },
   {
-   "from": "ext-cybersecurity/prinsip-keamanan.kosakata-ancaman",
-   "to": "ext-cybersecurity/prinsip-keamanan.prinsip-desain",
+   "from": "ext-cyber-fondasi/prinsip-keamanan.kosakata-ancaman",
+   "to": "ext-cyber-fondasi/prinsip-keamanan.prinsip-desain",
    "text": "rumus risiko memakai threat dan vulnerability"
   },
   {
-   "from": "ext-cybersecurity/prinsip-keamanan.prinsip-desain",
-   "to": "ext-cybersecurity/prinsip-keamanan.kontrol-per-properti",
+   "from": "ext-cyber-fondasi/prinsip-keamanan.prinsip-desain",
+   "to": "ext-cyber-fondasi/prinsip-keamanan.kontrol-per-properti",
    "text": "memetakan kontrol memerlukan pengertian control sebagai safeguard"
   },
   {
-   "from": "ext-cybersecurity/prinsip-keamanan.triad-cia",
-   "to": "ext-cybersecurity/prinsip-keamanan.kontrol-per-properti",
+   "from": "ext-cyber-fondasi/prinsip-keamanan.triad-cia",
+   "to": "ext-cyber-fondasi/prinsip-keamanan.kontrol-per-properti",
    "text": "setiap kontrol dipetakan ke properti CIA yang dilindunginya"
   },
   {
-   "from": "ext-cybersecurity/prinsip-keamanan.triad-cia",
-   "to": "ext-cybersecurity/prinsip-keamanan.kosakata-ancaman",
+   "from": "ext-cyber-fondasi/prinsip-keamanan.triad-cia",
+   "to": "ext-cyber-fondasi/prinsip-keamanan.kosakata-ancaman",
    "text": "malware didefinisikan sebagai perangkat lunak yang merusak C, I, atau A"
   },
   {
-   "from": "ext-cybersecurity/prinsip-keamanan.kosakata-ancaman",
-   "to": "ext-cybersecurity/prinsip-keamanan.cve-cvss-kev",
+   "from": "ext-cyber-fondasi/prinsip-keamanan.kosakata-ancaman",
+   "to": "ext-cyber-fondasi/prinsip-keamanan.cve-cvss-kev",
    "text": "CVE mencatat vulnerability dan KEV mencatat exploitation yang sudah didefinisikan"
   },
   {
-   "from": "ext-cybersecurity/prinsip-keamanan.triad-cia",
-   "to": "ext-cybersecurity/prinsip-keamanan.cve-cvss-kev",
+   "from": "ext-cyber-fondasi/prinsip-keamanan.triad-cia",
+   "to": "ext-cyber-fondasi/prinsip-keamanan.cve-cvss-kev",
    "text": "vektor CVSS memuat dampak pada C, I, dan A"
   },
   {
-   "from": "ext-cybersecurity/prinsip-keamanan.triad-cia",
-   "to": "ext-cybersecurity/prinsip-keamanan.kepatuhan",
+   "from": "ext-cyber-fondasi/prinsip-keamanan.triad-cia",
+   "to": "ext-cyber-fondasi/prinsip-keamanan.kepatuhan",
    "text": "Trust Services Criteria SOC 2 memuat security, availability, dan confidentiality"
   },
   {
-   "from": "ext-cybersecurity/prinsip-keamanan.kosakata-ancaman",
-   "to": "ext-cybersecurity/prinsip-keamanan.tim-dan-aturan-uji",
+   "from": "ext-cyber-fondasi/prinsip-keamanan.kosakata-ancaman",
+   "to": "ext-cyber-fondasi/prinsip-keamanan.tim-dan-aturan-uji",
    "text": "red team mengemulasikan serangan adversary yang dijelaskan dengan kosakata ini"
   },
   {
-   "from": "ext-cybersecurity/pemrograman-dan-scripting.shell-dan-perintah",
-   "to": "ext-cybersecurity/pemrograman-dan-scripting.stream-pipe-redirect",
+   "from": "ext-cyber-fondasi/pemrograman-dan-scripting.shell-dan-perintah",
+   "to": "ext-cyber-fondasi/pemrograman-dan-scripting.stream-pipe-redirect",
    "text": "pipe dan redirect adalah sintaks shell yang menyambung kanal antarperintah"
   },
   {
-   "from": "ext-cybersecurity/pemrograman-dan-scripting.shell-dan-perintah",
-   "to": "ext-cybersecurity/pemrograman-dan-scripting.path-dan-env",
+   "from": "ext-cyber-fondasi/pemrograman-dan-scripting.shell-dan-perintah",
+   "to": "ext-cyber-fondasi/pemrograman-dan-scripting.path-dan-env",
    "text": "PATH menentukan program mana yang dijalankan oleh nama perintah"
   },
   {
-   "from": "ext-cybersecurity/pemrograman-dan-scripting.shell-dan-perintah",
-   "to": "ext-cybersecurity/pemrograman-dan-scripting.exit-code",
+   "from": "ext-cyber-fondasi/pemrograman-dan-scripting.shell-dan-perintah",
+   "to": "ext-cyber-fondasi/pemrograman-dan-scripting.exit-code",
    "text": "exit code adalah angka yang dikembalikan setiap perintah saat selesai"
   },
   {
-   "from": "ext-cybersecurity/pemrograman-dan-scripting.exit-code",
-   "to": "ext-cybersecurity/pemrograman-dan-scripting.script-aman",
+   "from": "ext-cyber-fondasi/pemrograman-dan-scripting.exit-code",
+   "to": "ext-cyber-fondasi/pemrograman-dan-scripting.script-aman",
    "text": "strict mode menghentikan script berdasarkan exit code bukan nol"
   },
   {
-   "from": "ext-cybersecurity/pemrograman-dan-scripting.stream-pipe-redirect",
-   "to": "ext-cybersecurity/pemrograman-dan-scripting.script-aman",
+   "from": "ext-cyber-fondasi/pemrograman-dan-scripting.stream-pipe-redirect",
+   "to": "ext-cyber-fondasi/pemrograman-dan-scripting.script-aman",
    "text": "pipefail mengatur status pipeline yang menyembunyikan kegagalan sisi kiri"
   },
   {
-   "from": "ext-cybersecurity/pemrograman-dan-scripting.path-dan-env",
-   "to": "ext-cybersecurity/pemrograman-dan-scripting.script-aman",
+   "from": "ext-cyber-fondasi/pemrograman-dan-scripting.path-dan-env",
+   "to": "ext-cyber-fondasi/pemrograman-dan-scripting.script-aman",
    "text": "guard variabel kosong dan PATH absolut pada job terjadwal bertumpu pada variabel"
   },
   {
-   "from": "ext-cybersecurity/pemrograman-dan-scripting.shell-dan-perintah",
-   "to": "ext-cybersecurity/pemrograman-dan-scripting.python-dasar",
+   "from": "ext-cyber-fondasi/pemrograman-dan-scripting.shell-dan-perintah",
+   "to": "ext-cyber-fondasi/pemrograman-dan-scripting.python-dasar",
    "text": "sys.argv dan argparse membaca argumen yang diteruskan shell ke script"
   },
   {
-   "from": "ext-cybersecurity/pemrograman-dan-scripting.http-api-json",
-   "to": "ext-cybersecurity/pemrograman-dan-scripting.token-scope",
+   "from": "ext-cyber-fondasi/pemrograman-dan-scripting.http-api-json",
+   "to": "ext-cyber-fondasi/pemrograman-dan-scripting.token-scope",
    "text": "token dikirim di header Authorization dan ditolak dengan kode 401 atau 403"
   },
   {
-   "from": "ext-cybersecurity/dasar-jaringan.request-https",
-   "to": "ext-cybersecurity/pemrograman-dan-scripting.http-api-json",
+   "from": "ext-cyber-fondasi/dasar-jaringan.request-https",
+   "to": "ext-cyber-fondasi/pemrograman-dan-scripting.http-api-json",
    "text": "request API dikirim sebagai request HTTP di atas TCP dan TLS"
   },
   {
-   "from": "ext-cybersecurity/prinsip-keamanan.prinsip-desain",
-   "to": "ext-cybersecurity/pemrograman-dan-scripting.token-scope",
+   "from": "ext-cyber-fondasi/prinsip-keamanan.prinsip-desain",
+   "to": "ext-cyber-fondasi/pemrograman-dan-scripting.token-scope",
    "text": "scope token menerapkan least privilege"
   },
   {
-   "from": "ext-cybersecurity/keterampilan-profesional.ticket-triage",
-   "to": "ext-cybersecurity/keterampilan-profesional.severity-priority",
+   "from": "ext-cyber-fondasi/keterampilan-profesional.ticket-triage",
+   "to": "ext-cyber-fondasi/keterampilan-profesional.severity-priority",
    "text": "severity dan priority ditetapkan pada ticket saat triage"
   },
   {
-   "from": "ext-cybersecurity/keterampilan-profesional.ticket-triage",
-   "to": "ext-cybersecurity/keterampilan-profesional.change-request",
+   "from": "ext-cyber-fondasi/keterampilan-profesional.ticket-triage",
+   "to": "ext-cyber-fondasi/keterampilan-profesional.change-request",
    "text": "field Reason pada change request merujuk nomor ticket"
   },
   {
-   "from": "ext-cybersecurity/keterampilan-profesional.change-request",
-   "to": "ext-cybersecurity/keterampilan-profesional.kontrol-perubahan",
+   "from": "ext-cyber-fondasi/keterampilan-profesional.change-request",
+   "to": "ext-cyber-fondasi/keterampilan-profesional.kontrol-perubahan",
    "text": "kontrol memeriksa field wajib change record dan tipe emergency"
   },
   {
-   "from": "ext-cybersecurity/keterampilan-profesional.runbook-oncall",
-   "to": "ext-cybersecurity/keterampilan-profesional.post-mortem",
+   "from": "ext-cyber-fondasi/keterampilan-profesional.runbook-oncall",
+   "to": "ext-cyber-fondasi/keterampilan-profesional.post-mortem",
    "text": "catatan bertimestamp selama on-call menjadi timeline post-mortem"
   },
   {
-   "from": "ext-cybersecurity/keterampilan-profesional.change-request",
-   "to": "ext-cybersecurity/keterampilan-profesional.post-mortem",
+   "from": "ext-cyber-fondasi/keterampilan-profesional.change-request",
+   "to": "ext-cyber-fondasi/keterampilan-profesional.post-mortem",
    "text": "contoh post-mortem menelusuri penyebab ke field change record yang tidak ada"
   },
   {
-   "from": "ext-cybersecurity/keterampilan-profesional.ticket-triage",
-   "to": "ext-cybersecurity/keterampilan-profesional.permintaan-akses",
+   "from": "ext-cyber-fondasi/keterampilan-profesional.ticket-triage",
+   "to": "ext-cyber-fondasi/keterampilan-profesional.permintaan-akses",
    "text": "access request menyebut nomor ticket sebagai alasan kebutuhan akses"
   },
   {
-   "from": "ext-cybersecurity/keterampilan-profesional.runbook-oncall",
-   "to": "ext-cybersecurity/keterampilan-profesional.peran-keamanan",
+   "from": "ext-cyber-fondasi/keterampilan-profesional.runbook-oncall",
+   "to": "ext-cyber-fondasi/keterampilan-profesional.peran-keamanan",
    "text": "peran SRE dan SOC didefinisikan lewat on-call, triage, dan laporan insiden"
   },
   {
-   "from": "ext-cybersecurity/prinsip-keamanan.prinsip-desain",
-   "to": "ext-cybersecurity/keterampilan-profesional.permintaan-akses",
+   "from": "ext-cyber-fondasi/prinsip-keamanan.prinsip-desain",
+   "to": "ext-cyber-fondasi/keterampilan-profesional.permintaan-akses",
    "text": "permintaan akses dibatasi dengan least privilege"
+  },
+  {
+   "from": "ext-cyber-fondasi/git-dan-format-data.git-dasar",
+   "to": "ext-cyber-fondasi/git-dan-format-data.pull-request",
+   "text": "pull request mengusulkan penggabungan sebuah branch"
+  },
+  {
+   "from": "ext-cyber-fondasi/git-dan-format-data.pull-request",
+   "to": "ext-cyber-fondasi/git-dan-format-data.code-review",
+   "text": "code review berlangsung pada pull request"
+  },
+  {
+   "from": "ext-cyber-fondasi/git-dan-format-data.pull-request",
+   "to": "ext-cyber-fondasi/git-dan-format-data.ci-check",
+   "text": "CI menjalankan pemeriksaan otomatis pada setiap pull request"
+  },
+  {
+   "from": "ext-cyber-fondasi/git-dan-format-data.format-data",
+   "to": "ext-cyber-fondasi/git-dan-format-data.ci-check",
+   "text": "konfigurasi pipeline CI ditulis dalam YAML"
+  },
+  {
+   "from": "ext-cyber-fondasi/git-dan-format-data.git-dasar",
+   "to": "ext-cyber-fondasi/git-dan-format-data.docs-as-code",
+   "text": "dokumentasi dilacak sebagai commit seperti kode"
+  },
+  {
+   "from": "ext-cyber-fondasi/pemrograman-dan-scripting.shell-dan-perintah",
+   "to": "ext-cyber-fondasi/git-dan-format-data.git-dasar",
+   "text": "perintah Git dijalankan di shell"
+  },
+  {
+   "from": "ext-cyber-sistem/administrasi-linux.fhs",
+   "to": "ext-cyber-sistem/administrasi-linux.permission-suid",
+   "text": "permission melekat pada berkas dan direktori dalam hierarki"
+  },
+  {
+   "from": "ext-cyber-sistem/administrasi-linux.user-group-sudo",
+   "to": "ext-cyber-sistem/administrasi-linux.permission-suid",
+   "text": "permission ditetapkan untuk owner, group, dan others"
+  },
+  {
+   "from": "ext-cyber-sistem/administrasi-linux.user-group-sudo",
+   "to": "ext-cyber-sistem/administrasi-linux.package-manager",
+   "text": "memasang paket memerlukan hak root lewat sudo"
+  },
+  {
+   "from": "ext-cyber-sistem/administrasi-linux.service-systemd",
+   "to": "ext-cyber-sistem/administrasi-linux.cron-timer",
+   "text": "systemd timer menjalankan unit service secara terjadwal"
+  },
+  {
+   "from": "ext-cyber-sistem/administrasi-linux.service-systemd",
+   "to": "ext-cyber-sistem/administrasi-linux.log-linux",
+   "text": "journald mengumpulkan log dari unit systemd"
+  },
+  {
+   "from": "ext-cyber-sistem/administrasi-linux.user-group-sudo",
+   "to": "ext-cyber-sistem/administrasi-linux.ssh",
+   "text": "login SSH masuk sebagai user tertentu"
+  },
+  {
+   "from": "ext-cyber-sistem/windows-dan-active-directory.arsitektur-windows",
+   "to": "ext-cyber-sistem/windows-dan-active-directory.registry",
+   "text": "registry menyimpan konfigurasi sistem dan aplikasi Windows"
+  },
+  {
+   "from": "ext-cyber-sistem/windows-dan-active-directory.registry",
+   "to": "ext-cyber-sistem/windows-dan-active-directory.service-windows",
+   "text": "konfigurasi service tersimpan di registry"
+  },
+  {
+   "from": "ext-cyber-sistem/windows-dan-active-directory.service-windows",
+   "to": "ext-cyber-sistem/windows-dan-active-directory.event-log",
+   "text": "event log mencatat kejadian sistem, termasuk service"
+  },
+  {
+   "from": "ext-cyber-sistem/windows-dan-active-directory.arsitektur-windows",
+   "to": "ext-cyber-sistem/windows-dan-active-directory.powershell",
+   "text": "PowerShell mengelola komponen Windows lewat cmdlet"
+  },
+  {
+   "from": "ext-cyber-sistem/windows-dan-active-directory.registry",
+   "to": "ext-cyber-sistem/windows-dan-active-directory.active-directory",
+   "text": "Group Policy menerapkan pengaturan ke registry mesin"
+  },
+  {
+   "from": "ext-cyber-sistem/windows-dan-active-directory.active-directory",
+   "to": "ext-cyber-sistem/windows-dan-active-directory.kerberos-ntlm",
+   "text": "domain controller mengautentikasi user domain dengan Kerberos atau NTLM"
+  },
+  {
+   "from": "ext-cyber-sistem/virtualisasi-dan-container.hypervisor",
+   "to": "ext-cyber-sistem/virtualisasi-dan-container.vm-snapshot",
+   "text": "VM dijalankan dan di-snapshot oleh hypervisor"
+  },
+  {
+   "from": "ext-cyber-sistem/virtualisasi-dan-container.image-registry",
+   "to": "ext-cyber-sistem/virtualisasi-dan-container.container-docker",
+   "text": "container dijalankan dari image yang ditarik dari registry"
+  },
+  {
+   "from": "ext-cyber-sistem/virtualisasi-dan-container.container-docker",
+   "to": "ext-cyber-sistem/virtualisasi-dan-container.podman",
+   "text": "Podman menjalankan container tanpa daemon"
+  },
+  {
+   "from": "ext-cyber-sistem/virtualisasi-dan-container.container-docker",
+   "to": "ext-cyber-sistem/virtualisasi-dan-container.kubernetes",
+   "text": "Kubernetes mengorkestrasi container di banyak node"
+  },
+  {
+   "from": "ext-cyber-sistem/virtualisasi-dan-container.vm-snapshot",
+   "to": "ext-cyber-sistem/virtualisasi-dan-container.home-lab",
+   "text": "home lab dibangun dari VM dalam jaringan terisolasi"
+  },
+  {
+   "from": "ext-cyber-sistem/administrasi-linux.service-systemd",
+   "to": "ext-cyber-sistem/virtualisasi-dan-container.container-docker",
+   "text": "Docker berjalan sebagai daemon systemd di host Linux"
+  },
+  {
+   "from": "ext-cyber-sistem/hardening-dan-endpoint.secure-baseline",
+   "to": "ext-cyber-sistem/hardening-dan-endpoint.minimasi-service",
+   "text": "baseline menetapkan service yang boleh berjalan"
+  },
+  {
+   "from": "ext-cyber-sistem/hardening-dan-endpoint.secure-baseline",
+   "to": "ext-cyber-sistem/hardening-dan-endpoint.host-firewall",
+   "text": "baseline menetapkan aturan host firewall"
+  },
+  {
+   "from": "ext-cyber-sistem/hardening-dan-endpoint.secure-baseline",
+   "to": "ext-cyber-sistem/hardening-dan-endpoint.allowlisting",
+   "text": "allowlist menetapkan aplikasi yang termasuk baseline"
+  },
+  {
+   "from": "ext-cyber-sistem/hardening-dan-endpoint.secure-baseline",
+   "to": "ext-cyber-sistem/hardening-dan-endpoint.fim",
+   "text": "FIM membandingkan berkas dengan baseline yang disetujui"
+  },
+  {
+   "from": "ext-cyber-sistem/hardening-dan-endpoint.secure-baseline",
+   "to": "ext-cyber-sistem/hardening-dan-endpoint.mdm",
+   "text": "MDM menerapkan baseline ke perangkat mobile"
+  },
+  {
+   "from": "ext-cyber-sistem/administrasi-linux.package-manager",
+   "to": "ext-cyber-sistem/hardening-dan-endpoint.patch-management",
+   "text": "patch Linux dipasang lewat package manager"
+  },
+  {
+   "from": "ext-cyber-jaringan/keamanan-jaringan.firewall",
+   "to": "ext-cyber-jaringan/keamanan-jaringan.segmentasi-dmz",
+   "text": "DMZ dipisahkan dari jaringan internal oleh aturan firewall"
+  },
+  {
+   "from": "ext-cyber-jaringan/keamanan-jaringan.segmentasi-dmz",
+   "to": "ext-cyber-jaringan/keamanan-jaringan.nac",
+   "text": "NAC menempatkan perangkat ke segmen sesuai identitasnya"
+  },
+  {
+   "from": "ext-cyber-jaringan/keamanan-jaringan.serangan-jaringan",
+   "to": "ext-cyber-jaringan/keamanan-jaringan.ids-ips",
+   "text": "IDS mengenali pola serangan jaringan yang sudah dikenal"
+  },
+  {
+   "from": "ext-cyber-jaringan/keamanan-jaringan.serangan-jaringan",
+   "to": "ext-cyber-jaringan/keamanan-jaringan.rate-limiting",
+   "text": "rate limiting membatasi dampak DoS"
+  },
+  {
+   "from": "ext-cyber-jaringan/keamanan-jaringan.serangan-jaringan",
+   "to": "ext-cyber-jaringan/keamanan-jaringan.wireless",
+   "text": "enkripsi wireless menahan penyadapan MITM"
+  },
+  {
+   "from": "ext-cyber-jaringan/analisis-trafik.packet-capture",
+   "to": "ext-cyber-jaringan/analisis-trafik.wireshark",
+   "text": "Wireshark membaca hasil packet capture"
+  },
+  {
+   "from": "ext-cyber-jaringan/analisis-trafik.packet-capture",
+   "to": "ext-cyber-jaringan/analisis-trafik.tcpdump",
+   "text": "tcpdump merekam packet capture dari antarmuka"
+  },
+  {
+   "from": "ext-cyber-jaringan/analisis-trafik.packet-capture",
+   "to": "ext-cyber-jaringan/analisis-trafik.zeek",
+   "text": "Zeek mengubah packet capture menjadi log koneksi"
+  },
+  {
+   "from": "ext-cyber-jaringan/analisis-trafik.packet-capture",
+   "to": "ext-cyber-jaringan/analisis-trafik.suricata",
+   "text": "Suricata memeriksa paket terhadap rule"
+  },
+  {
+   "from": "ext-cyber-jaringan/analisis-trafik.zeek",
+   "to": "ext-cyber-jaringan/analisis-trafik.deteksi-pola",
+   "text": "beacon dan exfiltration dikenali dari log koneksi"
+  },
+  {
+   "from": "ext-cyber-jaringan/analisis-trafik.netflow",
+   "to": "ext-cyber-jaringan/analisis-trafik.deteksi-pola",
+   "text": "volume flow menunjukkan exfiltration"
+  },
+  {
+   "from": "ext-cyber-jaringan/analisis-trafik.zeek",
+   "to": "ext-cyber-jaringan/analisis-trafik.deteksi-anonimitas",
+   "text": "trafik Tor dikenali dari metadata koneksi di log"
+  },
+  {
+   "from": "ext-cyber-jaringan/keamanan-jaringan.ids-ips",
+   "to": "ext-cyber-jaringan/analisis-trafik.suricata",
+   "text": "Suricata adalah IDS dan IPS berbasis rule"
+  },
+  {
+   "from": "ext-cyber-jaringan/keamanan-jaringan.vpn",
+   "to": "ext-cyber-jaringan/analisis-trafik.deteksi-anonimitas",
+   "text": "deteksi VPN mengenali pola tunnel VPN"
+  },
+  {
+   "from": "ext-cyber-jaringan/siem-dan-deteksi.sumber-log",
+   "to": "ext-cyber-jaringan/siem-dan-deteksi.log-pipeline",
+   "text": "pipeline mengumpulkan dan menormalkan log dari sumbernya"
+  },
+  {
+   "from": "ext-cyber-jaringan/siem-dan-deteksi.log-pipeline",
+   "to": "ext-cyber-jaringan/siem-dan-deteksi.siem",
+   "text": "SIEM menerima log hasil pipeline"
+  },
+  {
+   "from": "ext-cyber-jaringan/siem-dan-deteksi.siem",
+   "to": "ext-cyber-jaringan/siem-dan-deteksi.correlation-rule",
+   "text": "correlation rule dijalankan atas data di SIEM"
+  },
+  {
+   "from": "ext-cyber-jaringan/siem-dan-deteksi.correlation-rule",
+   "to": "ext-cyber-jaringan/siem-dan-deteksi.sigma",
+   "text": "Sigma menulis rule deteksi dalam format netral"
+  },
+  {
+   "from": "ext-cyber-jaringan/siem-dan-deteksi.correlation-rule",
+   "to": "ext-cyber-jaringan/siem-dan-deteksi.alert-triage",
+   "text": "alert lahir dari rule yang terpenuhi"
+  },
+  {
+   "from": "ext-cyber-jaringan/siem-dan-deteksi.alert-triage",
+   "to": "ext-cyber-jaringan/siem-dan-deteksi.tuning-fp",
+   "text": "tuning memakai hasil triage atas alert yang salah"
+  },
+  {
+   "from": "ext-cyber-jaringan/siem-dan-deteksi.siem",
+   "to": "ext-cyber-jaringan/siem-dan-deteksi.mini-soc",
+   "text": "mini SOC dibangun di atas satu SIEM"
+  },
+  {
+   "from": "ext-cyber-jaringan/analisis-trafik.zeek",
+   "to": "ext-cyber-jaringan/siem-dan-deteksi.sumber-log",
+   "text": "log Zeek menjadi sumber log jaringan"
+  },
+  {
+   "from": "ext-cyber-identitas/kriptografi.enkripsi",
+   "to": "ext-cyber-identitas/kriptografi.digital-signature",
+   "text": "signature memakai private key dari pasangan asimetris"
+  },
+  {
+   "from": "ext-cyber-identitas/kriptografi.hash-salt",
+   "to": "ext-cyber-identitas/kriptografi.digital-signature",
+   "text": "yang ditandatangani adalah hash dari pesan"
+  },
+  {
+   "from": "ext-cyber-identitas/kriptografi.digital-signature",
+   "to": "ext-cyber-identitas/kriptografi.pki",
+   "text": "CA menandatangani certificate dengan digital signature"
+  },
+  {
+   "from": "ext-cyber-identitas/kriptografi.pki",
+   "to": "ext-cyber-identitas/kriptografi.tls",
+   "text": "server TLS membuktikan identitasnya dengan certificate"
+  },
+  {
+   "from": "ext-cyber-identitas/kriptografi.enkripsi",
+   "to": "ext-cyber-identitas/kriptografi.tls",
+   "text": "TLS mengenkripsi data dengan kunci simetris hasil handshake"
+  },
+  {
+   "from": "ext-cyber-identitas/kriptografi.enkripsi",
+   "to": "ext-cyber-identitas/kriptografi.key-management",
+   "text": "key management mengelola kunci enkripsi sepanjang umurnya"
+  },
+  {
+   "from": "ext-cyber-identitas/kriptografi.enkripsi",
+   "to": "ext-cyber-identitas/kriptografi.disk-encryption",
+   "text": "disk encryption memakai enkripsi simetris pada seluruh volume"
+  },
+  {
+   "from": "ext-cyber-identitas/kriptografi.hash-salt",
+   "to": "ext-cyber-identitas/kriptografi.password-storage",
+   "text": "password disimpan sebagai hash bersalt"
+  },
+  {
+   "from": "ext-cyber-identitas/identitas-dan-akses.mfa",
+   "to": "ext-cyber-identitas/identitas-dan-akses.hardware-key",
+   "text": "hardware key adalah faktor possession dalam MFA"
+  },
+  {
+   "from": "ext-cyber-identitas/identitas-dan-akses.mfa",
+   "to": "ext-cyber-identitas/identitas-dan-akses.password-passkey",
+   "text": "password adalah faktor knowledge yang dapat diganti passkey"
+  },
+  {
+   "from": "ext-cyber-identitas/identitas-dan-akses.mfa",
+   "to": "ext-cyber-identitas/identitas-dan-akses.sso",
+   "text": "identity provider SSO menerapkan MFA sekali untuk banyak aplikasi"
+  },
+  {
+   "from": "ext-cyber-identitas/identitas-dan-akses.rbac",
+   "to": "ext-cyber-identitas/identitas-dan-akses.pam",
+   "text": "PAM membatasi role berhak tinggi"
+  },
+  {
+   "from": "ext-cyber-identitas/identitas-dan-akses.sso",
+   "to": "ext-cyber-identitas/identitas-dan-akses.zero-trust",
+   "text": "zero trust memverifikasi identitas dari IdP pada setiap akses"
+  },
+  {
+   "from": "ext-cyber-identitas/identitas-dan-akses.rbac",
+   "to": "ext-cyber-identitas/identitas-dan-akses.zero-trust",
+   "text": "zero trust memberi akses minimum per permintaan"
+  },
+  {
+   "from": "ext-cyber-identitas/kriptografi.key-management",
+   "to": "ext-cyber-identitas/identitas-dan-akses.secrets-manager",
+   "text": "secrets manager menyimpan kunci dan token terenkripsi"
+  },
+  {
+   "from": "ext-cyber-identitas/kriptografi.digital-signature",
+   "to": "ext-cyber-identitas/identitas-dan-akses.sso",
+   "text": "assertion SAML dan token OIDC ditandatangani"
+  },
+  {
+   "from": "ext-cyber-identitas/kriptografi.enkripsi",
+   "to": "ext-cyber-identitas/identitas-dan-akses.password-passkey",
+   "text": "passkey memakai pasangan kunci asimetris"
+  },
+  {
+   "from": "ext-cyber-identitas/arsitektur-keamanan.prinsip-arsitektur",
+   "to": "ext-cyber-identitas/arsitektur-keamanan.reference-architecture",
+   "text": "reference architecture menerapkan prinsip pada pola baku"
+  },
+  {
+   "from": "ext-cyber-identitas/arsitektur-keamanan.prinsip-arsitektur",
+   "to": "ext-cyber-identitas/arsitektur-keamanan.zta",
+   "text": "ZTA menerapkan prinsip tanpa kepercayaan implisit"
+  },
+  {
+   "from": "ext-cyber-identitas/arsitektur-keamanan.prinsip-arsitektur",
+   "to": "ext-cyber-identitas/arsitektur-keamanan.resiliensi",
+   "text": "resiliensi menerapkan prinsip availability pada desain"
+  },
+  {
+   "from": "ext-cyber-identitas/arsitektur-keamanan.klasifikasi-data",
+   "to": "ext-cyber-identitas/arsitektur-keamanan.enkripsi-data",
+   "text": "tingkat klasifikasi menentukan data yang wajib dienkripsi"
+  },
+  {
+   "from": "ext-cyber-identitas/arsitektur-keamanan.enkripsi-data",
+   "to": "ext-cyber-identitas/arsitektur-keamanan.kms-skala",
+   "text": "enkripsi di banyak sistem memerlukan KMS terpusat"
+  },
+  {
+   "from": "ext-cyber-identitas/arsitektur-keamanan.jaringan-enterprise",
+   "to": "ext-cyber-identitas/arsitektur-keamanan.zta",
+   "text": "ZTA mengatur akses antarsegmen jaringan enterprise"
+  },
+  {
+   "from": "ext-cyber-identitas/identitas-dan-akses.zero-trust",
+   "to": "ext-cyber-identitas/arsitektur-keamanan.zta",
+   "text": "ZTA memperluas zero trust ke seluruh arsitektur"
+  },
+  {
+   "from": "ext-cyber-identitas/kriptografi.key-management",
+   "to": "ext-cyber-identitas/arsitektur-keamanan.kms-skala",
+   "text": "KMS menerapkan key management untuk banyak sistem"
+  },
+  {
+   "from": "ext-cyber-web-cloud/teknologi-web-dan-api.http",
+   "to": "ext-cyber-web-cloud/teknologi-web-dan-api.cookie-session",
+   "text": "cookie dikirim lewat header HTTP"
+  },
+  {
+   "from": "ext-cyber-web-cloud/teknologi-web-dan-api.http",
+   "to": "ext-cyber-web-cloud/teknologi-web-dan-api.html-js",
+   "text": "browser menerima HTML dan JavaScript dalam response HTTP"
+  },
+  {
+   "from": "ext-cyber-web-cloud/teknologi-web-dan-api.http",
+   "to": "ext-cyber-web-cloud/teknologi-web-dan-api.web-server",
+   "text": "web server melayani request HTTP"
+  },
+  {
+   "from": "ext-cyber-web-cloud/teknologi-web-dan-api.http",
+   "to": "ext-cyber-web-cloud/teknologi-web-dan-api.rest-api",
+   "text": "REST API memakai method dan status code HTTP"
+  },
+  {
+   "from": "ext-cyber-web-cloud/teknologi-web-dan-api.http",
+   "to": "ext-cyber-web-cloud/teknologi-web-dan-api.cdn-proxy",
+   "text": "reverse proxy meneruskan request HTTP ke origin"
+  },
+  {
+   "from": "ext-cyber-web-cloud/teknologi-web-dan-api.dns-hosting",
+   "to": "ext-cyber-web-cloud/teknologi-web-dan-api.cdn-proxy",
+   "text": "CDN dipasang dengan mengarahkan record DNS ke edge-nya"
+  },
+  {
+   "from": "ext-cyber-web-cloud/cloud-dan-iac.model-layanan",
+   "to": "ext-cyber-web-cloud/cloud-dan-iac.region-vpc",
+   "text": "VPC adalah jaringan virtual pada layanan IaaS"
+  },
+  {
+   "from": "ext-cyber-web-cloud/cloud-dan-iac.region-vpc",
+   "to": "ext-cyber-web-cloud/cloud-dan-iac.security-group",
+   "text": "security group memfilter trafik di dalam VPC"
+  },
+  {
+   "from": "ext-cyber-web-cloud/cloud-dan-iac.model-layanan",
+   "to": "ext-cyber-web-cloud/cloud-dan-iac.object-storage",
+   "text": "object storage adalah layanan penyimpanan terkelola"
+  },
+  {
+   "from": "ext-cyber-web-cloud/cloud-dan-iac.model-layanan",
+   "to": "ext-cyber-web-cloud/cloud-dan-iac.billing",
+   "text": "biaya dihitung per layanan yang dipakai"
+  },
+  {
+   "from": "ext-cyber-web-cloud/cloud-dan-iac.region-vpc",
+   "to": "ext-cyber-web-cloud/cloud-dan-iac.terraform",
+   "text": "Terraform mendeklarasikan sumber daya seperti VPC"
+  },
+  {
+   "from": "ext-cyber-web-cloud/cloud-dan-iac.terraform",
+   "to": "ext-cyber-web-cloud/cloud-dan-iac.environment-promotion",
+   "text": "promotion menerapkan kode IaC yang sama ke environment berikutnya"
+  },
+  {
+   "from": "ext-cyber-web-cloud/keamanan-aplikasi-web.owasp-top10",
+   "to": "ext-cyber-web-cloud/keamanan-aplikasi-web.injection",
+   "text": "injection adalah salah satu kategori OWASP Top 10"
+  },
+  {
+   "from": "ext-cyber-web-cloud/keamanan-aplikasi-web.owasp-top10",
+   "to": "ext-cyber-web-cloud/keamanan-aplikasi-web.xss",
+   "text": "XSS adalah salah satu kategori OWASP Top 10"
+  },
+  {
+   "from": "ext-cyber-web-cloud/keamanan-aplikasi-web.owasp-top10",
+   "to": "ext-cyber-web-cloud/keamanan-aplikasi-web.access-control",
+   "text": "broken access control adalah kategori OWASP Top 10"
+  },
+  {
+   "from": "ext-cyber-web-cloud/keamanan-aplikasi-web.owasp-top10",
+   "to": "ext-cyber-web-cloud/keamanan-aplikasi-web.ssrf",
+   "text": "SSRF adalah salah satu kategori OWASP Top 10"
+  },
+  {
+   "from": "ext-cyber-web-cloud/keamanan-aplikasi-web.owasp-top10",
+   "to": "ext-cyber-web-cloud/keamanan-aplikasi-web.sast-dast-sca",
+   "text": "SAST dan DAST mencari kelemahan kategori OWASP"
+  },
+  {
+   "from": "ext-cyber-web-cloud/keamanan-aplikasi-web.injection",
+   "to": "ext-cyber-web-cloud/keamanan-aplikasi-web.secure-coding",
+   "text": "secure coding mencegah injection dengan query berparameter"
+  },
+  {
+   "from": "ext-cyber-web-cloud/teknologi-web-dan-api.http",
+   "to": "ext-cyber-web-cloud/keamanan-aplikasi-web.burp-zap",
+   "text": "Burp dan ZAP mencegat request HTTP"
+  },
+  {
+   "from": "ext-cyber-web-cloud/teknologi-web-dan-api.html-js",
+   "to": "ext-cyber-web-cloud/keamanan-aplikasi-web.xss",
+   "text": "XSS menyisipkan JavaScript ke halaman"
+  },
+  {
+   "from": "ext-cyber-web-cloud/teknologi-web-dan-api.cookie-session",
+   "to": "ext-cyber-web-cloud/keamanan-aplikasi-web.access-control",
+   "text": "IDOR membuka objek user lain walau session sah"
+  },
+  {
+   "from": "ext-cyber-web-cloud/teknologi-web-dan-api.http",
+   "to": "ext-cyber-web-cloud/keamanan-aplikasi-web.ssrf",
+   "text": "SSRF membuat server mengirim request HTTP ke tujuan penyerang"
+  },
+  {
+   "from": "ext-cyber-web-cloud/keamanan-cloud.cloud-iam",
+   "to": "ext-cyber-web-cloud/keamanan-cloud.paparan-storage",
+   "text": "storage terpapar ketika policy IAM-nya terlalu longgar"
+  },
+  {
+   "from": "ext-cyber-web-cloud/keamanan-cloud.cloud-iam",
+   "to": "ext-cyber-web-cloud/keamanan-cloud.cspm",
+   "text": "CSPM memeriksa konfigurasi IAM terhadap aturan"
+  },
+  {
+   "from": "ext-cyber-web-cloud/keamanan-cloud.paparan-storage",
+   "to": "ext-cyber-web-cloud/keamanan-cloud.cspm",
+   "text": "CSPM mendeteksi bucket publik"
+  },
+  {
+   "from": "ext-cyber-web-cloud/keamanan-cloud.cloud-iam",
+   "to": "ext-cyber-web-cloud/keamanan-cloud.cloud-logging",
+   "text": "CloudTrail mencatat panggilan API oleh identitas IAM"
+  },
+  {
+   "from": "ext-cyber-web-cloud/keamanan-cloud.pipeline-cicd",
+   "to": "ext-cyber-web-cloud/keamanan-cloud.secret-pipeline",
+   "text": "secret disuntikkan ke job pipeline"
+  },
+  {
+   "from": "ext-cyber-web-cloud/keamanan-cloud.pipeline-cicd",
+   "to": "ext-cyber-web-cloud/keamanan-cloud.iac-scanning",
+   "text": "IaC scanning berjalan sebagai tahap pipeline"
+  },
+  {
+   "from": "ext-cyber-web-cloud/cloud-dan-iac.object-storage",
+   "to": "ext-cyber-web-cloud/keamanan-cloud.paparan-storage",
+   "text": "paparan terjadi pada object storage yang publik"
+  },
+  {
+   "from": "ext-cyber-web-cloud/cloud-dan-iac.terraform",
+   "to": "ext-cyber-web-cloud/keamanan-cloud.iac-scanning",
+   "text": "IaC scanning memeriksa kode Terraform sebelum apply"
+  },
+  {
+   "from": "ext-cyber-web-cloud/cloud-dan-iac.model-layanan",
+   "to": "ext-cyber-web-cloud/keamanan-cloud.cloud-iam",
+   "text": "IAM mengatur akses ke setiap layanan cloud"
+  },
+  {
+   "from": "ext-cyber-web-cloud/keamanan-aplikasi-web.sast-dast-sca",
+   "to": "ext-cyber-web-cloud/keamanan-cloud.pipeline-cicd",
+   "text": "pipeline menjalankan SAST dan SCA pada setiap perubahan"
+  },
+  {
+   "from": "ext-cyber-pertahanan/incident-response.siklus-ir",
+   "to": "ext-cyber-pertahanan/incident-response.playbook",
+   "text": "playbook merinci langkah per fase siklus"
+  },
+  {
+   "from": "ext-cyber-pertahanan/incident-response.siklus-ir",
+   "to": "ext-cyber-pertahanan/incident-response.triage-insiden",
+   "text": "triage berada di fase detection dan analysis"
+  },
+  {
+   "from": "ext-cyber-pertahanan/incident-response.severity",
+   "to": "ext-cyber-pertahanan/incident-response.triage-insiden",
+   "text": "triage menetapkan severity level insiden"
+  },
+  {
+   "from": "ext-cyber-pertahanan/incident-response.triage-insiden",
+   "to": "ext-cyber-pertahanan/incident-response.bukti",
+   "text": "bukti diamankan setelah insiden dikonfirmasi"
+  },
+  {
+   "from": "ext-cyber-pertahanan/incident-response.severity",
+   "to": "ext-cyber-pertahanan/incident-response.komunikasi-ir",
+   "text": "severity menentukan pihak yang diberi tahu"
+  },
+  {
+   "from": "ext-cyber-pertahanan/incident-response.siklus-ir",
+   "to": "ext-cyber-pertahanan/incident-response.post-incident",
+   "text": "review adalah fase lessons learned"
+  },
+  {
+   "from": "ext-cyber-pertahanan/incident-response.playbook",
+   "to": "ext-cyber-pertahanan/incident-response.soar",
+   "text": "SOAR mengotomasi langkah playbook"
+  },
+  {
+   "from": "ext-cyber-pertahanan/forensik-digital.proses-forensik",
+   "to": "ext-cyber-pertahanan/forensik-digital.disk-imaging",
+   "text": "imaging adalah tahap akuisisi dalam proses"
+  },
+  {
+   "from": "ext-cyber-pertahanan/forensik-digital.disk-imaging",
+   "to": "ext-cyber-pertahanan/forensik-digital.disk-forensics",
+   "text": "Autopsy menganalisis image disk, bukan disk asli"
+  },
+  {
+   "from": "ext-cyber-pertahanan/forensik-digital.artefak-fs",
+   "to": "ext-cyber-pertahanan/forensik-digital.timeline",
+   "text": "timeline disusun dari timestamp artefak"
+  },
+  {
+   "from": "ext-cyber-pertahanan/forensik-digital.artefak-fs",
+   "to": "ext-cyber-pertahanan/forensik-digital.disk-forensics",
+   "text": "The Sleuth Kit membaca struktur file system"
+  },
+  {
+   "from": "ext-cyber-pertahanan/forensik-digital.proses-forensik",
+   "to": "ext-cyber-pertahanan/forensik-digital.memory-forensics",
+   "text": "memory diakuisisi lebih dulu karena paling volatil"
+  },
+  {
+   "from": "ext-cyber-pertahanan/forensik-digital.proses-forensik",
+   "to": "ext-cyber-pertahanan/forensik-digital.forensik-jaringan",
+   "text": "log dan capture diperlakukan sebagai bukti"
+  },
+  {
+   "from": "ext-cyber-pertahanan/forensik-digital.artefak-windows",
+   "to": "ext-cyber-pertahanan/forensik-digital.timeline",
+   "text": "prefetch dan event log memberi waktu eksekusi"
+  },
+  {
+   "from": "ext-cyber-pertahanan/incident-response.bukti",
+   "to": "ext-cyber-pertahanan/forensik-digital.proses-forensik",
+   "text": "proses forensik melanjutkan penanganan bukti insiden"
+  },
+  {
+   "from": "ext-cyber-pertahanan/threat-intelligence.siklus-intel",
+   "to": "ext-cyber-pertahanan/threat-intelligence.tingkat-intel",
+   "text": "setiap tingkat intelligence melewati siklus yang sama"
+  },
+  {
+   "from": "ext-cyber-pertahanan/threat-intelligence.ioc-ttp",
+   "to": "ext-cyber-pertahanan/threat-intelligence.pyramid-pain",
+   "text": "piramida mengurutkan IOC dan TTP menurut biaya penyerang"
+  },
+  {
+   "from": "ext-cyber-pertahanan/threat-intelligence.ioc-ttp",
+   "to": "ext-cyber-pertahanan/threat-intelligence.attack-mapping",
+   "text": "TTP dipetakan ke teknik ATT&CK"
+  },
+  {
+   "from": "ext-cyber-pertahanan/threat-intelligence.attack-mapping",
+   "to": "ext-cyber-pertahanan/threat-intelligence.hunting",
+   "text": "hipotesis hunting dirumuskan dari teknik ATT&CK"
+  },
+  {
+   "from": "ext-cyber-pertahanan/threat-intelligence.attack-mapping",
+   "to": "ext-cyber-pertahanan/threat-intelligence.kampanye-apt",
+   "text": "kampanye APT diringkas sebagai rangkaian teknik"
+  },
+  {
+   "from": "ext-cyber-pertahanan/threat-intelligence.ioc-ttp",
+   "to": "ext-cyber-pertahanan/threat-intelligence.feed-sharing",
+   "text": "feed membagikan IOC dalam format STIX"
+  },
+  {
+   "from": "ext-cyber-pertahanan/deception-dan-honeypot.tujuan-deception",
+   "to": "ext-cyber-pertahanan/deception-dan-honeypot.canary-token",
+   "text": "canary token memicu alert ketika disentuh"
+  },
+  {
+   "from": "ext-cyber-pertahanan/deception-dan-honeypot.tujuan-deception",
+   "to": "ext-cyber-pertahanan/deception-dan-honeypot.honeynet",
+   "text": "honeynet memancing penyerang ke jaringan palsu"
+  },
+  {
+   "from": "ext-cyber-pertahanan/deception-dan-honeypot.batas-hukum",
+   "to": "ext-cyber-pertahanan/deception-dan-honeypot.honeynet",
+   "text": "honeynet hanya dijalankan dalam batas hukum dan keselamatan"
+  },
+  {
+   "from": "ext-cyber-pertahanan/deception-dan-honeypot.honeynet",
+   "to": "ext-cyber-pertahanan/deception-dan-honeypot.tpot-cowrie",
+   "text": "T-Pot menjalankan kumpulan honeypot dalam satu honeynet"
+  },
+  {
+   "from": "ext-cyber-pertahanan/deception-dan-honeypot.canary-token",
+   "to": "ext-cyber-pertahanan/deception-dan-honeypot.alert-siem",
+   "text": "sentuhan token dikirim sebagai alert"
+  },
+  {
+   "from": "ext-cyber-pertahanan/deception-dan-honeypot.tpot-cowrie",
+   "to": "ext-cyber-pertahanan/deception-dan-honeypot.log-penyerang",
+   "text": "Cowrie merekam perintah penyerang"
+  },
+  {
+   "from": "ext-cyber-ofensif/rekon-dan-kerentanan.osint",
+   "to": "ext-cyber-ofensif/rekon-dan-kerentanan.recon",
+   "text": "OSINT adalah bentuk recon pasif"
+  },
+  {
+   "from": "ext-cyber-ofensif/rekon-dan-kerentanan.recon",
+   "to": "ext-cyber-ofensif/rekon-dan-kerentanan.nmap",
+   "text": "Nmap adalah alat recon aktif"
+  },
+  {
+   "from": "ext-cyber-ofensif/rekon-dan-kerentanan.nmap",
+   "to": "ext-cyber-ofensif/rekon-dan-kerentanan.enumerasi",
+   "text": "enumerasi versi berjalan pada port yang terbuka"
+  },
+  {
+   "from": "ext-cyber-ofensif/rekon-dan-kerentanan.enumerasi",
+   "to": "ext-cyber-ofensif/rekon-dan-kerentanan.vuln-scanner",
+   "text": "scanner mencocokkan versi service dengan CVE"
+  },
+  {
+   "from": "ext-cyber-ofensif/rekon-dan-kerentanan.vuln-scanner",
+   "to": "ext-cyber-ofensif/rekon-dan-kerentanan.prioritisasi",
+   "text": "temuan scanner diurutkan menurut KEV dan EPSS"
+  },
+  {
+   "from": "ext-cyber-ofensif/rekon-dan-kerentanan.prioritisasi",
+   "to": "ext-cyber-ofensif/rekon-dan-kerentanan.remediasi",
+   "text": "remediasi dikerjakan menurut urutan prioritas"
+  },
+  {
+   "from": "ext-cyber-ofensif/rekon-dan-kerentanan.remediasi",
+   "to": "ext-cyber-ofensif/rekon-dan-kerentanan.siklus-vm",
+   "text": "siklus mengulang scan, prioritas, dan remediasi"
+  },
+  {
+   "from": "ext-cyber-ofensif/penetration-testing.metodologi",
+   "to": "ext-cyber-ofensif/penetration-testing.scoping-roe",
+   "text": "scoping adalah tahap pertama metodologi"
+  },
+  {
+   "from": "ext-cyber-ofensif/penetration-testing.scoping-roe",
+   "to": "ext-cyber-ofensif/penetration-testing.metasploit",
+   "text": "eksploitasi hanya pada target dalam scope"
+  },
+  {
+   "from": "ext-cyber-ofensif/penetration-testing.metasploit",
+   "to": "ext-cyber-ofensif/penetration-testing.privesc",
+   "text": "privilege escalation dimulai dari foothold hasil eksploitasi"
+  },
+  {
+   "from": "ext-cyber-ofensif/penetration-testing.privesc",
+   "to": "ext-cyber-ofensif/penetration-testing.post-exploitation",
+   "text": "post-exploitation memakai hak yang sudah dinaikkan"
+  },
+  {
+   "from": "ext-cyber-ofensif/penetration-testing.post-exploitation",
+   "to": "ext-cyber-ofensif/penetration-testing.c2",
+   "text": "C2 menjaga kendali selama post-exploitation"
+  },
+  {
+   "from": "ext-cyber-ofensif/penetration-testing.password-attack",
+   "to": "ext-cyber-ofensif/penetration-testing.serangan-ad",
+   "text": "serangan AD memakai hash dan password yang dicuri"
+  },
+  {
+   "from": "ext-cyber-ofensif/rekon-dan-kerentanan.enumerasi",
+   "to": "ext-cyber-ofensif/penetration-testing.metasploit",
+   "text": "modul exploit dipilih dari versi service"
+  },
+  {
+   "from": "ext-cyber-ofensif/analisis-malware.lab-aman",
+   "to": "ext-cyber-ofensif/analisis-malware.dynamic-analysis",
+   "text": "sampel hanya dijalankan di lab terisolasi"
+  },
+  {
+   "from": "ext-cyber-ofensif/analisis-malware.assembly",
+   "to": "ext-cyber-ofensif/analisis-malware.disassembler",
+   "text": "disassembler menampilkan kode sebagai assembly"
+  },
+  {
+   "from": "ext-cyber-ofensif/analisis-malware.static-analysis",
+   "to": "ext-cyber-ofensif/analisis-malware.unpacking",
+   "text": "packing dikenali dari hasil static analysis"
+  },
+  {
+   "from": "ext-cyber-ofensif/analisis-malware.disassembler",
+   "to": "ext-cyber-ofensif/analisis-malware.unpacking",
+   "text": "unpacking dilacak instruksi demi instruksi di debugger"
+  },
+  {
+   "from": "ext-cyber-ofensif/analisis-malware.static-analysis",
+   "to": "ext-cyber-ofensif/analisis-malware.laporan-malware",
+   "text": "laporan memuat temuan static analysis"
+  },
+  {
+   "from": "ext-cyber-ofensif/analisis-malware.dynamic-analysis",
+   "to": "ext-cyber-ofensif/analisis-malware.laporan-malware",
+   "text": "laporan memuat perilaku dari dynamic analysis"
+  },
+  {
+   "from": "ext-cyber-ofensif/exploit-development.memory-corruption",
+   "to": "ext-cyber-ofensif/exploit-development.shellcode",
+   "text": "overflow mengalihkan eksekusi ke shellcode"
+  },
+  {
+   "from": "ext-cyber-ofensif/exploit-development.memory-corruption",
+   "to": "ext-cyber-ofensif/exploit-development.mitigasi",
+   "text": "mitigasi dirancang melawan overflow"
+  },
+  {
+   "from": "ext-cyber-ofensif/exploit-development.mitigasi",
+   "to": "ext-cyber-ofensif/exploit-development.rop",
+   "text": "ROP melewati DEP dengan memakai ulang kode yang ada"
+  },
+  {
+   "from": "ext-cyber-ofensif/exploit-development.memory-corruption",
+   "to": "ext-cyber-ofensif/exploit-development.format-string",
+   "text": "format string bug membaca dan menulis memory stack"
+  },
+  {
+   "from": "ext-cyber-ofensif/exploit-development.memory-corruption",
+   "to": "ext-cyber-ofensif/exploit-development.uaf",
+   "text": "UAF adalah memory corruption pada heap"
+  },
+  {
+   "from": "ext-cyber-ofensif/exploit-development.memory-corruption",
+   "to": "ext-cyber-ofensif/exploit-development.fuzzing",
+   "text": "fuzzing mencari input yang memicu memory corruption"
+  },
+  {
+   "from": "ext-cyber-ofensif/exploit-development.mitigasi",
+   "to": "ext-cyber-ofensif/exploit-development.kernel-exploit",
+   "text": "kernel exploitation harus melewati mitigasi kernel"
+  },
+  {
+   "from": "ext-cyber-ofensif/analisis-malware.disassembler",
+   "to": "ext-cyber-ofensif/exploit-development.rop",
+   "text": "gadget ROP dicari dengan disassembler"
+  },
+  {
+   "from": "ext-cyber-ofensif/penetration-testing.metasploit",
+   "to": "ext-cyber-ofensif/exploit-development.shellcode",
+   "text": "payload Metasploit adalah shellcode siap pakai"
+  },
+  {
+   "from": "ext-cyber-ofensif/social-engineering.pretexting",
+   "to": "ext-cyber-ofensif/social-engineering.phishing",
+   "text": "phishing memakai pretext agar pesan dipercaya"
+  },
+  {
+   "from": "ext-cyber-ofensif/social-engineering.pretexting",
+   "to": "ext-cyber-ofensif/social-engineering.keamanan-fisik",
+   "text": "pengujian fisik masuk dengan pretext"
+  },
+  {
+   "from": "ext-cyber-ofensif/social-engineering.phishing",
+   "to": "ext-cyber-ofensif/social-engineering.simulasi-phishing",
+   "text": "simulasi meniru pola phishing nyata"
+  },
+  {
+   "from": "ext-cyber-ofensif/social-engineering.phishing",
+   "to": "ext-cyber-ofensif/social-engineering.email-auth",
+   "text": "DMARC menolak email yang memalsukan domain pengirim"
+  },
+  {
+   "from": "ext-cyber-ofensif/social-engineering.simulasi-phishing",
+   "to": "ext-cyber-ofensif/social-engineering.awareness",
+   "text": "hasil simulasi mengarahkan program awareness"
+  },
+  {
+   "from": "ext-cyber-ofensif/penetration-testing.scoping-roe",
+   "to": "ext-cyber-ofensif/social-engineering.simulasi-phishing",
+   "text": "simulasi berjalan dalam scope tertulis"
+  },
+  {
+   "from": "ext-cyber-ofensif/penetration-testing.scoping-roe",
+   "to": "ext-cyber-ofensif/social-engineering.keamanan-fisik",
+   "text": "pengujian fisik memerlukan izin tertulis"
+  },
+  {
+   "from": "ext-cyber-tata-kelola/grc-dan-kebijakan.grc",
+   "to": "ext-cyber-tata-kelola/grc-dan-kebijakan.kebijakan",
+   "text": "kebijakan adalah alat governance"
+  },
+  {
+   "from": "ext-cyber-tata-kelola/grc-dan-kebijakan.grc",
+   "to": "ext-cyber-tata-kelola/grc-dan-kebijakan.framework",
+   "text": "framework menjadi acuan compliance"
+  },
+  {
+   "from": "ext-cyber-tata-kelola/grc-dan-kebijakan.grc",
+   "to": "ext-cyber-tata-kelola/grc-dan-kebijakan.risk-assessment",
+   "text": "risk assessment adalah inti manajemen risiko"
+  },
+  {
+   "from": "ext-cyber-tata-kelola/grc-dan-kebijakan.risk-assessment",
+   "to": "ext-cyber-tata-kelola/grc-dan-kebijakan.bcp-drp",
+   "text": "RTO dan RPO ditetapkan dari dampak risiko"
+  },
+  {
+   "from": "ext-cyber-tata-kelola/grc-dan-kebijakan.bcp-drp",
+   "to": "ext-cyber-tata-kelola/grc-dan-kebijakan.backup",
+   "text": "backup memenuhi target RPO"
+  },
+  {
+   "from": "ext-cyber-tata-kelola/grc-dan-kebijakan.hukum-privasi",
+   "to": "ext-cyber-tata-kelola/grc-dan-kebijakan.retensi-dlp",
+   "text": "masa retensi data ditetapkan oleh hukum"
+  },
+  {
+   "from": "ext-cyber-tata-kelola/grc-dan-kebijakan.kebijakan",
+   "to": "ext-cyber-tata-kelola/grc-dan-kebijakan.retensi-dlp",
+   "text": "DLP menegakkan kebijakan penanganan data"
+  },
+  {
+   "from": "ext-cyber-tata-kelola/threat-modeling.proses-tm",
+   "to": "ext-cyber-tata-kelola/threat-modeling.stride",
+   "text": "STRIDE mengklasifikasi ancaman pada tiap elemen model"
+  },
+  {
+   "from": "ext-cyber-tata-kelola/threat-modeling.proses-tm",
+   "to": "ext-cyber-tata-kelola/threat-modeling.attack-tree",
+   "text": "akar attack tree adalah aset yang diserang"
+  },
+  {
+   "from": "ext-cyber-tata-kelola/threat-modeling.proses-tm",
+   "to": "ext-cyber-tata-kelola/threat-modeling.threat-dragon",
+   "text": "Threat Dragon menggambar model dengan trust boundary"
+  },
+  {
+   "from": "ext-cyber-tata-kelola/threat-modeling.kill-chain",
+   "to": "ext-cyber-tata-kelola/threat-modeling.mitre-attack",
+   "text": "tactic ATT&CK merinci tahap kill chain"
+  },
+  {
+   "from": "ext-cyber-tata-kelola/threat-modeling.proses-tm",
+   "to": "ext-cyber-tata-kelola/threat-modeling.blast-radius",
+   "text": "blast radius diukur dari aset yang terjangkau melewati trust boundary"
+  },
+  {
+   "from": "ext-cyber-tata-kelola/privasi-dan-opsec.privasi-anonimitas",
+   "to": "ext-cyber-tata-kelola/privasi-dan-opsec.opsec",
+   "text": "OPSEC menjaga anonimitas dari kebocoran perilaku"
+  },
+  {
+   "from": "ext-cyber-tata-kelola/privasi-dan-opsec.privasi-anonimitas",
+   "to": "ext-cyber-tata-kelola/privasi-dan-opsec.tor-i2p",
+   "text": "Tor memberi anonimitas, bukan sekadar privasi"
+  },
+  {
+   "from": "ext-cyber-tata-kelola/privasi-dan-opsec.privasi-anonimitas",
+   "to": "ext-cyber-tata-kelola/privasi-dan-opsec.vpn-privasi",
+   "text": "VPN memindahkan kepercayaan dari ISP ke penyedia VPN"
+  },
+  {
+   "from": "ext-cyber-tata-kelola/privasi-dan-opsec.tor-i2p",
+   "to": "ext-cyber-tata-kelola/privasi-dan-opsec.whonix-qubes",
+   "text": "Whonix memaksa semua trafik lewat Tor"
+  },
+  {
+   "from": "ext-cyber-tata-kelola/privasi-dan-opsec.blockchain",
+   "to": "ext-cyber-tata-kelola/privasi-dan-opsec.wallet",
+   "text": "wallet menyimpan private key untuk alamat blockchain"
+  },
+  {
+   "from": "ext-cyber-tata-kelola/grc-dan-kebijakan.hukum-privasi",
+   "to": "ext-cyber-tata-kelola/privasi-dan-opsec.privasi-anonimitas",
+   "text": "privasi dirumuskan sebagai hak dalam hukum privasi"
+  },
+  {
+   "from": "ext-cyber-tata-kelola/keamanan-iot-dan-ics.protokol-ics",
+   "to": "ext-cyber-tata-kelola/keamanan-iot-dan-ics.purdue",
+   "text": "Purdue model menempatkan protokol ICS per level"
+  },
+  {
+   "from": "ext-cyber-tata-kelola/keamanan-iot-dan-ics.purdue",
+   "to": "ext-cyber-tata-kelola/keamanan-iot-dan-ics.safety-security",
+   "text": "segmentasi Purdue melindungi sistem safety"
+  },
+  {
+   "from": "ext-cyber-tata-kelola/keamanan-iot-dan-ics.firmware-iot",
+   "to": "ext-cyber-tata-kelola/keamanan-iot-dan-ics.protokol-embedded",
+   "text": "protokol embedded dibaca dari firmware perangkat"
   },
   {
    "from": "if1210/skema-sekuensial.pengulangan",
@@ -15322,6 +17556,376 @@
    "from": "if2010/solid.dip",
    "to": "if3110/pengujian-pengiriman.test-double",
    "text": "injeksi dependensi memungkinkan test double"
+  },
+  {
+   "from": "ext-cyber-fondasi/dasar-komputer-dan-os.process",
+   "to": "ext-cyber-sistem/administrasi-linux.service-systemd",
+   "text": "service adalah process yang dijalankan systemd di latar"
+  },
+  {
+   "from": "ext-cyber-fondasi/dasar-komputer-dan-os.file-descriptor",
+   "to": "ext-cyber-sistem/administrasi-linux.fhs",
+   "text": "hierarki menata berkas dan direktori yang dibuka process"
+  },
+  {
+   "from": "ext-cyber-fondasi/dasar-komputer-dan-os.process",
+   "to": "ext-cyber-sistem/windows-dan-active-directory.arsitektur-windows",
+   "text": "Windows menjalankan program sebagai process di user mode"
+  },
+  {
+   "from": "ext-cyber-fondasi/dasar-komputer-dan-os.mode-privilege",
+   "to": "ext-cyber-sistem/windows-dan-active-directory.macos",
+   "text": "model keamanan macOS membatasi process di atas kernel"
+  },
+  {
+   "from": "ext-cyber-fondasi/dasar-jaringan.port-tcp-udp",
+   "to": "ext-cyber-sistem/windows-dan-active-directory.kerberos-ntlm",
+   "text": "Kerberos berjalan di atas TCP dan UDP port 88"
+  },
+  {
+   "from": "ext-cyber-fondasi/dasar-jaringan.cidr-subnet",
+   "to": "ext-cyber-sistem/virtualisasi-dan-container.vm-snapshot",
+   "text": "jaringan lab terisolasi memakai subnet privat tersendiri"
+  },
+  {
+   "from": "ext-cyber-fondasi/dasar-komputer-dan-os.process",
+   "to": "ext-cyber-sistem/hardening-dan-endpoint.edr-hids",
+   "text": "EDR memantau perilaku process di endpoint"
+  },
+  {
+   "from": "ext-cyber-identitas/identitas-dan-akses.rbac",
+   "to": "ext-cyber-sistem/hardening-dan-endpoint.secure-baseline",
+   "text": "baseline membatasi akun dan hak akses lokal"
+  },
+  {
+   "from": "ext-cyber-jaringan/keamanan-jaringan.firewall",
+   "to": "ext-cyber-sistem/hardening-dan-endpoint.host-firewall",
+   "text": "host firewall menerapkan aturan firewall pada satu mesin"
+  },
+  {
+   "from": "ext-cyber-fondasi/dasar-jaringan.firewall-stateful",
+   "to": "ext-cyber-jaringan/keamanan-jaringan.firewall",
+   "text": "jenis firewall memperluas firewall stateful dan default deny"
+  },
+  {
+   "from": "ext-cyber-fondasi/dasar-jaringan.routing-nat",
+   "to": "ext-cyber-jaringan/keamanan-jaringan.vpn",
+   "text": "VPN membungkus paket dan merutekannya lewat tunnel"
+  },
+  {
+   "from": "ext-cyber-fondasi/dasar-jaringan.model-osi",
+   "to": "ext-cyber-jaringan/keamanan-jaringan.serangan-jaringan",
+   "text": "ARP spoofing menyerang lapisan 2 dan DoS lapisan 3 sampai 7"
+  },
+  {
+   "from": "ext-cyber-fondasi/prinsip-keamanan.prinsip-desain",
+   "to": "ext-cyber-jaringan/keamanan-jaringan.segmentasi-dmz",
+   "text": "segmentasi menerapkan defense in depth"
+  },
+  {
+   "from": "ext-cyber-sistem/administrasi-linux.ssh",
+   "to": "ext-cyber-jaringan/keamanan-jaringan.rate-limiting",
+   "text": "rate limiting melindungi login SSH dari brute force"
+  },
+  {
+   "from": "ext-cyber-fondasi/dasar-jaringan.port-tcp-udp",
+   "to": "ext-cyber-jaringan/analisis-trafik.packet-capture",
+   "text": "paket dibaca menurut header IP, TCP, dan UDP"
+  },
+  {
+   "from": "ext-cyber-sistem/administrasi-linux.log-linux",
+   "to": "ext-cyber-jaringan/siem-dan-deteksi.sumber-log",
+   "text": "journald dan /var/log menjadi sumber log OS"
+  },
+  {
+   "from": "ext-cyber-tata-kelola/threat-modeling.mitre-attack",
+   "to": "ext-cyber-jaringan/siem-dan-deteksi.correlation-rule",
+   "text": "rule deteksi dipetakan ke teknik MITRE ATT&CK"
+  },
+  {
+   "from": "ext-cyber-fondasi/prinsip-keamanan.triad-cia",
+   "to": "ext-cyber-identitas/kriptografi.enkripsi",
+   "text": "enkripsi melindungi confidentiality"
+  },
+  {
+   "from": "ext-cyber-fondasi/dasar-komputer-dan-os.file-descriptor",
+   "to": "ext-cyber-identitas/kriptografi.disk-encryption",
+   "text": "disk encryption melindungi berkas di bawah lapisan file system"
+  },
+  {
+   "from": "ext-cyber-sistem/administrasi-linux.user-group-sudo",
+   "to": "ext-cyber-identitas/identitas-dan-akses.pam",
+   "text": "sudo adalah bentuk dasar akses berhak tinggi"
+  },
+  {
+   "from": "ext-cyber-jaringan/keamanan-jaringan.segmentasi-dmz",
+   "to": "ext-cyber-identitas/arsitektur-keamanan.jaringan-enterprise",
+   "text": "jaringan enterprise disusun dari segmen dan DMZ"
+  },
+  {
+   "from": "ext-cyber-sistem/hardening-dan-endpoint.secure-baseline",
+   "to": "ext-cyber-identitas/arsitektur-keamanan.reference-architecture",
+   "text": "reference architecture memuat baseline endpoint"
+  },
+  {
+   "from": "ext-cyber-tata-kelola/grc-dan-kebijakan.risk-assessment",
+   "to": "ext-cyber-identitas/arsitektur-keamanan.prinsip-arsitektur",
+   "text": "prinsip arsitektur diturunkan dari hasil risk assessment"
+  },
+  {
+   "from": "ext-cyber-web-cloud/keamanan-cloud.cloud-iam",
+   "to": "ext-cyber-identitas/arsitektur-keamanan.reference-architecture",
+   "text": "reference architecture cloud memuat desain IAM"
+  },
+  {
+   "from": "ext-cyber-fondasi/dasar-jaringan.request-https",
+   "to": "ext-cyber-web-cloud/teknologi-web-dan-api.http",
+   "text": "request HTTP berjalan setelah DNS, TCP, dan TLS"
+  },
+  {
+   "from": "ext-cyber-fondasi/dasar-jaringan.request-https",
+   "to": "ext-cyber-web-cloud/teknologi-web-dan-api.dns-hosting",
+   "text": "DNS hosting menyimpan record yang dibaca resolver"
+  },
+  {
+   "from": "ext-cyber-fondasi/pemrograman-dan-scripting.http-api-json",
+   "to": "ext-cyber-web-cloud/teknologi-web-dan-api.rest-api",
+   "text": "REST API mengembalikan data JSON lewat HTTP"
+  },
+  {
+   "from": "ext-cyber-sistem/administrasi-linux.service-systemd",
+   "to": "ext-cyber-web-cloud/teknologi-web-dan-api.web-server",
+   "text": "web server berjalan sebagai service Linux"
+  },
+  {
+   "from": "ext-cyber-sistem/virtualisasi-dan-container.vm-snapshot",
+   "to": "ext-cyber-web-cloud/cloud-dan-iac.model-layanan",
+   "text": "IaaS menyewakan VM yang dijalankan hypervisor penyedia"
+  },
+  {
+   "from": "ext-cyber-identitas/identitas-dan-akses.rbac",
+   "to": "ext-cyber-web-cloud/cloud-dan-iac.model-layanan",
+   "text": "akses ke layanan cloud diatur dengan role IAM"
+  },
+  {
+   "from": "ext-cyber-fondasi/git-dan-format-data.format-data",
+   "to": "ext-cyber-web-cloud/cloud-dan-iac.terraform",
+   "text": "konfigurasi Terraform ditulis dalam HCL"
+  },
+  {
+   "from": "ext-cyber-fondasi/git-dan-format-data.format-data",
+   "to": "ext-cyber-web-cloud/cloud-dan-iac.ansible",
+   "text": "playbook Ansible ditulis dalam YAML"
+  },
+  {
+   "from": "ext-cyber-jaringan/keamanan-jaringan.firewall",
+   "to": "ext-cyber-web-cloud/cloud-dan-iac.security-group",
+   "text": "security group adalah firewall stateful di cloud"
+  },
+  {
+   "from": "ext-cyber-fondasi/pemrograman-dan-scripting.script-aman",
+   "to": "ext-cyber-web-cloud/keamanan-aplikasi-web.injection",
+   "text": "injection lahir dari input yang disisipkan tanpa quoting"
+  },
+  {
+   "from": "ext-cyber-identitas/kriptografi.password-storage",
+   "to": "ext-cyber-web-cloud/keamanan-aplikasi-web.secure-coding",
+   "text": "secure coding menyimpan password sebagai hash bersalt"
+  },
+  {
+   "from": "ext-cyber-sistem/virtualisasi-dan-container.kubernetes",
+   "to": "ext-cyber-web-cloud/keamanan-cloud.keamanan-container",
+   "text": "keamanan Kubernetes mengatur workload container"
+  },
+  {
+   "from": "ext-cyber-tata-kelola/threat-modeling.blast-radius",
+   "to": "ext-cyber-web-cloud/keamanan-cloud.cloud-iam",
+   "text": "blast radius identitas cloud ditentukan oleh luas izin IAM"
+  },
+  {
+   "from": "ext-cyber-jaringan/siem-dan-deteksi.alert-triage",
+   "to": "ext-cyber-pertahanan/incident-response.triage-insiden",
+   "text": "alert yang lolos triage menjadi kandidat insiden"
+  },
+  {
+   "from": "ext-cyber-jaringan/analisis-trafik.deteksi-pola",
+   "to": "ext-cyber-pertahanan/incident-response.triage-insiden",
+   "text": "indikator exfiltration memicu triage insiden"
+  },
+  {
+   "from": "ext-cyber-tata-kelola/grc-dan-kebijakan.hukum-privasi",
+   "to": "ext-cyber-pertahanan/incident-response.komunikasi-ir",
+   "text": "hukum privasi mewajibkan notifikasi kebocoran data"
+  },
+  {
+   "from": "ext-cyber-sistem/windows-dan-active-directory.registry",
+   "to": "ext-cyber-pertahanan/forensik-digital.artefak-windows",
+   "text": "registry adalah sumber artefak Windows"
+  },
+  {
+   "from": "ext-cyber-fondasi/dasar-komputer-dan-os.address-space",
+   "to": "ext-cyber-pertahanan/forensik-digital.memory-forensics",
+   "text": "memory forensics membaca address space process"
+  },
+  {
+   "from": "ext-cyber-fondasi/dasar-komputer-dan-os.file-descriptor",
+   "to": "ext-cyber-pertahanan/forensik-digital.artefak-fs",
+   "text": "artefak file system tercatat untuk berkas dan direktori"
+  },
+  {
+   "from": "ext-cyber-jaringan/siem-dan-deteksi.siem",
+   "to": "ext-cyber-pertahanan/threat-intelligence.hunting",
+   "text": "hunting dijalankan sebagai kueri atas data SIEM"
+  },
+  {
+   "from": "ext-cyber-tata-kelola/threat-modeling.mitre-attack",
+   "to": "ext-cyber-pertahanan/threat-intelligence.attack-mapping",
+   "text": "pemetaan memakai matriks MITRE ATT&CK"
+  },
+  {
+   "from": "ext-cyber-jaringan/siem-dan-deteksi.siem",
+   "to": "ext-cyber-pertahanan/deception-dan-honeypot.alert-siem",
+   "text": "alert deception masuk ke SIEM"
+  },
+  {
+   "from": "ext-cyber-sistem/virtualisasi-dan-container.container-docker",
+   "to": "ext-cyber-pertahanan/deception-dan-honeypot.tpot-cowrie",
+   "text": "T-Pot menjalankan honeypot sebagai container"
+  },
+  {
+   "from": "ext-cyber-tata-kelola/grc-dan-kebijakan.hukum-privasi",
+   "to": "ext-cyber-pertahanan/deception-dan-honeypot.batas-hukum",
+   "text": "data penyerang tetap tunduk pada hukum privasi"
+  },
+  {
+   "from": "ext-cyber-fondasi/prinsip-keamanan.cve-cvss-kev",
+   "to": "ext-cyber-ofensif/rekon-dan-kerentanan.prioritisasi",
+   "text": "prioritas memakai skor CVSS dan status KEV"
+  },
+  {
+   "from": "ext-cyber-jaringan/keamanan-jaringan.firewall",
+   "to": "ext-cyber-ofensif/rekon-dan-kerentanan.nmap",
+   "text": "hasil scan dibaca menurut respons firewall"
+  },
+  {
+   "from": "ext-cyber-sistem/administrasi-linux.package-manager",
+   "to": "ext-cyber-ofensif/rekon-dan-kerentanan.remediasi",
+   "text": "patch Linux dipasang lewat package manager"
+  },
+  {
+   "from": "ext-cyber-web-cloud/teknologi-web-dan-api.web-server",
+   "to": "ext-cyber-ofensif/rekon-dan-kerentanan.vuln-scanner",
+   "text": "Nikto memindai konfigurasi web server"
+  },
+  {
+   "from": "ext-cyber-web-cloud/keamanan-aplikasi-web.owasp-top10",
+   "to": "ext-cyber-ofensif/penetration-testing.metodologi",
+   "text": "OWASP WSTG menguji kategori kelemahan web"
+  },
+  {
+   "from": "ext-cyber-sistem/virtualisasi-dan-container.home-lab",
+   "to": "ext-cyber-ofensif/penetration-testing.metasploit",
+   "text": "eksploitasi dilatih di lab terisolasi"
+  },
+  {
+   "from": "ext-cyber-sistem/virtualisasi-dan-container.vm-snapshot",
+   "to": "ext-cyber-ofensif/analisis-malware.lab-aman",
+   "text": "lab dibangun dari VM dengan snapshot bersih"
+  },
+  {
+   "from": "ext-cyber-pertahanan/forensik-digital.memory-forensics",
+   "to": "ext-cyber-ofensif/analisis-malware.dynamic-analysis",
+   "text": "perilaku malware di memory dibaca dengan teknik forensik"
+  },
+  {
+   "from": "ext-cyber-fondasi/dasar-komputer-dan-os.process",
+   "to": "ext-cyber-ofensif/analisis-malware.assembly",
+   "text": "program yang dijalankan process adalah urutan instruksi mesin"
+  },
+  {
+   "from": "ext-cyber-fondasi/pemrograman-dan-scripting.python-dasar",
+   "to": "ext-cyber-ofensif/analisis-malware.static-analysis",
+   "text": "ekstraksi strings dan rule YARA diotomasi dengan script"
+  },
+  {
+   "from": "ext-cyber-fondasi/dasar-komputer-dan-os.address-space",
+   "to": "ext-cyber-ofensif/exploit-development.memory-corruption",
+   "text": "stack dan heap adalah wilayah address space"
+  },
+  {
+   "from": "ext-cyber-fondasi/dasar-komputer-dan-os.mode-privilege",
+   "to": "ext-cyber-ofensif/exploit-development.kernel-exploit",
+   "text": "kernel exploit menaikkan hak ke kernel mode"
+  },
+  {
+   "from": "ext-cyber-fondasi/prinsip-keamanan.kosakata-ancaman",
+   "to": "ext-cyber-ofensif/social-engineering.phishing",
+   "text": "phishing adalah vektor ancaman terhadap manusia"
+  },
+  {
+   "from": "ext-cyber-fondasi/prinsip-keamanan.prinsip-desain",
+   "to": "ext-cyber-tata-kelola/grc-dan-kebijakan.risk-assessment",
+   "text": "risk assessment memakai rumus risiko threat dan vulnerability"
+  },
+  {
+   "from": "ext-cyber-fondasi/prinsip-keamanan.kepatuhan",
+   "to": "ext-cyber-tata-kelola/grc-dan-kebijakan.grc",
+   "text": "GRC menempatkan kepatuhan sebagai satu pilarnya"
+  },
+  {
+   "from": "ext-cyber-fondasi/prinsip-keamanan.triad-cia",
+   "to": "ext-cyber-tata-kelola/threat-modeling.stride",
+   "text": "setiap kategori STRIDE melanggar satu properti keamanan"
+  },
+  {
+   "from": "ext-cyber-fondasi/prinsip-keamanan.kosakata-ancaman",
+   "to": "ext-cyber-tata-kelola/threat-modeling.kill-chain",
+   "text": "kill chain menyusun tahap serangan adversary"
+  },
+  {
+   "from": "ext-cyber-fondasi/dasar-jaringan.firewall-stateful",
+   "to": "ext-cyber-tata-kelola/threat-modeling.proses-tm",
+   "text": "trust boundary jaringan ditandai oleh firewall"
+  },
+  {
+   "from": "ext-cyber-jaringan/keamanan-jaringan.vpn",
+   "to": "ext-cyber-tata-kelola/privasi-dan-opsec.vpn-privasi",
+   "text": "VPN privasi memakai tunnel VPN yang sama"
+  },
+  {
+   "from": "ext-cyber-identitas/kriptografi.enkripsi",
+   "to": "ext-cyber-tata-kelola/privasi-dan-opsec.tor-i2p",
+   "text": "Tor membungkus paket dalam beberapa lapis enkripsi"
+  },
+  {
+   "from": "ext-cyber-identitas/kriptografi.digital-signature",
+   "to": "ext-cyber-tata-kelola/privasi-dan-opsec.blockchain",
+   "text": "transaksi blockchain ditandatangani dengan private key"
+  },
+  {
+   "from": "ext-cyber-identitas/kriptografi.key-management",
+   "to": "ext-cyber-tata-kelola/privasi-dan-opsec.hsm",
+   "text": "HSM menyimpan dan memakai kunci di perangkat keras"
+  },
+  {
+   "from": "ext-cyber-jaringan/keamanan-jaringan.wireless",
+   "to": "ext-cyber-tata-kelola/keamanan-iot-dan-ics.protokol-embedded",
+   "text": "BLE dan Zigbee adalah protokol wireless"
+  },
+  {
+   "from": "ext-cyber-jaringan/keamanan-jaringan.segmentasi-dmz",
+   "to": "ext-cyber-tata-kelola/keamanan-iot-dan-ics.purdue",
+   "text": "Purdue model menerapkan segmentasi antarlevel"
+  },
+  {
+   "from": "ext-cyber-ofensif/penetration-testing.metodologi",
+   "to": "ext-cyber-tata-kelola/keamanan-iot-dan-ics.mobile-masvs",
+   "text": "MASVS menjadi acuan pengujian aplikasi mobile"
+  },
+  {
+   "from": "ext-cyber-fondasi/pemrograman-dan-scripting.shell-dan-perintah",
+   "to": "ext-cyber-tata-kelola/keamanan-iot-dan-ics.firmware-iot",
+   "text": "firmware diekstrak dan diperiksa dengan perintah shell"
   }
  ]
 }

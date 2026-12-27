@@ -81,3 +81,81 @@ rel if2240/integrity-constraints.integritas-relasional -> if3110/database-integr
 rel if3140/transaksi.acid -> if3110/database-integritas-data.transaksi-acid : sifat ACID yang sama diterapkan di aplikasi
 rel if2150/software-testing.tingkat-pengujian -> if3110/pengujian-pengiriman.unit-integration : tingkat unit dan integrasi dari RPL
 rel if2010/solid.dip -> if3110/pengujian-pengiriman.test-double : injeksi dependensi memungkinkan test double
+
+# BEGIN ext-cyber
+# Prasyarat lintas domain Cybersecurity (katalog bagian 5.3; alternatif OR diselesaikan ke satu premis).
+rel ext-cyber-fondasi/dasar-komputer-dan-os.process -> ext-cyber-sistem/administrasi-linux.service-systemd : service adalah process yang dijalankan systemd di latar
+rel ext-cyber-fondasi/dasar-komputer-dan-os.file-descriptor -> ext-cyber-sistem/administrasi-linux.fhs : hierarki menata berkas dan direktori yang dibuka process
+rel ext-cyber-fondasi/dasar-komputer-dan-os.process -> ext-cyber-sistem/windows-dan-active-directory.arsitektur-windows : Windows menjalankan program sebagai process di user mode
+rel ext-cyber-fondasi/dasar-komputer-dan-os.mode-privilege -> ext-cyber-sistem/windows-dan-active-directory.macos : model keamanan macOS membatasi process di atas kernel
+rel ext-cyber-fondasi/dasar-jaringan.port-tcp-udp -> ext-cyber-sistem/windows-dan-active-directory.kerberos-ntlm : Kerberos berjalan di atas TCP dan UDP port 88
+rel ext-cyber-fondasi/dasar-jaringan.cidr-subnet -> ext-cyber-sistem/virtualisasi-dan-container.vm-snapshot : jaringan lab terisolasi memakai subnet privat tersendiri
+rel ext-cyber-fondasi/dasar-komputer-dan-os.process -> ext-cyber-sistem/hardening-dan-endpoint.edr-hids : EDR memantau perilaku process di endpoint
+rel ext-cyber-identitas/identitas-dan-akses.rbac -> ext-cyber-sistem/hardening-dan-endpoint.secure-baseline : baseline membatasi akun dan hak akses lokal
+rel ext-cyber-jaringan/keamanan-jaringan.firewall -> ext-cyber-sistem/hardening-dan-endpoint.host-firewall : host firewall menerapkan aturan firewall pada satu mesin
+rel ext-cyber-fondasi/dasar-jaringan.firewall-stateful -> ext-cyber-jaringan/keamanan-jaringan.firewall : jenis firewall memperluas firewall stateful dan default deny
+rel ext-cyber-fondasi/dasar-jaringan.routing-nat -> ext-cyber-jaringan/keamanan-jaringan.vpn : VPN membungkus paket dan merutekannya lewat tunnel
+rel ext-cyber-fondasi/dasar-jaringan.model-osi -> ext-cyber-jaringan/keamanan-jaringan.serangan-jaringan : ARP spoofing menyerang lapisan 2 dan DoS lapisan 3 sampai 7
+rel ext-cyber-fondasi/prinsip-keamanan.prinsip-desain -> ext-cyber-jaringan/keamanan-jaringan.segmentasi-dmz : segmentasi menerapkan defense in depth
+rel ext-cyber-sistem/administrasi-linux.ssh -> ext-cyber-jaringan/keamanan-jaringan.rate-limiting : rate limiting melindungi login SSH dari brute force
+rel ext-cyber-fondasi/dasar-jaringan.port-tcp-udp -> ext-cyber-jaringan/analisis-trafik.packet-capture : paket dibaca menurut header IP, TCP, dan UDP
+rel ext-cyber-sistem/administrasi-linux.log-linux -> ext-cyber-jaringan/siem-dan-deteksi.sumber-log : journald dan /var/log menjadi sumber log OS
+rel ext-cyber-tata-kelola/threat-modeling.mitre-attack -> ext-cyber-jaringan/siem-dan-deteksi.correlation-rule : rule deteksi dipetakan ke teknik MITRE ATT&CK
+rel ext-cyber-fondasi/prinsip-keamanan.triad-cia -> ext-cyber-identitas/kriptografi.enkripsi : enkripsi melindungi confidentiality
+rel ext-cyber-fondasi/dasar-komputer-dan-os.file-descriptor -> ext-cyber-identitas/kriptografi.disk-encryption : disk encryption melindungi berkas di bawah lapisan file system
+rel ext-cyber-sistem/administrasi-linux.user-group-sudo -> ext-cyber-identitas/identitas-dan-akses.pam : sudo adalah bentuk dasar akses berhak tinggi
+rel ext-cyber-jaringan/keamanan-jaringan.segmentasi-dmz -> ext-cyber-identitas/arsitektur-keamanan.jaringan-enterprise : jaringan enterprise disusun dari segmen dan DMZ
+rel ext-cyber-sistem/hardening-dan-endpoint.secure-baseline -> ext-cyber-identitas/arsitektur-keamanan.reference-architecture : reference architecture memuat baseline endpoint
+rel ext-cyber-tata-kelola/grc-dan-kebijakan.risk-assessment -> ext-cyber-identitas/arsitektur-keamanan.prinsip-arsitektur : prinsip arsitektur diturunkan dari hasil risk assessment
+rel ext-cyber-web-cloud/keamanan-cloud.cloud-iam -> ext-cyber-identitas/arsitektur-keamanan.reference-architecture : reference architecture cloud memuat desain IAM
+rel ext-cyber-fondasi/dasar-jaringan.request-https -> ext-cyber-web-cloud/teknologi-web-dan-api.http : request HTTP berjalan setelah DNS, TCP, dan TLS
+rel ext-cyber-fondasi/dasar-jaringan.request-https -> ext-cyber-web-cloud/teknologi-web-dan-api.dns-hosting : DNS hosting menyimpan record yang dibaca resolver
+rel ext-cyber-fondasi/pemrograman-dan-scripting.http-api-json -> ext-cyber-web-cloud/teknologi-web-dan-api.rest-api : REST API mengembalikan data JSON lewat HTTP
+rel ext-cyber-sistem/administrasi-linux.service-systemd -> ext-cyber-web-cloud/teknologi-web-dan-api.web-server : web server berjalan sebagai service Linux
+rel ext-cyber-sistem/virtualisasi-dan-container.vm-snapshot -> ext-cyber-web-cloud/cloud-dan-iac.model-layanan : IaaS menyewakan VM yang dijalankan hypervisor penyedia
+rel ext-cyber-identitas/identitas-dan-akses.rbac -> ext-cyber-web-cloud/cloud-dan-iac.model-layanan : akses ke layanan cloud diatur dengan role IAM
+rel ext-cyber-fondasi/git-dan-format-data.format-data -> ext-cyber-web-cloud/cloud-dan-iac.terraform : konfigurasi Terraform ditulis dalam HCL
+rel ext-cyber-fondasi/git-dan-format-data.format-data -> ext-cyber-web-cloud/cloud-dan-iac.ansible : playbook Ansible ditulis dalam YAML
+rel ext-cyber-jaringan/keamanan-jaringan.firewall -> ext-cyber-web-cloud/cloud-dan-iac.security-group : security group adalah firewall stateful di cloud
+rel ext-cyber-fondasi/pemrograman-dan-scripting.script-aman -> ext-cyber-web-cloud/keamanan-aplikasi-web.injection : injection lahir dari input yang disisipkan tanpa quoting
+rel ext-cyber-identitas/kriptografi.password-storage -> ext-cyber-web-cloud/keamanan-aplikasi-web.secure-coding : secure coding menyimpan password sebagai hash bersalt
+rel ext-cyber-sistem/virtualisasi-dan-container.kubernetes -> ext-cyber-web-cloud/keamanan-cloud.keamanan-container : keamanan Kubernetes mengatur workload container
+rel ext-cyber-tata-kelola/threat-modeling.blast-radius -> ext-cyber-web-cloud/keamanan-cloud.cloud-iam : blast radius identitas cloud ditentukan oleh luas izin IAM
+rel ext-cyber-jaringan/siem-dan-deteksi.alert-triage -> ext-cyber-pertahanan/incident-response.triage-insiden : alert yang lolos triage menjadi kandidat insiden
+rel ext-cyber-jaringan/analisis-trafik.deteksi-pola -> ext-cyber-pertahanan/incident-response.triage-insiden : indikator exfiltration memicu triage insiden
+rel ext-cyber-tata-kelola/grc-dan-kebijakan.hukum-privasi -> ext-cyber-pertahanan/incident-response.komunikasi-ir : hukum privasi mewajibkan notifikasi kebocoran data
+rel ext-cyber-sistem/windows-dan-active-directory.registry -> ext-cyber-pertahanan/forensik-digital.artefak-windows : registry adalah sumber artefak Windows
+rel ext-cyber-fondasi/dasar-komputer-dan-os.address-space -> ext-cyber-pertahanan/forensik-digital.memory-forensics : memory forensics membaca address space process
+rel ext-cyber-fondasi/dasar-komputer-dan-os.file-descriptor -> ext-cyber-pertahanan/forensik-digital.artefak-fs : artefak file system tercatat untuk berkas dan direktori
+rel ext-cyber-jaringan/siem-dan-deteksi.siem -> ext-cyber-pertahanan/threat-intelligence.hunting : hunting dijalankan sebagai kueri atas data SIEM
+rel ext-cyber-tata-kelola/threat-modeling.mitre-attack -> ext-cyber-pertahanan/threat-intelligence.attack-mapping : pemetaan memakai matriks MITRE ATT&CK
+rel ext-cyber-jaringan/siem-dan-deteksi.siem -> ext-cyber-pertahanan/deception-dan-honeypot.alert-siem : alert deception masuk ke SIEM
+rel ext-cyber-sistem/virtualisasi-dan-container.container-docker -> ext-cyber-pertahanan/deception-dan-honeypot.tpot-cowrie : T-Pot menjalankan honeypot sebagai container
+rel ext-cyber-tata-kelola/grc-dan-kebijakan.hukum-privasi -> ext-cyber-pertahanan/deception-dan-honeypot.batas-hukum : data penyerang tetap tunduk pada hukum privasi
+rel ext-cyber-fondasi/prinsip-keamanan.cve-cvss-kev -> ext-cyber-ofensif/rekon-dan-kerentanan.prioritisasi : prioritas memakai skor CVSS dan status KEV
+rel ext-cyber-jaringan/keamanan-jaringan.firewall -> ext-cyber-ofensif/rekon-dan-kerentanan.nmap : hasil scan dibaca menurut respons firewall
+rel ext-cyber-sistem/administrasi-linux.package-manager -> ext-cyber-ofensif/rekon-dan-kerentanan.remediasi : patch Linux dipasang lewat package manager
+rel ext-cyber-web-cloud/teknologi-web-dan-api.web-server -> ext-cyber-ofensif/rekon-dan-kerentanan.vuln-scanner : Nikto memindai konfigurasi web server
+rel ext-cyber-web-cloud/keamanan-aplikasi-web.owasp-top10 -> ext-cyber-ofensif/penetration-testing.metodologi : OWASP WSTG menguji kategori kelemahan web
+rel ext-cyber-sistem/virtualisasi-dan-container.home-lab -> ext-cyber-ofensif/penetration-testing.metasploit : eksploitasi dilatih di lab terisolasi
+rel ext-cyber-sistem/virtualisasi-dan-container.vm-snapshot -> ext-cyber-ofensif/analisis-malware.lab-aman : lab dibangun dari VM dengan snapshot bersih
+rel ext-cyber-pertahanan/forensik-digital.memory-forensics -> ext-cyber-ofensif/analisis-malware.dynamic-analysis : perilaku malware di memory dibaca dengan teknik forensik
+rel ext-cyber-fondasi/dasar-komputer-dan-os.process -> ext-cyber-ofensif/analisis-malware.assembly : program yang dijalankan process adalah urutan instruksi mesin
+rel ext-cyber-fondasi/pemrograman-dan-scripting.python-dasar -> ext-cyber-ofensif/analisis-malware.static-analysis : ekstraksi strings dan rule YARA diotomasi dengan script
+rel ext-cyber-fondasi/dasar-komputer-dan-os.address-space -> ext-cyber-ofensif/exploit-development.memory-corruption : stack dan heap adalah wilayah address space
+rel ext-cyber-fondasi/dasar-komputer-dan-os.mode-privilege -> ext-cyber-ofensif/exploit-development.kernel-exploit : kernel exploit menaikkan hak ke kernel mode
+rel ext-cyber-fondasi/prinsip-keamanan.kosakata-ancaman -> ext-cyber-ofensif/social-engineering.phishing : phishing adalah vektor ancaman terhadap manusia
+rel ext-cyber-fondasi/prinsip-keamanan.prinsip-desain -> ext-cyber-tata-kelola/grc-dan-kebijakan.risk-assessment : risk assessment memakai rumus risiko threat dan vulnerability
+rel ext-cyber-fondasi/prinsip-keamanan.kepatuhan -> ext-cyber-tata-kelola/grc-dan-kebijakan.grc : GRC menempatkan kepatuhan sebagai satu pilarnya
+rel ext-cyber-fondasi/prinsip-keamanan.triad-cia -> ext-cyber-tata-kelola/threat-modeling.stride : setiap kategori STRIDE melanggar satu properti keamanan
+rel ext-cyber-fondasi/prinsip-keamanan.kosakata-ancaman -> ext-cyber-tata-kelola/threat-modeling.kill-chain : kill chain menyusun tahap serangan adversary
+rel ext-cyber-fondasi/dasar-jaringan.firewall-stateful -> ext-cyber-tata-kelola/threat-modeling.proses-tm : trust boundary jaringan ditandai oleh firewall
+rel ext-cyber-jaringan/keamanan-jaringan.vpn -> ext-cyber-tata-kelola/privasi-dan-opsec.vpn-privasi : VPN privasi memakai tunnel VPN yang sama
+rel ext-cyber-identitas/kriptografi.enkripsi -> ext-cyber-tata-kelola/privasi-dan-opsec.tor-i2p : Tor membungkus paket dalam beberapa lapis enkripsi
+rel ext-cyber-identitas/kriptografi.digital-signature -> ext-cyber-tata-kelola/privasi-dan-opsec.blockchain : transaksi blockchain ditandatangani dengan private key
+rel ext-cyber-identitas/kriptografi.key-management -> ext-cyber-tata-kelola/privasi-dan-opsec.hsm : HSM menyimpan dan memakai kunci di perangkat keras
+rel ext-cyber-jaringan/keamanan-jaringan.wireless -> ext-cyber-tata-kelola/keamanan-iot-dan-ics.protokol-embedded : BLE dan Zigbee adalah protokol wireless
+rel ext-cyber-jaringan/keamanan-jaringan.segmentasi-dmz -> ext-cyber-tata-kelola/keamanan-iot-dan-ics.purdue : Purdue model menerapkan segmentasi antarlevel
+rel ext-cyber-ofensif/penetration-testing.metodologi -> ext-cyber-tata-kelola/keamanan-iot-dan-ics.mobile-masvs : MASVS menjadi acuan pengujian aplikasi mobile
+rel ext-cyber-fondasi/pemrograman-dan-scripting.shell-dan-perintah -> ext-cyber-tata-kelola/keamanan-iot-dan-ics.firmware-iot : firmware diekstrak dan diperiksa dengan perintah shell
+# END ext-cyber
