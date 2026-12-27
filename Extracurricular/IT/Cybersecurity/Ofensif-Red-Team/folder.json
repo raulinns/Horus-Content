@@ -1,0 +1,20 @@
+{
+  "id": "cybersecurity-ofensif",
+  "name": "Ofensif (Red Team)",
+  "version": 1,
+  "order": {
+    "materials": [
+      "guide",
+      "rekon-dan-kerentanan",
+      "penetration-testing",
+      "analisis-malware",
+      "exploit-development",
+      "social-engineering",
+      "laboratory",
+      "question-map",
+      "gallery",
+      "sources"
+    ],
+    "demos": []
+  }
+}
