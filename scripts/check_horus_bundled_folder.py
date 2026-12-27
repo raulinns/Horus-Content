@@ -39,6 +39,9 @@ MATH_SYMBOLS = re.compile("[∑∏∫∂√∞≤≥≠≈±×÷∈∉⊂⊆⊃�
 RAW_LATEX = re.compile(r"\\[A-Za-z]+")
 PLACEHOLDER = re.compile(r"(?<!\^)\[(?![ xX]\])[^\]\n]+\](?![(\[:])")
 SOURCES_HEADER = ("Nama file", "Deskripsi singkat")
+# Online sources (references/horus-bundled-folder.md, Sources): the link goes to the source itself, not to a local copy.
+REAL_SOURCES_HEADER = ("Judul", "Jenis", "Penulis", "Tautan", "Bagian yang dipakai", "Dipakai di")
+REAL_SOURCE_KINDS = ("Video", "Repositori", "Dokumen", "Buku")
 # Diagram style contract (references/diagram-style.md). SVG diagrams are shown through <img>, so they cannot read the page
 # theme; they carry their own opaque card and this fixed palette taken from the Horus design tokens.
 DIAGRAM_PALETTE = {"#18212f", "#59687d", "#ffffff", "#dce2e9", "#f8fafc", "#bcc7d4", "#e9f1fc", "#1d5c9b", "#e9f6f0", "#205c4a"}
@@ -234,8 +237,13 @@ def sources_links(root, errors):
     if any(not line.lstrip().startswith("|") for line in rows):
         errors.append("sources.md: isi harus berupa satu tabel saja")
     rows = [line for line in rows if line.lstrip().startswith("|")]
-    if len(rows) < 2 or tuple(table_cells(rows[0])) != SOURCES_HEADER or not re.fullmatch(r"\|?\s*:?-+:?\s*\|\s*:?-+:?\s*\|?", rows[1].strip()):
-        errors.append("sources.md: tabel harus berkepala `Nama file` / `Deskripsi singkat`")
+    header = tuple(table_cells(rows[0])) if rows else ()
+    separator = len(rows) > 1 and all(re.fullmatch(r":?-+:?", cell) for cell in table_cells(rows[1]))
+    if header == REAL_SOURCES_HEADER and separator:
+        return real_sources(root, rows[2:], errors)
+    if len(rows) < 2 or header != SOURCES_HEADER or not separator:
+        errors.append("sources.md: tabel harus berkepala `Nama file` / `Deskripsi singkat`, "
+                      "atau `" + "` / `".join(REAL_SOURCES_HEADER) + "` untuk sumber daring")
         return linked
     resolved_root = root.resolve()
     for line in rows[2:]:
@@ -255,6 +263,32 @@ def sources_links(root, errors):
             errors.append(f"sources.md: tautan menunjuk berkas yang tidak ada: {target}")
         elif candidate.is_relative_to(resolved_root):
             linked.add(candidate.relative_to(resolved_root).as_posix())
+    return linked
+
+
+def real_sources(root, rows, errors):
+    """Table of online sources (video, repository, document, book): each row names its link and the Materials that use it."""
+    linked = set()
+    for line in rows:
+        cells = table_cells(line)
+        short = line.strip()[:60]
+        if len(cells) != len(REAL_SOURCES_HEADER) or not all(cells):
+            errors.append(f"sources.md: baris sumber daring harus mengisi {len(REAL_SOURCES_HEADER)} kolom: {short}")
+            continue
+        _, kind, _, link, _, used = cells
+        if kind not in REAL_SOURCE_KINDS:
+            errors.append(f"sources.md: Jenis {kind!r} tidak dikenal; pilih {', '.join(REAL_SOURCE_KINDS)}")
+        target = re.fullmatch(r"\[[^\]]+\]\((https://[^)\s]+)\)", link)
+        if not target:
+            errors.append(f"sources.md: kolom Tautan harus satu tautan https: {short}")
+        elif kind == "Video" and not re.search(r"[?&#]t=\d", target.group(1)):
+            errors.append(f"sources.md: tautan video harus memuat timestamp `t=` bagian yang dipakai: {target.group(1)}")
+        materials = re.findall(r"\[[^\]]+\]\(([^)\s]+)\)", used)
+        if not materials or re.sub(r"\[[^\]]+\]\([^)\s]+\)|[,\s]|dan", "", used):
+            errors.append(f"sources.md: kolom Dipakai di harus berisi tautan Materi, dipisah koma: {short}")
+        for path in materials:
+            if not re.fullmatch(r"materials/[a-z0-9-]+\.md", path) or not (root / path).is_file():
+                errors.append(f"sources.md: Dipakai di menunjuk Materi yang tidak ada di folder ini: {path}")
     return linked
 
 
