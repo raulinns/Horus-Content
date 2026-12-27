@@ -1,0 +1,19 @@
+{
+  "id": "cybersecurity-sistem-dan-platform",
+  "name": "Sistem dan Platform",
+  "version": 1,
+  "order": {
+    "materials": [
+      "guide",
+      "administrasi-linux",
+      "windows-dan-active-directory",
+      "virtualisasi-dan-container",
+      "hardening-dan-endpoint",
+      "laboratory",
+      "question-map",
+      "gallery",
+      "sources"
+    ],
+    "demos": []
+  }
+}
