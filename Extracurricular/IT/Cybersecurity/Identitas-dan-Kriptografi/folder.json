@@ -1,0 +1,18 @@
+{
+  "id": "cybersecurity-identitas-dan-kriptografi",
+  "name": "Identitas dan Kriptografi",
+  "version": 1,
+  "order": {
+    "materials": [
+      "guide",
+      "kriptografi",
+      "identitas-dan-akses",
+      "arsitektur-keamanan",
+      "laboratory",
+      "question-map",
+      "gallery",
+      "sources"
+    ],
+    "demos": []
+  }
+}
