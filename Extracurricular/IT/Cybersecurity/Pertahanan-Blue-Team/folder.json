@@ -1,0 +1,19 @@
+{
+  "id": "cybersecurity-pertahanan",
+  "name": "Pertahanan (Blue Team)",
+  "version": 1,
+  "order": {
+    "materials": [
+      "guide",
+      "incident-response",
+      "forensik-digital",
+      "threat-intelligence",
+      "deception-dan-honeypot",
+      "laboratory",
+      "question-map",
+      "gallery",
+      "sources"
+    ],
+    "demos": []
+  }
+}
