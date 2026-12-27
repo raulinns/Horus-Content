@@ -1,0 +1,19 @@
+{
+  "id": "cybersecurity-tata-kelola-dan-domain-khusus",
+  "name": "Tata Kelola dan Domain Khusus",
+  "version": 1,
+  "order": {
+    "materials": [
+      "guide",
+      "grc-dan-kebijakan",
+      "threat-modeling",
+      "privasi-dan-opsec",
+      "keamanan-iot-dan-ics",
+      "laboratory",
+      "question-map",
+      "gallery",
+      "sources"
+    ],
+    "demos": []
+  }
+}
