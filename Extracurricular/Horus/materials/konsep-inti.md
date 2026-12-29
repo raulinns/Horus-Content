@@ -30,4 +30,4 @@ Demo adalah modul JavaScript di `demos/` yang menyediakan `meta` dan fungsi `mou
 
 ## Identitas note
 
-Setiap note memiliki ID yang dibentuk dari awalan folder dan nama berkas tanpa ekstensi. Awalannya adalah `noteIdPrefix` bila ada, atau `id` folder bila tidak ada. Dengan demikian, `materials/knn.md` pada folder berawalan `if3170` menjadi note `if3170-knn`. Akibatnya, mengganti nama berkas mengganti identitas note.
+Setiap note memiliki ID yang dibentuk dari `id` kuliah, bagian (misalnya `uas`), dan path berkas tanpa ekstensi. Dengan demikian, `UAS/materials/knn.md` pada kuliah dengan `id` `if3170` menjadi note `if3170/uas/materials-knn`. Akibatnya, mengganti nama berkas mengganti identitas note.

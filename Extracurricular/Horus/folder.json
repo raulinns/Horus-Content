@@ -1,7 +1,7 @@
 {
   "id": "architecture-design",
   "name": "Arsitektur Horus",
-  "version": 2,
+  "version": 3,
   "order": {
     "materials": [
       "guide",
