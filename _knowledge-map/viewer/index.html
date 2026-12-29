@@ -203,11 +203,20 @@ function aggregate(keyFn) {
 }
 const topicEdges = aggregate(topicOf);
 const courseEdgesAll = aggregate(courseOf);
-// Two courses of one semester can depend on each other through different topics. The course map draws
-// only the direction that follows semester and file order, so the layered layout stays acyclic.
+// Courses can depend on each other through different topics, directly or through a longer cycle. The course map drops
+// the arrows of a cycle that go against semester and course order (the rule of build_map.py), so it stays acyclic.
 const rank = Object.fromEntries(Object.values(courses).sort((a, b) => (a.semester || 99) - (b.semester || 99) || a.id.localeCompare(b.id)).map((c, i) => [c.id, i]));
-const pairKey = new Set(courseEdgesAll.map(e => e.from + "\u0000" + e.to));
-const courseEdges = courseEdgesAll.filter(e => !pairKey.has(e.to + "\u0000" + e.from) || rank[e.from] < rank[e.to]);
+function reachability(edges) { // test for a path from → … → to; with `indirect` the edge from → to itself does not count
+  const adj = new Map();
+  for (const e of edges) (adj.get(e.from) || adj.set(e.from, []).get(e.from)).push(e.to);
+  return (from, to, indirect = false) => {
+    const seen = new Set(), stack = (adj.get(from) || []).filter(x => !indirect || x !== to);
+    while (stack.length) { const k = stack.pop(); if (k === to) return true; if (seen.has(k)) continue; seen.add(k); stack.push(...(adj.get(k) || [])); }
+    return false;
+  };
+}
+const courseReaches = reachability(courseEdgesAll);
+const courseEdges = courseEdgesAll.filter(e => rank[e.from] < rank[e.to] || !courseReaches(e.to, e.from));
 const mutual = courseEdgesAll.filter(e => !courseEdges.includes(e));
 const any = id => concepts[id] || topics[id] || courses[id];
 const levelOf = id => concepts[id] ? "concept" : topics[id] ? "topic" : "course";
@@ -241,7 +250,7 @@ function topoOrder(set) {
 const S = {
   level: "course", layout: "td", layoutBy: { course: "td", topic: "force" }, semesters: new Set(), phases: new Set(), domains: new Set(), course: "",
   ghosts: true, onlyMaterial: false, labelPx: 5, particles: true, frontier: false, spacing: 1, direct: true, dropped: 0,
-  selected: null, hover: null, focus: null, local: null, mastered: new Set(store.get("mastered", [])),
+  selected: null, hover: null, focus: null, local: null, plan: null, mastered: new Set(store.get("mastered", [])),
 };
 const isMastered = id => S.mastered.has(id);
 const isReadyConcept = id => !isMastered(id) && (inRel[id] || []).every(r => isMastered(r.from));
@@ -251,7 +260,13 @@ function nodeReady(node) { // not finished, and every premise from outside the n
   if (all.every(isMastered)) return false;
   return all.every(k => (inRel[k] || []).every(r => set.has(r.from) || isMastered(r.from)));
 }
-function saveMastered() { store.set("mastered", [...S.mastered]); renderProgress(); if (S.selected) showDetail(S.selected); }
+function saveMastered() { store.set("mastered", [...S.mastered]); renderProgress(); refreshDetail(); }
+function refreshDetail() { // draws the panel again and keeps an open learning path
+  if (!S.selected) return;
+  const plan = S.plan === S.selected;
+  showDetail(S.selected);
+  if (plan) showPlan(any(S.selected), conceptsUnder(any(S.selected)), true);
+}
 
 /* ---------- filters → graph data ---------- */
 function passes(n) {
@@ -285,16 +300,9 @@ function buildData() {
 }
 
 function reduceLinks(links) { // transitive reduction: drop A → C when A → … → C exists through visible nodes
-  const adj = new Map();
-  for (const l of links) (adj.get(l.source) || adj.set(l.source, []).get(l.source)).push(l.target);
-  const reach = (from, to) => {
-    const seen = new Set(), stack = (adj.get(from) || []).filter(x => x !== to);
-    while (stack.length) { const k = stack.pop(); if (k === to) return true; if (seen.has(k)) continue; seen.add(k); stack.push(...(adj.get(k) || [])); }
-    return false;
-  };
-  const kept = links.filter(l => !reach(l.source, l.target));
-  const dropped = links.length - kept.length;
-  S.dropped = dropped;
+  const reaches = reachability(links.map(l => ({ from: l.source, to: l.target })));
+  const kept = links.filter(l => !reaches(l.source, l.target, true));
+  S.dropped = links.length - kept.length;
   return kept;
 }
 
@@ -499,12 +507,18 @@ addEventListener("resize", size);
 let loading3D = null;
 const load3D = () => window.ForceGraph3D ? Promise.resolve() : loading3D ||= new Promise((ok, fail) => {
   const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/3d-force-graph@1.80.2/dist/3d-force-graph.min.js";
-  s.onload = ok; s.onerror = fail; document.head.appendChild(s);
+  s.onload = ok; s.onerror = () => { loading3D = null; s.remove(); fail(new Error("3D")); }; document.head.appendChild(s);
 });
+let fitTimer = 0, drawnLayout = "td";
 async function rebuild(fit = true) {
+  if (S.layout === "3d") {
+    try { await load3D(); } catch {
+      S.layout = S.layoutBy[S.level] = drawnLayout === "3d" ? "td" : drawnLayout; document.getElementById("layout").value = S.layout;
+      alert("Pustaka 3D tidak dapat dimuat. Periksa koneksi internet, lalu pilih 3D lagi.");
+    }
+  }
+  const want3D = S.layout === "3d"; drawnLayout = S.layout;
   data = buildData(); computeNeighbors();
-  const want3D = S.layout === "3d";
-  if (want3D) await load3D();
   if (!G || want3D !== is3D) {
     if (G && G._destructor) G._destructor();
     el.innerHTML = ""; is3D = want3D;
@@ -512,7 +526,8 @@ async function rebuild(fit = true) {
     configure(G); size();
   } else configure(G);
   renderStats();
-  if (fit) setTimeout(fitView, 1400);
+  clearTimeout(fitTimer);
+  if (fit) fitTimer = setTimeout(fitView, 1400);
 }
 function fitView(ms = 700) { // fit node + label boxes into the screen area that the panels leave free
   if (is3D) return G.zoomToFit(ms, 60);
@@ -538,15 +553,16 @@ function crumbText(n) {
   return `${shortCourse(courses[n.course])} · ${topics[n.topic].label} · ${PHASE_LABEL[n.phase]}`;
 }
 async function select(id, fromGraph) {
-  S.selected = id; showTip("");
+  S.selected = id; S.plan = null; showTip("");
   if (!id) { S.selectedNode = null; document.getElementById("detail").classList.remove("open"); history.replaceState(null, "", location.pathname); refresh(); return; }
   const lvl = levelOf(id), graphLevel = lvl === "concept" ? "topic" : lvl, nodeId = lvl === "concept" ? topicOf(id) : id;
-  if (graphLevel !== S.level) { S.level = graphLevel; syncLevel(); S.layout = S.layoutBy[S.level]; document.getElementById("layout").value = S.layout; S.local = null; await rebuild(false); }
+  if (graphLevel !== S.level) { S.level = graphLevel; syncLevel(); S.layout = S.layoutBy[S.level]; document.getElementById("layout").value = S.layout; clearMarks(); await rebuild(false); }
   if (!data.nodes.some(n => n.id === nodeId)) { clearFilters(); await rebuild(false); }
   S.selectedNode = nodeId;
   history.replaceState(null, "", "#" + encodeURIComponent(id));
   showDetail(id);
   const node = data.nodes.find(n => n.id === nodeId);
+  if (node && !fromGraph) clearTimeout(fitTimer); // the pending fit would move the view away from the node
   if (node && !fromGraph) setTimeout(() => {
     if (is3D) G.cameraPosition({ x: node.x * 1.3, y: node.y * 1.3, z: (node.z || 0) + 160 }, node, 900);
     else { G.centerAt(node.x, node.y, 700); G.zoom(Math.max(G.zoom(), S.level === "course" ? 2.2 : 3.2), 700); }
@@ -624,13 +640,14 @@ detailBody.addEventListener("click", e => {
   if (act.dataset.act === "path") showPlan(n, set);
   if (act.dataset.act === "unlock") { const d = closure(set, "out"); setFocus(new Set([...set, ...d].map(toLevel)), `Yang dibuka oleh ${n.label}: ${d.size} konsep lanjutan`); }
   if (act.dataset.act === "local") localGraph(n.id);
-  if (act.dataset.act === "topics") { clearFilters(); S.course = n.id; syncFilters(); S.level = "topic"; syncLevel(); S.layout = S.layoutBy.topic = "td"; document.getElementById("layout").value = "td"; rebuild(); }
+  if (act.dataset.act === "topics") { clearFilters(); clearMarks(); S.course = n.id; syncFilters(); S.level = "topic"; syncLevel(); S.layout = S.layoutBy.topic = "td"; document.getElementById("layout").value = "td"; rebuild(); }
 });
-function showPlan(n, targets) {
+function showPlan(n, targets, again = false) {
+  S.plan = n.id;
   const need = closure(targets, "in"); for (const t of targets) need.add(t);
   const order = topoOrder(need), next = order.find(k => isReadyConcept(k));
   const toLevel = k => S.level === "topic" ? topicOf(k) : courseOf(k);
-  setFocus(new Set(order.map(toLevel)), `Jalur belajar ke ${n.label}: ${order.length} konsep, ${order.filter(isMastered).length} sudah dikuasai`);
+  if (!again || S.focus) setFocus(new Set(order.map(toLevel)), `Jalur belajar ke ${n.label}: ${order.length} konsep, ${order.filter(isMastered).length} sudah dikuasai`);
   let h = `<div class="section plan"><div class="t">Urutan belajar (${order.length} konsep)</div>`;
   h += next ? `<div class="sub">Berikutnya: <b>${esc(concepts[next].label)}</b> (${esc(topics[concepts[next].topic].label)})</div>` : `<div class="sub">Semua konsep di jalur ini sudah dikuasai.</div>`;
   let last = "", i = 0, open = false;
@@ -641,7 +658,7 @@ function showPlan(n, targets) {
   }
   if (open) h += "</ol>";
   document.getElementById("planBox").innerHTML = h + "</div>";
-  document.getElementById("planBox").scrollIntoView({ behavior: "smooth" });
+  if (!again) document.getElementById("planBox").scrollIntoView({ behavior: "smooth" });
 }
 function setFocus(set, label) {
   S.focus = set;
@@ -654,19 +671,21 @@ function localGraph(id, depth = 2) {
   for (const [a, b] of edges) { (adj.get(a) || adj.set(a, []).get(a)).push(b); (adj.get(b) || adj.set(b, []).get(b)).push(a); }
   let frontier = [id]; const seen = new Set([id]);
   for (let d = 0; d < depth; d++) { const nxt = []; for (const k of frontier) for (const m of adj.get(k) || []) if (!seen.has(m)) { seen.add(m); nxt.push(m); } frontier = nxt; }
-  S.local = seen;
+  S.local = seen; S.focus = null; // the banner names one of the two
   document.getElementById("bannerText").textContent = `Graf lokal ${any(id).label} (dua langkah)`;
   document.getElementById("banner").style.display = "block";
   rebuild();
 }
-document.getElementById("bannerClear").onclick = () => { S.focus = null; const had = S.local; S.local = null; document.getElementById("banner").style.display = "none"; had ? rebuild() : refresh(); };
+function clearMarks() { S.focus = null; S.local = null; document.getElementById("banner").style.display = "none"; }
+function clearLocal() { if (S.local) clearMarks(); } // a filter replaces the local graph and leaves a learning path alone
+document.getElementById("bannerClear").onclick = () => { const had = S.local; clearMarks(); had ? rebuild() : refresh(); };
 document.getElementById("closeDetail").onclick = () => select(null);
 
 /* ---------- side panel ---------- */
 function chip(container, value, label, set, color) {
   const b = document.createElement("button"); b.className = "chip"; b.dataset.v = value;
   b.innerHTML = (color ? `<span class="dot" style="background:${color}"></span>` : "") + esc(label);
-  b.onclick = () => { set.has(value) ? set.delete(value) : set.add(value); b.classList.toggle("on"); S.local = null; rebuild(); };
+  b.onclick = () => { set.has(value) ? set.delete(value) : set.add(value); b.classList.toggle("on"); clearLocal(); rebuild(); };
   container.appendChild(b);
 }
 const semesters = [...new Set(KM.courses.map(c => c.semester))].sort((a, b) => (a || 99) - (b || 99));
@@ -676,8 +695,8 @@ for (const d of KM.domains) chip(document.getElementById("domains"), d.id, d.lab
 const courseSel = document.getElementById("course");
 courseSel.innerHTML = `<option value="">Semua kuliah</option>` + Object.values(courses).sort((a, b) => rank[a.id] - rank[b.id])
   .map(c => `<option value="${c.id}">${esc(c.label)}</option>`).join("");
-courseSel.onchange = () => { S.course = courseSel.value; S.local = null; rebuild(); };
-function clearFilters() { S.semesters.clear(); S.domains.clear(); S.phases.clear(); S.course = ""; S.onlyMaterial = false; S.local = null; syncFilters(); }
+courseSel.onchange = () => { S.course = courseSel.value; clearLocal(); rebuild(); };
+function clearFilters() { S.semesters.clear(); S.domains.clear(); S.phases.clear(); S.course = ""; S.onlyMaterial = false; clearLocal(); syncFilters(); }
 function syncFilters() {
   courseSel.value = S.course;
   for (const [id, set] of [["semesters", S.semesters], ["phases", S.phases], ["domains", S.domains]])
@@ -686,15 +705,14 @@ function syncFilters() {
 }
 function syncLevel() { for (const b of document.querySelectorAll("#level button")) b.classList.toggle("on", b.dataset.v === S.level); }
 document.querySelectorAll("#level button").forEach(b => b.onclick = () => {
-  S.level = b.dataset.v; syncLevel(); S.layout = S.layoutBy[S.level]; document.getElementById("layout").value = S.layout; S.local = null; S.focus = null; S.selectedNode = null;
-  document.getElementById("banner").style.display = "none"; rebuild();
+  S.level = b.dataset.v; syncLevel(); S.layout = S.layoutBy[S.level]; document.getElementById("layout").value = S.layout; clearMarks(); S.selectedNode = null; rebuild();
 });
 const bind = (id, fn, ev = "change") => document.getElementById(id).addEventListener(ev, fn);
 bind("layout", e => { S.layout = S.layoutBy[S.level] = e.target.value; rebuild(); });
 bind("ghosts", e => { S.ghosts = e.target.checked; rebuild(false); });
 bind("direct", e => { S.direct = e.target.checked; S.dropped = 0; rebuild(false); });
-bind("onlyMaterial", e => { S.onlyMaterial = e.target.checked; rebuild(); });
-bind("frontier", e => { S.frontier = e.target.checked; refresh(); if (S.selected) showDetail(S.selected); });
+bind("onlyMaterial", e => { S.onlyMaterial = e.target.checked; clearLocal(); rebuild(); });
+bind("frontier", e => { S.frontier = e.target.checked; refresh(); refreshDetail(); });
 bind("particles", e => { S.particles = e.target.checked; refresh(); });
 bind("labelPx", e => { S.labelPx = +e.target.value; }, "input");
 bind("spacing", e => { S.spacing = +e.target.value; applyForces(); applyLayout(); fitView(300); }, "input");
@@ -702,6 +720,7 @@ bind("charge", () => applyForces(), "input");
 bind("fit", () => fitView(), "click");
 bind("png", () => {
   const canvas = el.querySelector("canvas"); if (!canvas) return;
+  if (is3D) G.renderer().render(G.scene(), G.camera()); // WebGL clears its canvas after each frame, so draw it in this task
   const a = document.createElement("a"); a.href = canvas.toDataURL("image/png"); a.download = `knowledge-map-${S.level}.png`; a.click();
 }, "click");
 bind("theme", () => {
@@ -715,7 +734,7 @@ document.getElementById("legend").insertAdjacentHTML("beforeend",
   + `<div><span class="ring" style="border-color:var(--ok)"></span>Busur hijau: bagian konsep yang dikuasai</div>`
   + `<div><span class="ring" style="border-color:var(--ready);border-style:dashed"></span>Siap dipelajari</div>`
   + `<div><span class="ring" style="border-color:var(--muted);opacity:.45"></span>Pudar: prasyarat dari luar filter</div>`
-  + (mutual.length ? `<div class="sub" style="display:block">Saling bergantung di semester yang sama (hanya satu arah digambar): ${mutual.map(e => `${esc(shortCourse(courses[e.from]))} → ${esc(shortCourse(courses[e.to]))}`).join(", ")}.</div>` : ""));
+  + (mutual.length ? `<div class="sub" style="display:block">Saling bergantung (hanya satu arah digambar): ${mutual.map(e => `${esc(shortCourse(courses[e.from]))} → ${esc(shortCourse(courses[e.to]))}`).join(", ")}.</div>` : ""));
 
 function renderStats() {
   const nC = data.nodes.filter(n => !n.ghost).length, nG = data.nodes.length - nC;
@@ -744,6 +763,7 @@ let hits = [], act = 0;
 function renderHits() {
   results.style.display = hits.length ? "block" : "none";
   results.innerHTML = hits.map((h, i) => `<div class="${i === act ? "act" : ""}" data-i="${i}">${esc(h.n.label)}<small>${{ concept: "Konsep", topic: "Topik", course: "Kuliah" }[h.n.kind]} · ${esc(crumbText(h.n))}</small></div>`).join("");
+  results.querySelector(".act")?.scrollIntoView({ block: "nearest" });
 }
 search.addEventListener("input", () => {
   const q = norm(search.value.trim()); act = 0;

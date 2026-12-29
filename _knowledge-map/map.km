@@ -8,6 +8,19 @@ domain web | Pengembangan Web
 domain humaniora | Humaniora
 domain ekstra | Ekstrakurikuler
 
+# Peran di sekitar pekerjaan keamanan (tabel peran di Fondasi/materials/keterampilan-profesional). Hanya topik tujuan;
+# prasyaratnya diturunkan dari relasi konsep.
+role help-desk | Help Desk / IT Support | ext-cyber-fondasi/keterampilan-profesional, ext-cyber-identitas/identitas-dan-akses, ext-cyber-sistem/windows-dan-active-directory
+role sysadmin | Systems Administrator | ext-cyber-sistem/administrasi-linux, ext-cyber-sistem/windows-dan-active-directory, ext-cyber-sistem/virtualisasi-dan-container, ext-cyber-sistem/hardening-dan-endpoint
+role network-engineer | Network Engineer | if2230/internetworking, if2230/routing, if2230/wireless, ext-cyber-jaringan/keamanan-jaringan
+role cloud-engineer | Cloud Engineer | ext-cyber-web-cloud/cloud-dan-iac, ext-cyber-web-cloud/keamanan-cloud
+role devops-sre | DevOps / Platform / SRE | ext-cyber-fondasi/keterampilan-profesional, ext-cyber-fondasi/git-dan-format-data, ext-cyber-sistem/virtualisasi-dan-container, ext-cyber-web-cloud/cloud-dan-iac, if3110/pengujian-pengiriman, if3110/observability
+role security-engineer | Security Engineer | ext-cyber-identitas/identitas-dan-akses, ext-cyber-jaringan/keamanan-jaringan, ext-cyber-sistem/hardening-dan-endpoint, ext-cyber-tata-kelola/threat-modeling
+role soc-analyst | SOC Analyst | ext-cyber-jaringan/siem-dan-deteksi, ext-cyber-pertahanan/incident-response, ext-cyber-pertahanan/threat-intelligence
+role detection-engineer | Detection Engineer | ext-cyber-jaringan/siem-dan-deteksi, ext-cyber-jaringan/analisis-trafik, ext-cyber-pertahanan/threat-intelligence
+role grc | GRC / Auditor | ext-cyber-tata-kelola/grc-dan-kebijakan, ext-cyber-identitas/identitas-dan-akses, ext-cyber-tata-kelola/privasi-dan-opsec
+role architect | Security Architect | ext-cyber-identitas/arsitektur-keamanan, ext-cyber-tata-kelola/threat-modeling, if2150/desain-arsitektur
+
 # Relasi lintas kuliah (premis di kuliah semester lebih awal)
 rel if1210/skema-sekuensial.pengulangan -> if2221/brute-force.brute-force : brute force adalah traversal semua kandidat
 rel if1210/stack-queue.queue -> if2221/bfs-dfs.bfs : BFS memakai antrean
@@ -159,3 +172,27 @@ rel ext-cyber-jaringan/keamanan-jaringan.segmentasi-dmz -> ext-cyber-tata-kelola
 rel ext-cyber-ofensif/penetration-testing.metodologi -> ext-cyber-tata-kelola/keamanan-iot-dan-ics.mobile-masvs : MASVS menjadi acuan pengujian aplikasi mobile
 rel ext-cyber-fondasi/pemrograman-dan-scripting.shell-dan-perintah -> ext-cyber-tata-kelola/keamanan-iot-dan-ics.firmware-iot : firmware diekstrak dan diperiksa dengan perintah shell
 # END ext-cyber
+
+# Prasyarat dari kuliah untuk Cybersecurity
+rel if1210/skema-sekuensial.pengulangan -> ext-cyber-fondasi/pemrograman-dan-scripting.python-dasar : loop for Python mengulang badan untuk setiap elemen sekuens
+rel if1210/modularitas.fungsi -> ext-cyber-fondasi/pemrograman-dan-scripting.python-dasar : def menulis fungsi dengan parameter dan nilai kembali
+rel if2130/pendahuluan-os.interrupt -> ext-cyber-fondasi/dasar-komputer-dan-os.context-switch : timer interrupt adalah interrupt yang mengembalikan kontrol ke OS
+rel if2130/struktur-os.layanan-os -> ext-cyber-fondasi/dasar-komputer-dan-os.desain-kernel : desain kernel memilih layanan OS yang masuk ke kernel
+rel if2130/proses.operasi-proses -> ext-cyber-fondasi/dasar-komputer-dan-os.file-descriptor : setelah fork, parent dan child berbagi entri open file table
+rel if2130/proses.operasi-proses -> ext-cyber-sistem/administrasi-linux.service-systemd : systemd membuat dan mengakhiri process milik service
+rel if2230/transport.handshake -> ext-cyber-fondasi/dasar-jaringan.firewall-stateful : koneksi baru dibedakan dari balasan lewat handshake TCP
+rel if2230/application.dns -> ext-cyber-fondasi/dasar-jaringan.request-https : langkah pertama request adalah resolusi nama lewat DNS
+rel if2230/network-security.sertifikat-tls -> ext-cyber-fondasi/dasar-jaringan.request-https : TLS membuktikan identitas server dengan sertifikat dari CA
+rel if2230/network-ip.dhcp-arp -> ext-cyber-jaringan/keamanan-jaringan.serangan-jaringan : ARP spoofing memalsukan pemetaan IP ke MAC di tabel ARP
+rel if2230/wireless.wifi -> ext-cyber-jaringan/keamanan-jaringan.wireless : keamanan wireless melindungi link 802.11
+rel if2230/layering.enkapsulasi -> ext-cyber-jaringan/analisis-trafik.packet-capture : isi capture dibaca dengan membuka header tiap lapis
+rel if2230/transport.port-socket -> ext-cyber-ofensif/rekon-dan-kerentanan.nmap : Nmap mencari port yang listen pada sebuah host
+rel if2240/sql.select-from-where -> ext-cyber-web-cloud/keamanan-aplikasi-web.injection : SQLi menyisipkan teks ke klausa query SQL
+rel if3110/state-autentikasi.http-stateless -> ext-cyber-web-cloud/teknologi-web-dan-api.cookie-session : session menyimpan state yang tidak disimpan HTTP
+rel if3110/server-side.web-stack -> ext-cyber-web-cloud/teknologi-web-dan-api.web-server : LAMP dan LEMP adalah susunan web stack
+rel if3110/javascript.dom -> ext-cyber-web-cloud/keamanan-aplikasi-web.xss : script yang disisipkan membaca dan mengubah DOM halaman korban
+rel if3110/keamanan-privasi.same-origin-policy -> ext-cyber-web-cloud/keamanan-aplikasi-web.xss : script XSS berjalan di origin korban sehingga lolos dari SOP
+rel if3110/rest-api.resource-http -> ext-cyber-web-cloud/keamanan-aplikasi-web.access-control : IDOR mengganti ID resource di URL
+rel if3110/state-autentikasi.autentikasi -> ext-cyber-identitas/identitas-dan-akses.mfa : MFA menambah faktor pada autentikasi pengguna
+rel if3110/pengujian-pengiriman.ci -> ext-cyber-web-cloud/keamanan-cloud.pipeline-cicd : yang diamankan adalah job dan secret di pipeline CI
+rel if3140/database-security.dac -> ext-cyber-identitas/identitas-dan-akses.rbac : RBAC memberikan hak ke role, bukan langsung ke pengguna

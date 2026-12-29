@@ -2192,6 +2192,18 @@ Domain Fondasi dari katalog sumber belajar Cybersecurity (T01 sampai T04, T08, T
 
 - **Komputer dan Sistem Operasi → Dasar Jaringan**
     - Process → Port, TCP dan UDP: port yang listen dimiliki oleh sebuah process
+- **IF2230: Application Layer → Dasar Jaringan**
+    - DNS → Request HTTPS: DNS, TCP, TLS, HTTP: langkah pertama request adalah resolusi nama lewat DNS
+- **IF2230: Network Security → Dasar Jaringan**
+    - Sertifikat, CA, dan TLS → Request HTTPS: DNS, TCP, TLS, HTTP: TLS membuktikan identitas server dengan sertifikat dari CA
+- **IF2230: Transport Layer → Dasar Jaringan**
+    - Three-Way Handshake dan Teardown → Firewall stateful dan default deny: koneksi baru dibedakan dari balasan lewat handshake TCP
+- **IF2130: Pendahuluan Sistem Operasi → Komputer dan Sistem Operasi**
+    - Interrupt dan Interrupt Vector → Timer interrupt dan context switch: timer interrupt adalah interrupt yang mengembalikan kontrol ke OS
+- **IF2130: Proses dan IPC → Komputer dan Sistem Operasi**
+    - Penciptaan dan Terminasi Proses → File dan file descriptor: setelah fork, parent dan child berbagi entri open file table
+- **IF2130: Struktur Sistem Operasi → Komputer dan Sistem Operasi**
+    - Layanan Sistem Operasi → Kernel monolitik dan microkernel: desain kernel memilih layanan OS yang masuk ke kernel
 - **Pemrograman dan Scripting → Git dan Format Data**
     - Shell dan perintah → Commit, branch, dan merge: perintah Git dijalankan di shell
 - **Prinsip Keamanan → Keterampilan Profesional**
@@ -2200,6 +2212,10 @@ Domain Fondasi dari katalog sumber belajar Cybersecurity (T01 sampai T04, T08, T
     - Request HTTPS: DNS, TCP, TLS, HTTP → HTTP, API, dan JSON: request API dikirim sebagai request HTTP di atas TCP dan TLS
 - **Prinsip Keamanan → Pemrograman dan Scripting**
     - Prinsip desain keamanan dan risiko → Token, scope, dan rotasi: scope token menerapkan least privilege
+- **IF1210: Modularitas Program → Pemrograman dan Scripting**
+    - Fungsi → Alur kontrol, fungsi, dan modul Python: def menulis fungsi dengan parameter dan nilai kembali
+- **IF1210: Skema Pemrosesan Sekuensial → Pemrograman dan Scripting**
+    - Pengulangan (Loop) → Alur kontrol, fungsi, dan modul Python: loop for Python mengulang badan untuk setiap elemen sekuens
 
 ### Cybersecurity: Identitas dan Kriptografi (Extracurricular)
 
@@ -2251,6 +2267,10 @@ Kerangka dari katalog sumber belajar Cybersecurity (T07, T10, T32); isi Materi b
     - Enkripsi simetris dan asimetris → Password manager dan passkey: passkey memakai pasangan kunci asimetris
 - **Cybersecurity: Sistem dan Platform: Administrasi Linux → Identitas dan Manajemen Akses**
     - User, group, dan sudo → Privileged access management: sudo adalah bentuk dasar akses berhak tinggi
+- **IF3110: State dan Autentikasi → Identitas dan Manajemen Akses**
+    - Autentikasi Pengguna → Faktor autentikasi dan MFA: MFA menambah faktor pada autentikasi pengguna
+- **IF3140: Database Security → Identitas dan Manajemen Akses**
+    - DAC Grant dan Revoke → Otorisasi RBAC: RBAC memberikan hak ke role, bukan langsung ke pengguna
 - **Cybersecurity: Fondasi: Komputer dan Sistem Operasi → Kriptografi**
     - File dan file descriptor → Disk encryption: disk encryption melindungi berkas di bawah lapisan file system
 - **Cybersecurity: Fondasi: Prinsip Keamanan → Kriptografi**
@@ -2292,6 +2312,8 @@ Kerangka dari katalog sumber belajar Cybersecurity (T11, T16, T17); isi Materi b
 - **Keamanan Jaringan → Analisis Trafik dan NSM**
     - IDS dan IPS → Alert Suricata: Suricata adalah IDS dan IPS berbasis rule
     - VPN → Trafik Tor, I2P, dan VPN: deteksi VPN mengenali pola tunnel VPN
+- **IF2230: Layer dan Protokol → Analisis Trafik dan NSM**
+    - Enkapsulasi dan Demultiplexing → Packet capture: isi capture dibaca dengan membuka header tiap lapis
 - **Cybersecurity: Fondasi: Dasar Jaringan → Keamanan Jaringan**
     - Firewall stateful dan default deny → Jenis firewall: jenis firewall memperluas firewall stateful dan default deny
     - Routing dan NAT → VPN: VPN membungkus paket dan merutekannya lewat tunnel
@@ -2300,6 +2322,10 @@ Kerangka dari katalog sumber belajar Cybersecurity (T11, T16, T17); isi Materi b
     - Prinsip desain keamanan dan risiko → Segmentasi dan DMZ: segmentasi menerapkan defense in depth
 - **Cybersecurity: Sistem dan Platform: Administrasi Linux → Keamanan Jaringan**
     - SSH dan perintah jaringan → Rate limiting: rate limiting melindungi login SSH dari brute force
+- **IF2230: Network Layer IP → Keamanan Jaringan**
+    - DHCP dan ARP → ARP spoofing, MITM, dan DoS: ARP spoofing memalsukan pemetaan IP ke MAC di tabel ARP
+- **IF2230: Wireless Network → Keamanan Jaringan**
+    - IEEE 802.11 → Keamanan wireless: keamanan wireless melindungi link 802.11
 - **Analisis Trafik dan NSM → SIEM dan Detection Engineering**
     - Log Zeek → Sumber log: log Zeek menjadi sumber log jaringan
 - **Cybersecurity: Sistem dan Platform: Administrasi Linux → SIEM dan Detection Engineering**
@@ -2381,6 +2407,8 @@ Kerangka dari katalog sumber belajar Cybersecurity (T19, T23, T27, T28, T29); is
     - Package manager → Remediasi dan verifikasi: patch Linux dipasang lewat package manager
 - **Cybersecurity: Web dan Cloud: Teknologi Web dan API → Recon dan Manajemen Kerentanan**
     - Web server LAMP dan LEMP → Vulnerability scanner: Nikto memindai konfigurasi web server
+- **IF2230: Transport Layer → Recon dan Manajemen Kerentanan**
+    - Port, Socket, Demultiplexing → Scanning dengan Nmap: Nmap mencari port yang listen pada sebuah host
 - **Cybersecurity: Fondasi: Prinsip Keamanan → Social Engineering**
     - Kosakata ancaman → Phishing, vishing, dan smishing: phishing adalah vektor ancaman terhadap manusia
 - **Penetration Testing → Social Engineering**
@@ -2488,6 +2516,8 @@ Kerangka dari katalog sumber belajar Cybersecurity (T05, T06, T12, T15); isi Mat
 - **Cybersecurity: Fondasi: Komputer dan Sistem Operasi → Administrasi Linux**
     - Process → Process dan service systemd: service adalah process yang dijalankan systemd di latar
     - File dan file descriptor → Hierarki file system: hierarki menata berkas dan direktori yang dibuka process
+- **IF2130: Proses dan IPC → Administrasi Linux**
+    - Penciptaan dan Terminasi Proses → Process dan service systemd: systemd membuat dan mengakhiri process milik service
 - **Cybersecurity: Fondasi: Komputer dan Sistem Operasi → Hardening dan Endpoint**
     - Process → Antivirus, EDR, dan HIDS: EDR memantau perilaku process di endpoint
 - **Cybersecurity: Identitas dan Kriptografi: Identitas dan Manajemen Akses → Hardening dan Endpoint**
@@ -2618,6 +2648,14 @@ Kerangka dari katalog sumber belajar Cybersecurity (T13, T18, T20, T24); isi Mat
     - HTML dan JavaScript → XSS: XSS menyisipkan JavaScript ke halaman
     - Cookie dan session → Broken access control dan IDOR: IDOR membuka objek user lain walau session sah
     - HTTP request dan response → SSRF: SSRF membuat server mengirim request HTTP ke tujuan penyerang
+- **IF2240: SQL → Keamanan Aplikasi Web**
+    - Struktur SELECT-FROM-WHERE → Injection dan SQLi: SQLi menyisipkan teks ke klausa query SQL
+- **IF3110: JavaScript → Keamanan Aplikasi Web**
+    - Document Object Model → XSS: script yang disisipkan membaca dan mengubah DOM halaman korban
+- **IF3110: Keamanan dan Privasi Web → Keamanan Aplikasi Web**
+    - Same-Origin Policy → XSS: script XSS berjalan di origin korban sehingga lolos dari SOP
+- **IF3110: REST API → Keamanan Aplikasi Web**
+    - Resource dan Semantik HTTP → Broken access control dan IDOR: IDOR mengganti ID resource di URL
 - **Cybersecurity: Sistem dan Platform: Virtualisasi dan Container → Keamanan Cloud dan DevSecOps**
     - Dasar Kubernetes → Keamanan container dan Kubernetes: keamanan Kubernetes mengatur workload container
 - **Cybersecurity: Tata Kelola dan Domain Khusus: Threat Modeling → Keamanan Cloud dan DevSecOps**
@@ -2628,6 +2666,8 @@ Kerangka dari katalog sumber belajar Cybersecurity (T13, T18, T20, T24); isi Mat
     - IaaS, PaaS, dan SaaS → Miskonfigurasi cloud IAM: IAM mengatur akses ke setiap layanan cloud
 - **Keamanan Aplikasi Web → Keamanan Cloud dan DevSecOps**
     - SAST, DAST, dan SCA → Keamanan pipeline CI/CD: pipeline menjalankan SAST dan SCA pada setiap perubahan
+- **IF3110: Pengujian dan Pengiriman → Keamanan Cloud dan DevSecOps**
+    - Integrasi Berkelanjutan → Keamanan pipeline CI/CD: yang diamankan adalah job dan secret di pipeline CI
 - **Cybersecurity: Fondasi: Dasar Jaringan → Teknologi Web dan API**
     - Request HTTPS: DNS, TCP, TLS, HTTP → HTTP request dan response: request HTTP berjalan setelah DNS, TCP, dan TLS
     - Request HTTPS: DNS, TCP, TLS, HTTP → DNS hosting: DNS hosting menyimpan record yang dibaca resolver
@@ -2635,6 +2675,10 @@ Kerangka dari katalog sumber belajar Cybersecurity (T13, T18, T20, T24); isi Mat
     - HTTP, API, dan JSON → REST API dan token: REST API mengembalikan data JSON lewat HTTP
 - **Cybersecurity: Sistem dan Platform: Administrasi Linux → Teknologi Web dan API**
     - Process dan service systemd → Web server LAMP dan LEMP: web server berjalan sebagai service Linux
+- **IF3110: Server-Side Scripting → Teknologi Web dan API**
+    - Web Stack → Web server LAMP dan LEMP: LAMP dan LEMP adalah susunan web stack
+- **IF3110: State dan Autentikasi → Teknologi Web dan API**
+    - HTTP Stateless → Cookie dan session: session menyimpan state yang tidak disimpan HTTP
 
 ### Finance Automation (Extracurricular)
 
@@ -2730,4 +2774,4 @@ Persiapan magang Finance Automation Intern. Material diisi pada fase produksi; s
 
 ## Ringkasan
 
-30 kuliah atau topik ekstrakurikuler, 298 topik (101 sudah punya Material Horus), 1386 konsep, 1587 relasi konsep, 484 hubungan antartopik.
+30 kuliah atau topik ekstrakurikuler, 298 topik (101 sudah punya Material Horus), 1386 konsep, 1609 relasi konsep, 506 hubungan antartopik.

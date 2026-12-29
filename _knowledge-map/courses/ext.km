@@ -57,6 +57,10 @@ topic pointer | Pointer dan Array C | -/unknown | -
   src Apa itu Pointer?.md
   src Tipe Pointer dan Array.md
   src Pointer dan String.md
+  link C Language
+  link Apa itu Pointer?
+  link Tipe Pointer dan Array
+  link Pointer dan String
   concept alamat-memori | Alamat Memori dan Operator &
   concept pointer | Pointer dan Dereferensi
   concept tipe-pointer | Tipe Pointer dan Aritmetika

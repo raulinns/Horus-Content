@@ -203,7 +203,12 @@ window.KNOWLEDGE_MAP = {
       "Tipe Pointer dan Array.md",
       "Pointer dan String.md"
      ],
-     "notes": [],
+     "notes": [
+      "Extracurricular/C-Language/C Language",
+      "Extracurricular/C-Language/Apa itu Pointer?",
+      "Extracurricular/C-Language/Tipe Pointer dan Array",
+      "Extracurricular/C-Language/Pointer dan String"
+     ],
      "concepts": [
       {
        "id": "alamat-memori",
@@ -7391,7 +7396,9 @@ window.KNOWLEDGE_MAP = {
      "sources": [
       "02-Parallel-Hardware-Software.pdf"
      ],
-     "notes": [],
+     "notes": [
+      "Semester-5/IF3130_Sistem-Paralel-dan-Terdistribusi/UTS/figures/HISTORY_CONCEPT"
+     ],
      "concepts": [
       {
        "id": "ilp",
@@ -7428,7 +7435,9 @@ window.KNOWLEDGE_MAP = {
      "sources": [
       "03-Distributed-Memory.pdf"
      ],
-     "notes": [],
+     "notes": [
+      "Semester-5/IF3130_Sistem-Paralel-dan-Terdistribusi/Others/IF3130-Rumus-dan-Sintaks"
+     ],
      "concepts": [
       {
        "id": "spmd",
@@ -7458,7 +7467,9 @@ window.KNOWLEDGE_MAP = {
       "05a-Shared-Memory-OpenMP.pdf",
       "05b-Shared-Memory-OpenMP-Additional.pdf"
      ],
-     "notes": [],
+     "notes": [
+      "Semester-5/IF3130_Sistem-Paralel-dan-Terdistribusi/Others/IF3130-Rumus-dan-Sintaks"
+     ],
      "concepts": [
       {
        "id": "pragma-clause",
@@ -7614,7 +7625,9 @@ window.KNOWLEDGE_MAP = {
       "09g-GPU-Cuda-7.pdf",
       "09h-GPU-Cuda-8.pdf"
      ],
-     "notes": [],
+     "notes": [
+      "Semester-5/IF3130_Sistem-Paralel-dan-Terdistribusi/Others/IF3130-Rumus-dan-Sintaks"
+     ],
      "concepts": [
       {
        "id": "kernel",
@@ -17936,6 +17949,213 @@ window.KNOWLEDGE_MAP = {
    "from": "ext-cyber-fondasi/pemrograman-dan-scripting.shell-dan-perintah",
    "to": "ext-cyber-tata-kelola/keamanan-iot-dan-ics.firmware-iot",
    "text": "firmware diekstrak dan diperiksa dengan perintah shell"
+  },
+  {
+   "from": "if1210/skema-sekuensial.pengulangan",
+   "to": "ext-cyber-fondasi/pemrograman-dan-scripting.python-dasar",
+   "text": "loop for Python mengulang badan untuk setiap elemen sekuens"
+  },
+  {
+   "from": "if1210/modularitas.fungsi",
+   "to": "ext-cyber-fondasi/pemrograman-dan-scripting.python-dasar",
+   "text": "def menulis fungsi dengan parameter dan nilai kembali"
+  },
+  {
+   "from": "if2130/pendahuluan-os.interrupt",
+   "to": "ext-cyber-fondasi/dasar-komputer-dan-os.context-switch",
+   "text": "timer interrupt adalah interrupt yang mengembalikan kontrol ke OS"
+  },
+  {
+   "from": "if2130/struktur-os.layanan-os",
+   "to": "ext-cyber-fondasi/dasar-komputer-dan-os.desain-kernel",
+   "text": "desain kernel memilih layanan OS yang masuk ke kernel"
+  },
+  {
+   "from": "if2130/proses.operasi-proses",
+   "to": "ext-cyber-fondasi/dasar-komputer-dan-os.file-descriptor",
+   "text": "setelah fork, parent dan child berbagi entri open file table"
+  },
+  {
+   "from": "if2130/proses.operasi-proses",
+   "to": "ext-cyber-sistem/administrasi-linux.service-systemd",
+   "text": "systemd membuat dan mengakhiri process milik service"
+  },
+  {
+   "from": "if2230/transport.handshake",
+   "to": "ext-cyber-fondasi/dasar-jaringan.firewall-stateful",
+   "text": "koneksi baru dibedakan dari balasan lewat handshake TCP"
+  },
+  {
+   "from": "if2230/application.dns",
+   "to": "ext-cyber-fondasi/dasar-jaringan.request-https",
+   "text": "langkah pertama request adalah resolusi nama lewat DNS"
+  },
+  {
+   "from": "if2230/network-security.sertifikat-tls",
+   "to": "ext-cyber-fondasi/dasar-jaringan.request-https",
+   "text": "TLS membuktikan identitas server dengan sertifikat dari CA"
+  },
+  {
+   "from": "if2230/network-ip.dhcp-arp",
+   "to": "ext-cyber-jaringan/keamanan-jaringan.serangan-jaringan",
+   "text": "ARP spoofing memalsukan pemetaan IP ke MAC di tabel ARP"
+  },
+  {
+   "from": "if2230/wireless.wifi",
+   "to": "ext-cyber-jaringan/keamanan-jaringan.wireless",
+   "text": "keamanan wireless melindungi link 802.11"
+  },
+  {
+   "from": "if2230/layering.enkapsulasi",
+   "to": "ext-cyber-jaringan/analisis-trafik.packet-capture",
+   "text": "isi capture dibaca dengan membuka header tiap lapis"
+  },
+  {
+   "from": "if2230/transport.port-socket",
+   "to": "ext-cyber-ofensif/rekon-dan-kerentanan.nmap",
+   "text": "Nmap mencari port yang listen pada sebuah host"
+  },
+  {
+   "from": "if2240/sql.select-from-where",
+   "to": "ext-cyber-web-cloud/keamanan-aplikasi-web.injection",
+   "text": "SQLi menyisipkan teks ke klausa query SQL"
+  },
+  {
+   "from": "if3110/state-autentikasi.http-stateless",
+   "to": "ext-cyber-web-cloud/teknologi-web-dan-api.cookie-session",
+   "text": "session menyimpan state yang tidak disimpan HTTP"
+  },
+  {
+   "from": "if3110/server-side.web-stack",
+   "to": "ext-cyber-web-cloud/teknologi-web-dan-api.web-server",
+   "text": "LAMP dan LEMP adalah susunan web stack"
+  },
+  {
+   "from": "if3110/javascript.dom",
+   "to": "ext-cyber-web-cloud/keamanan-aplikasi-web.xss",
+   "text": "script yang disisipkan membaca dan mengubah DOM halaman korban"
+  },
+  {
+   "from": "if3110/keamanan-privasi.same-origin-policy",
+   "to": "ext-cyber-web-cloud/keamanan-aplikasi-web.xss",
+   "text": "script XSS berjalan di origin korban sehingga lolos dari SOP"
+  },
+  {
+   "from": "if3110/rest-api.resource-http",
+   "to": "ext-cyber-web-cloud/keamanan-aplikasi-web.access-control",
+   "text": "IDOR mengganti ID resource di URL"
+  },
+  {
+   "from": "if3110/state-autentikasi.autentikasi",
+   "to": "ext-cyber-identitas/identitas-dan-akses.mfa",
+   "text": "MFA menambah faktor pada autentikasi pengguna"
+  },
+  {
+   "from": "if3110/pengujian-pengiriman.ci",
+   "to": "ext-cyber-web-cloud/keamanan-cloud.pipeline-cicd",
+   "text": "yang diamankan adalah job dan secret di pipeline CI"
+  },
+  {
+   "from": "if3140/database-security.dac",
+   "to": "ext-cyber-identitas/identitas-dan-akses.rbac",
+   "text": "RBAC memberikan hak ke role, bukan langsung ke pengguna"
+  }
+ ],
+ "roles": [
+  {
+   "id": "help-desk",
+   "label": "Help Desk / IT Support",
+   "topics": [
+    "ext-cyber-fondasi/keterampilan-profesional",
+    "ext-cyber-identitas/identitas-dan-akses",
+    "ext-cyber-sistem/windows-dan-active-directory"
+   ]
+  },
+  {
+   "id": "sysadmin",
+   "label": "Systems Administrator",
+   "topics": [
+    "ext-cyber-sistem/administrasi-linux",
+    "ext-cyber-sistem/windows-dan-active-directory",
+    "ext-cyber-sistem/virtualisasi-dan-container",
+    "ext-cyber-sistem/hardening-dan-endpoint"
+   ]
+  },
+  {
+   "id": "network-engineer",
+   "label": "Network Engineer",
+   "topics": [
+    "if2230/internetworking",
+    "if2230/routing",
+    "if2230/wireless",
+    "ext-cyber-jaringan/keamanan-jaringan"
+   ]
+  },
+  {
+   "id": "cloud-engineer",
+   "label": "Cloud Engineer",
+   "topics": [
+    "ext-cyber-web-cloud/cloud-dan-iac",
+    "ext-cyber-web-cloud/keamanan-cloud"
+   ]
+  },
+  {
+   "id": "devops-sre",
+   "label": "DevOps / Platform / SRE",
+   "topics": [
+    "ext-cyber-fondasi/keterampilan-profesional",
+    "ext-cyber-fondasi/git-dan-format-data",
+    "ext-cyber-sistem/virtualisasi-dan-container",
+    "ext-cyber-web-cloud/cloud-dan-iac",
+    "if3110/pengujian-pengiriman",
+    "if3110/observability"
+   ]
+  },
+  {
+   "id": "security-engineer",
+   "label": "Security Engineer",
+   "topics": [
+    "ext-cyber-identitas/identitas-dan-akses",
+    "ext-cyber-jaringan/keamanan-jaringan",
+    "ext-cyber-sistem/hardening-dan-endpoint",
+    "ext-cyber-tata-kelola/threat-modeling"
+   ]
+  },
+  {
+   "id": "soc-analyst",
+   "label": "SOC Analyst",
+   "topics": [
+    "ext-cyber-jaringan/siem-dan-deteksi",
+    "ext-cyber-pertahanan/incident-response",
+    "ext-cyber-pertahanan/threat-intelligence"
+   ]
+  },
+  {
+   "id": "detection-engineer",
+   "label": "Detection Engineer",
+   "topics": [
+    "ext-cyber-jaringan/siem-dan-deteksi",
+    "ext-cyber-jaringan/analisis-trafik",
+    "ext-cyber-pertahanan/threat-intelligence"
+   ]
+  },
+  {
+   "id": "grc",
+   "label": "GRC / Auditor",
+   "topics": [
+    "ext-cyber-tata-kelola/grc-dan-kebijakan",
+    "ext-cyber-identitas/identitas-dan-akses",
+    "ext-cyber-tata-kelola/privasi-dan-opsec"
+   ]
+  },
+  {
+   "id": "architect",
+   "label": "Security Architect",
+   "topics": [
+    "ext-cyber-identitas/arsitektur-keamanan",
+    "ext-cyber-tata-kelola/threat-modeling",
+    "if2150/desain-arsitektur"
+   ]
   }
  ]
 };

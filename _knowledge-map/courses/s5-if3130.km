@@ -13,6 +13,7 @@ topic konsep-paralel | Konsep Komputasi Paralel | UTS/notes | -
 
 topic parallel-hw-sw | Parallel Hardware dan Software | UTS/inferred | -
   src 02-Parallel-Hardware-Software.pdf
+  link UTS/figures/HISTORY_CONCEPT
   concept ilp | Instruction-Level Parallelism
   concept pipelining | Pipelining
   concept multiple-issue | Multiple Issue dan Speculation
@@ -26,6 +27,7 @@ topic parallel-hw-sw | Parallel Hardware dan Software | UTS/inferred | -
 
 topic distributed-memory | Distributed Memory (MPI) | UTS/inferred | -
   src 03-Distributed-Memory.pdf
+  link Others/IF3130-Rumus-dan-Sintaks
   concept spmd | Single Program Multiple Data
   concept rank-communicator | Rank dan Communicator
   concept send-recv | MPI_Send dan MPI_Recv
@@ -37,6 +39,7 @@ topic distributed-memory | Distributed Memory (MPI) | UTS/inferred | -
 topic openmp | Shared Memory dengan OpenMP | UTS/inferred | -
   src 05a-Shared-Memory-OpenMP.pdf
   src 05b-Shared-Memory-OpenMP-Additional.pdf
+  link Others/IF3130-Rumus-dan-Sintaks
   concept pragma-clause | Pragma dan Clause
   concept fork-join | Model Fork-Join
   concept parallel-for | Parallel For dan Scheduling
@@ -96,6 +99,7 @@ topic cuda | Pemrograman CUDA | UTS/inferred | -
   src 09f-GPU-Cuda-6.pdf
   src 09g-GPU-Cuda-7.pdf
   src 09h-GPU-Cuda-8.pdf
+  link Others/IF3130-Rumus-dan-Sintaks
   concept kernel | Kernel dan Kernel Launch
   concept grid-block-thread | Grid, Block, Thread
   concept memori-cuda | Hierarki Memori CUDA
