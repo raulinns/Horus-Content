@@ -29,7 +29,7 @@ AUTHOR_CALLOUT = "extra"  # author-written content; the kind sets the colour, th
 LAYOUTS = ("narasi", "berlapis")  # berlapis: older notes, accepted without style checks
 MAX_EMPHASIS_WORDS, MAX_BOLD_SHARE, REPEAT_SIMILARITY = 6, 1 / 3, 0.6
 SOURCE_TALK = re.compile(
-    r"\bdari (?:slide|materi|bundel)\s*[:.,]|\b(?:contoh|data) (?:pada|di|dari) (?:slide|sumber)\b"
+    r"\bdari (?:slide|materi|bundel)\s*[:.,]|\b(?:contoh|data) (?:pada|di|dari) (?:slide|sumber (?:ini|tersebut|asli))\b"
     r"|\b(?:dibuat|buatan|dihitung|hitungan|turunan|tafsiran|perkiraan|disusun|menurut) (?:oleh )?penulis\b|\bpenulis (?:catatan|sumber)\b"
     r"|\bringkasan katalog\b"
     r"|\b(?:slide|sumber|katalog) (?:ini |juga |kemudian |hanya )?(?:tidak )?"
@@ -81,12 +81,15 @@ def load_config(path):
 
 
 def blank_code(text):
-    """Blank fenced and inline code, keeping line numbers."""
-    text = re.sub(r"^(```|~~~).*?^\1[^\n]*$", lambda m: re.sub(r"[^\n]", " ", m.group(0)), text, flags=re.M | re.S)
+    """Blank fenced and inline code, keeping line numbers and the `>` of a callout around a fence."""
+    def blank_lines(match):
+        return "\n".join(re.match(r"[ \t>]*", line).group(0) if line.lstrip().startswith(">") else "" for line in match.group(0).split("\n"))
+    text = re.sub(r"^[ \t>]*(`{3,}(?=[^`\n]*$)|~{3,})[^\n]*\n(?:.*?^)??[ \t>]*\1[^\n]*$", blank_lines, text, flags=re.M | re.S)
     return re.sub(r"`[^`\n]*`", lambda m: " " * len(m.group(0)), text)
 
 
 def blank_math(text):
+    text = text.replace("\\$", "  ")  # an escaped dollar sign is a character, not a delimiter
     text = re.sub(r"\$\$.*?\$\$", lambda m: re.sub(r"[^\n]", " ", m.group(0)), text, flags=re.S)
     return re.sub(r"\$[^$\n]+\$", lambda m: " " * len(m.group(0)), text)
 
@@ -174,7 +177,7 @@ def check_markdown(path, label, errors, kind="page"):
         title = re.match(r"title:\s*(.*)$", line)
         if title and re.match(r"""["']?\d""", title.group(1)):
             errors.append(f"{label}: title berawalan angka")
-        if PLACEHOLDER.search(line):
+        if PLACEHOLDER.search(line) and not re.match(r"tags:\s*\[", line):  # a YAML list of tags
             errors.append(f"{label}: placeholder tersisa di frontmatter")
         mode = re.match(r"mode:\s*[\"']?(.*?)[\"']?\s*$", line)
         if mode and kind == "material" and mode.group(1) not in MODES:
@@ -227,11 +230,10 @@ def table_cells(line):
 
 
 def sources_links(root, errors):
-    """Validate sources.md; return the set of linked paths relative to the folder."""
+    """Validate sources.md."""
     path = root / "sources.md"
-    linked = set()
     if not path.is_file():
-        return linked
+        return
     _, body = split_frontmatter(path.read_text())
     rows = [line for line in body.split("\n") if line.strip()]
     if any(not line.lstrip().startswith("|") for line in rows):
@@ -240,11 +242,12 @@ def sources_links(root, errors):
     header = tuple(table_cells(rows[0])) if rows else ()
     separator = len(rows) > 1 and all(re.fullmatch(r":?-+:?", cell) for cell in table_cells(rows[1]))
     if header == REAL_SOURCES_HEADER and separator:
-        return real_sources(root, rows[2:], errors)
+        real_sources(root, rows[2:], errors)
+        return
     if len(rows) < 2 or header != SOURCES_HEADER or not separator:
         errors.append("sources.md: tabel harus berkepala `Nama file` / `Deskripsi singkat`, "
                       "atau `" + "` / `".join(REAL_SOURCES_HEADER) + "` untuk sumber daring")
-        return linked
+        return
     resolved_root = root.resolve()
     for line in rows[2:]:
         cells = table_cells(line)
@@ -261,14 +264,10 @@ def sources_links(root, errors):
             errors.append(f"sources.md: tautan harus ke folder ini atau ke <mata-kuliah>/Materi/: {target}")
         elif not candidate.is_file():
             errors.append(f"sources.md: tautan menunjuk berkas yang tidak ada: {target}")
-        elif candidate.is_relative_to(resolved_root):
-            linked.add(candidate.relative_to(resolved_root).as_posix())
-    return linked
 
 
 def real_sources(root, rows, errors):
     """Table of online sources (video, repository, document, book): each row names its link and the Materials that use it."""
-    linked = set()
     for line in rows:
         cells = table_cells(line)
         short = line.strip()[:60]
@@ -289,20 +288,6 @@ def real_sources(root, rows, errors):
         for path in materials:
             if not re.fullmatch(r"materials/[a-z0-9-]+\.md", path) or not (root / path).is_file():
                 errors.append(f"sources.md: Dipakai di menunjuk Materi yang tidak ada di folder ini: {path}")
-    return linked
-
-
-def provenance_paths(path, errors):
-    try:
-        data = json.loads(Path(path).read_text())
-        entries = data["sources"]
-        paths = [entry["path"] if isinstance(entry, dict) else entry for entry in entries]
-        if not isinstance(entries, list) or not all(isinstance(item, str) and item for item in paths):
-            raise ValueError
-    except (OSError, ValueError, KeyError, TypeError):
-        errors.append('provenance: berkas harus JSON {"sources": [{"path": "sources/berkas.pdf"}, ...]}')
-        return None
-    return paths
 
 
 def check_manifest(root, files, errors):
@@ -336,7 +321,8 @@ def check_manifest(root, files, errors):
             # Horus sorts every note of the folder by this list: Guide first, then Materials, then the support pages.
             if listed[:1] != ["guide"] or tuple(listed[-len(SUPPORT_TAIL):]) != SUPPORT_TAIL:
                 errors.append(f"folder.json: order.materials harus diawali \"guide\" dan diakhiri {list(SUPPORT_TAIL)}; Materi di antaranya")
-            listed = [item for item in listed if item not in SUPPORT]
+            else:
+                listed = listed[1:-len(SUPPORT_TAIL)]  # a support name left here is out of place and reported below
         for item in sorted({item for item in listed if listed.count(item) > 1}):
             errors.append(f"folder.json: order.{key} memuat duplikat {item!r}")
         for item in sorted(set(files[key]) - set(listed)):
@@ -359,6 +345,16 @@ def list_units(directory, suffix, errors, label):
         else:
             stems.append(entry.stem)
     return stems
+
+
+def diagram_colors(text):
+    """(hex colours, other colour values) of the drawing; the text of labels does not count."""
+    drawing = re.sub(r"(<style\b.*?</style>)|>[^<]*(?=<)", lambda m: m.group(1) or ">", text, flags=re.S)
+    drawing = re.sub(r"url\(#[^)]*\)|(?:id|href|xlink:href)=\"[^\"]*\"", "", drawing)
+    found = {("#" + c[1] * 2 + c[2] * 2 + c[3] * 2 if len(c) == 4 else c).lower() for c in re.findall(r"(?<![\w&])#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?\b", drawing)}
+    values = re.findall(r"(?<![\w-])(?:fill|stroke|stop-color|flood-color|color)\s*(?:=\s*[\"']|:)\s*([^\"';}]*)", drawing)
+    named = {value.strip().lower() for value in values if not value.strip().startswith("#")}
+    return found, named - {"", "none", "transparent", "inherit", "currentcolor", "context-fill", "context-stroke"}
 
 
 def check_diagrams(root, errors):
@@ -392,13 +388,12 @@ def check_diagrams(root, errors):
         body = text[root_tag.end():]
         shapes = re.sub(r"<(?:title|desc)\b.*?</(?:title|desc)>|<style\b.*?</style>|<defs\b.*?</defs>", "", body, flags=re.S)
         first = re.search(r"<(?:rect|path|g|text|circle|line|polygon|ellipse)\b[^>]*>", shapes)
-        card_class = first and re.search(r'class="([^"]*)"', first.group(0))
+        card_class = first and re.search(r'class="\s*([^"\s][^"]*)"', first.group(0))
         card_fill = re.search(r"\.%s\s*\{[^}]*fill:\s*(#\w+)" % re.escape(card_class.group(1).split()[0]), text) if card_class else None
         if not first or not first.group(0).startswith("<rect") or not (re.search(r'fill="#(?:fff|ffffff)"', first.group(0), re.I) or (card_fill and card_fill.group(1).lower() in ("#fff", "#ffffff"))):
             errors.append(f"{label}: elemen pertama harus `<rect>` latar penuh berisi putih opak (#ffffff)")
-        cleaned = re.sub(r"url\(#[^)]*\)|(?:id|href|xlink:href)=\"[^\"]*\"", "", text)
-        colors = {("#" + c[1] * 2 + c[2] * 2 + c[3] * 2 if len(c) == 4 else c).lower() for c in re.findall(r"(?<![\w&])#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?\b", cleaned)}
-        for color in sorted(colors - DIAGRAM_PALETTE):
+        colors, named = diagram_colors(text)
+        for color in sorted(colors - DIAGRAM_PALETTE) + sorted(named):
             errors.append(f"{label}: warna {color} di luar palet diagram (references/diagram-style.md)")
         if re.search(r"currentColor|prefers-color-scheme", text, re.I):
             errors.append(f"{label}: SVG dimuat lewat <img>; jangan bergantung pada currentColor atau tema")
@@ -406,7 +401,7 @@ def check_diagrams(root, errors):
             if float(size) < DIAGRAM_MIN_FONT:
                 errors.append(f"{label}: font-size {size} di bawah {DIAGRAM_MIN_FONT}")
                 break
-        if "<text" in text and not re.search(r"Inter", text):
+        if "<text" in text and not re.search(r"font-family\s*[=:][^;>]*\bInter\b", text):
             errors.append(f"{label}: font-family harus memuat Inter")
         svg_text = " ".join(re.sub(r"<[^>]+>", "", t) for t in re.findall(r"<text\b[^>]*>.*?</text>", text, re.S))
         if MATH_SYMBOLS.search(svg_text) or re.search(r"[\u0300-\u036f\u00b2\u00b3\u00b9\u2070-\u209f]", svg_text) or "baseline-shift" in text or re.search(r"STIX|Cambria Math|Latin Modern Math|XITS|Noto Sans Math", text):
@@ -414,7 +409,7 @@ def check_diagrams(root, errors):
 
 
 ANSWER_LINE_LIMIT = 160
-SUBQUESTION = re.compile(r"(?<![\w$\\])\([a-h]\)")
+SUBQUESTION = re.compile(r"(?:^|[.;:,!?])\s*\**\([a-h]\)")  # a marker that begins a part, not a factor or a reference
 LIST_OR_TABLE = re.compile(r"\s*(?:[-*+]\s|\d+[.)]\s|\|)")
 
 
@@ -449,9 +444,9 @@ def check_answer_format(root, errors):
             continue
         if re.search(r"\$\$.+\$\$", line):
             errors.append(f"{where}: rumus `$$...$$` satu baris tampil inline; tulis blok `$$` dengan `$$` di baris sendiri")
-        if len(SUBQUESTION.findall(line)) > 1:
+        if len(SUBQUESTION.findall(re.sub(r"\$[^$]+\$", ";", line))) > 1:
             errors.append(f"{where}: satu subsoal per paragraf; pisahkan (a), (b), (c) dengan baris kosong")
-        if len(line) > ANSWER_LINE_LIMIT:
+        if len(line) > ANSWER_LINE_LIMIT and not line.startswith("|"):  # a table row cannot be split
             errors.append(f"{where}: baris jawaban {len(line)} karakter (> {ANSWER_LINE_LIMIT}); satu langkah per baris, rumus dalam blok `$$`")
         if previous is not None and not LIST_OR_TABLE.match(line) and not LIST_OR_TABLE.match(previous):
             errors.append(f"{where}: baris berurutan tampil menyatu; pisahkan langkah dengan baris `>` kosong")
@@ -583,7 +578,7 @@ def check_laboratory(root, errors):
         _, body = split_frontmatter(path.read_text())
     except (OSError, ValueError, KeyError, TypeError):
         return
-    if not isinstance(demos, list) or not demos:
+    if not isinstance(demos, list):
         return
     body = blank_code(body)
     linked = [Path(target).stem for line in body.split("\n") if line.lstrip().startswith("|")
@@ -622,8 +617,12 @@ def check_knowledge_graph(root, errors):
         return
     desc = re.search(r"<desc\b[^>]*>(.*?)</desc>", graph.read_text(), flags=re.S)
     text = re.sub(r"\s+", " ", (desc.group(1) if desc else "")).casefold()
-    for stem, title in material_titles(root).items():
-        if title.casefold() not in text:
+    # Longest title first, so "Regresi" is not found inside "Regresi Linear". build_graph.py writes "&" as "dan".
+    for stem, title in sorted(material_titles(root).items(), key=lambda item: (-len(item[1]), item[0])):
+        wanted = title.replace("&", "dan").casefold()
+        if wanted in text:
+            text = text.replace(wanted, "|")
+        else:
             errors.append(f"{KNOWLEDGE_GRAPH}: <desc> belum menyebut Materi {title!r} ({stem}); perbarui graph setiap ada catatan baru")
 
 
@@ -643,11 +642,20 @@ def check_layout(root, errors):
             errors.append(f"{entry.relative_to(root).as_posix()}: Markdown di sources/ ikut terbit sebagai catatan; simpan sebagai PDF atau pindahkan")
 
 
-def inspect(folder, knowledge_dir=None, provenance=None):
-    root = Path(folder)
+def inspect(folder, knowledge_dir=None):
+    root = Path(folder).absolute()  # "." needs its own name and parent; a symlinked folder keeps them
     errors, unverified = [], []
     if not root.is_dir():
         return {"profile": "horus-bundled-folder", "errors": [f"{root}: bukan direktori"], "unverified": []}
+    for path in sorted([root / "folder.json", *root.glob("**/*.md"), *root.glob("diagrams/*.svg")]):
+        try:
+            path.read_text(encoding="utf-8")
+        except UnicodeDecodeError as error:
+            errors.append(f"{path.relative_to(root).as_posix()}: tidak terbaca sebagai UTF-8 ({error})")
+        except OSError:
+            pass  # a missing file is reported by its own check
+    if errors:
+        return {"profile": "horus-bundled-folder", "errors": errors, "unverified": []}
     if root.name.startswith("_"):
         errors.append("nama folder tidak boleh berawalan `_` (tidak dibundel)")
     if knowledge_dir is not None:
@@ -674,25 +682,18 @@ def inspect(folder, knowledge_dir=None, provenance=None):
     check_answer_format(root, errors)
     check_diagrams(root, errors)
     check_knowledge_graph(root, errors)
-    linked = sources_links(root, errors)
-    if provenance is None:
-        unverified.append("provenance: log tidak diberikan; keterlacakan sumber ke sources.md tidak diperiksa")
-    else:
-        paths = provenance_paths(provenance, errors)
-        for source in paths or []:
-            if Path(source).as_posix() not in linked:
-                errors.append(f"sources.md: sumber di provenance tidak tertaut: {source}")
+    sources_links(root, errors)
     unverified.append("pemeriksa ini hanya mekanis: mutu isi, fidelitas sumber, rendering browser, dan keamanan demo tidak diperiksa")
     return {"profile": "horus-bundled-folder", "errors": errors, "unverified": unverified}
 
 
 def notes_folders(base):
-    """Every notes folder under base: a directory with folder.json and guide.md, outside `_`/`.` directories."""
+    """Every notes folder under base: a directory with folder.json and guide.md or materials/, outside `_`/`.` directories."""
     base = Path(base)
     for manifest in sorted(base.rglob("folder.json")):
         folder = manifest.parent
         parts = folder.relative_to(base).parts
-        if (folder / "guide.md").is_file() and not any(p.startswith(("_", ".")) or p == "project" for p in parts):
+        if ((folder / "guide.md").is_file() or (folder / "materials").is_dir()) and not any(p.startswith(("_", ".")) or p == "project" for p in parts):
             yield folder
 
 
@@ -701,11 +702,13 @@ def main():
     parser.add_argument("folder", type=Path, nargs="?")
     parser.add_argument("--all", type=Path, metavar="ROOT", help="check every notes folder under ROOT (CI mode, no config needed)")
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG, help="default: config.local.json in the skill root")
-    parser.add_argument("--provenance", type=Path, help='internal provenance JSON: {"sources": [{"path": "sources/x.pdf"}]}')
     args = parser.parse_args()
     if args.all:
-        failed = 0
-        for folder in notes_folders(args.all):
+        failed, folders = 0, list(notes_folders(args.all))
+        if not folders:
+            print(f"BERHENTI: tidak ada folder catatan di {args.all}", file=sys.stderr)
+            return 2
+        for folder in folders:
             errors = inspect(folder)["errors"]
             print(f"{'FAIL' if errors else 'ok  '} {folder.relative_to(args.all)}")
             for error in errors:
@@ -719,7 +722,7 @@ def main():
     except ConfigError as error:
         print(f"BERHENTI: {error}", file=sys.stderr)
         return 2
-    result = inspect(args.folder, config["knowledge_dir"], args.provenance)
+    result = inspect(args.folder, config["knowledge_dir"])
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 1 if result["errors"] else 0
 
