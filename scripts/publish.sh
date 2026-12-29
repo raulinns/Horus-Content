@@ -12,8 +12,13 @@ python3 scripts/check_horus_bundled_folder.py --all . >/dev/null || { echo "publ
 scripts/check-size.sh
 
 git add -A -- "$@"
-git diff --cached --quiet -- "$@" && { echo "publish: no changes in $*"; exit 0; }
-git commit -q -m "$message" -- "$@"   # only these paths, even if other work is staged
+if ! git diff --cached --quiet -- "$@"; then
+  git commit -q -m "$message" -- "$@"   # only these paths, even if other work is staged
+elif [ "$(git rev-list --count origin/main..HEAD)" -eq 0 ]; then
+  echo "publish: no changes in $*"; exit 0
+else
+  echo "publish: no new changes in $*; pushing the commits that an earlier run left behind"
+fi
 git pull -q --rebase --autostash origin main
 git push -q origin main
 sha=$(git rev-parse HEAD)
