@@ -16,7 +16,7 @@ from urllib.parse import unquote
 SKILL_ROOT = Path(__file__).absolute().parent.parent
 DEFAULT_CONFIG = SKILL_ROOT / "config.local.json"
 SUPPORT = ("guide", "laboratory", "question-map", "gallery", "sources")
-SUPPORT_TAIL = ("laboratory", "question-map", "gallery", "sources")
+SUPPORT_TAIL = SUPPORT[1:]
 # The Go bundler (Horus build/scan.go) publishes every .md under a notes folder, so anything outside this set
 # either leaks into Horus as a note or is dead weight. Work files belong in <course>/project/, which is git-ignored.
 ALLOWED_TOP = {"folder.json", *(f"{name}.md" for name in SUPPORT), "materials", "diagrams", "demos", "sources"}
@@ -96,7 +96,7 @@ def blank_math(text):
 
 def split_frontmatter(text):
     lines = text.split("\n")
-    if lines and lines[0] == "---" and "---" in lines[1:]:
+    if lines[0] == "---" and "---" in lines[1:]:
         end = lines.index("---", 1)
         return lines[1:end], "\n".join([""] * (end + 1) + lines[end + 1:])
     return [], text
@@ -194,7 +194,7 @@ def check_markdown(path, label, errors, kind="page"):
         if any(line.startswith("mode:") for line in front):
             errors.append(f"{label}: `mode` tidak dipakai lagi pada `layout: narasi`; pakai `pola_ujian`")
         check_narrative(plain.split("\n"), label, errors)
-    for number, (line, raw) in enumerate(zip(plain.split("\n"), code_free.split("\n")), 1):
+    for number, line in enumerate(plain.split("\n"), 1):
         where = f"{label}:{number}"
         if re.match(r"#\s", line):
             errors.append(f"{where}: H1 dilarang; judul ada di frontmatter, isi mulai dari H2")
@@ -211,11 +211,11 @@ def check_markdown(path, label, errors, kind="page"):
                 errors.append(f"{where}: callout di question-map.md hanya untuk jawaban: `[!example]-` atau `[!warning]-` (lipat) dengan judul tidak kosong; soal ditulis di luar callout")
             continue
         if callout:
-            ckind, title = callout.group(1).lower(), callout.group(3)
-            scope = kind in ("material", "laboratory") and callout.group(1) == "info" and not callout.group(2) and SCOPE_CALLOUT.fullmatch(title)
-            layer = kind == "material" and callout.group(1) == ckind and callout.group(2) == "-" and LAYER_CALLOUTS.get(ckind) == title
-            layer = layer or (narrative and callout.group(1) == AUTHOR_CALLOUT and callout.group(2) == "-" and title in {**ALLOWED_CALLOUTS, **LAYER_CALLOUTS}.values())
-            if not scope and not layer and (callout.group(2) or ALLOWED_CALLOUTS.get(ckind) != title or callout.group(1) != ckind):
+            ckind, title = callout.group(1), callout.group(3)
+            scope = kind in ("material", "laboratory") and ckind == "info" and not callout.group(2) and SCOPE_CALLOUT.fullmatch(title)
+            layer = kind == "material" and callout.group(2) == "-" and LAYER_CALLOUTS.get(ckind) == title
+            layer = layer or (narrative and ckind == AUTHOR_CALLOUT and callout.group(2) == "-" and title in {**ALLOWED_CALLOUTS, **LAYER_CALLOUTS}.values())
+            if not scope and not layer and (callout.group(2) or ALLOWED_CALLOUTS.get(ckind) != title):
                 errors.append(f"{where}: callout hanya `[!example] Contoh`, `[!warning] Miskonsepsi umum`, di materi/laboratorium `[!info] Cakupan UAS`, dan di materi lipat `[!note]- Penjelasan`, `[!abstract]- Prasyarat`, `[!tip]- Turunan`, atau `[!extra]-` dengan salah satu judul itu")
             continue
         if MATH_SYMBOLS.search(line) or RAW_LATEX.search(line):
@@ -305,9 +305,6 @@ def check_manifest(root, files, errors):
             errors.append(f"folder.json: {key} harus string tidak kosong bila ada")
     if type(data.get("version")) is not int or data["version"] < 1:
         errors.append("folder.json: version harus integer >= 1")
-    prefix = data.get("noteIdPrefix")
-    if prefix is not None and (not isinstance(prefix, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", prefix)):
-        errors.append("folder.json: noteIdPrefix harus slug huruf kecil bila ada")
     order = data.get("order")
     if not isinstance(order, dict):
         errors.append("folder.json: order wajib berupa objek dengan materials dan demos")

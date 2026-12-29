@@ -190,6 +190,7 @@ const inRel = {}, outRel = {};
 for (const r of rels) { (inRel[r.to] ||= []).push(r); (outRel[r.from] ||= []).push(r); }
 const topicOf = k => k.split(".")[0];
 const courseOf = k => k.split("/")[0];
+const toLevel = k => S.level === "topic" ? topicOf(k) : courseOf(k); // node of the current map that holds a concept
 function aggregate(keyFn) {
   const m = new Map();
   for (const r of rels) {
@@ -219,7 +220,6 @@ const courseReaches = reachability(courseEdgesAll);
 const courseEdges = courseEdgesAll.filter(e => rank[e.from] < rank[e.to] || !courseReaches(e.to, e.from));
 const mutual = courseEdgesAll.filter(e => !courseEdges.includes(e));
 const any = id => concepts[id] || topics[id] || courses[id];
-const levelOf = id => concepts[id] ? "concept" : topics[id] ? "topic" : "course";
 
 function closure(start, dir) {
   const seen = new Set(), stack = [...start];
@@ -346,7 +346,7 @@ function collideForce() { // keeps node + label blocks apart so arrows have room
 /* ---------- rendering ---------- */
 const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 let C = {};
-function readColors() { C = { edge: css("--edge"), hi: css("--edge-hi"), label: css("--label"), ok: css("--ok"), ready: css("--ready"), bg: css("--bg"), muted: css("--muted"), panel: css("--panel") }; }
+function readColors() { C = { edge: css("--edge"), hi: css("--edge-hi"), label: css("--label"), ok: css("--ok"), ready: css("--ready"), bg: css("--bg") }; }
 readColors();
 const el = document.getElementById("graph");
 let G = null, is3D = false, neighbors = new Map(), data = { nodes: [], links: [] };
@@ -416,7 +416,7 @@ function configure(g) {
     .linkWidth(l => linkOn(l) ? (S.level === "course" ? 1.8 : 1.3) : (S.level === "course" ? 1 : .6))
     .linkDirectionalArrowLength(S.level === "course" ? 6 : 3.6).linkDirectionalArrowRelPos(1)
     .linkDirectionalArrowColor(l => linkOn(l) ? C.hi : C.edge)
-    .linkCurvature(l => curvature(l))
+    .linkCurvature(S.layout === "force" || S.layout === "3d" ? .14 : .06)
     .linkDirectionalParticles(l => S.particles && linkOn(l) ? 3 : 0)
     .linkDirectionalParticleWidth(S.level === "course" ? 3 : 2).linkDirectionalParticleSpeed(.005)
     .linkDirectionalParticleColor(() => C.hi)
@@ -424,29 +424,23 @@ function configure(g) {
     .onLinkHover(l => { if (!S.hover) showTip(l ? linkTip(l) : ""); })
     .onNodeClick(n => select(n.id, true))
     .onBackgroundClick(() => { if (!S.focus) select(null); })
-    .cooldownTicks(400).warmupTicks(60)
-    .onDagError(() => {});
+    .cooldownTicks(400).warmupTicks(60);
   if (!is3D) {
     g.nodeCanvasObject(drawNode).nodeCanvasObjectMode(() => "replace")
       .nodePointerAreaPaint((n, color, ctx) => { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(n.x, n.y, radius(n) + 2, 0, 2 * Math.PI); ctx.fill(); })
       .autoPauseRedraw(false).minZoom(.1).maxZoom(16);
   } else {
     g.nodeColor(n => emphasis(n) ? nodeColor(n) : "rgba(130,130,140,.18)").nodeOpacity(.95)
-      .nodeLabel(n => `<div style="font:12px Inter,sans-serif;padding:3px 6px;background:${C.panel};color:${C.label};border-radius:6px">${esc(n.ref.label)}</div>`)
       .linkOpacity(.55).backgroundColor(C.bg);
   }
   applyForces(g); applyLayout(g);
-}
-function curvature(l) { // parallel or crossing-prone edges get a gentle bend; the reverse pair bends the other way
-  if (S.layout !== "force" && S.layout !== "3d") return 0.06;
-  return 0.14;
 }
 function applyForces(g = G) {
   const charge = +document.getElementById("charge").value, k = S.spacing;
   g.d3Force("charge").strength(-charge * (S.level === "course" ? 3 : 1) * k).distanceMax(600 * k);
   g.d3Force("link").distance(() => (S.level === "course" ? 70 : 34) * k).strength(.25);
   if (!is3D) g.d3Force("collide", collideForce()); else g.d3Force("collide", null);
-  g.d3ReheatSimulation && g.d3ReheatSimulation();
+  g.d3ReheatSimulation();
 }
 function layered(nodes, links, dir) {
   // Longest-path layers, then barycenter sweeps to reduce crossings; every slot is as wide as its label,
@@ -491,10 +485,9 @@ function layered(nodes, links, dir) {
   }
 }
 function applyLayout(g = G) {
-  g.dagMode(null);
   if (!is3D && (S.layout === "td" || S.layout === "lr")) layered(data.nodes, data.links, S.layout);
   else for (const n of data.nodes) { delete n.fx; delete n.fy; }
-  g.d3ReheatSimulation && g.d3ReheatSimulation();
+  g.d3ReheatSimulation();
 }
 function refresh() {
   if (!G) return;
@@ -555,7 +548,7 @@ function crumbText(n) {
 async function select(id, fromGraph) {
   S.selected = id; S.plan = null; showTip("");
   if (!id) { S.selectedNode = null; document.getElementById("detail").classList.remove("open"); history.replaceState(null, "", location.pathname); refresh(); return; }
-  const lvl = levelOf(id), graphLevel = lvl === "concept" ? "topic" : lvl, nodeId = lvl === "concept" ? topicOf(id) : id;
+  const lvl = any(id).kind, graphLevel = lvl === "concept" ? "topic" : lvl, nodeId = lvl === "concept" ? topicOf(id) : id;
   if (graphLevel !== S.level) { S.level = graphLevel; syncLevel(); S.layout = S.layoutBy[S.level]; document.getElementById("layout").value = S.layout; clearMarks(); await rebuild(false); }
   if (!data.nodes.some(n => n.id === nodeId)) { clearFilters(); await rebuild(false); }
   S.selectedNode = nodeId;
@@ -611,7 +604,7 @@ function showDetail(id) {
     if (info) h += `<div class="section sub">${info}</div>`;
   } else {
     const all = conceptsUnder(n), done = all.filter(isMastered).length;
-    h += `<div class="crumb">${esc(domains[n.domain].label)} · ${n.semester ? "Semester " + n.semester : "Extracurricular"}</div><div class="title">${esc(n.label)}</div>`;
+    h += `<div class="crumb">${esc(crumbText(n))}</div><div class="title">${esc(n.label)}</div>`;
     h += `<div class="badges"><span class="badge">${n.topics.length} topik</span><span class="badge">${all.length} konsep</span><span class="badge">${done} dikuasai</span></div>`;
     h += `<div class="btns"><button class="btn primary" data-act="path">Jalur belajar kuliah ini</button><button class="btn" data-act="topics">Buka peta topiknya</button></div>`;
     for (const ph of ["UTS", "UAS", null]) {
@@ -636,7 +629,6 @@ detailBody.addEventListener("click", e => {
   const go = e.target.closest("[data-go]"); if (go) return select(go.dataset.go);
   const act = e.target.closest("[data-act]"); if (!act) return;
   const n = any(S.selected), set = conceptsUnder(n);
-  const toLevel = k => S.level === "topic" ? topicOf(k) : courseOf(k);
   if (act.dataset.act === "path") showPlan(n, set);
   if (act.dataset.act === "unlock") { const d = closure(set, "out"); setFocus(new Set([...set, ...d].map(toLevel)), `Yang dibuka oleh ${n.label}: ${d.size} konsep lanjutan`); }
   if (act.dataset.act === "local") localGraph(n.id);
@@ -646,7 +638,6 @@ function showPlan(n, targets, again = false) {
   S.plan = n.id;
   const need = closure(targets, "in"); for (const t of targets) need.add(t);
   const order = topoOrder(need), next = order.find(k => isReadyConcept(k));
-  const toLevel = k => S.level === "topic" ? topicOf(k) : courseOf(k);
   if (!again || S.focus) setFocus(new Set(order.map(toLevel)), `Jalur belajar ke ${n.label}: ${order.length} konsep, ${order.filter(isMastered).length} sudah dikuasai`);
   let h = `<div class="section plan"><div class="t">Urutan belajar (${order.length} konsep)</div>`;
   h += next ? `<div class="sub">Berikutnya: <b>${esc(concepts[next].label)}</b> (${esc(topics[concepts[next].topic].label)})</div>` : `<div class="sub">Semua konsep di jalur ini sudah dikuasai.</div>`;
@@ -666,11 +657,11 @@ function setFocus(set, label) {
   document.getElementById("banner").style.display = "block";
   refresh();
 }
-function localGraph(id, depth = 2) {
-  const edges = (levelOf(id) === "topic" ? topicEdges : courseEdges).map(e => [e.from, e.to]), adj = new Map();
+function localGraph(id) { // topics within two steps
+  const edges = topicEdges.map(e => [e.from, e.to]), adj = new Map();
   for (const [a, b] of edges) { (adj.get(a) || adj.set(a, []).get(a)).push(b); (adj.get(b) || adj.set(b, []).get(b)).push(a); }
   let frontier = [id]; const seen = new Set([id]);
-  for (let d = 0; d < depth; d++) { const nxt = []; for (const k of frontier) for (const m of adj.get(k) || []) if (!seen.has(m)) { seen.add(m); nxt.push(m); } frontier = nxt; }
+  for (let d = 0; d < 2; d++) { const nxt = []; for (const k of frontier) for (const m of adj.get(k) || []) if (!seen.has(m)) { seen.add(m); nxt.push(m); } frontier = nxt; }
   S.local = seen; S.focus = null; // the banner names one of the two
   document.getElementById("bannerText").textContent = `Graf lokal ${any(id).label} (dua langkah)`;
   document.getElementById("banner").style.display = "block";
@@ -710,7 +701,7 @@ document.querySelectorAll("#level button").forEach(b => b.onclick = () => {
 const bind = (id, fn, ev = "change") => document.getElementById(id).addEventListener(ev, fn);
 bind("layout", e => { S.layout = S.layoutBy[S.level] = e.target.value; rebuild(); });
 bind("ghosts", e => { S.ghosts = e.target.checked; rebuild(false); });
-bind("direct", e => { S.direct = e.target.checked; S.dropped = 0; rebuild(false); });
+bind("direct", e => { S.direct = e.target.checked; rebuild(false); });
 bind("onlyMaterial", e => { S.onlyMaterial = e.target.checked; clearLocal(); rebuild(); });
 bind("frontier", e => { S.frontier = e.target.checked; refresh(); refreshDetail(); });
 bind("particles", e => { S.particles = e.target.checked; refresh(); });
